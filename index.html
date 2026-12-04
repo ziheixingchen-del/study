@@ -887,6 +887,292 @@ label input, label textarea, label select { margin-top: 5px; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* 规范作战地图 & Skill 规则库 */
+.std-tab-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.norm-tier-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.norm-tier-pill {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text-sub);
+  padding: 6px 13px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.norm-tier-pill:hover { background: #f3f4f6; color: var(--text-main); }
+.norm-tier-pill.active {
+  background: #1f2329;
+  color: #ffffff;
+  border-color: #1f2329;
+  font-weight: 600;
+}
+.norm-workbench {
+  display: block;
+}
+.norm-workbench.dual-mode {
+  display: grid;
+  grid-template-columns: minmax(320px, 430px) 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.norm-workbench.dual-mode .norm-list-col {
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.norm-workbench.focus-mode .norm-list-col {
+  display: none;
+}
+.norm-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 15px 18px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: 0.16s ease;
+}
+.norm-card:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: #cbd5e1;
+}
+.norm-card.selected {
+  border-color: #1f2329;
+  box-shadow: 0 0 0 1px #1f2329, var(--shadow-hover);
+  background: #fcfcfd;
+}
+.norm-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.norm-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.norm-idx-pill {
+  background: #f3f4f6;
+  color: var(--text-main);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.norm-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+.norm-code {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.norm-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+}
+.norm-tier-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.norm-tier-tag.tier-core { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+.norm-tier-tag.tier-important { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.norm-tier-tag.tier-secondary { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; }
+.norm-tier-tag.tier-minor { background: #f3f4f6; color: #646a73; border: 1px solid #e5e7eb; }
+.norm-mod-tag {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  color: var(--text-sub);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.norm-status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.norm-status-badge.pending { background: #f3f4f6; color: #646a73; }
+.norm-status-badge.done { background: #dcfce7; color: #15803d; }
+
+.norm-detail-pane {
+  position: sticky;
+  top: 68px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+}
+.norm-workbench.focus-mode .norm-detail-pane {
+  position: static;
+  max-height: none;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.norm-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.norm-comment-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 14px 0;
+  font-size: 13px;
+  color: #78350f;
+  line-height: 1.65;
+}
+.norm-comment-box b { display: block; font-size: 11px; color: #b45309; margin-bottom: 4px; }
+.norm-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.norm-drive-editor {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.norm-drive-editor input { flex: 1; font-size: 12px; padding: 7px 10px; }
+.norm-skill-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+.norm-skill-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
+.norm-skill-textarea {
+  min-height: 280px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans SC", monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  resize: vertical;
+  background: #fcfcfd;
+}
+.norm-md-preview {
+  background: #fcfcfd;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #2c313a;
+}
+.norm-md-preview h1, .norm-md-preview h2, .norm-md-preview h3, .norm-md-preview h4 {
+  margin: 14px 0 6px;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+.norm-md-preview h1 { font-size: 17px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.norm-md-preview h2 { font-size: 15px; }
+.norm-md-preview h3 { font-size: 14px; }
+.norm-md-preview p { margin: 6px 0; }
+.norm-md-preview ul, .norm-md-preview ol { margin: 6px 0; padding-left: 20px; }
+.norm-md-preview li { margin: 3px 0; }
+.norm-md-preview blockquote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid #1f2329;
+  background: #f3f4f6;
+  border-radius: 0 6px 6px 0;
+  color: var(--text-sub);
+}
+.norm-md-preview code {
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+.norm-md-preview pre {
+  background: #1f2329;
+  color: #f8fafc;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.norm-md-preview pre code { background: transparent; color: inherit; padding: 0; }
+.norm-md-preview hr { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
+.norm-qtype-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.norm-qtype-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.norm-qtype-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.norm-sync-tip {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 900px) {
   .rail { display: none; }
   .sidebar { left: 0; transform: translateX(-100%); transition: 0.2s; }
@@ -895,6 +1181,10 @@ label input, label textarea, label select { margin-top: 5px; }
   .mobile-menu { display: block; }
   .dual-pane, .local-lib-grid, .form-grid { grid-template-columns: 1fr; }
   .sprint-banner { grid-template-columns: repeat(2, 1fr); }
+  .norm-workbench.dual-mode { grid-template-columns: 1fr; }
+  .norm-workbench.dual-mode .norm-list-col { display: none; }
+  .norm-detail-pane { position: static; max-height: none; padding: 16px; }
+  .norm-drive-editor { flex-direction: column; align-items: stretch; }
 }
 </style>
 </head>
@@ -1087,20 +1377,38 @@ label input, label textarea, label select { margin-top: 5px; }
         <div id="mindmapContainer" class="mindmap-canvas"></div>
       </section>
 
-      <!-- 5. 规范台账（含云盘链接） & 本地 PDF 原书定位阅读器 -->
+      <!-- 5. 规范作战地图 & Skill 规则库 / 规范台账 / 本地 PDF 阅读器 -->
       <section class="view" id="view-standards">
         <div class="feed-header">
           <div class="feed-icon">§</div>
-          <h1>规范云盘链接 & 原书 PDF 定位阅读器</h1>
-          <p class="feed-sub">手机出门点规范台账的「☁️ 打开云端 PDF」直达 Google Drive；电脑在家挂载文件夹可自动跳页定位背诵原文</p>
+          <h1 id="stdViewTitle">规范作战地图 & Skill 规则库</h1>
+          <p class="feed-sub" id="stdViewSub">2026 版注册岩土 50 本规范 + 工程地质手册分级作战地图，支持云端 Skill 蒸馏与双栏对照复盘</p>
         </div>
 
-        <div style="display:flex;gap:8px;margin-bottom:16px">
-          <button class="btn btn-primary" data-std-tab="list">📋 规范台账 & 谷歌云盘直达（手机/电脑通用）</button>
-          <button class="btn btn-outline" data-std-tab="local">📂 电脑本地 PDF 阅读器（支持卡片跳页定位）</button>
+        <div class="std-tab-bar">
+          <button class="btn btn-primary" data-std-tab="norms" id="btnTabNorms">🗺️ 规范作战地图 & Skill 规则库</button>
+          <button class="btn btn-outline" data-std-tab="list">📋 个人规范台账</button>
+          <button class="btn btn-outline" data-std-tab="local">📂 电脑本地 PDF 阅读器</button>
         </div>
 
-        <div id="stdTabList">
+        <div id="stdTabNorms">
+          <div id="normSyncBanner" class="norm-sync-tip" style="display:none"></div>
+          <div class="norm-tier-pills" id="normTierPills"></div>
+          <div class="toolbar">
+            <input id="normSearch" placeholder="搜索规范序号（如 14）、名称（如 地基）、编号（GB 50007）或模块…">
+            <select id="normStatusFilter">
+              <option value="all">全部状态</option>
+              <option value="待提纯">待提纯</option>
+              <option value="已成丹">已成丹</option>
+            </select>
+          </div>
+          <div id="normWorkbench" class="norm-workbench">
+            <div id="normListCol" class="norm-list-col card-feed"></div>
+            <div id="normDetailCol"></div>
+          </div>
+        </div>
+
+        <div id="stdTabList" style="display:none">
           <div class="toolbar">
             <input id="stdSearch" placeholder="搜索规范编号（如 GB 50007）、名称或备注…">
             <button class="btn btn-primary" id="btnAddStd">＋ 添加规范与云盘链接</button>
@@ -1363,10 +1671,73 @@ label input, label textarea, label select { margin-top: 5px; }
     { id: "std_7", code: "GB 50011-2010 (2016年版)", name: "建筑抗震设计规范", status: "现行有效", cloud_url: "", note: "重点：第4章场地类别划分（等效剪切波速与覆盖层厚度）、液化判别与液化指数" }
   ];
 
+  const NORM_TIERS = ["核心★★★★★", "重要★★★★", "次重要★★★", "次要★"];
+  const INITIAL_GEOTECH_NORMS = [
+    /* 1. 核心规范（★★★★★） 7本 */
+    { norm_index: 1, tier: "核心★★★★★", code: "GB 50021-2001(2009年版)", name: "岩土工程勘察规范", exam_modules: ["岩土工程勘察"], exam_comment: "勘察模块总计8题，直接考查1-2题，国标纲领性规范，对其他规范学习至关重要。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 14, tier: "核心★★★★★", code: "GB 50007-2011", name: "建筑地基基础设计规范", exam_modules: ["浅基础"], exam_comment: "浅基础模块总计8题，本规范直接考查一般6-7题，重中之重。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 18, tier: "核心★★★★★", code: "JGJ 94-2008", name: "建筑桩基技术规范", exam_modules: ["深基础"], exam_comment: "深基础模块总计5题，本规范直接考查一般4题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 19, tier: "核心★★★★★", code: "JGJ 79-2012", name: "建筑地基处理技术规范", exam_modules: ["地基处理"], exam_comment: "地基处理模块总计6题，本规范直接考查一般4-5题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 26, tier: "核心★★★★★", code: "GB 50330-2013", name: "建筑边坡工程技术规范", exam_modules: ["土工与边坡"], exam_comment: "土工与边坡模块总计6题，本规范直接考查一般5题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 27, tier: "核心★★★★★", code: "JGJ 120-2012", name: "建筑基坑支护技术规程", exam_modules: ["基坑与地下工程"], exam_comment: "基坑与地下工程模块总计4题，本规范直接考查一般3题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 37, tier: "核心★★★★★", code: "GB 50011-2010(2016年版)", name: "建筑抗震设计规范", exam_modules: ["地震工程"], exam_comment: "地震工程模块总计4题，本规范直接考查一般3题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+
+    /* 2. 重要规范（★★★★） 20本 */
+    { norm_index: 0, tier: "重要★★★★", code: "第五版", name: "工程地质手册", exam_modules: ["岩土工程勘察", "特殊土", "不良地质"], exam_comment: "勘察模块偶有一题，特殊土和不良地质（如几乎年年考的泥石流）常涉及，做题查阅并做好目录笔记。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 3, tier: "重要★★★★", code: "GB/T 50218-2014", name: "工程岩体分级标准", exam_modules: ["岩土工程勘察"], exam_comment: "基本每年一道题，主要出现在岩土工程勘察模块。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 4, tier: "重要★★★★", code: "GB/T 50266-2013", name: "工程岩体试验方法标准", exam_modules: ["岩土工程勘察"], exam_comment: "基本每年一道题，主要出现在岩土工程勘察模块。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 5, tier: "重要★★★★", code: "GB/T 50123-2019", name: "土工试验方法标准", exam_modules: ["岩土工程勘察"], exam_comment: "基本每年一道题，主要出现在岩土工程勘察模块。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 7, tier: "重要★★★★", code: "GB 50487-2008(2022年版)", name: "水利水电工程地质勘察规范", exam_modules: ["岩土工程勘察"], exam_comment: "基本每年一道题，主要出现在岩土工程勘察模块。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 10, tier: "重要★★★★", code: "TB 10012-2019 J124-2019", name: "铁路工程地质勘察规范", exam_modules: ["岩土工程勘察"], exam_comment: "近几年出题频率较高，主要出现在岩土工程勘察模块。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 16, tier: "重要★★★★", code: "JTG 3363-2019", name: "公路桥涵地基与基础设计规范", exam_modules: ["浅基础", "深基础"], exam_comment: "与铁路桥涵规范二选一，每年基本必考一题，公路桥涵考查频率更高。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 17, tier: "重要★★★★", code: "TB 10093-2017", name: "铁路桥涵地基和基础设计规范", exam_modules: ["浅基础", "深基础"], exam_comment: "与公路桥涵规范二选一，每年基本必考一题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 23, tier: "重要★★★★", code: "GB/T 50290-2014", name: "土工合成材料应用技术规范", exam_modules: ["土工与边坡"], exam_comment: "基本每年一题，主要出现在土工与边坡工程模块。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 25, tier: "重要★★★★", code: "TB 10025-2019", name: "铁路路基支挡结构设计规范", exam_modules: ["土工与边坡"], exam_comment: "出题频率高（2024年3题、2025年2题、2026年1题），需重点重视。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 28, tier: "重要★★★★", code: "TB 10003-2016", name: "铁路隧道设计规范", exam_modules: ["基坑与地下工程", "岩土工程勘察"], exam_comment: "与公路隧道规范二选一每年一题，偶尔关于BQ计算会出现在勘察模块。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 29, tier: "重要★★★★", code: "JTG 3370.1-2018", name: "公路隧道设计规范", exam_modules: ["基坑与地下工程", "岩土工程勘察"], exam_comment: "与铁路隧道规范二选一每年一题，偶尔BQ计算出现在勘察模块。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 30, tier: "重要★★★★", code: "GB 50025-2018", name: "湿陷性黄土地区建筑标准", exam_modules: ["特殊土", "地基处理", "深基础", "检测与监测"], exam_comment: "每年必考（一般2题甚至3题），常跨模块考查负摩阻力、基桩静载试验等。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 31, tier: "重要★★★★", code: "GB 50112-2013", name: "膨胀土地区建筑技术规范", exam_modules: ["特殊土"], exam_comment: "特殊条件下的岩土工程模块常考规范。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 32, tier: "重要★★★★", code: "GB/T 50942-2014", name: "盐渍土地区建筑技术规范", exam_modules: ["特殊土"], exam_comment: "特殊条件下的岩土工程模块常考规范。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 38, tier: "重要★★★★", code: "NB 35047-2015", name: "水电工程水工建筑物抗震设计规范", exam_modules: ["地震工程"], exam_comment: "与公路抗震规范二选一，每年基本必考一题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 39, tier: "重要★★★★", code: "JTG B02-2013", name: "公路工程抗震规范", exam_modules: ["地震工程"], exam_comment: "与水电抗震规范二选一，每年基本必考一题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 40, tier: "重要★★★★", code: "JGJ 340-2015", name: "建筑地基检测技术规范", exam_modules: ["检测与监测"], exam_comment: "专项检测规范之一，偶有涉及（2009、2018、2020年考过）。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 41, tier: "重要★★★★", code: "JGJ 106-2014", name: "建筑基桩检测技术规范", exam_modules: ["检测与监测"], exam_comment: "每年基本必考一题，重点掌握。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 47, tier: "重要★★★★", code: "JGJ/T 72-2017 J366-2017", name: "高层建筑岩土工程勘察标准", exam_modules: ["岩土工程勘察", "浅基础", "深基础"], exam_comment: "2022年考2题，2024年勘察考1题，可能出现在勘察或基础模块。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+
+    /* 3. 次重要规范（★★★） 8本 */
+    { norm_index: 8, tier: "次重要★★★", code: "JTS 133-2013", name: "水运工程岩土勘察规范", exam_modules: ["知识题"], exam_comment: "知识题基本都有，案例偶有涉及，真题遇到强化对应条文即可。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 9, tier: "次重要★★★", code: "JTG C20-2011", name: "公路工程地质勘察规范", exam_modules: ["知识题"], exam_comment: "知识题常考，案例偶有涉及。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 20, tier: "次重要★★★", code: "NB/T 10872-2021", name: "碾压式土石坝设计规范", exam_modules: ["知识题"], exam_comment: "知识题常考，案例偶有涉及。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 21, tier: "次重要★★★", code: "JTG D30-2015", name: "公路路基设计规范", exam_modules: ["知识题"], exam_comment: "知识题常考，案例偶有涉及。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 22, tier: "次重要★★★", code: "TB 10001-2016", name: "铁路路基设计规范", exam_modules: ["知识题"], exam_comment: "知识题常考，案例偶有涉及。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 33, tier: "次重要★★★", code: "TB 10027-2022", name: "铁路工程不良地质勘察规程", exam_modules: ["知识题"], exam_comment: "知识题常考，案例偶有涉及。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 34, tier: "次重要★★★", code: "TB 10038-2022", name: "铁路工程特殊岩土勘察规程", exam_modules: ["知识题"], exam_comment: "知识题常考，案例偶有涉及。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 36, tier: "次重要★★★", code: "GB 18306-2015", name: "中国地震动参数区划图", exam_modules: ["知识题"], exam_comment: "知识题常考，案例偶有涉及。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+
+    /* 4. 次要规范（★） 16本 */
+    { norm_index: 2, tier: "次要★", code: "JGJ/T 87-2012", name: "建筑工程地质勘探与取样技术规程", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，目录做好标注方便速查即可。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 6, tier: "次要★", code: "GB/T 50269-2015", name: "地基动力特性测试规范", exam_modules: ["知识题", "检测与监测"], exam_comment: "知识题少量涉及，检测模块案例曾涉及过。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 11, tier: "次要★", code: "GB 50307-2012", name: "城市轨道交通岩土工程勘察规范", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，不必通读。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 12, tier: "次要★", code: "GB 50153-2008", name: "工程结构可靠性设计统一标准", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，不必通读。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 13, tier: "次要★", code: "GB 50009-2012", name: "建筑结构荷载规范", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，不必通读。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 15, tier: "次要★", code: "JTS 147-2017", name: "水运工程地基设计规范", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，不必通读。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 24, tier: "次要★", code: "GB 50869-2013", name: "生活垃圾卫生填埋处理技术标准", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，不必通读。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 35, tier: "次要★", code: "GB/T 40112-2021", name: "地质灾害危险性评估规范", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，不必通读。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 42, tier: "次要★", code: "GB 50497-2019", name: "建筑基坑工程监测技术标准", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，不必通读。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 43, tier: "次要★", code: "JGJ 8-2016 J719-2016", name: "建筑变形测量规范", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，不必通读。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 44, tier: "次要★", code: "GB 50911-2013", name: "城市轨道交通工程监测技术规范", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，不必通读。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 45, tier: "次要★", code: "GB 50010-2010(2015年版)", name: "混凝土结构设计规范", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，不必通读。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 46, tier: "次要★", code: "GB/T 50585-2019", name: "岩土工程勘察安全标准", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，不必通读。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 48, tier: "次要★", code: "JGJ 123-2012", name: "既有建筑地基基础加固技术规范", exam_modules: ["知识题"], exam_comment: "知识题少量涉及，不必通读。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 49, tier: "次要★", code: "GB 50027-2024", name: "供水水文地质勘察标准", exam_modules: ["知识题", "岩土工程勘察"], exam_comment: "知识题少量涉及，勘察模块案例曾涉及过。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 50, tier: "次要★", code: "GB 50843-2013", name: "建筑边坡工程鉴定与加固技术规范", exam_modules: ["知识题", "土工与边坡"], exam_comment: "知识题少量涉及，2026年案例考查过一道。", skill_status: "待提纯", skill_content: "", drive_url: "" }
+  ];
+
   const EBBINGHAUS_STEPS = [1, 2, 4, 7, 15, 30];
 
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const DB_KEY = "geotech_study_v1", CFG_KEY = "geotech_supabase_config";
+  const defaultGeotechNorms = () => INITIAL_GEOTECH_NORMS.map(n => ({ ...n, id: n.norm_index + 1 }));
   const defaultData = () => ({
     exams: INITIAL_EXAMS,
     active_exam_id: "exam_geotech_basic",
@@ -1375,6 +1746,7 @@ label input, label textarea, label select { margin-top: 5px; }
     reviews: [],
     mindmaps: [],
     standards: INITIAL_STANDARDS,
+    geotech_norms: defaultGeotechNorms(),
     updated_at: new Date().toISOString()
   });
 
@@ -1387,6 +1759,9 @@ label input, label textarea, label select { margin-top: 5px; }
   let userQuizAnswers = {};
   let activeMindmapId = null;
   let mockState = { active: false, ids: [], endTime: 0, timerHandle: null };
+  let activeStdTab = "norms";
+  let normTierFilter = "全部", selectedNormIndex = null, normLayoutMode = "dual", normEditorMode = "preview", normShowDriveEdit = false, normQuestionTypeFilter = "all";
+  let normCloudState = { synced: false, tableMissing: false, message: "" };
 
   const IDB_NAME = "geotech-study-db", IDB_STORE = "appdata";
   function idbOpen() {
@@ -1473,6 +1848,22 @@ label input, label textarea, label select { margin-top: 5px; }
     if (!Array.isArray(data.exams) || !data.exams.length) data.exams = INITIAL_EXAMS;
     return data.exams.find(e => e.id === data.active_exam_id) || data.exams[0];
   }
+  function isGeotechExam() {
+    let ex = currentExam();
+    return Boolean(ex && (String(ex.id || "").startsWith("exam_geotech") || String(ex.name || "").includes("岩土")));
+  }
+  function ensureGeotechNorms() {
+    if (!Array.isArray(data.geotech_norms) || !data.geotech_norms.length) {
+      data.geotech_norms = defaultGeotechNorms();
+      return;
+    }
+    let existingByIdx = new Map(data.geotech_norms.map(n => [Number(n.norm_index), n]));
+    for (let seed of INITIAL_GEOTECH_NORMS) {
+      if (!existingByIdx.has(seed.norm_index)) {
+        data.geotech_norms.push({ ...seed, id: seed.norm_index + 1 });
+      }
+    }
+  }
 
   /* 兼容旧版 chapters 结构自动平滑转换为无编号 topics 结构 */
   function normalizeCourse(c) {
@@ -1513,6 +1904,7 @@ label input, label textarea, label select { margin-top: 5px; }
         hadLocalData = true;
       }
     } catch (e) { data = defaultData(); }
+    ensureGeotechNorms();
     $("#todayText").textContent = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long", day: "numeric", weekday: "long" }).format(new Date());
     renderAll();
     initCloud();
@@ -1522,19 +1914,24 @@ label input, label textarea, label select { margin-top: 5px; }
     $$(".view").forEach(x => x.classList.toggle("active", x.id === "view-" + v));
     $$(".nav-item").forEach(x => x.classList.toggle("active", x.dataset.view === v));
     $$(".rail-btn").forEach(x => x.classList.toggle("active", x.dataset.view === v));
-    $("#breadcrumb").textContent = ({ home: "今日复习 & 挖空抽卡", quiz: "真题刷题 & 案例自测", knowledge: "专题考点 & 讲义背诵", mindmap: "思维导图", standards: "规范库 & 原书阅读器", settings: "云端同步与设置" })[v] || v;
+    $("#breadcrumb").textContent = ({ home: "今日复习 & 挖空抽卡", quiz: "真题刷题 & 案例自测", knowledge: "专题考点 & 讲义背诵", mindmap: "思维导图", standards: isGeotechExam() ? "规范作战地图 & Skill 规则库" : "规范库 & 原书阅读器", settings: "云端同步与设置" })[v] || v;
     $("#sidebar").classList.remove("open");
+    if (v === "standards") {
+      if (!isGeotechExam() && activeStdTab === "norms") activeStdTab = "list";
+      if (isGeotechExam() && activeStdTab !== "local" && activeStdTab !== "list") activeStdTab = "norms";
+      renderStandardsView();
+    }
     updateContentWidth();
     if (v === "quiz") renderQuiz();
     if (v === "knowledge") renderKnowledge();
     if (v === "mindmap") renderMindmapView();
-    if (v === "standards") renderStandardsView();
   }
 
   function updateContentWidth() {
     let activeId = $(".view.active")?.id;
     let isDualQuiz = activeId === "view-quiz" && $("#quizModeFilter")?.value === "review";
-    let isWide = activeId === "view-standards" || isDualQuiz || (activeId === "view-home" && countDue() > 0);
+    let isWideStd = activeId === "view-standards" && (activeStdTab === "local" || (activeStdTab === "norms" && selectedNormIndex !== null && normLayoutMode === "dual"));
+    let isWide = isWideStd || isDualQuiz || (activeId === "view-home" && countDue() > 0);
     $("#content").classList.toggle("wide-mode", isWide);
   }
 
@@ -1576,7 +1973,7 @@ label input, label textarea, label select { margin-top: 5px; }
     $("#navCntQuiz").textContent = examQuizzes().length;
     $("#navCntNotes").textContent = notes.length;
     $("#navCntMap").textContent = examMindmaps().length;
-    $("#navCntStd").textContent = (data.standards || []).length;
+    $("#navCntStd").textContent = isGeotechExam() ? (data.geotech_norms || []).length : (data.standards || []).length;
 
     $("#sideOutline").innerHTML = courses.map(c => {
       let cnt = notes.filter(n => n.course === c.name).length;
@@ -2019,8 +2416,312 @@ label input, label textarea, label select { margin-top: 5px; }
     return cur;
   }
 
-  /* 5. 规范台账与本地 PDF 阅读器 */
+  /* 轻量安全 Markdown 渲染器（用于 Skill 规则预览） */
+  function renderSimpleMarkdown(md) {
+    if (!md || !md.trim()) return `<div class="empty">暂无蒸馏 Skill 规则，点击上方「✎ 编辑 Markdown」粘贴 Trigger / SOP / 排雷反例。</div>`;
+    let lines = String(md).replace(/\r\n/g, "\n").split("\n");
+    let html = [], inCode = false, codeBuf = [], inUl = false, inOl = false;
+    const closeLists = () => {
+      if (inUl) { html.push("</ul>"); inUl = false; }
+      if (inOl) { html.push("</ol>"); inOl = false; }
+    };
+    const inlineFmt = str => esc(str)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+    for (let line of lines) {
+      if (line.trim().startsWith("```")) {
+        closeLists();
+        if (!inCode) { inCode = true; codeBuf = []; }
+        else { html.push(`<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`); inCode = false; }
+        continue;
+      }
+      if (inCode) { codeBuf.push(line); continue; }
+      let t = line.trim();
+      if (!t) { closeLists(); continue; }
+      if (/^---+$/.test(t)) { closeLists(); html.push("<hr>"); continue; }
+      let h = t.match(/^(#{1,4})\s+(.*)$/);
+      if (h) { closeLists(); let lvl = h[1].length; html.push(`<h${lvl}>${inlineFmt(h[2])}</h${lvl}>`); continue; }
+      if (t.startsWith("> ")) { closeLists(); html.push(`<blockquote>${inlineFmt(t.slice(2))}</blockquote>`); continue; }
+      let ul = t.match(/^[-*•]\s+(.*)$/);
+      if (ul) {
+        if (inOl) { html.push("</ol>"); inOl = false; }
+        if (!inUl) { html.push("<ul>"); inUl = true; }
+        html.push(`<li>${inlineFmt(ul[1])}</li>`);
+        continue;
+      }
+      let ol = t.match(/^\d+[.)、]\s+(.*)$/);
+      if (ol) {
+        if (inUl) { html.push("</ul>"); inUl = false; }
+        if (!inOl) { html.push("<ol>"); inOl = true; }
+        html.push(`<li>${inlineFmt(ol[1])}</li>`);
+        continue;
+      }
+      closeLists();
+      html.push(`<p>${inlineFmt(t)}</p>`);
+    }
+    if (inCode) html.push(`<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`);
+    closeLists();
+    return html.join("");
+  }
+
+  function normTierClass(tier) {
+    if (tier === "核心★★★★★") return "tier-core";
+    if (tier === "重要★★★★") return "tier-important";
+    if (tier === "次重要★★★") return "tier-secondary";
+    return "tier-minor";
+  }
+  function normModuleLabels(n) {
+    let mods = Array.isArray(n.exam_modules) ? [...n.exam_modules] : [];
+    if (n.tier === "核心★★★★★" && mods.length === 1 && n.exam_comment) {
+      let m = n.exam_comment.match(/直接考查(?:一般)?([0-9\-]+题)/);
+      if (m) return [`${mods[0]} ${m[1]}`];
+    }
+    return mods;
+  }
+  function detectQuizQType(q) {
+    if (q.question_type === "memory" || q.question_type === "calc") return q.question_type;
+    let txt = [q.title, q.content, q.tag, q.type].join(" ");
+    if (/#计算|计算题|案例/.test(txt) || q.type === "case") return "calc";
+    return "memory";
+  }
+  function getNormLinkedQuizzes(norm, qType = "all") {
+    let baseCode = String(norm.code || "").split(/[(\s]/)[0].trim();
+    let list = examQuizzes().filter(q => {
+      let hay = [q.std_ref, q.title, q.content, q.ai_analysis].join(" ");
+      return (baseCode && baseCode.length >= 4 && hay.includes(baseCode)) || (norm.name && hay.includes(norm.name));
+    });
+    if (window.geotechNormsExt && typeof window.geotechNormsExt.getQuestions === "function") {
+      try {
+        let extra = window.geotechNormsExt.getQuestions(norm, qType);
+        if (Array.isArray(extra) && extra.length) list = [...extra, ...list];
+      } catch (e) {}
+    }
+    if (qType === "memory") return list.filter(q => detectQuizQType(q) === "memory");
+    if (qType === "calc") return list.filter(q => detectQuizQType(q) === "calc");
+    return list;
+  }
+
+  /* 扩展接口：供后续导入章内真题解析按规范挂载（记忆/计算标签过滤） */
+  window.geotechNormsExt = window.geotechNormsExt || {
+    questionFilter: () => normQuestionTypeFilter,
+    selectedNorm: () => (data.geotech_norms || []).find(n => n.norm_index === selectedNormIndex) || null,
+    getQuestions: null
+  };
+
+  /* 5. 规范作战地图 & Skill 规则库 + 个人台账 + 本地 PDF 阅读器 */
+  function renderGeotechNorms() {
+    ensureGeotechNorms();
+    let allNorms = [...(data.geotech_norms || [])];
+    let counts = { 全部: allNorms.length };
+    for (let t of NORM_TIERS) counts[t] = allNorms.filter(n => n.tier === t).length;
+
+    let pills = [
+      { key: "全部", label: `全部 (${counts["全部"]})` },
+      { key: "核心★★★★★", label: `核心★★★★★ (${counts["核心★★★★★"]}本)` },
+      { key: "重要★★★★", label: `重要★★★★ (${counts["重要★★★★"]}本)` },
+      { key: "次重要★★★", label: `次重要★★★ (${counts["次重要★★★"]}本)` },
+      { key: "次要★", label: `次要★ (${counts["次要★"]}本)` }
+    ];
+    $("#normTierPills").innerHTML = pills.map(p =>
+      `<button type="button" class="norm-tier-pill ${normTierFilter === p.key ? "active" : ""}" data-norm-tier="${esc(p.key)}">${esc(p.label)}</button>`
+    ).join("");
+
+    let banner = $("#normSyncBanner");
+    if (normCloudState.tableMissing) {
+      banner.style.display = "flex";
+      banner.innerHTML = `<span>⚠️ Supabase 尚未检测到 <code>geotech_norms</code> 表，当前以本地离线模式运行（数据已安全保存在本机）。执行建表 SQL 后即可自动云同步。</span>
+        <button type="button" class="chip-btn" data-copy-norm-sql="1">📋 复制建表 SQL</button>`;
+    } else if (normCloudState.message) {
+      banner.style.display = "flex";
+      banner.innerHTML = `<span>${esc(normCloudState.message)}</span>`;
+    } else {
+      banner.style.display = "none";
+    }
+
+    let q = ($("#normSearch")?.value || "").trim().toLowerCase();
+    let stFilter = $("#normStatusFilter")?.value || "all";
+    let tierOrder = new Map(NORM_TIERS.map((t, i) => [t, i]));
+    let filtered = allNorms.filter(n => {
+      if (normTierFilter !== "全部" && n.tier !== normTierFilter) return false;
+      if (stFilter !== "all" && (n.skill_status || "待提纯") !== stFilter) return false;
+      if (q) {
+        let hay = [
+          n.norm_index === 0 ? "手册 0" : String(n.norm_index),
+          n.name, n.code, n.tier,
+          (n.exam_modules || []).join(" "),
+          n.exam_comment, n.skill_content
+        ].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }).sort((a, b) => {
+      let ta = tierOrder.has(a.tier) ? tierOrder.get(a.tier) : 99;
+      let tb = tierOrder.has(b.tier) ? tierOrder.get(b.tier) : 99;
+      if (ta !== tb) return ta - tb;
+      return Number(a.norm_index) - Number(b.norm_index);
+    });
+
+    $("#normListCol").innerHTML = filtered.length ? filtered.map(n => {
+      let isSel = selectedNormIndex === n.norm_index;
+      let isDone = (n.skill_status || "待提纯") === "已成丹";
+      let idxLabel = Number(n.norm_index) === 0 ? "手册" : `序号 ${n.norm_index}`;
+      let modTags = normModuleLabels(n);
+      return `
+        <article class="norm-card ${isSel ? "selected" : ""}" data-select-norm="${n.norm_index}">
+          <div class="norm-card-top">
+            <div>
+              <div class="norm-title-row">
+                <span class="norm-idx-pill">${esc(idxLabel)}</span>
+                <h3 class="norm-card-title">${esc(n.name)}</h3>
+              </div>
+              <div class="norm-code">${esc(n.code)}</div>
+            </div>
+            <span class="norm-status-badge ${isDone ? "done" : "pending"}">${isDone ? "✦ 已成丹" : "待提纯"}</span>
+          </div>
+          <div class="norm-meta-row">
+            <span class="norm-tier-tag ${normTierClass(n.tier)}">${esc(n.tier)}</span>
+            ${modTags.map(m => `<span class="norm-mod-tag">${esc(m)}</span>`).join("")}
+            ${n.drive_url ? `<span class="norm-mod-tag" style="color:#1d4ed8;border-color:#bfdbfe;background:#eff6ff">📄 已绑 PDF</span>` : ""}
+          </div>
+        </article>`;
+    }).join("") : `<div class="empty">当前筛选条件下没有匹配的规范卡片。</div>`;
+
+    let wb = $("#normWorkbench");
+    let detailCol = $("#normDetailCol");
+    let cur = selectedNormIndex !== null ? allNorms.find(n => Number(n.norm_index) === Number(selectedNormIndex)) : null;
+
+    if (!cur) {
+      wb.className = "norm-workbench";
+      detailCol.innerHTML = "";
+      updateContentWidth();
+      return;
+    }
+
+    wb.className = "norm-workbench " + (normLayoutMode === "focus" ? "focus-mode" : "dual-mode");
+    let isDone = (cur.skill_status || "待提纯") === "已成丹";
+    let idxLabel = Number(cur.norm_index) === 0 ? "手册" : `序号 ${cur.norm_index}`;
+    let linkedQuizzes = getNormLinkedQuizzes(cur, normQuestionTypeFilter);
+
+    detailCol.innerHTML = `
+      <div class="norm-detail-pane">
+        <div class="norm-detail-head">
+          <div>
+            <div class="norm-title-row" style="margin-bottom:4px">
+              <button type="button" class="chip-btn" data-close-norm="1" title="返回列表">← 列表</button>
+              <span class="norm-idx-pill">${esc(idxLabel)}</span>
+              <span class="norm-tier-tag ${normTierClass(cur.tier)}">${esc(cur.tier)}</span>
+              <span class="norm-status-badge ${isDone ? "done" : "pending"}">${isDone ? "✦ 已成丹" : "待提纯"}</span>
+            </div>
+            <h2 style="margin:6px 0 2px;font-size:18px">${esc(cur.name)}</h2>
+            <div class="norm-code">${esc(cur.code)}</div>
+          </div>
+          <div class="sn-tags">
+            <button type="button" class="chip-btn" data-toggle-norm-layout="1" title="切换单栏专注与双栏对照">${normLayoutMode === "focus" ? "◫ 双栏对照" : "▢ 单栏专注"}</button>
+            <button type="button" class="icon-btn" data-close-norm="1" title="关闭详情">×</button>
+          </div>
+        </div>
+
+        <div class="norm-comment-box">
+          <b>📌 考频与出题规律点评</b>
+          <div>${esc(cur.exam_comment || "暂无考频点评")}</div>
+        </div>
+
+        <div class="norm-action-bar">
+          ${cur.drive_url
+            ? `<a href="${esc(cur.drive_url)}" target="_blank" rel="noopener" class="chip-btn drive-chip">📄 查看原文 PDF</a>`
+            : `<button type="button" class="chip-btn drive-chip" data-toggle-drive-edit="1">📄 查看原文 PDF（点击配置链接）</button>`}
+          <button type="button" class="chip-btn" data-toggle-drive-edit="1">${normShowDriveEdit ? "收起链接编辑" : "🔗 编辑 PDF 链接"}</button>
+          <button type="button" class="chip-btn" data-toggle-norm-status="${cur.norm_index}">${isDone ? "设为待提纯" : "✦ 标记已成丹"}</button>
+          ${(cur.exam_modules || []).map(m => `<span class="norm-mod-tag">${esc(m)}</span>`).join("")}
+        </div>
+
+        ${normShowDriveEdit ? `
+          <div class="norm-drive-editor">
+            <input id="normDriveInput" type="url" value="${esc(cur.drive_url || "")}" placeholder="粘贴 Google Drive 规范 PDF 链接（https://drive.google.com/...）">
+            <button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px" data-save-norm-drive="${cur.norm_index}">保存链接</button>
+          </div>` : ""}
+
+        <div class="norm-skill-head">
+          <h3>⚗️ 蒸馏 Skill 规则库（Trigger / SOP / 排雷反例）</h3>
+          <div class="sn-tags">
+            <button type="button" class="chip-btn ${normEditorMode === "preview" ? "primary-chip" : ""}" data-norm-editor-mode="preview">👁️ 渲染预览</button>
+            <button type="button" class="chip-btn ${normEditorMode === "edit" ? "primary-chip" : ""}" data-norm-editor-mode="edit">✎ 编辑 Markdown</button>
+          </div>
+        </div>
+
+        ${normEditorMode === "edit" ? `
+          <div>
+            ${!cur.skill_content ? `<div style="margin-bottom:8px"><button type="button" class="chip-btn anchor-chip" data-insert-skill-tpl="1">📋 插入 Skill 蒸馏模板</button></div>` : ""}
+            <textarea id="normSkillInput" class="norm-skill-textarea" placeholder="在此粘贴或编写 Markdown 格式的蒸馏规则（Trigger 触发条件、SOP 计算流、排雷反例库）…">${esc(cur.skill_content || "")}</textarea>
+            <div class="form-actions" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
+              <span style="font-size:11px;color:var(--text-muted)">保存后自动同步至 Supabase 云端 geotech_norms 表</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn btn-outline" data-save-norm-skill="${cur.norm_index}" data-save-status="keep">暂存草稿</button>
+                <button type="button" class="btn btn-primary" data-save-norm-skill="${cur.norm_index}" data-save-status="已成丹">💾 保存并成丹</button>
+              </div>
+            </div>
+          </div>` : `
+          <div class="norm-md-preview">${renderSimpleMarkdown(cur.skill_content)}</div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-norm-editor-mode="edit">✎ 编辑 Skill 规则</button>
+          </div>`}
+
+        <div class="norm-qtype-section">
+          <div class="norm-qtype-head">
+            <b style="font-size:13px">🎯 章内题型标签过滤（真题解析扩展接口）</b>
+            <div class="norm-qtype-pills">
+              <button type="button" class="capsule-btn ${normQuestionTypeFilter === "all" ? "active" : ""}" data-norm-qtype="all">全部</button>
+              <button type="button" class="capsule-btn ${normQuestionTypeFilter === "memory" ? "active" : ""}" data-norm-qtype="memory">仅看记忆</button>
+              <button type="button" class="capsule-btn ${normQuestionTypeFilter === "calc" ? "active" : ""}" data-norm-qtype="calc">仅看计算</button>
+            </div>
+          </div>
+          ${linkedQuizzes.length ? `
+            <div class="card-feed" style="gap:8px">
+              ${linkedQuizzes.map(q => `
+                <div class="manage-row" style="flex-direction:column;align-items:stretch;gap:4px">
+                  <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                    <b style="font-size:13px">${esc(q.title || "关联真题")}</b>
+                    <span class="norm-mod-tag">${detectQuizQType(q) === "calc" ? "计算" : "记忆"}</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--text-sub)">${esc((q.content || "").slice(0, 120))}${(q.content || "").length > 120 ? "…" : ""}</div>
+                </div>`).join("")}
+            </div>` : `
+            <div class="empty" style="padding:16px">
+              当前规范下暂无匹配的${normQuestionTypeFilter === "memory" ? "记忆类" : (normQuestionTypeFilter === "calc" ? "计算类" : "")}真题解析。后续导入带规范编号（如 <code>${esc(cur.code.split(/[(\s]/)[0])}</code>）及 <code>#记忆</code> / <code>#计算</code> 标签的真题后，将自动关联展示于此。
+            </div>`}
+        </div>
+      </div>`;
+    updateContentWidth();
+  }
+
   function renderStandardsView() {
+    let showGeotech = isGeotechExam();
+    let btnTabNorms = $("#btnTabNorms");
+    if (btnTabNorms) btnTabNorms.style.display = showGeotech ? "inline-flex" : "none";
+    if (!showGeotech && activeStdTab === "norms") activeStdTab = "list";
+
+    $$("[data-std-tab]").forEach(btn => {
+      btn.classList.toggle("btn-primary", btn.dataset.stdTab === activeStdTab);
+      btn.classList.toggle("btn-outline", btn.dataset.stdTab !== activeStdTab);
+    });
+    $("#stdTabNorms").style.display = (showGeotech && activeStdTab === "norms") ? "block" : "none";
+    $("#stdTabList").style.display = activeStdTab === "list" ? "block" : "none";
+    $("#stdTabLocal").style.display = activeStdTab === "local" ? "block" : "none";
+
+    if ($("#stdViewTitle")) {
+      if (showGeotech && activeStdTab === "norms") {
+        $("#stdViewTitle").textContent = "规范作战地图 & Skill 规则库";
+        $("#stdViewSub").textContent = "2026 版注册岩土 50 本规范 + 工程地质手册分级作战地图，支持云端 Skill 蒸馏与双栏对照复盘";
+      } else {
+        $("#stdViewTitle").textContent = "规范云盘链接 & 原书 PDF 定位阅读器";
+        $("#stdViewSub").textContent = "手机出门点规范台账直达 Google Drive；电脑在家挂载文件夹可自动跳页定位背诵原文";
+      }
+    }
+
+    if (showGeotech && activeStdTab === "norms") renderGeotechNorms();
+
     let qLocal = ($("#localFileSearch")?.value || "").toLowerCase();
     let filteredFiles = localPdfFiles.filter(f => !qLocal || f.name.toLowerCase().includes(qLocal));
     if (localPdfFiles.length) {
@@ -2645,6 +3346,134 @@ label input, label textarea, label select { margin-top: 5px; }
     await pullCloud();
     toast("登录成功");
   }
+  /* Supabase geotech_norms 表云端同步与首次空表自动初始化 */
+  const GEOTECH_NORMS_DDL = `create table if not exists public.geotech_norms (
+  id int8 generated by default as identity primary key,
+  norm_index int4 not null unique,
+  tier text not null,
+  code text not null,
+  name text not null,
+  exam_modules text[] not null default '{}',
+  exam_comment text not null default '',
+  skill_status text not null default '待提纯',
+  skill_content text not null default '',
+  drive_url text not null default '',
+  updated_at timestamptz not null default now()
+);
+alter table public.geotech_norms enable row level security;
+drop policy if exists "Authenticated users can manage geotech_norms" on public.geotech_norms;
+create policy "Authenticated users can manage geotech_norms"
+on public.geotech_norms for all to authenticated using (true) with check (true);`;
+
+  function isMissingTableErr(err) {
+    if (!err) return false;
+    let msg = String(err.message || err.details || "").toLowerCase();
+    return err.code === "42P01" || err.code === "PGRST205" || msg.includes("geotech_norms") && (msg.includes("does not exist") || msg.includes("not found") || msg.includes("schema cache"));
+  }
+
+  async function pullGeotechNorms() {
+    if (!sbClient || !currentUser) return;
+    try {
+      let { data: rows, error } = await sbClient
+        .from("geotech_norms")
+        .select("*")
+        .order("norm_index", { ascending: true });
+      if (error) {
+        if (isMissingTableErr(error)) {
+          normCloudState = { synced: false, tableMissing: true, message: "" };
+          renderGeotechNorms();
+        } else {
+          normCloudState = { synced: false, tableMissing: false, message: "规范库读取提示：" + error.message };
+          renderGeotechNorms();
+        }
+        return;
+      }
+      normCloudState = { synced: true, tableMissing: false, message: "" };
+      if (!rows || rows.length === 0) {
+        /* 首次加载表为空：自动批量写入 51 条 2026 版注册岩土规范分级数据 */
+        let seedPayload = INITIAL_GEOTECH_NORMS.map(n => ({
+          norm_index: n.norm_index,
+          tier: n.tier,
+          code: n.code,
+          name: n.name,
+          exam_modules: n.exam_modules,
+          exam_comment: n.exam_comment,
+          skill_status: n.skill_status || "待提纯",
+          skill_content: n.skill_content || "",
+          drive_url: n.drive_url || ""
+        }));
+        let { data: inserted, error: insErr } = await sbClient
+          .from("geotech_norms")
+          .insert(seedPayload)
+          .select("*")
+          .order("norm_index", { ascending: true });
+        if (insErr) {
+          normCloudState = { synced: false, tableMissing: false, message: "规范库初始化写入失败：" + insErr.message };
+          renderGeotechNorms();
+          return;
+        }
+        if (Array.isArray(inserted) && inserted.length) {
+          data.geotech_norms = inserted;
+          localStorage.setItem(DB_KEY, JSON.stringify(data));
+          idbPut(data);
+          renderAll();
+          toast("已自动初始化 51 条 2026 版注册岩土规范至 Supabase");
+        }
+        return;
+      }
+      data.geotech_norms = rows;
+      ensureGeotechNorms();
+      localStorage.setItem(DB_KEY, JSON.stringify(data));
+      idbPut(data);
+      renderAll();
+    } catch (e) {
+      console.warn("pullGeotechNorms error:", e);
+    }
+  }
+
+  async function saveGeotechNormToCloud(norm) {
+    if (!sbClient || !currentUser || !norm) return false;
+    try {
+      let rowPayload = {
+        norm_index: Number(norm.norm_index),
+        tier: norm.tier,
+        code: norm.code,
+        name: norm.name,
+        exam_modules: Array.isArray(norm.exam_modules) ? norm.exam_modules : [],
+        exam_comment: norm.exam_comment || "",
+        skill_status: norm.skill_status || "待提纯",
+        skill_content: norm.skill_content || "",
+        drive_url: norm.drive_url || ""
+      };
+      let res = await sbClient
+        .from("geotech_norms")
+        .upsert(rowPayload, { onConflict: "norm_index" })
+        .select("*")
+        .maybeSingle();
+      if (res.error) {
+        if (isMissingTableErr(res.error)) {
+          normCloudState = { synced: false, tableMissing: true, message: "" };
+          renderGeotechNorms();
+          toast("已保存到本地（请先在 Supabase 建表以开启云端同步）");
+        } else {
+          toast("云端规范同步失败：" + res.error.message);
+        }
+        return false;
+      }
+      if (res.data) {
+        let idx = (data.geotech_norms || []).findIndex(x => Number(x.norm_index) === Number(norm.norm_index));
+        if (idx >= 0) data.geotech_norms[idx] = res.data;
+      }
+      normCloudState = { synced: true, tableMissing: false, message: "" };
+      localStorage.setItem(DB_KEY, JSON.stringify(data));
+      idbPut(data);
+      return true;
+    } catch (e) {
+      console.warn("saveGeotechNormToCloud error:", e);
+      return false;
+    }
+  }
+
   async function pullCloud() {
     if (!sbClient || !currentUser) return;
     let { data: row, error } = await sbClient.from("study_data").select("payload,updated_at").eq("user_id", currentUser.id).maybeSingle();
@@ -2652,7 +3481,12 @@ label input, label textarea, label select { margin-top: 5px; }
     if (row?.payload) {
       let remoteTime = new Date(row.updated_at || 0).getTime(), localTime = new Date(data.updated_at || 0).getTime();
       if (!hadLocalData || remoteTime > localTime) {
+        let keepNorms = data.geotech_norms;
         data = { ...defaultData(), ...row.payload };
+        if ((!Array.isArray(data.geotech_norms) || !data.geotech_norms.length) && Array.isArray(keepNorms) && keepNorms.length) {
+          data.geotech_norms = keepNorms;
+        }
+        ensureGeotechNorms();
         hadLocalData = true;
         localStorage.setItem(DB_KEY, JSON.stringify(data));
         idbPut(data);
@@ -2660,6 +3494,7 @@ label input, label textarea, label select { margin-top: 5px; }
         setCloudStatus("已从云端同步最新数据。", true);
       }
     }
+    await pullGeotechNorms();
   }
   async function pushCloud(isSilent = false) {
     if (!sbClient || !currentUser) { if (!isSilent) toast("请先登录账号"); return; }
@@ -2926,15 +3761,123 @@ label input, label textarea, label select { margin-top: 5px; }
       toast("已将导图节点加入艾宾浩斯复习");
     }
 
+    /* 规范作战地图 & Skill 规则库交互 */
+    let normTierBtn = e.target.closest("[data-norm-tier]");
+    if (normTierBtn) {
+      normTierFilter = normTierBtn.dataset.normTier;
+      renderGeotechNorms();
+      return;
+    }
+    let selNormBtn = e.target.closest("[data-select-norm]");
+    if (selNormBtn) {
+      let idx = Number(selNormBtn.dataset.selectNorm);
+      selectedNormIndex = idx;
+      normShowDriveEdit = false;
+      let n = (data.geotech_norms || []).find(x => Number(x.norm_index) === idx);
+      normEditorMode = (n && n.skill_content && n.skill_content.trim()) ? "preview" : "edit";
+      renderGeotechNorms();
+      if (window.innerWidth <= 900) $("#normDetailCol")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (e.target.closest("[data-close-norm]")) {
+      selectedNormIndex = null;
+      normShowDriveEdit = false;
+      renderGeotechNorms();
+      return;
+    }
+    if (e.target.closest("[data-toggle-norm-layout]")) {
+      normLayoutMode = normLayoutMode === "focus" ? "dual" : "focus";
+      renderGeotechNorms();
+      return;
+    }
+    if (e.target.closest("[data-toggle-drive-edit]")) {
+      normShowDriveEdit = !normShowDriveEdit;
+      renderGeotechNorms();
+      if (normShowDriveEdit) setTimeout(() => $("#normDriveInput")?.focus(), 40);
+      return;
+    }
+    let saveDriveBtn = e.target.closest("[data-save-norm-drive]");
+    if (saveDriveBtn) {
+      let idx = Number(saveDriveBtn.dataset.saveNormDrive);
+      let n = (data.geotech_norms || []).find(x => Number(x.norm_index) === idx);
+      if (n) {
+        n.drive_url = ($("#normDriveInput")?.value || "").trim();
+        normShowDriveEdit = false;
+        saveLocal();
+        saveGeotechNormToCloud(n).then(ok => {
+          toast(ok ? "PDF 链接已保存并同步至云端" : "PDF 链接已保存到本地");
+        });
+      }
+      return;
+    }
+    let edModeBtn = e.target.closest("[data-norm-editor-mode]");
+    if (edModeBtn) {
+      normEditorMode = edModeBtn.dataset.normEditorMode;
+      renderGeotechNorms();
+      return;
+    }
+    if (e.target.closest("[data-insert-skill-tpl]")) {
+      let ta = $("#normSkillInput");
+      if (ta) {
+        ta.value = `## Trigger 触发条件\n- 题干关键词：\n- 适用边界与前提：\n\n## SOP 计算流\n1. 参数取值与查表：\n2. 核心公式与修正系数：\n3. 验算与结论判定：\n\n## 排雷反例库\n- 常见陷阱 1：\n- 易混条文对比：\n`;
+        ta.focus();
+      }
+      return;
+    }
+    let saveSkillBtn = e.target.closest("[data-save-norm-skill]");
+    if (saveSkillBtn) {
+      let idx = Number(saveSkillBtn.dataset.saveNormSkill);
+      let statusMode = saveSkillBtn.dataset.saveStatus;
+      let n = (data.geotech_norms || []).find(x => Number(x.norm_index) === idx);
+      if (n) {
+        let content = $("#normSkillInput")?.value ?? n.skill_content ?? "";
+        n.skill_content = content;
+        if (statusMode === "已成丹") {
+          n.skill_status = "已成丹";
+        }
+        normEditorMode = content.trim() ? "preview" : "edit";
+        saveLocal();
+        saveGeotechNormToCloud(n).then(ok => {
+          if (statusMode === "已成丹") {
+            toast(ok ? "✦ Skill 已成丹并同步至 Supabase" : "✦ Skill 已成丹（已保存本地）");
+          } else {
+            toast(ok ? "草稿已保存并同步至 Supabase" : "草稿已保存到本地");
+          }
+        });
+      }
+      return;
+    }
+    let togStatusBtn = e.target.closest("[data-toggle-norm-status]");
+    if (togStatusBtn) {
+      let idx = Number(togStatusBtn.dataset.toggleNormStatus);
+      let n = (data.geotech_norms || []).find(x => Number(x.norm_index) === idx);
+      if (n) {
+        n.skill_status = (n.skill_status === "已成丹") ? "待提纯" : "已成丹";
+        saveLocal();
+        saveGeotechNormToCloud(n).then(ok => {
+          toast(`状态已切换为「${n.skill_status}」${ok ? "（已同步云端）" : ""}`);
+        });
+      }
+      return;
+    }
+    let qtypeBtn = e.target.closest("[data-norm-qtype]");
+    if (qtypeBtn) {
+      normQuestionTypeFilter = qtypeBtn.dataset.normQtype;
+      renderGeotechNorms();
+      return;
+    }
+    if (e.target.closest("[data-copy-norm-sql]")) {
+      navigator.clipboard?.writeText(GEOTECH_NORMS_DDL).then(() => toast("已复制 geotech_norms 建表 SQL")).catch(() => toast("复制失败，请手动复制 SQL 文件"));
+      return;
+    }
+
     /* 规范台账与本地 PDF 阅读器切换 */
     let stdTab = e.target.closest("[data-std-tab]")?.dataset.stdTab;
     if (stdTab) {
-      $$("[data-std-tab]").forEach(btn => {
-        btn.classList.toggle("btn-primary", btn.dataset.stdTab === stdTab);
-        btn.classList.toggle("btn-outline", btn.dataset.stdTab !== stdTab);
-      });
-      $("#stdTabLocal").style.display = stdTab === "local" ? "block" : "none";
-      $("#stdTabList").style.display = stdTab === "list" ? "block" : "none";
+      activeStdTab = stdTab;
+      renderStandardsView();
+      updateContentWidth();
+      return;
     }
     let openPdfIdx = e.target.closest("[data-open-local-pdf]")?.dataset.openLocalPdf;
     if (openPdfIdx !== undefined) {
@@ -3035,12 +3978,14 @@ label input, label textarea, label select { margin-top: 5px; }
   };
   $("#localFileSearch").oninput = renderStandardsView;
   $("#stdSearch").oninput = renderStandardsView;
+  $("#normSearch").oninput = renderGeotechNorms;
+  $("#normStatusFilter").onchange = renderGeotechNorms;
   $("#btnAddStd").onclick = () => stdForm();
 
   $("#modalClose").onclick = closeModal;
   $("#modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") closeModal(); };
   $("#exportData").onclick = () => {
-    let blob = new Blob([JSON.stringify({ version: 4, exported_at: new Date().toISOString(), data }, null, 2)], { type: "application/json" });
+    let blob = new Blob([JSON.stringify({ version: 5, exported_at: new Date().toISOString(), data }, null, 2)], { type: "application/json" });
     let a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "全周期备考库备份-" + today() + ".json";
@@ -3058,6 +4003,10 @@ label input, label textarea, label select { margin-top: 5px; }
             let map = new Map([...(data[k] || []), ...incoming[k]].map(x => [x.id, x]));
             data[k] = [...map.values()];
           }
+        }
+        if (Array.isArray(incoming.geotech_norms)) {
+          let nmap = new Map([...(data.geotech_norms || []), ...incoming.geotech_norms].map(x => [Number(x.norm_index), x]));
+          data.geotech_norms = [...nmap.values()];
         }
         if (Array.isArray(incoming.exams) && incoming.exams.length) data.exams = incoming.exams;
         saveLocal();
