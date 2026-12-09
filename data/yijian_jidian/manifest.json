@@ -1,5 +1,5 @@
 {
-  "version": "2026.4",
+  "version": "2026.5",
   "packs": [
     {
       "id": "yijian_jidian_ch01_v1",
@@ -48,6 +48,30 @@
       "exam_id": "exam_constructor_1",
       "file": "data/yijian_jidian/ch08.json",
       "title": "第8章 工程招标投标与合同管理 (P335-P355)"
+    },
+    {
+      "id": "yijian_jidian_ch09_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch09.json",
+      "title": "第9章 施工进度管理 (P356-P375)"
+    },
+    {
+      "id": "yijian_jidian_ch10_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch10.json",
+      "title": "第10章 施工质量管理 (P376-P401)"
+    },
+    {
+      "id": "yijian_jidian_ch11_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch11.json",
+      "title": "第11章 施工成本管理 (P402-P433)"
+    },
+    {
+      "id": "yijian_jidian_ch12_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch12.json",
+      "title": "第12章 施工安全管理 (P434-P452)"
     }
   ]
 }
