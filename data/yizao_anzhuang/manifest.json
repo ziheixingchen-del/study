@@ -1,5 +1,5 @@
 {
-  "version": "2025.3",
+  "version": "2025.full",
   "packs": [
     {
       "id": "yizao_anzhuang_ch01_v1",
@@ -30,6 +30,12 @@
       "exam_id": "exam_cost_install",
       "file": "data/yizao_anzhuang/ch05.json",
       "title": "第5章 管道和设备工程 (P253-P393)"
+    },
+    {
+      "id": "yizao_anzhuang_ch06_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/ch06.json",
+      "title": "第6章 电气和自动化控制工程 (P394-P514)"
     }
   ]
 }
