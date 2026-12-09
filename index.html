@@ -1401,6 +1401,7 @@ label input, label textarea, label select { margin-top: 5px; }
               <option value="待提纯">待提纯</option>
               <option value="已成丹">已成丹</option>
             </select>
+            <label class="btn btn-primary file-label" title="一次选择多个 .md 蒸馏文件，按规范编号、名称或序号自动匹配导入">📥 批量导入 .md<input type="file" id="batchNormMdInput" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple hidden></label>
           </div>
           <div id="normWorkbench" class="norm-workbench">
             <div id="normListCol" class="norm-list-col card-feed"></div>
@@ -2646,6 +2647,7 @@ label input, label textarea, label select { margin-top: 5px; }
         <div class="norm-skill-head">
           <h3>⚗️ 蒸馏 Skill 规则库（Trigger / SOP / 排雷反例）</h3>
           <div class="sn-tags">
+            <label class="chip-btn anchor-chip" style="cursor:pointer" title="选择本地 .md / .txt 蒸馏文件导入到当前规范">📥 导入 .md<input type="file" id="singleNormMdInput" data-import-single-norm="${cur.norm_index}" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden></label>
             <button type="button" class="chip-btn ${normEditorMode === "preview" ? "primary-chip" : ""}" data-norm-editor-mode="preview">👁️ 渲染预览</button>
             <button type="button" class="chip-btn ${normEditorMode === "edit" ? "primary-chip" : ""}" data-norm-editor-mode="edit">✎ 编辑 Markdown</button>
           </div>
@@ -3474,6 +3476,170 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
     }
   }
 
+  async function saveGeotechNormsBatchToCloud(norms) {
+    if (!sbClient || !currentUser || !Array.isArray(norms) || !norms.length) return false;
+    try {
+      let payloads = norms.map(norm => ({
+        norm_index: Number(norm.norm_index),
+        tier: norm.tier,
+        code: norm.code,
+        name: norm.name,
+        exam_modules: Array.isArray(norm.exam_modules) ? norm.exam_modules : [],
+        exam_comment: norm.exam_comment || "",
+        skill_status: norm.skill_status || "待提纯",
+        skill_content: norm.skill_content || "",
+        drive_url: norm.drive_url || ""
+      }));
+      let res = await sbClient
+        .from("geotech_norms")
+        .upsert(payloads, { onConflict: "norm_index" })
+        .select("*");
+      if (res.error) {
+        if (isMissingTableErr(res.error)) {
+          normCloudState = { synced: false, tableMissing: true, message: "" };
+          renderGeotechNorms();
+        } else {
+          toast("云端批量同步失败：" + res.error.message);
+        }
+        return false;
+      }
+      if (Array.isArray(res.data)) {
+        for (let row of res.data) {
+          let idx = (data.geotech_norms || []).findIndex(x => Number(x.norm_index) === Number(row.norm_index));
+          if (idx >= 0) data.geotech_norms[idx] = row;
+        }
+      }
+      normCloudState = { synced: true, tableMissing: false, message: "" };
+      localStorage.setItem(DB_KEY, JSON.stringify(data));
+      idbPut(data);
+      return true;
+    } catch (e) {
+      console.warn("saveGeotechNormsBatchToCloud error:", e);
+      return false;
+    }
+  }
+
+  function normalizeCodeKey(str) {
+    return String(str || "").toUpperCase().replace(/[\/_\-\s]+T(?=[\/_\-\s]*\d)/g, "").replace(/[^A-Z0-9]/g, "");
+  }
+
+  function extractStdBaseCodes(str) {
+    let matches = String(str || "").toUpperCase().match(/[A-Z]{2,4}(?:[\/_\-\s]+T)?[\s\-_]*[A-Z]?\d{2,5}(?:\.\d+)?/g) || [];
+    return matches.map(m => normalizeCodeKey(m));
+  }
+
+  function matchNormForMdFile(filename, content, norms) {
+    let baseName = String(filename || "").replace(/\.(md|markdown|txt)$/i, "").trim();
+    let headText = String(content || "").slice(0, 400);
+
+    // 1. YAML frontmatter norm_index or explicit norm_index
+    let fmIdx = headText.match(/norm_index\s*[:：]\s*(\d{1,2})\b/i);
+    if (fmIdx) {
+      let hit = norms.find(n => Number(n.norm_index) === Number(fmIdx[1]));
+      if (hit) return hit;
+    }
+
+    // 2. Match by standard code in filename first, then content header
+    let fileCodes = extractStdBaseCodes(baseName);
+    let headCodes = extractStdBaseCodes(headText);
+    for (let codeSet of [fileCodes, headCodes]) {
+      if (!codeSet.length) continue;
+      for (let n of norms) {
+        let normCodes = extractStdBaseCodes(n.code);
+        if (normCodes.some(nc => codeSet.some(fc => fc === nc || (nc.length >= 5 && (fc.includes(nc) || nc.includes(fc)))))) {
+          return n;
+        }
+      }
+    }
+
+    // 3. Match by norm name in filename or first markdown heading
+    let firstHeading = (headText.match(/^#\s+(.+)$/m) || [])[1] || "";
+    let cleanBase = baseName.replace(/[\s_\-\.]/g, "");
+    let cleanHead = firstHeading.replace(/[\s_\-\.]/g, "");
+    for (let n of norms) {
+      let cleanName = String(n.name || "").replace(/[\s_\-\.]/g, "");
+      if (cleanName && (cleanBase.includes(cleanName) || cleanHead.includes(cleanName))) {
+        return n;
+      }
+    }
+
+    // 4. Match by leading index number in filename (e.g. "14_建筑地基.md", "序号14-xxx.md", "00_工程地质手册.md")
+    let numMatch = baseName.match(/^(?:序号|norm[\s_\-]*)?0*(\d{1,2})(?:[\s_\-\.、]|$)/i);
+    if (numMatch) {
+      let hit = norms.find(n => Number(n.norm_index) === Number(numMatch[1]));
+      if (hit) return hit;
+    }
+
+    return null;
+  }
+
+  function openBatchNormMdModal(items) {
+    let norms = [...(data.geotech_norms || [])].sort((a, b) => Number(a.norm_index) - Number(b.norm_index));
+    let matchedCount = items.filter(it => it.matchedNorm).length;
+    let normOpts = (selectedIdx) => {
+      let opts = `<option value="">-- 跳过此文件（未匹配，可手动选择） --</option>`;
+      opts += norms.map(n => {
+        let idxLabel = Number(n.norm_index) === 0 ? "手册" : `序号${n.norm_index}`;
+        let sel = (selectedIdx !== null && selectedIdx !== undefined && Number(selectedIdx) === Number(n.norm_index)) ? " selected" : "";
+        let hasExisting = (n.skill_content || "").trim() ? " [已有内容]" : "";
+        return `<option value="${n.norm_index}"${sel}>[${esc(idxLabel)}] ${esc(n.name)}（${esc(n.code)}）${hasExisting}</option>`;
+      }).join("");
+      return opts;
+    };
+
+    openModal(`📥 批量导入蒸馏 .md 文件（共 ${items.length} 份，自动匹配 ${matchedCount} 份）`, `
+      <form class="form-grid">
+        <div class="hint-box">已按文件名与标题自动匹配对应规范。你可以核对或手动调整下方归属，确认后将一键写入 Skill 规则库并同步至云端。</div>
+        <div style="max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px">
+          ${items.map((it, i) => `
+            <div class="manage-row" style="flex-direction:column;align-items:stretch;gap:6px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <b style="font-size:13px;word-break:break-all">📄 ${esc(it.name)}</b>
+                <span style="font-size:11px;color:var(--text-muted)">${it.content.length} 字 · ${it.matchedNorm ? '<span style="color:#15803d">已自动匹配</span>' : '<span style="color:#b45309">请手动选择</span>'}</span>
+              </div>
+              <select name="target_${i}" style="font-size:12px;padding:6px 8px">
+                ${normOpts(it.matchedNorm ? it.matchedNorm.norm_index : null)}
+              </select>
+            </div>`).join("")}
+        </div>
+        <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;font-size:13px">
+          <input type="checkbox" name="mark_done" value="1" checked style="width:auto">
+          <span>导入后自动将对应规范标记为「✦ 已成丹」</span>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="cancelModal">取消</button>
+          <button type="submit" class="btn btn-primary">💾 确认批量导入并同步</button>
+        </div>
+      </form>`, fd => {
+        let markDone = fd.get("mark_done") === "1";
+        let updated = [];
+        items.forEach((it, i) => {
+          let val = fd.get(`target_${i}`);
+          if (val === null || val === "") return;
+          let targetIdx = Number(val);
+          let n = (data.geotech_norms || []).find(x => Number(x.norm_index) === targetIdx);
+          if (!n) return;
+          n.skill_content = it.content;
+          if (markDone) n.skill_status = "已成丹";
+          if (!updated.includes(n)) updated.push(n);
+        });
+        if (!updated.length) {
+          toast("未选择任何要导入的目标规范");
+          return;
+        }
+        if (updated.length === 1) {
+          selectedNormIndex = Number(updated[0].norm_index);
+          normEditorMode = "preview";
+        }
+        closeModal();
+        saveLocal();
+        renderGeotechNorms();
+        saveGeotechNormsBatchToCloud(updated).then(ok => {
+          toast(`已导入 ${updated.length} 份蒸馏 Skill 规则${ok ? "并同步至 Supabase" : "（已保存本地）"}`);
+        });
+      });
+  }
+
   async function pullCloud() {
     if (!sbClient || !currentUser) return;
     let { data: row, error } = await sbClient.from("study_data").select("payload,updated_at").eq("user_id", currentUser.id).maybeSingle();
@@ -3980,6 +4146,36 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
   $("#stdSearch").oninput = renderStandardsView;
   $("#normSearch").oninput = renderGeotechNorms;
   $("#normStatusFilter").onchange = renderGeotechNorms;
+  $("#batchNormMdInput").onchange = async e => {
+    let files = [...(e.target.files || [])];
+    e.target.value = "";
+    if (!files.length) return;
+    let norms = data.geotech_norms || [];
+    let items = await Promise.all(files.map(async f => {
+      let content = await f.text();
+      return { name: f.name, content, matchedNorm: matchNormForMdFile(f.name, content, norms) };
+    }));
+    openBatchNormMdModal(items);
+  };
+  document.addEventListener("change", async e => {
+    let singleInput = e.target.closest("[data-import-single-norm]");
+    if (!singleInput) return;
+    let file = singleInput.files && singleInput.files[0];
+    singleInput.value = "";
+    if (!file) return;
+    let idx = Number(singleInput.dataset.importSingleNorm);
+    let n = (data.geotech_norms || []).find(x => Number(x.norm_index) === idx);
+    if (!n) return;
+    let content = await file.text();
+    normEditorMode = "edit";
+    renderGeotechNorms();
+    let ta = $("#normSkillInput");
+    if (ta) {
+      ta.value = content;
+      ta.focus();
+    }
+    toast(`已载入「${file.name}」，请核对后点击「💾 保存并成丹」或「暂存草稿」`);
+  });
   $("#btnAddStd").onclick = () => stdForm();
 
   $("#modalClose").onclick = closeModal;
