@@ -1,0 +1,23 @@
+{
+  "version": "2025.1",
+  "packs": [
+    {
+      "id": "yizao_anzhuang_ch01_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/ch01.json",
+      "title": "第1章 安装工程材料 (P1-P70)"
+    },
+    {
+      "id": "yizao_anzhuang_ch02_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/ch02.json",
+      "title": "第2章 安装工程施工技术 (P71-P112)"
+    },
+    {
+      "id": "yizao_anzhuang_ch03_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/ch03.json",
+      "title": "第3章 安装工程计量基础 (P113-P133)"
+    }
+  ]
+}

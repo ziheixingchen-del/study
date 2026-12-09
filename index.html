@@ -1721,8 +1721,12 @@ label input, label textarea, label select { margin-top: 5px; }
         {
           name: "安装工程技术与计量",
           topics: [
-            { name: "安装工程材料与施工技术", points: ["常用金属与非金属材料", "切割、焊接与无损检测", "除锈、防腐、绝热与吊装"] },
-            { name: "通用与管道电气设备工程", points: ["机械与热力设备安装", "消防与给排水采暖燃气", "通风空调与工业管道", "电气与自动化控制仪表"] }
+            { name: "第1章 安装工程材料", points: ["建设工程材料", "安装工程常用材料", "安装工程常用管件和附件", "常用电气和通信材料"] },
+            { name: "第2章 安装工程施工技术", points: ["切割和焊接", "除锈、防腐蚀和绝热工程", "吊装工程", "辅助项目"] },
+            { name: "第3章 安装工程计量基础", points: ["安装工程计量标准的内容和规定", "安装分部分项工程量清单编制", "安装工程措施和其他项目清单编制", "BIM辅助安装工程计量"] },
+            { name: "第4章 通用设备工程", points: ["机械设备工程", "热力设备工程", "消防工程", "电气照明及动力设备工程"] },
+            { name: "第5章 管道和设备工程", points: ["给排水、采暖、燃气工程", "通风空调工程", "工业管道工程", "静置设备与工艺金属结构工程"] },
+            { name: "第6章 电气和自动化控制工程", points: ["电气工程", "自动控制系统", "通信设备及线路工程", "建筑智能化工程"] }
           ]
         },
         {
@@ -2140,6 +2144,31 @@ label input, label textarea, label select { margin-top: 5px; }
       yjExam.courses = officialCourses;
       yjExam.toc_version = "2026_official_16ch_v2";
     }
+
+    // 将一造安装目录平滑升级为 2025 版官方 6 章 24 节完整目录（保留造价案例分析及用户自定义节点）
+    let yzExam = data.exams.find(e => e.id === "exam_cost_install");
+    let yzSeed = INITIAL_EXAMS.find(e => e.id === "exam_cost_install");
+    if (yzExam && yzSeed && yzExam.toc_version !== "2025_official_6ch_v1") {
+      const LEGACY_YZ_TOPICS = new Set(["安装工程材料与施工技术", "通用与管道电气设备工程"]);
+      let officialCourses = JSON.parse(JSON.stringify(yzSeed.courses));
+      let oldCourses = Array.isArray(yzExam.courses) ? yzExam.courses : [];
+      oldCourses.forEach(oc => {
+        if (!oc || !oc.name) return;
+        let matchC = officialCourses.find(nc => nc.name === oc.name);
+        if (!matchC) {
+          officialCourses.push(oc);
+        } else {
+          (oc.topics || []).forEach(ot => {
+            if (!ot || !ot.name || LEGACY_YZ_TOPICS.has(ot.name)) return;
+            let matchT = matchC.topics.find(nt => nt.name === ot.name);
+            if (!matchT) matchC.topics.push(ot);
+            else (ot.points || []).forEach(pt => { if (!matchT.points.includes(pt)) matchT.points.push(pt); });
+          });
+        }
+      });
+      yzExam.courses = officialCourses;
+      yzExam.toc_version = "2025_official_6ch_v1";
+    }
   }
 
   function recordStudyLog(field, delta = 1) {
@@ -2191,7 +2220,10 @@ label input, label textarea, label select { margin-top: 5px; }
 
   /* 自动同步仓库内置的教材蒸馏包（只增量入库，不覆盖用户修改，绝不自动塞爆艾宾浩斯队列） */
   async function syncBuiltInDistilledPacks() {
-    const manifestUrls = ["./data/yijian_jidian/manifest.json"];
+    const manifestUrls = [
+      "./data/yijian_jidian/manifest.json",
+      "./data/yizao_anzhuang/manifest.json"
+    ];
     if (!data.synced_packs || typeof data.synced_packs !== "object") data.synced_packs = {};
     let totalAddedNotes = 0, totalAddedQuizzes = 0, totalGuideUpdated = 0, syncedTitles = [];
 
