@@ -1,11 +1,23 @@
 {
-  "version": "2026.1",
+  "version": "2026.2",
   "packs": [
     {
       "id": "yijian_jidian_ch01_v1",
       "exam_id": "exam_constructor_1",
       "file": "data/yijian_jidian/ch01.json",
       "title": "第1章 机电工程常用材料与设备 (P1-P22)"
+    },
+    {
+      "id": "yijian_jidian_ch02_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch02.json",
+      "title": "第2章 机电工程专业技术 (P23-P56)"
+    },
+    {
+      "id": "yijian_jidian_ch03_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch03.json",
+      "title": "第3章 建筑机电工程施工技术 (P57-P133)"
     }
   ]
 }
