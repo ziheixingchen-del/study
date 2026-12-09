@@ -2111,29 +2111,34 @@ label input, label textarea, label select { margin-top: 5px; }
     if (!Array.isArray(data.reading_passages)) data.reading_passages = [];
     if (!data.synced_packs || typeof data.synced_packs !== "object") data.synced_packs = {};
 
-    // 将一建机电目录平滑升级为 2026 版官方 3 篇 16 章 50 节完整目录（保留用户自定义节点）
+    // 将一建机电目录平滑升级为 2026 版官方 3 篇 16 章 55 节完整目录（自动清理早期占位目录，保留有实际笔记或自定义的节点）
     let yjExam = data.exams.find(e => e.id === "exam_constructor_1");
     let yjSeed = INITIAL_EXAMS.find(e => e.id === "exam_constructor_1");
-    if (yjExam && yjSeed && yjExam.toc_version !== "2026_official_16ch") {
+    if (yjExam && yjSeed && yjExam.toc_version !== "2026_official_16ch_v2") {
+      const LEGACY_YJ_COURSES = new Set(["机电工程项目施工管理", "专业工程管理与实务", "项目管理与法规经济"]);
       let officialCourses = JSON.parse(JSON.stringify(yjSeed.courses));
       let oldCourses = Array.isArray(yjExam.courses) ? yjExam.courses : [];
-      let isOldDefault = oldCourses.some(c => c.name === "机电工程项目施工管理" || (c.topics || []).some(t => t.name === "机电工程常用材料与设备"));
-      if (!isOldDefault && oldCourses.length) {
-        oldCourses.forEach(oc => {
-          let matchC = officialCourses.find(nc => nc.name === oc.name);
-          if (!matchC) {
-            officialCourses.push(oc);
-          } else {
-            (oc.topics || []).forEach(ot => {
-              let matchT = matchC.topics.find(nt => nt.name === ot.name);
-              if (!matchT) matchC.topics.push(ot);
-              else (ot.points || []).forEach(pt => { if (!matchT.points.includes(pt)) matchT.points.push(pt); });
-            });
-          }
-        });
-      }
+      let yjNotes = (data.notes || []).filter(n => n.exam_id === "exam_constructor_1");
+      oldCourses.forEach(oc => {
+        if (!oc || !oc.name) return;
+        let hasNotesInCourse = yjNotes.some(n => n.course === oc.name);
+        if (LEGACY_YJ_COURSES.has(oc.name) && !hasNotesInCourse) return;
+        let matchC = officialCourses.find(nc => nc.name === oc.name);
+        if (!matchC) {
+          if (hasNotesInCourse) officialCourses.push(oc);
+        } else {
+          (oc.topics || []).forEach(ot => {
+            if (!ot || !ot.name) return;
+            let isLegacyTopic = ["机电工程常用材料与设备", "机电工程专业技术", "建筑机电工程施工技术", "工业机电工程施工技术"].includes(ot.name);
+            if (isLegacyTopic) return;
+            let matchT = matchC.topics.find(nt => nt.name === ot.name);
+            if (!matchT) matchC.topics.push(ot);
+            else (ot.points || []).forEach(pt => { if (!matchT.points.includes(pt)) matchT.points.push(pt); });
+          });
+        }
+      });
       yjExam.courses = officialCourses;
-      yjExam.toc_version = "2026_official_16ch";
+      yjExam.toc_version = "2026_official_16ch_v2";
     }
   }
 
