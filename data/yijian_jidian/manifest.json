@@ -1,5 +1,5 @@
 {
-  "version": "2026.3",
+  "version": "2026.4",
   "packs": [
     {
       "id": "yijian_jidian_ch01_v1",
@@ -24,6 +24,30 @@
       "exam_id": "exam_constructor_1",
       "file": "data/yijian_jidian/ch04.json",
       "title": "第4章 工业机电工程安装技术 (P134-P258)"
+    },
+    {
+      "id": "yijian_jidian_ch05_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch05.json",
+      "title": "第5章 相关法规 (P259-P281)"
+    },
+    {
+      "id": "yijian_jidian_ch06_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch06.json",
+      "title": "第6章 相关标准 (P282-P306)"
+    },
+    {
+      "id": "yijian_jidian_ch07_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch07.json",
+      "title": "第7章 机电工程企业资质与施工组织 (P307-P334)"
+    },
+    {
+      "id": "yijian_jidian_ch08_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch08.json",
+      "title": "第8章 工程招标投标与合同管理 (P335-P355)"
     }
   ]
 }
