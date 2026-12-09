@@ -2193,7 +2193,7 @@ label input, label textarea, label select { margin-top: 5px; }
   async function syncBuiltInDistilledPacks() {
     const manifestUrls = ["./data/yijian_jidian/manifest.json"];
     if (!data.synced_packs || typeof data.synced_packs !== "object") data.synced_packs = {};
-    let totalAddedNotes = 0, totalAddedQuizzes = 0, syncedTitles = [];
+    let totalAddedNotes = 0, totalAddedQuizzes = 0, totalGuideUpdated = 0, syncedTitles = [];
 
     for (let mUrl of manifestUrls) {
       let manifest = null;
@@ -2204,7 +2204,7 @@ label input, label textarea, label select { margin-top: 5px; }
       } catch (e) { continue; }
       if (!manifest || !Array.isArray(manifest.packs)) continue;
 
-      let existingNoteKeys = new Set((data.notes || []).map(n => n.note_key).filter(Boolean));
+      let notesByKey = new Map((data.notes || []).filter(n => n.note_key).map(n => [n.note_key, n]));
       let existingQuizKeys = new Set((data.quizzes || []).map(q => q.quiz_key).filter(Boolean));
 
       for (let packMeta of manifest.packs) {
@@ -2220,7 +2220,7 @@ label input, label textarea, label select { margin-top: 5px; }
           if (Array.isArray(pack.notes)) {
             for (let raw of pack.notes) {
               if (!raw || !raw.title) continue;
-              if (raw.note_key && existingNoteKeys.has(raw.note_key)) continue;
+              if (raw.note_key && notesByKey.has(raw.note_key)) continue;
               let note = {
                 id: uid(),
                 exam_id: targetExamId,
@@ -2243,9 +2243,21 @@ label input, label textarea, label select { margin-top: 5px; }
                 updated_at: today()
               };
               data.notes.push(note);
-              if (note.note_key) existingNoteKeys.add(note.note_key);
+              if (note.note_key) notesByKey.set(note.note_key, note);
               packNotesAdded++;
               totalAddedNotes++;
+            }
+          }
+
+          if (pack.guide_overlays && typeof pack.guide_overlays === "object") {
+            for (let [nKey, gText] of Object.entries(pack.guide_overlays)) {
+              let cleanText = String(gText || "").trim();
+              if (!cleanText) continue;
+              let targetNote = notesByKey.get(nKey);
+              if (targetNote && (!targetNote.guide_note || !targetNote.guide_note.trim())) {
+                targetNote.guide_note = cleanText;
+                totalGuideUpdated++;
+              }
             }
           }
 
@@ -2293,10 +2305,14 @@ label input, label textarea, label select { margin-top: 5px; }
       }
     }
 
-    if (totalAddedNotes > 0 || totalAddedQuizzes > 0) {
+    if (totalAddedNotes > 0 || totalAddedQuizzes > 0 || totalGuideUpdated > 0) {
       saveLocal(true);
-      let label = syncedTitles.length === 1 ? syncedTitles[0] : `${syncedTitles.length} 个章节蒸馏包`;
-      toast(`已自动导入内置蒸馏库：${label}（+${totalAddedNotes} 卡片${totalAddedQuizzes ? ` / +${totalAddedQuizzes} 题目` : ""}）`);
+      let parts = [];
+      if (totalAddedNotes > 0) parts.push(`+${totalAddedNotes} 卡片`);
+      if (totalAddedQuizzes > 0) parts.push(`+${totalAddedQuizzes} 题目`);
+      if (totalGuideUpdated > 0) parts.push(`挂载 ${totalGuideUpdated} 张讲义外挂`);
+      let label = syncedTitles.length === 1 ? syncedTitles[0] : (syncedTitles.length > 1 ? `${syncedTitles.length} 个章节包` : "精讲讲义外挂");
+      toast(`已自动同步：${label}（${parts.join(" / ")}）`);
     }
   }
 

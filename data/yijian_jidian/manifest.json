@@ -1,5 +1,5 @@
 {
-  "version": "2026.full",
+  "version": "2026.full+guide1",
   "packs": [
     {
       "id": "yijian_jidian_ch01_v1",
@@ -96,6 +96,12 @@
       "exam_id": "exam_constructor_1",
       "file": "data/yijian_jidian/ch16.json",
       "title": "第16章 机电工程运维与保修管理 (P518-P527)"
+    },
+    {
+      "id": "yijian_jidian_guide_xiaocao_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/guide_notes_xiaocao.json",
+      "title": "精讲讲义外挂（口诀 / 对比表 / 大白话 / 避坑）"
     }
   ]
 }
