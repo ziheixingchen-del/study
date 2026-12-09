@@ -1173,6 +1173,167 @@ label input, label textarea, label select { margin-top: 5px; }
   flex-wrap: wrap;
 }
 
+/* 分科卡片模板 & 双向锚定 & 英语划词 & 手机极简模式 */
+.gene-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.gene-case { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+.gene-choice { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.gene-pitfall { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+.gene-sprint { background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+.gene-variant { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
+.gene-past { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+.pitfall-top-box {
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  border-left: 4px solid #ea580c;
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin: 8px 0 10px;
+  font-size: 13px;
+  color: #9a3412;
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+.pitfall-top-box b { display: block; margin-bottom: 4px; color: #c2410c; }
+
+.guide-collapse {
+  margin-top: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  padding: 8px 12px;
+}
+.guide-collapse summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.guide-collapse summary::-webkit-details-marker { display: none; }
+.guide-collapse-body {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #cbd5e1;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.68;
+  white-space: pre-wrap;
+}
+
+.linked-quiz-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  margin-top: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.linked-quiz-item:hover { border-color: var(--accent); background: #eff6ff; }
+
+.examiner-grid {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.examiner-block {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.examiner-block b { display: block; font-size: 12px; color: #1e293b; margin-bottom: 4px; }
+.examiner-block.trap-block { background: #fff7ed; border-color: #fed7aa; }
+.examiner-block.trap-block b { color: #c2410c; }
+.examiner-block.score-block { background: #f0fdf4; border-color: #bbf7d0; }
+.examiner-block.score-block b { color: #15803d; }
+
+.flip-card-front {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #0f172a;
+}
+.flip-card-front mark.vocab-hl {
+  background: #fef08a;
+  color: #854d0e;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.flip-card-back {
+  margin-top: 10px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.reading-passage-body {
+  font-size: 15px;
+  line-height: 1.95;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.reading-word {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 1px 2px;
+  transition: background 0.12s;
+}
+.reading-word:hover { background: #fef08a; color: #854d0e; }
+.reading-word.saved-word { border-bottom: 2px solid #2563eb; }
+
+.eb-btn-forgot { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.eb-btn-fuzzy { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+.eb-btn-kill { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+
+.today-log-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+.today-log-strip b { color: var(--text-main); }
+
+.mobile-only { display: none; }
+.desktop-only-inline { display: inline-flex; }
+
 @media (max-width: 900px) {
   .rail { display: none; }
   .sidebar { left: 0; transform: translateX(-100%); transition: 0.2s; }
@@ -1180,10 +1341,15 @@ label input, label textarea, label select { margin-top: 5px; }
   .main { margin-left: 0; }
   .mobile-menu { display: block; }
   .dual-pane, .local-lib-grid, .form-grid { grid-template-columns: 1fr; }
-  .sprint-banner { grid-template-columns: repeat(2, 1fr); }
+  .sprint-banner { display: none; }
+  .desktop-only, .desktop-only-inline { display: none !important; }
+  .mobile-only { display: block; }
+  .feed-header { margin-bottom: 10px; }
+  .feed-header .feed-icon, .feed-header .feed-sub { display: none; }
+  .feed-header h1 { font-size: 18px; }
   .norm-workbench.dual-mode { grid-template-columns: 1fr; }
   .norm-workbench.dual-mode .norm-list-col { display: none; }
-  .norm-detail-pane { position: static; max-height: none; padding: 16px; }
+  .norm-detail-pane { position: static; max-height: none; padding: 14px; }
   .norm-drive-editor { flex-direction: column; align-items: stretch; }
 }
 </style>
@@ -1191,14 +1357,13 @@ label input, label textarea, label select { margin-top: 5px; }
 <body>
 <div class="app-shell">
   <div class="rail">
-    <div class="rail-logo" title="全周期备考台">学</div>
-    <button class="rail-btn active" data-view="home" title="复习抽卡与每日打卡">⌂</button>
-    <button class="rail-btn" data-view="quiz" title="真题刷题与案例自测">✎</button>
-    <button class="rail-btn" data-view="knowledge" title="专题考点与挖空背诵">▤</button>
-    <button class="rail-btn" data-view="mindmap" title="交互式思维导图">❖</button>
-    <button class="rail-btn" data-view="standards" title="规范云盘与本地PDF阅读器">§</button>
+    <div class="rail-logo" title="个人备考工作台">学</div>
+    <button class="rail-btn active" data-view="home" title="今日复习与学习记录">⌂</button>
+    <button class="rail-btn" data-view="knowledge" title="蒸馏知识卡片库">▤</button>
+    <button class="rail-btn" data-view="quiz" title="考官视角真题与变式库">✎</button>
+    <button class="rail-btn" data-view="standards" title="原书PDF与规范地图">§</button>
     <div class="rail-bottom">
-      <button class="rail-btn" data-view="settings" title="云端与备份">⚙</button>
+      <button class="rail-btn" data-view="settings" title="云端同步与数据管理">⚙</button>
     </div>
   </div>
 
@@ -1216,11 +1381,10 @@ label input, label textarea, label select { margin-top: 5px; }
       <span class="badge-mini" id="syncBadge">本地</span>
     </div>
     <nav id="mainNav" class="side-nav">
-      <button class="nav-item active" data-view="home"><span class="nav-ico">⌂</span><span class="nav-txt">今日复习 & 挖空抽卡</span><span class="nav-cnt" id="navCntDue">0</span></button>
-      <button class="nav-item" data-view="quiz"><span class="nav-ico">✎</span><span class="nav-txt">真题刷题 & 案例自测</span><span class="nav-cnt" id="navCntQuiz">0</span></button>
-      <button class="nav-item" data-view="knowledge"><span class="nav-ico">▤</span><span class="nav-txt">专题考点 & 讲义背诵</span><span class="nav-cnt" id="navCntNotes">0</span></button>
-      <button class="nav-item" data-view="mindmap"><span class="nav-ico">❖</span><span class="nav-txt">思维导图</span><span class="nav-cnt" id="navCntMap">0</span></button>
-      <button class="nav-item" data-view="standards"><span class="nav-ico">§</span><span class="nav-txt" id="navStdTxt">教材精讲 & 资料库</span><span class="nav-cnt" id="navCntStd">0</span></button>
+      <button class="nav-item active" data-view="home"><span class="nav-ico">⌂</span><span class="nav-txt">今日复习</span><span class="nav-cnt" id="navCntDue">0</span></button>
+      <button class="nav-item" data-view="knowledge"><span class="nav-ico">▤</span><span class="nav-txt" id="navKnowTxt">蒸馏知识库</span><span class="nav-cnt" id="navCntNotes">0</span></button>
+      <button class="nav-item" data-view="quiz"><span class="nav-ico">✎</span><span class="nav-txt" id="navQuizTxt">真题与变式库</span><span class="nav-cnt" id="navCntQuiz">0</span></button>
+      <button class="nav-item" data-view="standards"><span class="nav-ico">§</span><span class="nav-txt" id="navStdTxt">原书 PDF 阅读器</span><span class="nav-cnt" id="navCntStd">0</span></button>
     </nav>
 
     <div class="side-calendar">
@@ -1270,127 +1434,137 @@ label input, label textarea, label select { margin-top: 5px; }
     </header>
 
     <div class="content" id="content">
-      <!-- 1. 首页：冲刺看板 + PDF原页锚点挖空抽卡复习 + 每日打卡 -->
+      <!-- 1. 首页：今日待复习清单（手机端首屏直达）+ 学习记录 -->
       <section class="view active" id="view-home">
         <div class="feed-header">
           <div class="feed-icon">⌂</div>
-          <h1 id="homeTitle">今日背诵抽卡与艾宾浩斯复习</h1>
-          <p class="feed-sub" id="homeSubStats">点击灰色遮罩逐个揭晓采分点，支持原书页码锚点定位（记忆宫殿）</p>
+          <h1 id="homeTitle">今日待复习清单</h1>
+          <p class="feed-sub" id="homeSubStats">只推你自主入队的难点与错题，手机端打开直接连刷清空</p>
         </div>
 
-        <div class="sprint-banner" id="sprintBanner"></div>
+        <div class="today-log-strip" id="todayLogStrip"></div>
+        <div class="sprint-banner desktop-only" id="sprintBanner"></div>
 
-        <div class="quick-create-bar" id="quickLogBar">
-          <span>打卡今天学了哪门课、哪个考点（用【...】括起关键词自动生成挖空背诵卡，支持 Ctrl+V 贴原书截图）…</span>
+        <div class="quick-create-bar desktop-only" id="quickLogBar">
+          <span>电脑端生产中心：支持批量导入蒸馏包（JSON / .md），默认只入库不塞爆复习队列</span>
           <div class="quick-create-btns">
-            <button type="button" class="chip-btn primary-chip" id="btnDailyLog">＋ 记录今日所学</button>
-            <button type="button" class="chip-btn" id="btnQuickAiPack">⚡ 导入 AI 整理包</button>
+            <button type="button" class="chip-btn primary-chip" id="btnDailyLog">＋ 新建知识卡</button>
+            <button type="button" class="chip-btn" id="btnQuickAiPack">📥 导入蒸馏包 (JSON/.md)</button>
           </div>
         </div>
 
-        <div class="section-divider"><span id="dueSectionLabel">今日到期需复习（0 项）</span></div>
+        <div class="section-divider"><span id="dueSectionLabel">今日待复习（0 卡片 / 0 题目）</span></div>
         <div id="homeDueContainer"></div>
 
-        <div class="section-divider"><span>最近学习与背诵卡片</span></div>
-        <div id="homeRecentNotes" class="card-feed"></div>
+        <div class="section-divider desktop-only"><span>最近新学 / 导入的知识卡片</span></div>
+        <div id="homeRecentNotes" class="card-feed desktop-only"></div>
       </section>
 
-      <!-- 2. 真题刷题 & 案例分步判分 & 双栏定位讲义 -->
+      <!-- 2. 考官视角真题库 & AI 变式题库（含英语真题阅读划词入库） -->
       <section class="view" id="view-quiz">
         <div class="feed-header">
           <div class="feed-icon">✎</div>
-          <h1>历年真题刷题、案例自测与考点反向定位</h1>
-          <p class="feed-sub">支持按专题与考点胶囊精准刷题、案例题采分点自测、双栏自动关联对应讲义笔记</p>
+          <h1 id="quizViewTitle">考官视角真题库 & AI 变式题</h1>
+          <p class="feed-sub" id="quizViewSub">支持来源区分（历年真题 / AI 变式题）、考官视角多段式解析与题-点弹窗互跳</p>
         </div>
 
-        <div id="mockTimerBanner" style="display:none" class="mock-timer-bar">
-          <div>
-            <b>⏱️ 考前全真模拟进行中</b>
-            <span id="mockInfoText" style="font-size:12px;opacity:0.8;margin-left:10px"></span>
+        <div id="englishReadingSwitchBar" class="std-tab-bar" style="display:none">
+          <button class="btn btn-primary" data-eng-tab="reading" id="btnEngTabReading">📖 真题阅读全文（点词入库）</button>
+          <button class="btn btn-outline" data-eng-tab="quiz" id="btnEngTabQuiz">✎ 阅读题与逻辑陷阱题库</button>
+        </div>
+
+        <div id="englishReadingPane" style="display:none">
+          <div class="toolbar">
+            <select id="readingPassageSelect"></select>
+            <label class="btn btn-primary file-label desktop-only-inline" title="导入近 10~15 年真题阅读 .txt / .md 文件">📥 导入真题文章 .md/.txt<input type="file" id="importReadingInput" accept=".md,.markdown,.txt" multiple hidden></label>
+            <button class="btn btn-outline desktop-only-inline" id="btnNewReading">＋ 粘贴真题文章</button>
+            <button class="btn btn-outline desktop-only-inline" id="btnDelReading">删除当前文章</button>
           </div>
-          <div style="display:flex;align-items:center;gap:12px">
-            <span class="mock-timer-clock" id="mockClockText">40:00</span>
-            <button type="button" class="chip-btn primary-chip" style="background:#fde047;color:#1f2329;border:0" id="btnFinishMock">交卷看分</button>
-            <button type="button" class="chip-btn" id="btnExitMock">退出模拟</button>
+          <div class="notice" style="margin-bottom:12px">💡 <b>以篇带词：</b>阅读下方真题文章时，<b>直接点击任何卡壳的英文单词</b>，系统会自动截取该词所在的完整真题原句，一键生成正反面语境词卡并入队艾宾浩斯。</div>
+          <div id="readingPassageContainer"></div>
+        </div>
+
+        <div id="quizMainPane">
+          <div id="mockTimerBanner" style="display:none" class="mock-timer-bar">
+            <div>
+              <b>⏱️ 考前全真模拟进行中</b>
+              <span id="mockInfoText" style="font-size:12px;opacity:0.8;margin-left:10px"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span class="mock-timer-clock" id="mockClockText">40:00</span>
+              <button type="button" class="chip-btn primary-chip" style="background:#fde047;color:#1f2329;border:0" id="btnFinishMock">交卷看分</button>
+              <button type="button" class="chip-btn" id="btnExitMock">退出模拟</button>
+            </div>
           </div>
+
+          <div class="toolbar">
+            <input id="quizSearch" placeholder="搜索题干、考点标签、陷阱或规范条文…">
+            <select id="quizCourseFilter"><option value="">全部科目</option></select>
+            <select id="quizSourceFilter">
+              <option value="all">全部来源</option>
+              <option value="past">历年真题</option>
+              <option value="ai_variant">AI 变式题</option>
+            </select>
+            <select id="quizPoolFilter">
+              <option value="all">全部题库</option>
+              <option value="wrong_only">🔥 仅看顽固错题池</option>
+            </select>
+            <select id="quizModeFilter">
+              <option value="practice">刷题模式（隐藏解析）</option>
+              <option value="review">考官解析复盘模式</option>
+            </select>
+            <button class="btn btn-outline desktop-only-inline" id="btnStartMock">⏱️ 随机模拟考</button>
+            <button class="btn btn-outline desktop-only-inline" id="btnImportQuiz">📥 导入题库包</button>
+            <button class="btn btn-primary desktop-only-inline" id="btnNewQuiz">＋ 录入真题/变式</button>
+          </div>
+
+          <!-- 展开式无编号教材目录筛选器 -->
+          <div id="quizTopicDeck" class="topic-deck"></div>
+
+          <div id="quizWorkArea"></div>
         </div>
-
-        <div class="toolbar">
-          <input id="quizSearch" placeholder="搜索题干、考点标签或规范条文…">
-          <select id="quizCourseFilter"><option value="">全部科目</option></select>
-          <select id="quizPoolFilter">
-            <option value="all">全部题库</option>
-            <option value="wrong_only">🔥 仅看顽固错题池</option>
-          </select>
-          <select id="quizModeFilter">
-            <option value="practice">沉浸刷题模式（隐藏答案）</option>
-            <option value="review">双栏复盘模式（AI解析+右栏讲义）</option>
-          </select>
-          <button class="btn btn-outline" id="btnStartMock">⏱️ 随机模拟考</button>
-          <button class="btn btn-outline" id="btnImportQuiz">⚡ 导入真题包</button>
-          <button class="btn btn-primary" id="btnNewQuiz">＋ 录入真题/案例</button>
-        </div>
-
-        <!-- 无编号专题 + 考点胶囊筛选器 -->
-        <div id="quizTopicDeck" class="topic-deck"></div>
-
-        <div id="quizWorkArea"></div>
       </section>
 
-      <!-- 3. 专题考点 & 讲义挖空背诵库 -->
+      <!-- 3. 蒸馏知识卡片库（统一底座，分科模板，目录全展开） -->
       <section class="view" id="view-knowledge">
         <div class="feed-header">
           <div class="feed-icon">▤</div>
-          <h1 id="selectedCourseTitle">专题考点与讲义背诵库</h1>
-          <p class="feed-sub" id="selectedCourseDesc">无编号「专题卡片 + 考点胶囊」结构，支持遮罩挖空背诵与 PDF 原页定位</p>
+          <h1 id="selectedCourseTitle">蒸馏知识卡片库</h1>
+          <p class="feed-sub" id="selectedCourseDesc">教材全量平权蒸馏，扁平目录完整展开，支持自主触发艾宾浩斯与题-点双向锚定</p>
         </div>
 
         <div class="toolbar">
-          <input id="courseSearch" placeholder="搜索专题、考点或笔记内容…">
-          <button class="btn btn-outline" id="btnClozeToggle">👁️ 挖空背诵遮罩：开</button>
-          <button class="btn btn-outline" id="btnFormulaFilter">📐 公式与口诀速查</button>
-          <button class="btn btn-outline" id="manageCoursesBtn">管理科目/专题</button>
-          <label class="btn btn-outline file-label" title="导入一个或多个蒸馏好的 .md / .txt 文件到当前考试的讲义背诵库">📥 导入蒸馏 .md<input type="file" id="batchNoteMdInput" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple hidden></label>
-          <button class="btn btn-primary" id="newNoteBtn">＋ 记录学习/背诵卡</button>
+          <input id="courseSearch" placeholder="搜索目录、知识点、排雷点或正文内容…">
+          <select id="geneFilterSelect" style="display:none">
+            <option value="all">全部题型基因</option>
+            <option value="case">🔴 仅看【案例基因】</option>
+            <option value="choice">🔵 仅看【选择基因】</option>
+          </select>
+          <button class="btn btn-outline" id="btnClozeToggle">👁️ 挖空遮罩：开</button>
+          <button class="btn btn-outline desktop-only-inline" id="btnFormulaFilter">📐 公式/排雷速查</button>
+          <button class="btn btn-outline desktop-only-inline" id="manageCoursesBtn">管理目录</button>
+          <button class="btn btn-outline desktop-only-inline" id="btnImportKnowledgePack">📥 导入蒸馏包</button>
+          <label class="btn btn-outline file-label desktop-only-inline" title="直接选一个或多个蒸馏好的 .md / .txt 文件导入">📥 导入 .md<input type="file" id="batchNoteMdInput" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple hidden></label>
+          <button class="btn btn-primary desktop-only-inline" id="newNoteBtn">＋ 新建知识卡</button>
         </div>
 
         <div class="course-pills" id="courseTree"></div>
-        <!-- 专题卡片 + 考点胶囊展开区 -->
+        <!-- 扁平展开的教材完整目录（无 1.1.1 深层编号） -->
         <div id="knowledgeTopicDeck" class="topic-deck"></div>
         <div id="notesList" class="card-feed"></div>
       </section>
 
-      <!-- 4. 交互式思维导图 -->
-      <section class="view" id="view-mindmap">
-        <div class="feed-header">
-          <div class="feed-icon">❖</div>
-          <h1>课程知识思维导图</h1>
-          <p class="feed-sub">点击节点展开/收起分支，支持自由编辑节点或一键导入 AI 生成的知识树</p>
-        </div>
-
-        <div class="toolbar">
-          <select id="mindmapSelect"></select>
-          <button class="btn btn-outline" id="btnImportMap">⚡ 导入 AI 导图</button>
-          <button class="btn btn-outline" id="btnNewMap">＋ 新建空白导图</button>
-          <button class="btn btn-outline" id="btnDelMap">删除当前导图</button>
-        </div>
-
-        <div id="mindmapContainer" class="mindmap-canvas"></div>
-      </section>
-
-      <!-- 5. 规范作战地图（仅岩土专业）/ 教材精讲库（基础课、一建、一造、考研）/ 本地 PDF 阅读器 -->
+      <!-- 4. 原书 PDF 阅读器（岩土专业额外包含 50 本规范作战地图） -->
       <section class="view" id="view-standards">
         <div class="feed-header">
           <div class="feed-icon">§</div>
-          <h1 id="stdViewTitle">教材精讲 & 资料库</h1>
-          <p class="feed-sub" id="stdViewSub">按科目管理教材精讲蒸馏 .md 文档与原书 PDF 定位阅读</p>
+          <h1 id="stdViewTitle">原书 PDF 定位阅读器</h1>
+          <p class="feed-sub" id="stdViewSub">挂载电脑本地教材/规范 PDF 文件夹，点击卡片页码锚点一键跳页溯源</p>
         </div>
 
         <div class="std-tab-bar">
-          <button class="btn btn-primary" data-std-tab="norms" id="btnTabNorms">🗺️ 规范作战地图 & Skill 规则库</button>
-          <button class="btn btn-primary" data-std-tab="lectures" id="btnTabLectures">📚 教材精讲库（蒸馏 .md）</button>
-          <button class="btn btn-outline" data-std-tab="list" id="btnTabList">📋 个人规范台账</button>
-          <button class="btn btn-outline" data-std-tab="local">📂 电脑本地 PDF 阅读器</button>
+          <button class="btn btn-primary" data-std-tab="norms" id="btnTabNorms">🗺️ 岩土专业 50 本规范作战地图</button>
+          <button class="btn btn-outline" data-std-tab="local" id="btnTabLocal">📂 电脑本地 PDF 阅读器</button>
         </div>
 
         <div id="stdTabNorms">
@@ -1411,32 +1585,6 @@ label input, label textarea, label select { margin-top: 5px; }
           </div>
         </div>
 
-        <div id="stdTabLectures" style="display:none">
-          <div class="norm-tier-pills" id="lectureCoursePills"></div>
-          <div class="toolbar">
-            <input id="lectureSearch" placeholder="搜索教材精讲标题、科目或正文内容…">
-            <select id="lectureStatusFilter">
-              <option value="all">全部状态</option>
-              <option value="待精讲">待精讲</option>
-              <option value="已精讲">已精讲</option>
-            </select>
-            <label class="btn btn-primary file-label" title="一次选择多个蒸馏好的 .md / .txt 教材精讲文件，按科目自动匹配导入">📥 批量导入精讲 .md<input type="file" id="batchLectureMdInput" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple hidden></label>
-            <button class="btn btn-outline" id="btnNewLecture">＋ 新建教材精讲</button>
-          </div>
-          <div id="lectureWorkbench" class="norm-workbench">
-            <div id="lectureListCol" class="norm-list-col card-feed"></div>
-            <div id="lectureDetailCol"></div>
-          </div>
-        </div>
-
-        <div id="stdTabList" style="display:none">
-          <div class="toolbar">
-            <input id="stdSearch" placeholder="搜索规范编号（如 GB 50007）、名称或备注…">
-            <button class="btn btn-primary" id="btnAddStd">＋ 添加规范与云盘链接</button>
-          </div>
-          <div id="stdListContainer" class="card-feed"></div>
-        </div>
-
         <div id="stdTabLocal" style="display:none">
           <div class="toolbar">
             <button class="btn btn-primary" id="btnMountFolder">📂 一键挂载电脑总资料文件夹</button>
@@ -1445,7 +1593,7 @@ label input, label textarea, label select { margin-top: 5px; }
           </div>
           <div class="local-lib-grid">
             <div class="file-tree-box" id="localFileList">
-              <div class="empty">点击上方「📂 一键挂载电脑总资料文件夹」，选中存放规范、讲义和真题的文件夹。挂载后，在任何背诵卡片上点击「📖 定位原书第X页」都会自动打开对应文件并跳到那一页。</div>
+              <div class="empty">点击上方「📂 一键挂载电脑总资料文件夹」，选中存放教材、规范和真题的文件夹。挂载后，在任何知识卡片点击「📖 页码锚点」都会自动打开对应文件并跳到那一页。</div>
             </div>
             <div>
               <iframe id="pdfFrame" class="pdf-viewer-frame" title="本地PDF阅读器"></iframe>
@@ -1519,72 +1667,98 @@ label input, label textarea, label select { margin-top: 5px; }
   const DEFAULT_SUPABASE_URL = "https://jaahjocvhlhsqgnetfbt.supabase.co";
   const DEFAULT_SUPABASE_KEY = "sb_publishable_qB8N01w_A_8fN3rM7q9vZw_ placeholder";
 
-  /* 无编号「专题卡片 + 考点胶囊」默认结构 */
+  /* 7 大独立考试空间：一建增项（机电）置顶默认；考研拆分为政/英/数独立空间 */
   const INITIAL_EXAMS = [
     {
+      id: "exam_constructor_1",
+      name: "一建增项（机电）",
+      profile: "jian_zao",
+      target_date: "",
+      drive_url: "https://drive.google.com",
+      notebook_url: "https://notebook.google.com",
+      courses: [
+        {
+          name: "机电工程技术",
+          topics: [
+            { name: "机电工程常用材料与设备", points: ["金属与非金属材料", "电气材料与通用设备", "专用设备分类与性能"] },
+            { name: "机电工程专业技术", points: ["工程测量技术", "起重技术与吊装方案", "焊接技术与无损检测"] },
+            { name: "建筑机电工程施工技术", points: ["建筑给排水与供暖", "建筑电气与防雷接地", "通风与空调工程", "智能化与电梯工程", "建筑消防工程"] },
+            { name: "工业机电工程施工技术", points: ["机械设备安装", "工业管道安装", "电气装置与自动化仪表", "静置设备与动力设备", "防腐蚀与绝热工程"] }
+          ]
+        },
+        {
+          name: "机电工程项目施工管理",
+          topics: [
+            { name: "招投标与合同成本管理", points: ["施工招投标与合同索赔", "采购与设备监造", "成本控制与结算"] },
+            { name: "进度、质量与安全管理", points: ["施工组织设计与进度网络图", "质量验收与通病防治", "安全与绿色施工管理", "试运行与竣工验收"] }
+          ]
+        },
+        {
+          name: "机电工程相关法规与标准",
+          topics: [
+            { name: "计量、电力与特种设备法", points: ["计量器具检定管理", "电力设施保护与用电", "特种设备制造安装改造维修"] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "exam_cost_install",
+      name: "一造增项（安装）",
+      profile: "jian_zao",
+      target_date: "",
+      drive_url: "https://drive.google.com",
+      notebook_url: "https://notebook.google.com",
+      courses: [
+        {
+          name: "安装工程技术与计量",
+          topics: [
+            { name: "安装工程材料与施工技术", points: ["常用金属与非金属材料", "切割、焊接与无损检测", "除锈、防腐、绝热与吊装"] },
+            { name: "通用与管道电气设备工程", points: ["机械与热力设备安装", "消防与给排水采暖燃气", "通风空调与工业管道", "电气与自动化控制仪表"] }
+          ]
+        },
+        {
+          name: "造价案例分析（安装）",
+          topics: [
+            { name: "财务评价与招投标结算", points: ["还本付息与总成本现金流", "招投标与合同价款索赔", "工程量清单算量与综合单价"] }
+          ]
+        }
+      ]
+    },
+    {
       id: "exam_geotech_basic",
-      name: "注册岩土工程师（基础）",
+      name: "注册岩土（基础）",
+      profile: "geotech_basic",
       target_date: "2027-11-01",
       drive_url: "https://drive.google.com",
       notebook_url: "https://notebook.google.com",
       courses: [
         {
-          name: "高等数学",
-          topics: [
-            { name: "空间解析几何", points: ["向量的概念与运算", "空间平面与空间直线", "空间曲面与空间曲线"] },
-            { name: "函数与极限", points: ["极限求解与洛必达法则", "无穷小比较与连续性"] },
-            { name: "导数与微分", points: ["复合与隐函数求导", "极值拐点与泰勒展开"] },
-            { name: "积分学", points: ["不定积分与换元分部", "定积分应用与二重积分"] },
-            { name: "常微分方程", points: ["一阶线性微分方程", "二阶常系数线性方程"] },
-            { name: "线性代数与概率", points: ["矩阵秩与线性方程组", "特征值与二次型", "随机变量与数字特征"] }
-          ]
-        },
-        {
           name: "土力学与地基基础",
           topics: [
-            { name: "土的物理性质与分类", points: ["三相比例指标换算", "塑性指数与液性指数", "土的工程分类标准"] },
-            { name: "土的渗透性与渗流", points: ["达西定律与渗透系数", "流网绘制与渗透力", "流土与管涌判别"] },
-            { name: "地基应力与沉降", points: ["自重应力与基底附加应力", "分层总和法算沉降", "太沙基一维固结理论"] },
-            { name: "土的抗剪强度", points: ["库仑定律与莫尔圆", "总应力与有效应力指标", "直剪与三轴试验对比"] },
-            { name: "土压力与挡土墙", points: ["静止主动被动土压力", "朗肯与库仑土压力理论", "挡土墙抗滑移抗倾覆"] },
-            { name: "地基承载力与桩基", points: ["临塑荷载与极限承载力", "浅基础埋深与尺寸修正", "单桩竖向承载力计算"] }
+            { name: "土的物理性质与渗流", points: ["三相比例指标换算", "塑性与液性指数", "达西定律与流土管涌"] },
+            { name: "地基应力、沉降与抗剪强度", points: ["自重与附加应力", "分层总和法与固结理论", "库仑定律与莫尔圆"] },
+            { name: "土压力、承载力与桩基", points: ["朗肯与库仑土压力", "地基极限承载力", "单桩竖向承载力"] }
           ]
         },
         {
-          name: "材料力学与结构力学",
+          name: "高等数学与力学基础",
           topics: [
-            { name: "轴向拉压与剪切扭转", points: ["轴力图与胡克定律", "切应力互等与圆轴扭转"] },
-            { name: "梁的弯曲内力与应力", points: ["剪力图与弯矩图速画", "正应力与切应力强度"] },
-            { name: "应力状态与压杆稳定", points: ["主应力与四大强度理论", "欧拉公式与柔度临界应力"] },
-            { name: "静定与超静定结构", points: ["机动分析与静定桁架", "力法与位移法求解"] }
+            { name: "高等数学与线代概率", points: ["极限导数与积分", "微分方程与线代概率"] },
+            { name: "理论、材料、结构与流体力学", points: ["静力学与运动学", "材料弯曲与压杆稳定", "结构力法位移法与流体伯努利"] }
           ]
         },
         {
-          name: "普通物理与化学",
+          name: "物理化学与工程经济法规",
           topics: [
-            { name: "热学与波动光学", points: ["理想气体状态与热力学定律", "机械波干涉与衍射偏振"] },
-            { name: "化学反应与电化学", points: ["化学平衡与溶度积", "原电池电极电势与腐蚀"] }
-          ]
-        },
-        {
-          name: "理论力学与流体力学",
-          topics: [
-            { name: "静力学与运动动力学", points: ["平面任意力系平衡", "点的合成运动与动能定理"] },
-            { name: "流体静力与动力学", points: ["静水压强与伯努利方程", "沿程与局部水头损失"] }
-          ]
-        },
-        {
-          name: "工程经济与法规",
-          topics: [
-            { name: "资金时间价值与评价", points: ["现值终值年金换算", "净现值与内部收益率"] },
-            { name: "建设工程法规", points: ["招标投标法与合同法", "安全生产与勘察设计条例"] }
+            { name: "物理化学与经济法规", points: ["热学波动与电化学", "资金时间价值与建设法规"] }
           ]
         }
       ]
     },
     {
       id: "exam_geotech_pro",
-      name: "注册岩土工程师（专业）",
+      name: "注册岩土（专业）",
+      profile: "geotech_pro",
       target_date: "",
       drive_url: "https://drive.google.com",
       notebook_url: "https://notebook.google.com",
@@ -1604,78 +1778,80 @@ label input, label textarea, label select { margin-top: 5px; }
           ]
         },
         {
-          name: "特殊土与地震工程",
+          name: "勘察、特殊土与地震工程",
           topics: [
-            { name: "特殊性岩土", points: ["湿陷性黄土评价与地基处理", "膨胀土胀缩等级与基础埋深"] },
+            { name: "岩土勘察与特殊性岩土", points: ["勘察等级与原位测试", "湿陷性黄土与膨胀土"] },
             { name: "抗震与液化判别", points: ["建筑场地类别划分", "标贯液化判别与液化指数"] }
           ]
         }
       ]
     },
     {
-      id: "exam_constructor_1",
-      name: "一级建造师",
+      id: "exam_grad_politics",
+      name: "考研政治",
+      profile: "grad_politics",
       target_date: "",
       drive_url: "https://drive.google.com",
       notebook_url: "https://notebook.google.com",
       courses: [
         {
-          name: "专业工程管理与实务",
+          name: "1000题错题排雷库",
           topics: [
-            { name: "施工技术核心背诵", points: ["地基与主体结构施工工艺", "危大工程专项方案与专家论证"] },
-            { name: "现场管理实务口诀", points: ["进度网络图与索赔判定", "质量安全事故等级与处理流程", "招投标与合同价款结算"] }
+            { name: "马原易混概念排雷", points: ["根本 vs 直接 / 核心 vs 关键", "唯物论与辩证法干扰项", "政经剩余价值易错点"] },
+            { name: "毛中特、史纲与思修排雷", points: ["史纲时间线与重要会议", "新时代战略表述干扰项", "帽子题精准匹配"] }
           ]
         },
         {
-          name: "项目管理与法规经济",
+          name: "考前主观题冲刺背诵",
           topics: [
-            { name: "项目管理与法规", points: ["双代号网络图时间参数", "安全责任与施工许可制度"] },
-            { name: "建设工程经济", points: ["资金等值计算与财务分析", "工程量清单计价规范"] }
+            { name: "考前1个月主观题框架", points: ["马原分析题高频原理", "肖四核心背诵大题"] }
           ]
         }
       ]
     },
     {
-      id: "exam_cost_install",
-      name: "一级造价师（安装专业）",
+      id: "exam_grad_english",
+      name: "考研英语",
+      profile: "grad_english",
       target_date: "",
       drive_url: "https://drive.google.com",
       notebook_url: "https://notebook.google.com",
       courses: [
         {
-          name: "造价案例分析（安装）",
+          name: "真题阅读语境词库",
           topics: [
-            { name: "财务评价与招投标", points: ["还本付息与总成本现金流", "不平衡报价与评标办法"] },
-            { name: "安装计量与结算", points: ["管道与电气工程量清单算量", "综合单价分析与预付款结算"] }
+            { name: "以篇带词 · 熟词僻义", points: ["高频熟词僻义", "真题长难句核心词", "逻辑转折与态度词"] }
           ]
         },
         {
-          name: "安装技术与计量",
+          name: "阅读逻辑陷阱与写作",
           topics: [
-            { name: "通用与管道电气设备", points: ["焊接与无损检测方法", "工业管道与电气自动化安装"] }
+            { name: "阅读命题陷阱", points: ["偷换概念与无中生有", "过度推理与以偏概全", "细节服从主旨"] },
+            { name: "大小作文语料模板", points: ["小作文书信功能句", "大作文图画图表论证段"] }
           ]
         }
       ]
     },
     {
-      id: "exam_grad",
-      name: "研究生入学考试",
+      id: "exam_grad_math",
+      name: "考研数学",
+      profile: "grad_math",
       target_date: "",
       drive_url: "https://drive.google.com",
       notebook_url: "https://notebook.google.com",
       courses: [
         {
-          name: "考研政治",
+          name: "高等数学",
           topics: [
-            { name: "马原核心原理背诵", points: ["唯物论与辩证法高频原理", "认识论与唯物史观采分点"] },
-            { name: "毛中特与史纲思修", points: ["重要会议与历史转折节点", "新时代战略布局核心表述"] }
+            { name: "极限、导数与中值定理", points: ["泰勒展开与等价无穷小", "中值定理辅助函数构造", "极值拐点与渐近线"] },
+            { name: "积分与微分方程", points: ["不定积分与定积分技巧", "二重积分换序与极坐标", "常微分方程求解"] }
           ]
         },
         {
-          name: "考研英语",
+          name: "线性代数与概率统计",
           topics: [
-            { name: "阅读真题语境生词", points: ["阅读高频熟词僻义", "长难句拆分与逻辑转折词"] },
-            { name: "大小作文句型模板", points: ["小作文书信格式与功能句", "大作文图画图表论证段"] }
+            { name: "线性代数核心题型", points: ["矩阵秩与方程组解结构", "特征值相似对角化与二次型"] },
+            { name: "概率论与数理统计", points: ["二维随机变量分布", "数字特征与最大似然估计"] }
           ]
         }
       ]
@@ -1754,36 +1930,34 @@ label input, label textarea, label select { margin-top: 5px; }
     { norm_index: 50, tier: "次要★", code: "GB 50843-2013", name: "建筑边坡工程鉴定与加固技术规范", exam_modules: ["知识题", "土工与边坡"], exam_comment: "知识题少量涉及，2026年案例考查过一道。", skill_status: "待提纯", skill_content: "", drive_url: "" }
   ];
 
-  const EBBINGHAUS_STEPS = [1, 2, 4, 7, 15, 30];
+  const EBBINGHAUS_STEPS = [1, 3, 7, 15, 30];
 
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const DB_KEY = "geotech_study_v1", CFG_KEY = "geotech_supabase_config";
   const defaultGeotechNorms = () => INITIAL_GEOTECH_NORMS.map(n => ({ ...n, id: n.norm_index + 1 }));
   const defaultData = () => ({
-    exams: INITIAL_EXAMS,
-    active_exam_id: "exam_geotech_basic",
+    exams: INITIAL_EXAMS.map(e => JSON.parse(JSON.stringify(e))),
+    active_exam_id: "exam_constructor_1",
     notes: [],
     quizzes: [],
     reviews: [],
-    mindmaps: [],
-    standards: INITIAL_STANDARDS,
-    lecture_docs: [],
+    reading_passages: [],
+    study_logs: {},
     geotech_norms: defaultGeotechNorms(),
     updated_at: new Date().toISOString()
   });
 
   let data = defaultData(), selectedCourse = "全部", selectedTopic = "", selectedPoint = "";
   let quizTopicFilter = "", quizPointFilter = "";
-  let formulaOnly = false, clozeEnabled = true;
+  let formulaOnly = false, clozeEnabled = true, geneFilter = "all";
   let sbClient = null, currentUser = null, hadLocalData = false;
   let calDate = new Date(), tempImages = [], autoSyncTimer = null;
   let localPdfFiles = [];
   let userQuizAnswers = {};
-  let activeMindmapId = null;
+  let activeReadingId = null, activeEngTab = "reading";
   let mockState = { active: false, ids: [], endTime: 0, timerHandle: null };
-  let activeStdTab = "lectures";
+  let activeStdTab = "local";
   let normTierFilter = "全部", selectedNormIndex = null, normLayoutMode = "dual", normEditorMode = "preview", normShowDriveEdit = false, normQuestionTypeFilter = "all";
-  let lectureCourseFilter = "全部", selectedLectureId = null, lectureLayoutMode = "dual", lectureEditorMode = "preview", lectureShowDriveEdit = false;
   let normCloudState = { synced: false, tableMissing: false, message: "" };
 
   const IDB_NAME = "geotech-study-db", IDB_STORE = "appdata";
@@ -1868,16 +2042,75 @@ label input, label textarea, label select { margin-top: 5px; }
   }
 
   function currentExam() {
-    if (!Array.isArray(data.exams) || !data.exams.length) data.exams = INITIAL_EXAMS;
+    if (!Array.isArray(data.exams) || !data.exams.length) data.exams = INITIAL_EXAMS.map(e => JSON.parse(JSON.stringify(e)));
     return data.exams.find(e => e.id === data.active_exam_id) || data.exams[0];
   }
-  function isGeotechProExam() {
-    let ex = currentExam();
-    if (!ex) return false;
+  function getExamProfile(ex = currentExam()) {
+    if (!ex) return "jian_zao";
+    if (ex.profile) return ex.profile;
     let id = String(ex.id || ""), name = String(ex.name || "");
-    return id === "exam_geotech_pro" || (name.includes("岩土") && name.includes("专业"));
+    if (id === "exam_geotech_pro" || (name.includes("岩土") && name.includes("专业"))) return "geotech_pro";
+    if (id === "exam_geotech_basic" || name.includes("岩土")) return "geotech_basic";
+    if (id === "exam_grad_politics" || name.includes("政治")) return "grad_politics";
+    if (id === "exam_grad_english" || name.includes("英语")) return "grad_english";
+    if (id === "exam_grad_math" || name.includes("数学")) return "grad_math";
+    return "jian_zao";
   }
+  function isGeotechProExam() { return getExamProfile() === "geotech_pro"; }
+  function isGeotechAnyExam() { let p = getExamProfile(); return p === "geotech_pro" || p === "geotech_basic"; }
   function isGeotechExam() { return isGeotechProExam(); }
+
+  /* 平滑升级旧版 5 空间到新版 7 独立空间（保留已有数据不丢失） */
+  function ensureExamSpaces() {
+    if (!Array.isArray(data.exams) || !data.exams.length) {
+      data.exams = INITIAL_EXAMS.map(e => JSON.parse(JSON.stringify(e)));
+      return;
+    }
+    const renameMap = {
+      exam_constructor_1: { oldName: "一级建造师", newName: "一建增项（机电）", profile: "jian_zao" },
+      exam_cost_install: { oldName: "一级造价师（安装专业）", newName: "一造增项（安装）", profile: "jian_zao" },
+      exam_geotech_basic: { oldName: "注册岩土工程师（基础）", newName: "注册岩土（基础）", profile: "geotech_basic" },
+      exam_geotech_pro: { oldName: "注册岩土工程师（专业）", newName: "注册岩土（专业）", profile: "geotech_pro" }
+    };
+    data.exams.forEach(ex => {
+      let r = renameMap[ex.id];
+      if (r) {
+        if (!ex.profile) ex.profile = r.profile;
+        if (ex.name === r.oldName) ex.name = r.newName;
+      }
+      if (!ex.profile) ex.profile = getExamProfile(ex);
+    });
+    // 如果旧版 "exam_grad" 下没有任何笔记/题目，则干净替换为 3 个独立考研空间
+    let oldGradIdx = data.exams.findIndex(e => e.id === "exam_grad");
+    if (oldGradIdx >= 0) {
+      let hasGradData = (data.notes || []).some(x => x.exam_id === "exam_grad") || (data.quizzes || []).some(x => x.exam_id === "exam_grad");
+      if (!hasGradData) {
+        data.exams.splice(oldGradIdx, 1);
+        if (data.active_exam_id === "exam_grad") data.active_exam_id = "exam_grad_english";
+      }
+    }
+    for (let seed of INITIAL_EXAMS) {
+      if (!data.exams.some(e => e.id === seed.id)) {
+        data.exams.push(JSON.parse(JSON.stringify(seed)));
+      }
+    }
+    if (!data.exams.some(e => e.id === data.active_exam_id)) {
+      data.active_exam_id = data.exams[0].id;
+    }
+    if (!data.study_logs || typeof data.study_logs !== "object") data.study_logs = {};
+    if (!Array.isArray(data.reading_passages)) data.reading_passages = [];
+  }
+
+  function recordStudyLog(field, delta = 1) {
+    if (!data.study_logs || typeof data.study_logs !== "object") data.study_logs = {};
+    let d = today(), exId = data.active_exam_id;
+    if (!data.study_logs[d]) data.study_logs[d] = {};
+    if (!data.study_logs[d][exId]) data.study_logs[d][exId] = { learned: 0, reviewed_cards: 0, reviewed_quizzes: 0, wrong: 0 };
+    data.study_logs[d][exId][field] = (data.study_logs[d][exId][field] || 0) + delta;
+  }
+  function getTodayLog() {
+    return (data.study_logs && data.study_logs[today()] && data.study_logs[today()][data.active_exam_id]) || { learned: 0, reviewed_cards: 0, reviewed_quizzes: 0, wrong: 0 };
+  }
   function ensureGeotechNorms() {
     if (!Array.isArray(data.geotech_norms) || !data.geotech_norms.length) {
       data.geotech_norms = defaultGeotechNorms();
@@ -1930,38 +2163,38 @@ label input, label textarea, label select { margin-top: 5px; }
         hadLocalData = true;
       }
     } catch (e) { data = defaultData(); }
+    ensureExamSpaces();
     ensureGeotechNorms();
+    activeStdTab = isGeotechProExam() ? "norms" : "local";
     $("#todayText").textContent = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long", day: "numeric", weekday: "long" }).format(new Date());
     renderAll();
     initCloud();
   }
 
   function switchView(v) {
+    if (v === "mindmap") v = "knowledge";
     $$(".view").forEach(x => x.classList.toggle("active", x.id === "view-" + v));
     $$(".nav-item").forEach(x => x.classList.toggle("active", x.dataset.view === v));
     $$(".rail-btn").forEach(x => x.classList.toggle("active", x.dataset.view === v));
-    $("#breadcrumb").textContent = ({ home: "今日复习 & 挖空抽卡", quiz: "真题刷题 & 案例自测", knowledge: "专题考点 & 讲义背诵", mindmap: "思维导图", standards: isGeotechProExam() ? "规范作战地图 & Skill 规则库" : "教材精讲 & 资料库", settings: "云端同步与设置" })[v] || v;
+    $("#breadcrumb").textContent = ({ home: "今日待复习清单", quiz: getExamProfile() === "grad_english" ? "真题阅读与逻辑陷阱" : "考官视角真题 & 变式库", knowledge: "蒸馏知识卡片库", standards: isGeotechProExam() ? "岩土专业规范地图 & PDF" : "原书 PDF 定位阅读器", settings: "云端同步与数据管理" })[v] || v;
     $("#sidebar").classList.remove("open");
     if (v === "standards") {
-      if (!isGeotechProExam() && (activeStdTab === "norms" || activeStdTab === "list")) activeStdTab = "lectures";
-      if (isGeotechProExam() && activeStdTab === "lectures") activeStdTab = "norms";
+      activeStdTab = isGeotechProExam() ? (activeStdTab === "local" ? "local" : "norms") : "local";
       renderStandardsView();
     }
     updateContentWidth();
     if (v === "quiz") renderQuiz();
     if (v === "knowledge") renderKnowledge();
-    if (v === "mindmap") renderMindmapView();
   }
 
   function updateContentWidth() {
     let activeId = $(".view.active")?.id;
-    let isDualQuiz = activeId === "view-quiz" && $("#quizModeFilter")?.value === "review";
+    let isDualQuiz = activeId === "view-quiz" && $("#quizModeFilter")?.value === "review" && !(getExamProfile() === "grad_english" && activeEngTab === "reading");
     let isWideStd = activeId === "view-standards" && (
       activeStdTab === "local" ||
-      (activeStdTab === "norms" && selectedNormIndex !== null && normLayoutMode === "dual") ||
-      (activeStdTab === "lectures" && selectedLectureId !== null && lectureLayoutMode === "dual")
+      (activeStdTab === "norms" && selectedNormIndex !== null && normLayoutMode === "dual")
     );
-    let isWide = isWideStd || isDualQuiz || (activeId === "view-home" && countDue() > 0);
+    let isWide = isWideStd || isDualQuiz;
     $("#content").classList.toggle("wide-mode", isWide);
   }
 
@@ -1972,7 +2205,6 @@ label input, label textarea, label select { margin-top: 5px; }
     renderHome();
     renderQuiz();
     renderKnowledge();
-    renderMindmapView();
     renderStandardsView();
     updateContentWidth();
   }
@@ -1992,21 +2224,26 @@ label input, label textarea, label select { margin-top: 5px; }
 
   function examNotes() { return (data.notes || []).filter(x => (x.exam_id || data.active_exam_id) === data.active_exam_id); }
   function examQuizzes() { return (data.quizzes || []).filter(x => (x.exam_id || data.active_exam_id) === data.active_exam_id); }
-  function examReviews() { return (data.reviews || []).filter(x => (x.exam_id || data.active_exam_id) === data.active_exam_id); }
-  function examMindmaps() { return (data.mindmaps || []).filter(x => (x.exam_id || data.active_exam_id) === data.active_exam_id); }
-  function examLectures() { return (data.lecture_docs || []).filter(x => (x.exam_id || data.active_exam_id) === data.active_exam_id); }
+  function examReviews() { return (data.reviews || []).filter(x => (x.exam_id || data.active_exam_id) === data.active_exam_id && !x.graduated); }
+  function examPassages() { return (data.reading_passages || []).filter(x => (x.exam_id || data.active_exam_id) === data.active_exam_id); }
   function countDue() { return examReviews().filter(x => x.next_date <= today()).length; }
 
   function renderSidebarMeta() {
     let courses = currentCourses();
     let notes = examNotes();
     let isPro = isGeotechProExam();
+    let prof = getExamProfile();
     $("#navCntDue").textContent = countDue();
     $("#navCntQuiz").textContent = examQuizzes().length;
     $("#navCntNotes").textContent = notes.length;
-    $("#navCntMap").textContent = examMindmaps().length;
-    if ($("#navStdTxt")) $("#navStdTxt").textContent = isPro ? "规范库 & 原书阅读器" : "教材精讲 & 资料库";
-    $("#navCntStd").textContent = isPro ? (data.geotech_norms || []).length : examLectures().length;
+    if ($("#navKnowTxt")) {
+      $("#navKnowTxt").textContent = prof === "grad_politics" ? "错题排雷 & 冲刺卡" : (prof === "grad_english" ? "真题语境词卡库" : "蒸馏知识库");
+    }
+    if ($("#navQuizTxt")) {
+      $("#navQuizTxt").textContent = prof === "grad_english" ? "真题阅读 & 逻辑题" : "真题与变式库";
+    }
+    if ($("#navStdTxt")) $("#navStdTxt").textContent = isPro ? "规范地图 & PDF阅读器" : "原书 PDF 阅读器";
+    $("#navCntStd").textContent = isPro ? (data.geotech_norms || []).length : localPdfFiles.length;
 
     $("#sideOutline").innerHTML = courses.map(c => {
       let cnt = notes.filter(n => n.course === c.name).length;
@@ -2052,34 +2289,209 @@ label input, label textarea, label select { margin-top: 5px; }
 
     if (localPdfFiles.length) {
       let targetFile = localPdfFiles.find(f => bookKeyword && f.name.toLowerCase().includes(bookKeyword)) || localPdfFiles[0];
+      activeStdTab = "local";
       switchView("standards");
-      $$("[data-std-tab]").forEach(btn => {
-        btn.classList.toggle("btn-primary", btn.dataset.stdTab === "local");
-        btn.classList.toggle("btn-outline", btn.dataset.stdTab !== "local");
-      });
-      $("#stdTabLocal").style.display = "block";
-      $("#stdTabList").style.display = "none";
       $("#pdfFrame").src = `${URL.createObjectURL(targetFile)}#page=${pageNum}`;
       toast(`已定位到《${targetFile.name}》第 ${pageNum} 页`);
     } else {
-      let std = (data.standards || []).find(s => bookKeyword && (s.name.toLowerCase().includes(bookKeyword) || s.code.toLowerCase().includes(bookKeyword)));
-      if (std && std.cloud_url) {
-        window.open(std.cloud_url, "_blank", "noopener");
-        toast(`已为你打开网盘原书，请翻至第 ${pageNum} 页对照`);
+      let normHit = (data.geotech_norms || []).find(s => bookKeyword && ((s.name || "").toLowerCase().includes(bookKeyword) || (s.code || "").toLowerCase().includes(bookKeyword)));
+      if (normHit && normHit.drive_url) {
+        window.open(normHit.drive_url, "_blank", "noopener");
+        toast(`已为你打开云盘原书，请翻至第 ${pageNum} 页对照`);
       } else {
-        toast(`原书定位：${anchorStr}（在「规范库」挂载本地 PDF 或绑定云盘链接后可一键跳页）`);
+        toast(`原书锚点：${anchorStr}（电脑端在「原书 PDF 阅读器」挂载文件夹后可一键跳页）`);
       }
     }
   }
 
-  /* 1. 首页：极简看板 + PDF锚点挖空抽卡复习 + 每日学习打卡 */
+  /* 题-点双向锚定辅助函数 */
+  function getQuizzesForNote(note) {
+    if (!note) return [];
+    return examQuizzes().filter(q => {
+      if (Array.isArray(q.linked_note_ids) && q.linked_note_ids.includes(note.id)) return true;
+      if (note.note_key && Array.isArray(q.linked_note_keys) && q.linked_note_keys.includes(note.note_key)) return true;
+      return Boolean(note.chapter && q.chapter && q.chapter === note.chapter);
+    });
+  }
+
+  function getNotesForQuiz(quiz) {
+    if (!quiz) return [];
+    let notes = examNotes();
+    let byId = [];
+    if (Array.isArray(quiz.linked_note_ids) && quiz.linked_note_ids.length) {
+      byId = notes.filter(n => quiz.linked_note_ids.includes(n.id));
+    }
+    if (byId.length) return byId;
+    if (quiz.chapter) return notes.filter(n => n.chapter === quiz.chapter);
+    return [];
+  }
+
+  /* 高亮英文原句中的目标单词（不泄露中文） */
+  function highlightWordInSentence(sentence, word) {
+    let safeSent = esc(sentence || "");
+    let w = String(word || "").trim();
+    if (!w) return safeSent;
+    let escapedW = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    try {
+      return safeSent.replace(new RegExp(`\\b(${escapedW}[a-zA-Z]*)\\b`, "gi"), `<mark class="vocab-hl">$1</mark>`);
+    } catch (e) {
+      return safeSent;
+    }
+  }
+
+  /* 渲染单张知识卡片的专属内容体（统一底座，分科模板） */
+  function renderNoteBadgeHtml(n, prof) {
+    let badges = [];
+    if (prof === "jian_zao") {
+      if (n.gene === "case") badges.push(`<span class="gene-badge gene-case">🔴 案例基因</span>`);
+      else if (n.gene === "choice") badges.push(`<span class="gene-badge gene-choice">🔵 选择基因</span>`);
+    } else if (prof === "grad_politics") {
+      if (n.card_type === "sprint") badges.push(`<span class="gene-badge gene-sprint">🚀 冲刺背诵卡</span>`);
+      else badges.push(`<span class="gene-badge gene-pitfall">⚠️ 错题排雷卡</span>`);
+    } else if (prof === "grad_english") {
+      if (n.card_type === "logic_trap") badges.push(`<span class="gene-badge gene-pitfall">🧠 阅读逻辑陷阱</span>`);
+      else badges.push(`<span class="gene-badge gene-choice">📖 真题语境词卡</span>`);
+    }
+    return badges.join(" ");
+  }
+
+  function renderNoteBodySections(n, prof, enableMask = true, idPrefix = "note") {
+    let html = "";
+    if (prof === "grad_english" && n.card_type !== "logic_trap") {
+      let sent = n.sentence || n.trigger || n.title || "";
+      let backParts = [];
+      if (n.exam_meaning) backParts.push(`🎯 该句精准考义（熟词僻义）：${n.exam_meaning}`);
+      if (n.common_meaning) backParts.push(`📘 常用义：${n.common_meaning}`);
+      if (n.syntax_split) backParts.push(`🧩 句子主谓宾拆解：\n${n.syntax_split}`);
+      if (n.content && !backParts.length) backParts.push(n.content);
+      let backText = backParts.join("\n\n") || "暂无背面解析，点击编辑补充。";
+      let flipId = `flip-${idPrefix}-${n.id}`;
+      html += `
+        <div class="flip-card-front">
+          <div style="font-size:11px;color:#64748b;margin-bottom:6px">真题原句正面（仅英文语境，尝试直接回忆高亮词在本句中的考义）：</div>
+          <div>${highlightWordInSentence(sent, n.title)}</div>
+        </div>
+        <div style="margin-top:8px">
+          <button type="button" class="chip-btn primary-chip" data-toggle-flip="${flipId}">🔄 翻转查看背面（精准考义 + 主谓宾拆解）</button>
+        </div>
+        <div id="${flipId}" class="flip-card-back" style="display:none">${renderClozeHtml(backText, false)}</div>`;
+      return html;
+    }
+
+    // 岩土（基础/专业）与考研数学：排雷区高亮置顶
+    if ((prof === "geotech_pro" || prof === "geotech_basic" || prof === "grad_math") && n.pitfalls) {
+      html += `<div class="pitfall-top-box"><b>⚠️ 高频排雷区（荷载组合 / 重度 / 折减系数 / 禁用条件）</b>${renderClozeHtml(n.pitfalls, enableMask)}</div>`;
+    }
+    if ((prof === "geotech_pro" || prof === "geotech_basic") && n.std_ref) {
+      html += `<div class="notice"><b>📜 规范精确条文（含附录/条文说明）：</b>${esc(n.std_ref)}</div>`;
+    }
+    if ((prof === "geotech_pro" || prof === "geotech_basic") && n.soil_link) {
+      html += `<div class="notice"><b>🧱 土力学底层物理模型与对应关系：</b>${esc(n.soil_link)}</div>`;
+    }
+    if (n.trigger) {
+      html += `<div class="notice"><b>🎯 考题触发问法 / 适用前提：</b>${esc(n.trigger)}</div>`;
+    }
+
+    // 正文 100% 平权展示（支持【】遮罩挖空）
+    html += `<div class="sn-card-body">${renderClozeHtml(n.content || "", enableMask)}</div>`;
+
+    // 一建 / 一造：底部讲义口诀外挂折叠块（无则不占空间）
+    if (prof === "jian_zao" && n.guide_note && n.guide_note.trim()) {
+      html += `
+        <details class="guide-collapse">
+          <summary><span>💡 讲义外挂：老师口诀 / 对比表 / 大白话解释</span><span style="font-size:11px;color:#64748b">点击展开 ▾</span></summary>
+          <div class="guide-collapse-body">${renderClozeHtml(n.guide_note, false)}</div>
+        </details>`;
+    }
+    html += renderImagesHtml(n.images);
+    return html;
+  }
+
+  /* 弹窗预览关联知识卡片（从题到点，不跳离当前刷题页） */
+  function openLinkedNotePopup(noteId) {
+    let n = (data.notes || []).find(x => x.id === noteId);
+    if (!n) { toast("未找到关联的知识卡片"); return; }
+    let prof = getExamProfile();
+    openModal(`📌 关联知识卡片 · ${n.title}`, `
+      <div>
+        <div class="sn-tags" style="margin-bottom:10px">
+          ${renderNoteBadgeHtml(n, prof)}
+          <span class="sn-badge">${esc(n.course)} · ${esc(n.chapter || "核心考点")}</span>
+          ${n.pdf_anchor ? `<button type="button" class="chip-btn anchor-chip" data-jump-anchor="${esc(n.pdf_anchor)}">📖 ${esc(n.pdf_anchor)}</button>` : ""}
+        </div>
+        ${renderNoteBodySections(n, prof, false, "popup")}
+        <div class="form-actions" style="margin-top:14px">
+          <button type="button" class="chip-btn eb-btn-forgot" data-note-eb="forgot" data-id="${n.id}">忘了（明天再推）</button>
+          <button type="button" class="chip-btn eb-btn-fuzzy" data-note-eb="fuzzy" data-id="${n.id}">模糊（入艾宾浩斯）</button>
+          <button type="button" class="chip-btn eb-btn-kill" data-note-eb="kill" data-id="${n.id}">秒杀</button>
+          <button type="button" class="btn btn-outline" id="cancelModal">关闭</button>
+        </div>
+      </div>`);
+  }
+
+  /* 弹窗快速刷关联题目（从点到题） */
+  function openQuizQuickPopup(quizId) {
+    let q = (data.quizzes || []).find(x => x.id === quizId);
+    if (!q) { toast("未找到该题目"); return; }
+    let prof = getExamProfile();
+    openModal(`${q.source_type === "ai_variant" ? "🤖 AI 变式题" : "📜 历年真题"} · ${q.title}`, `
+      <div>
+        <div class="sn-tags" style="margin-bottom:10px">
+          <span class="gene-badge ${q.source_type === "ai_variant" ? "gene-variant" : "gene-past"}">${q.source_type === "ai_variant" ? `AI 变式题${q.variant_subtype ? " · " + esc(q.variant_subtype) : ""}` : "历年真题"}</span>
+          <span class="sn-badge">${esc(q.course)} · ${esc(q.chapter || "")}</span>
+        </div>
+        <div class="sn-card-body" style="margin-bottom:10px">${esc(q.question || "")}</div>
+        ${Array.isArray(q.options) && q.options.length ? `<div class="sn-card-body" style="margin-bottom:10px;color:#475569">${esc(q.options.join("\n"))}</div>` : ""}
+        ${renderImagesHtml(q.images)}
+        <details class="guide-collapse" open>
+          <summary><span>🎯 考官视角解析（答案：${esc(q.answer || "见下方踩分点")}）</span></summary>
+          <div class="guide-collapse-body">${renderExaminerAnalysisHtml(q, prof)}</div>
+        </details>
+        <div class="form-actions" style="margin-top:14px">
+          <button type="button" class="chip-btn eb-btn-forgot" data-quiz-eb="forgot" data-id="${q.id}">忘了（入错题+明天推）</button>
+          <button type="button" class="chip-btn eb-btn-fuzzy" data-quiz-eb="fuzzy" data-id="${q.id}">模糊（入艾宾浩斯）</button>
+          <button type="button" class="chip-btn eb-btn-kill" data-quiz-eb="kill" data-id="${q.id}">秒杀</button>
+          <button type="button" class="btn btn-outline" id="cancelModal">关闭</button>
+        </div>
+      </div>`);
+  }
+
+  /* 考官视角结构化解析渲染 */
+  function renderExaminerAnalysisHtml(item, prof) {
+    let blocks = [];
+    if (prof === "geotech_pro" || prof === "geotech_basic") {
+      if (item.qualitative_break) blocks.push(`<div class="examiner-block"><b>🧭 定性破题（第一步锁定规范与章节）</b>${renderClozeHtml(item.qualitative_break, false)}</div>`);
+      if (item.hidden_conditions) blocks.push(`<div class="examiner-block trap-block"><b>🔍 隐含条件挖掘</b>${renderClozeHtml(item.hidden_conditions, false)}</div>`);
+      if (item.std_chain || item.std_ref) blocks.push(`<div class="examiner-block"><b>📜 规范定位链路（精确到条款及条文说明）</b>${renderClozeHtml(item.std_chain || item.std_ref, false)}</div>`);
+      if (item.calc_pitfalls) blocks.push(`<div class="examiner-block trap-block"><b>⚠️ 计算避坑点（单位 / 系数 / 荷载组合）</b>${renderClozeHtml(item.calc_pitfalls, false)}</div>`);
+    } else {
+      if (item.examiner_intent) blocks.push(`<div class="examiner-block"><b>🎯 考官出题意图</b>${renderClozeHtml(item.examiner_intent, false)}</div>`);
+      if (item.trap) blocks.push(`<div class="examiner-block trap-block"><b>⚠️ 命题陷阱（隐含条件 / 背景坑）</b>${renderClozeHtml(item.trap, false)}</div>`);
+      if (item.scoring_points) blocks.push(`<div class="examiner-block score-block"><b>✅ 标准踩分点</b>${renderClozeHtml(item.scoring_points, false)}</div>`);
+    }
+    if (item.ai_analysis) {
+      blocks.push(`<div class="examiner-block"><b>✨ 完整深度解析</b>${renderClozeHtml(item.ai_analysis, false)}</div>`);
+    }
+    if (!blocks.length) return `<div class="examiner-block">暂无解析，点击「编辑」补充考官视角解析。</div>`;
+    return `<div class="examiner-grid">${blocks.join("")}</div>`;
+  }
+
+  /* 1. 首页：手机端首屏直达「今日待复习清单（X 卡片 / Y 题目）」+ 每日学习记录 */
   function renderHome() {
     let ex = currentExam();
+    let prof = getExamProfile();
     let notes = examNotes();
     let revs = examReviews();
     let due = revs.filter(x => x.next_date <= today());
+    let dueCards = due.filter(x => x.item_type !== "quiz");
+    let dueQuizzes = due.filter(x => x.item_type === "quiz");
     let wrongPoolCnt = examQuizzes().filter(q => (q.wrong_count || 0) > 0).length;
     let days = getDaysLeft(ex.target_date);
+    let tLog = getTodayLog();
+
+    $("#todayLogStrip").innerHTML = `
+      <div>📊 <b>今日学习记录（${esc(ex.name)}）：</b>新学 <b>${tLog.learned || 0}</b> 张 · 复习卡片 <b>${tLog.reviewed_cards || 0}</b> 张 · 刷题 <b>${tLog.reviewed_quizzes || 0}</b> 道</div>
+      <div style="font-size:12px">待清清单：<b>${dueCards.length} 卡片 / ${dueQuizzes.length} 题目</b></div>`;
 
     $("#sprintBanner").innerHTML = `
       <div class="sprint-card" style="cursor:pointer" id="bannerCountdownCard">
@@ -2088,66 +2500,88 @@ label input, label textarea, label select { margin-top: 5px; }
         <small>${ex.target_date ? "考试日：" + ex.target_date : "点击设置考试日期"}</small>
       </div>
       <div class="sprint-card">
-        <span>今日到期需背诵/复习</span>
-        <strong>${due.length} 项</strong>
-        <small>艾宾浩斯自动排期中</small>
+        <span>今日待复习清单</span>
+        <strong>${dueCards.length} 卡 / ${dueQuizzes.length} 题</strong>
+        <small>仅包含自主入队难点与错题</small>
       </div>
       <div class="sprint-card" style="cursor:pointer" data-jump-wrong-pool="1">
         <span>顽固错题池待斩</span>
         <strong>${wrongPoolCnt} 题</strong>
         <small>点击进入错题专练 →</small>
       </div>
-      <div class="sprint-card">
-        <span>累计专题考点卡片</span>
+      <div class="sprint-card" style="cursor:pointer" data-view="knowledge">
+        <span>蒸馏知识卡片库</span>
         <strong>${notes.length} 条</strong>
-        <small>点击左侧专题浏览全库</small>
+        <small>点击进入展开目录浏览 →</small>
       </div>`;
 
-    $("#dueSectionLabel").textContent = `今日到期需背诵与复习（${due.length} 项）`;
-    $("#homeSubStats").textContent = `当前空间：${ex.name} · 艾宾浩斯周期 [1 / 2 / 4 / 7 / 15 / 30 天]`;
+    $("#dueSectionLabel").textContent = `今日待复习清单（${dueCards.length} 卡片 / ${dueQuizzes.length} 题目）`;
+    $("#homeSubStats").textContent = `${ex.name} · 三档艾宾浩斯反馈 [忘了次日推 / 模糊 1·3·7·15·30天 / 秒杀拉长移出]`;
 
     if (due.length) {
       let cur = due[0];
-      let stepLabel = `第 ${(cur.step || 0) + 1} 轮记忆巩固`;
+      let stepLabel = `第 ${(cur.step || 0) + 1} 轮巩固`;
+      let isQuizReview = cur.item_type === "quiz";
+      let srcNote = !isQuizReview ? (data.notes || []).find(n => n.id === cur.ref_id) : null;
+      let srcQuiz = isQuizReview ? (data.quizzes || []).find(q => q.id === cur.ref_id) : null;
+      let linkedNotesForQuiz = srcQuiz ? getNotesForQuiz(srcQuiz) : [];
+
+      let frontBody = "";
+      if (srcNote && prof === "grad_english" && srcNote.card_type !== "logic_trap") {
+        frontBody = `
+          <div class="flip-card-front">
+            <div style="font-size:11px;color:#64748b;margin-bottom:6px">真题原句（回忆高亮词在本句的精准考义）：</div>
+            <div>${highlightWordInSentence(srcNote.sentence || srcNote.trigger || cur.title, srcNote.title)}</div>
+          </div>`;
+      } else if (srcQuiz) {
+        frontBody = `
+          <div class="sn-card-body">${esc(srcQuiz.question || "")}</div>
+          ${Array.isArray(srcQuiz.options) && srcQuiz.options.length ? `<div class="sn-card-body" style="margin-top:8px;color:#64748b">${esc(srcQuiz.options.join("\n"))}</div>` : ""}
+          ${renderImagesHtml(srcQuiz.images)}`;
+      } else {
+        frontBody = `
+          ${(srcNote && srcNote.pitfalls) ? `<div class="pitfall-top-box"><b>⚠️ 排雷提醒</b>先回忆该考点的核心排雷与适用条件，再点下方揭晓核对。</div>` : ""}
+          ${cur.trigger ? `<div class="notice"><b>🎯 考题触发问法：</b>${esc(cur.trigger)}</div>` : ""}
+          <div class="sn-card-body">先尝试在脑海中默背采分点、排雷条件或解题逻辑，再点击下方按钮揭晓自评。</div>`;
+      }
+
       $("#homeDueContainer").innerHTML = `
-        <div class="dual-pane">
-          <article class="sn-card highlight-card">
-            <div class="sn-card-head">
-              <div>
-                <h3>${esc(cur.title)}</h3>
-                <div class="sn-parent">◷ ${esc(cur.course)} · ${esc(cur.chapter || "核心考点")} · ${stepLabel}</div>
+        <article class="sn-card highlight-card">
+          <div class="sn-card-head">
+            <div>
+              <div class="sn-tags" style="margin-bottom:6px">
+                <span class="gene-badge ${isQuizReview ? "gene-pitfall" : "gene-choice"}">${isQuizReview ? "✎ 错题/真题复习" : "▤ 知识卡片复习"}</span>
+                ${srcNote ? renderNoteBadgeHtml(srcNote, prof) : ""}
+                <span class="sn-badge">${stepLabel} · 剩余 ${due.length} 项</span>
               </div>
-              <div class="sn-tags">
-                ${cur.pdf_anchor ? `<button class="chip-btn anchor-chip" data-jump-anchor="${esc(cur.pdf_anchor)}">📖 ${esc(cur.pdf_anchor)}</button>` : ""}
-                <span class="sn-badge">到期日 ${esc(cur.next_date)}</span>
-              </div>
+              <h3>${esc(cur.title)}</h3>
+              <div class="sn-parent">${esc(cur.course)} · ${esc(cur.chapter || "核心考点")}</div>
             </div>
-            ${cur.trigger ? `<div class="notice"><b>🎯 考题触发问法：</b>${esc(cur.trigger)}</div>` : ""}
-            <div class="sn-card-body">先尝试在脑海中背出被遮住的采分点或公式，再点击下方按钮揭晓核对。</div>
-            <div id="homeDueReveal"></div>
-            <div class="sn-card-foot">
-              <span>队列剩余 ${due.length} 项</span>
-              <div class="sn-tags">
-                <button class="chip-btn primary-chip" data-reveal-due="${cur.id}">揭晓内容 & 自评</button>
-                <button class="chip-btn" data-delete-review="${cur.id}">移出队列</button>
-              </div>
+            <div class="sn-tags">
+              ${cur.pdf_anchor ? `<button class="chip-btn anchor-chip" data-jump-anchor="${esc(cur.pdf_anchor)}">📖 ${esc(cur.pdf_anchor)}</button>` : ""}
+              ${linkedNotesForQuiz.map(ln => `<button class="chip-btn" data-open-linked-note="${ln.id}">📌 关联卡片：${esc(ln.title.slice(0, 12))}</button>`).join("")}
             </div>
-          </article>
-          <aside class="pane-sticky">
-            <div class="sn-card-head">
-              <div>
-                <h3>原书定位与视觉记忆宫殿</h3>
-                <div class="sn-parent">点击灰色遮罩逐词默背核对</div>
-              </div>
+          </div>
+          ${frontBody}
+          <div id="homeDueReveal"></div>
+          <div class="sn-card-foot">
+            <button class="chip-btn primary-chip" data-reveal-due="${cur.id}">👁️ 揭晓答案与解析</button>
+            <div class="sn-tags">
+              <button class="chip-btn eb-btn-forgot" data-eb-grade="forgot" data-id="${cur.id}">忘了（明早重推）</button>
+              <button class="chip-btn eb-btn-fuzzy" data-eb-grade="fuzzy" data-id="${cur.id}">模糊（按曲线排期）</button>
+              <button class="chip-btn eb-btn-kill" data-eb-grade="kill" data-id="${cur.id}">秒杀（拉长/移出）</button>
             </div>
-            ${cur.pdf_anchor ? `<div class="notice"><b>📍 原书位置锚点：</b>${esc(cur.pdf_anchor)}</div>` : ""}
-            ${cur.std_ref ? `<div class="notice"><b>📜 规范定位：</b>${esc(cur.std_ref)}</div>` : ""}
-            <div class="sn-card-body">${renderClozeHtml(cur.answer || "点击左侧「揭晓内容」查看完整卡片", true)}</div>
-            ${renderImagesHtml(cur.images)}
-          </aside>
-        </div>`;
+          </div>
+        </article>`;
     } else {
-      $("#homeDueContainer").innerHTML = `<div class="empty">🎉 今天在「${esc(ex.name)}」空间下的到期背诵已全部完成！点击上方「＋ 记录今日所学」添加新卡片吧。</div>`;
+      $("#homeDueContainer").innerHTML = `
+        <div class="empty">
+          🎉 今日「${esc(ex.name)}」待复习清单已全部清空！<br>
+          <div style="margin-top:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" data-view="knowledge">去蒸馏知识库扫新卡片 →</button>
+            <button class="btn btn-outline" data-view="quiz">去刷考官视角真题 →</button>
+          </div>
+        </div>`;
     }
 
     let recent = notes.slice(0, 5);
@@ -2155,6 +2589,7 @@ label input, label textarea, label select { margin-top: 5px; }
       <article class="sn-card">
         <div class="sn-card-head">
           <div>
+            <div class="sn-tags" style="margin-bottom:4px">${renderNoteBadgeHtml(n, prof)}</div>
             <h3>${esc(n.title)}</h3>
             <div class="sn-parent">▤ ${esc(n.course)} · ${esc(n.topic || "")} · ${esc(n.chapter || "核心考点")}</div>
           </div>
@@ -2163,17 +2598,16 @@ label input, label textarea, label select { margin-top: 5px; }
             <span class="sn-badge">${esc((n.updated_at || "").slice(0, 10))}</span>
           </div>
         </div>
-        ${n.trigger ? `<div class="notice"><b>🎯 题眼/例句：</b>${esc(n.trigger)}</div>` : ""}
-        <div class="sn-card-body">${renderClozeHtml(n.content || "", clozeEnabled)}</div>
-        ${renderImagesHtml(n.images)}
-      </article>`).join("") : `<div class="empty">还没有学习打卡记录。点击上方「＋ 记录今日所学」开始记录。</div>`;
+        ${renderNoteBodySections(n, prof, clozeEnabled, "home")}
+      </article>`).join("") : `<div class="empty">当前空间还没有知识卡片。点击上方「📥 导入蒸馏包 (JSON/.md)」或「＋ 新建知识卡」开始构建。</div>`;
   }
 
-  /* 渲染无编号「专题卡片 + 考点胶囊」通用函数 */
+  /* 渲染全部展开的扁平无编号教材目录（无 1.1.1 深层数字编号，带卡片/题目计数） */
   function renderTopicDeckHtml(courseName, activeTopic, activePoint, prefix) {
     let courses = currentCourses();
     let targetCourses = courseName && courseName !== "全部" ? courses.filter(c => c.name === courseName) : courses;
     if (!targetCourses.length) return "";
+    let pool = prefix === "quiz" ? examQuizzes() : examNotes();
     let topics = [];
     targetCourses.forEach(c => {
       (c.topics || []).forEach(t => topics.push({ course: c.name, name: t.name, points: t.points || [] }));
@@ -2182,24 +2616,95 @@ label input, label textarea, label select { margin-top: 5px; }
 
     return topics.map(t => {
       let isTopicSelected = activeTopic === t.name;
+      let topicCnt = pool.filter(x => x.course === t.course && (x.topic === t.name || (t.points || []).includes(x.chapter))).length;
       return `
         <div class="topic-card">
           <div class="topic-card-head" data-${prefix}-select-topic="${esc(t.name)}" data-${prefix}-course="${esc(t.course)}">
-            <span>${esc(t.name)} <small style="font-weight:400;color:#8f959e;margin-left:6px">${courseName === "全部" || !courseName ? t.course : ""}</small></span>
-            <span style="font-size:12px;color:#8f959e">${isTopicSelected ? "已选中专题" : "点击筛选专题"}</span>
+            <span>${esc(t.name)} <small style="font-weight:400;color:#8f959e;margin-left:6px">${courseName === "全部" || !courseName ? t.course : ""}${topicCnt ? ` · ${topicCnt}` : ""}</small></span>
+            <span style="font-size:12px;color:${isTopicSelected ? "var(--accent)" : "#8f959e"}">${isTopicSelected ? "● 已选本章" : "点此筛选本章"}</span>
           </div>
           <div class="topic-capsules">
-            ${t.points.map(pt => `
-              <button type="button" class="capsule-btn ${activePoint === pt ? "active" : ""}" data-${prefix}-select-point="${esc(pt)}" data-${prefix}-topic="${esc(t.name)}" data-${prefix}-course="${esc(t.course)}">${esc(pt)}</button>
-            `).join("")}
-            <button type="button" class="capsule-add-btn" data-add-capsule-topic="${esc(t.name)}" data-add-capsule-course="${esc(t.course)}" title="在此专题下新增考点胶囊">＋ 加考点</button>
+            ${t.points.map(pt => {
+              let ptCnt = pool.filter(x => x.chapter === pt).length;
+              return `<button type="button" class="capsule-btn ${activePoint === pt ? "active" : ""}" data-${prefix}-select-point="${esc(pt)}" data-${prefix}-topic="${esc(t.name)}" data-${prefix}-course="${esc(t.course)}">${esc(pt)}${ptCnt ? ` (${ptCnt})` : ""}</button>`;
+            }).join("")}
+            <button type="button" class="capsule-add-btn desktop-only-inline" data-add-capsule-topic="${esc(t.name)}" data-add-capsule-course="${esc(t.course)}" title="在此目录下新增考点节点">＋ 加节点</button>
           </div>
         </div>`;
     }).join("");
   }
 
-  /* 2. 真题刷题 & 案例自测 & 双向定位讲义 */
+  /* 考研英语：真题阅读全文（点击单词自动抓取完整原句入库） */
+  function renderEnglishReading() {
+    let passages = examPassages();
+    let sel = $("#readingPassageSelect");
+    if (!passages.length) {
+      sel.innerHTML = `<option value="">暂无真题阅读文章</option>`;
+      $("#readingPassageContainer").innerHTML = `<div class="empty">还没有导入考研英语真题阅读全文。<br>点击上方「📥 导入真题文章 .md/.txt」或「＋ 粘贴真题文章」，导入后阅读时点击任何生词即可自动抓取所在原句生成语境词卡！</div>`;
+      return;
+    }
+    if (!passages.some(p => p.id === activeReadingId)) activeReadingId = passages[0].id;
+    sel.innerHTML = passages.map(p => `<option value="${esc(p.id)}" ${p.id === activeReadingId ? "selected" : ""}>${esc(p.title)}</option>`).join("");
+
+    let cur = passages.find(p => p.id === activeReadingId);
+    let savedWords = new Set(examNotes().map(n => String(n.title || "").trim().toLowerCase()));
+    let paragraphs = String(cur.content || "").split(/\n+/).filter(x => x.trim());
+    let renderedParas = paragraphs.map((para, pIdx) => {
+      // 将英文单词拆成可点击 span，保留标点与空格
+      let tokens = para.split(/([A-Za-z][A-Za-z'\-]*)/g);
+      let html = tokens.map(tk => {
+        if (/^[A-Za-z][A-Za-z'\-]{1,}$/.test(tk)) {
+          let isSaved = savedWords.has(tk.toLowerCase());
+          return `<span class="reading-word ${isSaved ? "saved-word" : ""}" data-vocab-word="${esc(tk)}" data-para-idx="${pIdx}">${esc(tk)}</span>`;
+        }
+        return esc(tk);
+      }).join("");
+      return `<p style="margin:0 0 14px">${html}</p>`;
+    }).join("");
+
+    $("#readingPassageContainer").innerHTML = `
+      <article class="sn-card">
+        <div class="sn-card-head">
+          <div>
+            <h3>${esc(cur.title)}</h3>
+            <div class="sn-parent">点击任意英文单词 → 自动提取完整真题原句 → 生成正反面语境词卡（蓝色下划线 = 已入词库）</div>
+          </div>
+          <span class="sn-badge">${esc((cur.updated_at || "").slice(0, 10))}</span>
+        </div>
+        <div class="reading-passage-body" id="readingBodyBox">${renderedParas}</div>
+      </article>`;
+  }
+
+  function extractSentenceFromParagraph(para, word) {
+    let text = String(para || "").trim();
+    if (!text) return "";
+    // 按句末标点切分，找到包含目标单词的完整句子
+    let sentences = text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text];
+    let re = new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+    let hit = sentences.find(s => re.test(s));
+    return (hit || text).trim();
+  }
+
+  /* 2. 考官视角真题库 & AI 变式题库 & 双向锚定 */
   function renderQuiz() {
+    let prof = getExamProfile();
+    let isEng = prof === "grad_english";
+    $("#englishReadingSwitchBar").style.display = isEng ? "flex" : "none";
+    if (isEng) {
+      $("#btnEngTabReading").className = activeEngTab === "reading" ? "btn btn-primary" : "btn btn-outline";
+      $("#btnEngTabQuiz").className = activeEngTab === "quiz" ? "btn btn-primary" : "btn btn-outline";
+      $("#englishReadingPane").style.display = activeEngTab === "reading" ? "block" : "none";
+      $("#quizMainPane").style.display = activeEngTab === "quiz" ? "block" : "none";
+      if (activeEngTab === "reading") {
+        renderEnglishReading();
+        updateContentWidth();
+        return;
+      }
+    } else {
+      $("#englishReadingPane").style.display = "none";
+      $("#quizMainPane").style.display = "block";
+    }
+
     let courses = currentCourses();
     let fCourse = $("#quizCourseFilter")?.value || "";
     $("#quizCourseFilter").innerHTML = `<option value="">全部科目</option>` + courses.map(c => `<option value="${esc(c.name)}" ${fCourse === c.name ? "selected" : ""}>${esc(c.name)}</option>`).join("");
@@ -2211,6 +2716,7 @@ label input, label textarea, label select { margin-top: 5px; }
     }
 
     let q = ($("#quizSearch")?.value || "").toLowerCase();
+    let sourceFilter = $("#quizSourceFilter")?.value || "all";
     let pool = $("#quizPoolFilter")?.value || "all";
     let mode = $("#quizModeFilter")?.value || "practice";
     updateContentWidth();
@@ -2221,18 +2727,31 @@ label input, label textarea, label select { margin-top: 5px; }
     } else {
       list = list.filter(item => {
         if (pool === "wrong_only" && !(item.wrong_count > 0)) return false;
+        if (sourceFilter !== "all" && (item.source_type || "past") !== sourceFilter) return false;
         if (fCourse && item.course !== fCourse) return false;
         if (quizTopicFilter && item.topic && item.topic !== quizTopicFilter) return false;
         if (quizPointFilter && item.chapter !== quizPointFilter) return false;
-        if (q && ![item.title, item.question, item.ai_analysis, item.std_ref, item.chapter, item.topic].join(" ").toLowerCase().includes(q)) return false;
+        if (q && ![item.title, item.question, item.ai_analysis, item.examiner_intent, item.trap, item.scoring_points, item.std_ref, item.std_chain, item.chapter, item.topic].join(" ").toLowerCase().includes(q)) return false;
         return true;
       });
     }
 
     if (!list.length) {
-      $("#quizWorkArea").innerHTML = `<div class="empty">${pool === "wrong_only" ? "🎉 太棒了，当前顽固错题池已清空！" : "当前筛选条件下暂无真题。点击「⚡ 导入真题包」批量导入带 AI 解析的真题，或点「＋ 录入真题/案例」。"}</div>`;
+      $("#quizWorkArea").innerHTML = `<div class="empty">${pool === "wrong_only" ? "🎉 太棒了，当前顽固错题池已清空！" : "当前筛选条件下暂无题目。电脑端可点击「📥 导入题库包」或「＋ 录入真题/变式」。"}</div>`;
       return;
     }
+
+    const renderLinkedNotesChips = item => {
+      let linked = getNotesForQuiz(item);
+      if (!linked.length) return item.chapter ? `<button type="button" class="tag-link" data-jump-point-notes="${esc(item.chapter)}">📍 ${esc(item.chapter)}</button>` : "";
+      return linked.map(ln => `<button type="button" class="chip-btn anchor-chip" data-open-linked-note="${ln.id}" title="点击弹窗查看对应蒸馏知识卡片与原书页码">📌 ${esc(ln.title)}${ln.pdf_anchor ? ` · ${esc(ln.pdf_anchor)}` : ""}</button>`).join(" ");
+    };
+
+    const renderSourceBadge = item => {
+      let isVar = item.source_type === "ai_variant";
+      let label = isVar ? `AI 变式题${item.variant_subtype ? " · " + item.variant_subtype : ""}` : "历年真题";
+      return `<span class="gene-badge ${isVar ? "gene-variant" : "gene-past"}">${esc(label)}</span>`;
+    };
 
     if (mode === "practice") {
       $("#quizWorkArea").innerHTML = `
@@ -2252,15 +2771,17 @@ label input, label textarea, label select { margin-top: 5px; }
                   }
                   return `<button type="button" class="${cls.join(" ")}" data-pick-opt="${item.id}" data-opt-val="${esc(letter)}">${esc(opt)}</button>`;
                 }).join("")}
-              </div>` : `
+              </div>
+              ${userAns ? `<div style="margin-top:10px">${renderExaminerAnalysisHtml(item, prof)}</div>` : ""}` : `
               <div style="margin-top:12px">
-                ${item.hint ? `<button type="button" class="chip-btn" data-toggle-hint="${item.id}">💡 显示分步破题提示</button><div id="hint-box-${item.id}" class="notice" style="display:none">${esc(item.hint)}</div>` : ""}
-                <button type="button" class="chip-btn primary-chip" data-reveal-case="${item.id}">揭晓案例演算与采分点</button>
-                <div id="case-reveal-${item.id}" style="display:none">
-                  <div class="ai-box"><b>✨ AI 完整演算与采分点：</b>\n${renderClozeHtml(item.ai_analysis || item.answer || "", false)}</div>
+                ${item.hint ? `<button type="button" class="chip-btn" data-toggle-hint="${item.id}">💡 破题提示</button><div id="hint-box-${item.id}" class="notice" style="display:none">${esc(item.hint)}</div>` : ""}
+                <button type="button" class="chip-btn primary-chip" data-reveal-case="${item.id}">👁️ 揭晓考官视角解析与踩分点</button>
+                <div id="case-reveal-${item.id}" style="display:none;margin-top:10px">
+                  ${renderExaminerAnalysisHtml(item, prof)}
                   <div class="sn-tags" style="margin-top:10px">
-                    <button type="button" class="chip-btn" style="background:#fee2e2;color:#991b1b" data-case-judge="wrong" data-id="${item.id}">❌ 算错 / 漏采分点（入错题池）</button>
-                    <button type="button" class="chip-btn slay-chip" data-case-judge="right" data-id="${item.id}">✅ 完全做对</button>
+                    <button type="button" class="chip-btn eb-btn-forgot" data-quiz-eb="forgot" data-id="${item.id}">忘了 / 做错（明早重推）</button>
+                    <button type="button" class="chip-btn eb-btn-fuzzy" data-quiz-eb="fuzzy" data-id="${item.id}">模糊（按曲线排期）</button>
+                    <button type="button" class="chip-btn eb-btn-kill" data-quiz-eb="kill" data-id="${item.id}">秒杀</button>
                   </div>
                 </div>
               </div>`;
@@ -2269,28 +2790,38 @@ label input, label textarea, label select { margin-top: 5px; }
               <article class="sn-card">
                 <div class="sn-card-head">
                   <div>
+                    <div class="sn-tags" style="margin-bottom:5px">
+                      ${renderSourceBadge(item)}
+                      ${errCnt > 0 ? `<span class="sn-badge err-badge">做错 ${errCnt} 次</span>` : ""}
+                    </div>
                     <h3>第 ${idx + 1} 题 · ${esc(item.title)}</h3>
-                    <div class="sn-parent">✎ ${esc(item.course)} · ${esc(item.topic || "")} · <button type="button" class="tag-link" data-jump-point-notes="${esc(item.chapter || "")}" title="点击查看该考点讲义笔记">📍 ${esc(item.chapter || "未归类考点")}</button></div>
+                    <div class="sn-parent">✎ ${esc(item.course)} · ${esc(item.topic || "")}</div>
                   </div>
                   <div class="sn-tags">
-                    ${errCnt > 0 ? `<span class="sn-badge err-badge">做错 ${errCnt} 次</span>` : ""}
-                    ${errCnt > 0 ? `<button class="chip-btn slay-chip" data-slay-quiz="${item.id}" title="彻底掌握，移出错题池">⚔️ 斩掉错题</button>` : ""}
-                    ${userAns ? `<button class="chip-btn" data-redo-quiz="${item.id}">重做此题</button>` : ""}
-                    <button class="chip-btn" data-switch-review-quiz="${item.id}">双栏对照讲义与AI解析 →</button>
+                    ${errCnt > 0 ? `<button class="chip-btn slay-chip" data-slay-quiz="${item.id}">⚔️ 斩题</button>` : ""}
+                    ${userAns ? `<button class="chip-btn" data-redo-quiz="${item.id}">重做</button>` : ""}
+                    <button class="chip-btn desktop-only-inline" data-edit-quiz="${item.id}">编辑</button>
                   </div>
                 </div>
                 <div class="sn-card-body">${esc(item.question || "")}</div>
                 ${renderImagesHtml(item.images)}
                 ${optsHtml}
-                ${userAns ? `<div class="notice" style="margin-top:12px">你的选择：<b>${esc(userAns)}</b> · 标准答案：<b>${esc(item.answer || "见解析")}</b></div>` : ""}
+                <div class="sn-card-foot">
+                  <div class="sn-tags">${renderLinkedNotesChips(item)}</div>
+                  <div class="sn-tags">
+                    <button class="chip-btn eb-btn-forgot" data-quiz-eb="forgot" data-id="${item.id}">忘了</button>
+                    <button class="chip-btn eb-btn-fuzzy" data-quiz-eb="fuzzy" data-id="${item.id}">模糊</button>
+                    <button class="chip-btn eb-btn-kill" data-quiz-eb="kill" data-id="${item.id}">秒杀</button>
+                  </div>
+                </div>
               </article>`;
           }).join("")}
         </div>`;
     } else {
-      /* 双栏复盘模式：左栏真题与高清AI解析，右栏自动匹配同考点讲义卡片与规范 */
-      let activePoints = new Set(list.map(x => x.chapter).filter(Boolean));
-      let matchedNotes = examNotes().filter(n => activePoints.has(n.chapter));
-      if (!matchedNotes.length) matchedNotes = examNotes().slice(0, 6);
+      /* 考官解析复盘模式：左侧题目+考官视角分块解析，右侧自动关联知识卡片（手机端直接点胶囊弹窗看） */
+      let matchedNoteMap = new Map();
+      list.forEach(item => getNotesForQuiz(item).forEach(n => matchedNoteMap.set(n.id, n)));
+      let matchedNotes = [...matchedNoteMap.values()];
 
       $("#quizWorkArea").innerHTML = `
         <div class="dual-pane">
@@ -2301,64 +2832,70 @@ label input, label textarea, label select { margin-top: 5px; }
                 <article class="sn-card highlight-card">
                   <div class="sn-card-head">
                     <div>
+                      <div class="sn-tags" style="margin-bottom:5px">
+                        ${renderSourceBadge(item)}
+                        ${errCnt > 0 ? `<span class="sn-badge err-badge">错 ${errCnt} 次</span>` : ""}
+                      </div>
                       <h3>${idx + 1}. ${esc(item.title)}</h3>
-                      <div class="sn-parent">✎ ${esc(item.course)} · ${esc(item.chapter || "")} · 答案：<b>${esc(item.answer || "见解析")}</b></div>
+                      <div class="sn-parent">✎ ${esc(item.course)} · 答案：<b>${esc(item.answer || "见踩分点")}</b></div>
                     </div>
                     <div class="sn-tags">
-                      ${errCnt > 0 ? `<span class="sn-badge err-badge">错 ${errCnt} 次</span>` : ""}
                       ${errCnt > 0 ? `<button class="chip-btn slay-chip" data-slay-quiz="${item.id}">⚔️ 斩题</button>` : ""}
-                      <button class="chip-btn" data-jump-point-notes="${esc(item.chapter || "")}">📍 定位考点讲义</button>
-                      <button class="chip-btn" data-edit-quiz="${item.id}">编辑</button>
-                      <button class="chip-btn" data-add-quiz-review="${item.id}">加入复习</button>
-                      <button class="chip-btn" data-del-quiz="${item.id}">删除</button>
+                      <button class="chip-btn desktop-only-inline" data-edit-quiz="${item.id}">编辑</button>
+                      <button class="chip-btn desktop-only-inline" data-del-quiz="${item.id}">删除</button>
                     </div>
                   </div>
                   <div class="sn-card-body">${esc(item.question || "")}</div>
                   ${Array.isArray(item.options) && item.options.length ? `<div class="sn-card-body" style="margin-top:8px;color:#646a73">${esc(item.options.join("\n"))}</div>` : ""}
                   ${renderImagesHtml(item.images)}
-                  ${item.std_ref ? `<div class="notice"><b>📜 规范定位：</b>${esc(item.std_ref)}</div>` : ""}
-                  <div class="ai-box"><b>✨ AI 全面深度解析：</b>\n${renderClozeHtml(item.ai_analysis || "暂无解析，点击右上角「编辑」补充。", false)}</div>
+                  ${renderExaminerAnalysisHtml(item, prof)}
+                  <div class="sn-card-foot">
+                    <div class="sn-tags">${renderLinkedNotesChips(item)}</div>
+                    <div class="sn-tags">
+                      <button class="chip-btn eb-btn-forgot" data-quiz-eb="forgot" data-id="${item.id}">忘了</button>
+                      <button class="chip-btn eb-btn-fuzzy" data-quiz-eb="fuzzy" data-id="${item.id}">模糊</button>
+                      <button class="chip-btn eb-btn-kill" data-quiz-eb="kill" data-id="${item.id}">秒杀</button>
+                    </div>
+                  </div>
                 </article>`;
             }).join("")}
           </div>
-          <aside class="pane-sticky">
+          <aside class="pane-sticky desktop-only">
             <div class="sn-card-head">
               <div>
-                <h3>关联考点讲义 & 原书定位对照</h3>
-                <div class="sn-parent">已自动匹配当前真题所属考点的讲义笔记与公式截图</div>
+                <h3>📌 双向锚定 · 关联蒸馏知识卡片</h3>
+                <div class="sn-parent">点击卡片标题可查看原书页码锚点</div>
               </div>
-              <button class="chip-btn" data-view="knowledge">全库 →</button>
             </div>
             ${matchedNotes.length ? matchedNotes.map(n => `
               <div class="manage-row" style="flex-direction:column;align-items:flex-start;gap:6px;background:#fff">
-                <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
-                  <b>${esc(n.title)}</b>
+                <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px">
+                  <b style="cursor:pointer;color:var(--accent)" data-open-linked-note="${n.id}">${esc(n.title)}</b>
                   ${n.pdf_anchor ? `<button class="chip-btn anchor-chip" data-jump-anchor="${esc(n.pdf_anchor)}">📖 ${esc(n.pdf_anchor)}</button>` : ""}
                 </div>
-                <div style="font-size:12px;color:#2c313a;white-space:pre-wrap;line-height:1.6">${renderClozeHtml(n.content || "", false)}</div>
-                ${renderImagesHtml(n.images)}
-              </div>`).join("") : `<div class="empty">当前考点暂未录入讲义卡片</div>`}
-
-            <div class="section-divider" style="margin-top:14px"><span>常用规范云盘直达</span></div>
-            ${(data.standards || []).slice(0, 6).map(s => `
-              <div class="manage-row" style="padding:7px 10px">
-                <span style="font-size:12px"><b>${esc(s.code)}</b> ${esc(s.name)}</span>
-                ${s.cloud_url ? `<a href="${esc(s.cloud_url)}" target="_blank" rel="noopener" class="chip-btn drive-chip">☁️ 云盘原书</a>` : ""}
-              </div>`).join("")}
+                <div style="font-size:12px;color:#2c313a;white-space:pre-wrap;line-height:1.6">${renderClozeHtml((n.content || "").slice(0, 220), false)}${(n.content || "").length > 220 ? "…" : ""}</div>
+              </div>`).join("") : `<div class="empty">当前筛选题目暂未绑定知识卡片。</div>`}
           </aside>
         </div>`;
     }
   }
 
-  /* 3. 专题考点 & 讲义挖空背诵库 */
+  /* 3. 蒸馏知识卡片库（统一底座，分科模板，目录全展开，自主触发艾宾浩斯） */
   function renderKnowledge() {
+    let prof = getExamProfile();
     let courses = currentCourses();
     let notes = examNotes();
     let q = ($("#courseSearch")?.value || "").toLowerCase();
 
-    $("#btnClozeToggle").textContent = clozeEnabled ? "👁️ 挖空背诵遮罩：开" : "👁️ 挖空背诵遮罩：关";
+    let geneSel = $("#geneFilterSelect");
+    if (geneSel) {
+      geneSel.style.display = prof === "jian_zao" ? "inline-block" : "none";
+      geneSel.value = geneFilter;
+    }
+
+    $("#btnClozeToggle").textContent = clozeEnabled ? "👁️ 挖空遮罩：开" : "👁️ 挖空遮罩：关";
     $("#btnFormulaFilter").classList.toggle("btn-active-pill", formulaOnly);
-    $("#btnFormulaFilter").textContent = formulaOnly ? "📐 正在显示：公式与口诀速查（退出）" : "📐 公式与口诀速查";
+    $("#btnFormulaFilter").textContent = formulaOnly ? "📐 仅看公式/排雷（退出）" : "📐 公式/排雷速查";
 
     $("#courseTree").innerHTML = `<button class="course-pill ${selectedCourse === "全部" ? "active" : ""}" data-course="全部">全部 (${notes.length})</button>` +
       courses.map(c => {
@@ -2366,87 +2903,78 @@ label input, label textarea, label select { margin-top: 5px; }
         return `<button class="course-pill ${selectedCourse === c.name ? "active" : ""}" data-course="${esc(c.name)}">${esc(c.name)}${cnt ? ` (${cnt})` : ""}</button>`;
       }).join("");
 
+    // 完整展开扁平教材目录（不折叠丢失）
     $("#knowledgeTopicDeck").innerHTML = renderTopicDeckHtml(selectedCourse, selectedTopic, selectedPoint, "note");
 
     let filtered = notes.filter(n => {
       if (selectedCourse !== "全部" && n.course !== selectedCourse) return false;
       if (selectedTopic && n.topic && n.topic !== selectedTopic) return false;
       if (selectedPoint && n.chapter !== selectedPoint) return false;
+      if (prof === "jian_zao" && geneFilter !== "all" && (n.gene || "choice") !== geneFilter) return false;
       if (formulaOnly) {
-        let textAll = [n.title, n.content, ...(n.tags || [])].join(" ");
-        if (!/公式|口诀|计算|表达式|定律|准则|=|τ|σ|φ|γ/.test(textAll)) return false;
+        let textAll = [n.title, n.content, n.pitfalls, n.guide_note, ...(n.tags || [])].join(" ");
+        if (!/公式|口诀|排雷|计算|系数|折减|条件|禁用|验收|=|τ|σ|φ|γ/.test(textAll)) return false;
       }
-      if (q && ![n.title, n.content, n.chapter, n.topic, n.course, n.trigger].join(" ").toLowerCase().includes(q)) return false;
+      if (q && ![n.title, n.content, n.pitfalls, n.guide_note, n.std_ref, n.chapter, n.topic, n.course, n.trigger, n.sentence, n.exam_meaning].join(" ").toLowerCase().includes(q)) return false;
       return true;
     });
 
-    $("#selectedCourseTitle").textContent = selectedPoint ? `考点：${selectedPoint}` : (selectedCourse === "全部" ? `${currentExam().name} · 专题与背诵库` : selectedCourse);
-    $("#selectedCourseDesc").textContent = `共 ${filtered.length} 条讲义与背诵卡片（点击灰色遮罩逐个默背）`;
+    const descMap = {
+      jian_zao: `教材 100% 平权蒸馏 · 标红【案例基因】/【选择基因】· 底部折叠讲义口诀外挂（共 ${filtered.length} 张）`,
+      geotech_pro: `规范 + 土力学 + 机构 SOP 蒸馏 · ⚠️【排雷区】高亮置顶（共 ${filtered.length} 张）`,
+      geotech_basic: `基础教程 + 土力学底层物理模型 · ⚠️【排雷区】高亮置顶（共 ${filtered.length} 张）`,
+      grad_politics: `以题代书 · 仅录入【错题排雷卡】与考前【冲刺背诵卡】，不洗教材（共 ${filtered.length} 张）`,
+      grad_english: `以篇带词 · 正面仅真题英文原句（无中文），点击翻转看精准考义与主谓宾（共 ${filtered.length} 张）`,
+      grad_math: `核心定理条件 + 高频计算排雷 + 典型解题套路（共 ${filtered.length} 张）`
+    };
+    $("#selectedCourseTitle").textContent = selectedPoint ? `节点：${selectedPoint}` : (selectedCourse === "全部" ? `${currentExam().name} · 蒸馏知识库` : selectedCourse);
+    $("#selectedCourseDesc").textContent = descMap[prof] || `共 ${filtered.length} 张蒸馏知识卡片`;
 
-    $("#notesList").innerHTML = filtered.length ? filtered.map(n => `
-      <article class="sn-card">
-        <div class="sn-card-head">
-          <div>
-            <h3>${esc(n.title)}</h3>
-            <div class="sn-parent">▤ ${esc(n.course)} · ${esc(n.topic || "")} · ${esc(n.chapter || "核心考点")}</div>
-          </div>
-          <div class="sn-tags">
-            ${n.pdf_anchor ? `<button class="chip-btn anchor-chip" data-jump-anchor="${esc(n.pdf_anchor)}">📖 ${esc(n.pdf_anchor)}</button>` : ""}
-            <button class="chip-btn" data-jump-point-quiz="${esc(n.chapter || "")}">✎ 刷本考点真题</button>
-            <span class="sn-badge">${esc((n.updated_at || "").slice(0, 10))}</span>
-          </div>
-        </div>
-        ${n.trigger ? `<div class="notice"><b>🎯 考题触发问法 / 原文例句：</b>${esc(n.trigger)}</div>` : ""}
-        <div class="sn-card-body">${renderClozeHtml(n.content || "", clozeEnabled)}</div>
-        ${renderImagesHtml(n.images)}
-        <div class="sn-card-foot">
-          <div class="sn-tags">${(n.tags || []).map(t => `<span class="tag-link">#${esc(t)}</span>`).join("")}</div>
-          <div class="sn-tags">
-            <button class="chip-btn" data-edit-note="${n.id}">编辑</button>
-            <button class="chip-btn" data-review-note="${n.id}">加入艾宾浩斯复习</button>
-            <button class="chip-btn" data-delete-note="${n.id}">删除</button>
-          </div>
-        </div>
-      </article>`).join("") : `<div class="empty">当前筛选条件下暂无卡片。点击右上角「＋ 记录学习/背诵卡」或用「⚡ 导入 AI 整理包」导入。</div>`;
-  }
-
-  /* 4. 交互式思维导图 */
-  function renderMindmapView() {
-    let maps = examMindmaps();
-    if (!maps.length) {
-      $("#mindmapSelect").innerHTML = `<option value="">暂无思维导图</option>`;
-      $("#mindmapContainer").innerHTML = `<div class="empty">当前考试空间还没有思维导图。点击「⚡ 导入 AI 导图」一键导入PDF知识树，或点击「＋ 新建空白导图」。</div>`;
-      return;
-    }
-    if (!maps.some(m => m.id === activeMindmapId)) activeMindmapId = maps[0].id;
-    $("#mindmapSelect").innerHTML = maps.map(m => `<option value="${esc(m.id)}" ${m.id === activeMindmapId ? "selected" : ""}>${esc(m.title)}（${esc(m.course || "通用")}）</option>`).join("");
-
-    let curMap = maps.find(m => m.id === activeMindmapId);
-    function renderNodeHtml(node, path, level) {
-      let hasKids = Array.isArray(node.children) && node.children.length > 0;
+    let inQueueIds = new Set(examReviews().map(r => r.ref_id));
+    $("#notesList").innerHTML = filtered.length ? filtered.map(n => {
+      let linkedQuizzes = getQuizzesForNote(n);
+      let inQueue = inQueueIds.has(n.id);
       return `
-        <div class="mm-node mm-level-${Math.min(level, 2)}">
-          <div class="mm-row">
-            ${hasKids ? `<button type="button" class="mm-toggle" data-mm-toggle="${path}">▾</button>` : `<span style="width:10px;display:inline-block">•</span>`}
-            <span>${esc(node.text)}</span>
-            <span class="mm-ops">
-              <button type="button" class="mm-op-btn" data-mm-add="${path}" title="添加子节点">＋</button>
-              <button type="button" class="mm-op-btn" data-mm-edit="${path}" title="修改文字">✎</button>
-              <button type="button" class="mm-op-btn" data-mm-to-review="${path}" title="加入复习曲线">◷</button>
-              ${level > 0 ? `<button type="button" class="mm-op-btn" data-mm-del="${path}" title="删除分支">×</button>` : ""}
-            </span>
+        <article class="sn-card">
+          <div class="sn-card-head">
+            <div>
+              <div class="sn-tags" style="margin-bottom:5px">
+                ${renderNoteBadgeHtml(n, prof)}
+                ${inQueue ? `<span class="sn-badge" style="background:#dbeafe;color:#1d4ed8">◷ 已在艾宾浩斯队列</span>` : ""}
+              </div>
+              <h3>${esc(n.title)}</h3>
+              <div class="sn-parent">▤ ${esc(n.course)} · ${esc(n.topic || "")} · ${esc(n.chapter || "核心考点")}</div>
+            </div>
+            <div class="sn-tags">
+              ${n.pdf_anchor ? `<button class="chip-btn anchor-chip" data-jump-anchor="${esc(n.pdf_anchor)}">📖 ${esc(n.pdf_anchor)}</button>` : ""}
+              <span class="sn-badge">${esc((n.updated_at || "").slice(0, 10))}</span>
+            </div>
           </div>
-          ${hasKids ? `<div class="mm-children" id="mm-kids-${path}">${node.children.map((ch, idx) => renderNodeHtml(ch, `${path}-${idx}`, level + 1)).join("")}</div>` : ""}
-        </div>`;
-    }
-    $("#mindmapContainer").innerHTML = renderNodeHtml(curMap.root, "0", 0);
-  }
-
-  function getNodeByPath(root, path) {
-    let parts = path.split("-").map(Number);
-    let cur = root;
-    for (let i = 1; i < parts.length; i++) cur = cur.children[parts[i]];
-    return cur;
+          ${renderNoteBodySections(n, prof, clozeEnabled, "list")}
+          ${linkedQuizzes.length ? `
+            <details class="guide-collapse">
+              <summary><span>🔗 关联考过的真题 / AI 变式题（${linkedQuizzes.length} 题）</span><span style="font-size:11px;color:#64748b">点击展开刷题 ▾</span></summary>
+              <div style="margin-top:6px">
+                ${linkedQuizzes.map(lq => `
+                  <div class="linked-quiz-item" data-open-linked-quiz="${lq.id}">
+                    <span><b>${lq.source_type === "ai_variant" ? "[AI变式]" : "[真题]"}</b> ${esc(lq.title)}</span>
+                    <span style="color:var(--accent)">做题 →</span>
+                  </div>`).join("")}
+              </div>
+            </details>` : ""}
+          <div class="sn-card-foot">
+            <div class="sn-tags">
+              <button class="chip-btn eb-btn-forgot" data-note-eb="forgot" data-id="${n.id}" title="明天立即推送复习">忘了</button>
+              <button class="chip-btn eb-btn-fuzzy" data-note-eb="fuzzy" data-id="${n.id}" title="按 1·3·7·15·30 天加入艾宾浩斯">模糊</button>
+              <button class="chip-btn eb-btn-kill" data-note-eb="kill" data-id="${n.id}" title="已秒杀，拉长周期或移出高频队列">秒杀</button>
+            </div>
+            <div class="sn-tags desktop-only-inline">
+              <button class="chip-btn" data-edit-note="${n.id}">编辑</button>
+              <button class="chip-btn" data-delete-note="${n.id}">删除</button>
+            </div>
+          </div>
+        </article>`;
+    }).join("") : `<div class="empty">当前目录下暂无蒸馏卡片。电脑端可点击「📥 导入蒸馏包」或「📥 导入 .md」一键写入，导入后默认不塞爆艾宾浩斯队列。</div>`;
   }
 
   /* 轻量安全 Markdown 渲染器（用于 Skill 规则预览） */
@@ -2730,123 +3258,6 @@ label input, label textarea, label select { margin-top: 5px; }
     updateContentWidth();
   }
 
-  function renderLectureDocs() {
-    let courses = currentCourses();
-    let allDocs = examLectures();
-    let doneTotal = allDocs.filter(d => d.status === "已精讲").length;
-
-    let pills = ["全部", ...courses.map(c => c.name)].map(cName => {
-      let cnt = cName === "全部" ? allDocs.length : allDocs.filter(d => d.course === cName).length;
-      return `<button type="button" class="norm-tier-pill ${lectureCourseFilter === cName ? "active" : ""}" data-lecture-course="${esc(cName)}">${esc(cName)} (${cnt})</button>`;
-    });
-    pills.push(`<span style="margin-left:auto;font-size:12px;color:var(--text-muted);align-self:center">已精讲 ${doneTotal} / ${allDocs.length}</span>`);
-    $("#lectureCoursePills").innerHTML = pills.join("");
-
-    let q = ($("#lectureSearch")?.value || "").trim().toLowerCase();
-    let stFilter = $("#lectureStatusFilter")?.value || "all";
-    let filtered = allDocs.filter(d => {
-      if (lectureCourseFilter !== "全部" && d.course !== lectureCourseFilter) return false;
-      if (stFilter !== "all" && (d.status || "待精讲") !== stFilter) return false;
-      if (q && ![d.title, d.course, d.content].join(" ").toLowerCase().includes(q)) return false;
-      return true;
-    });
-
-    $("#lectureListCol").innerHTML = filtered.length ? filtered.map(d => {
-      let isDone = d.status === "已精讲";
-      let isSel = selectedLectureId === d.id;
-      let len = (d.content || "").trim().length;
-      return `
-        <article class="norm-card ${isSel ? "selected" : ""}" data-select-lecture="${esc(d.id)}">
-          <div class="norm-card-top">
-            <div style="min-width:0;flex:1">
-              <div class="norm-title-row">
-                <span class="norm-tier-tag tier-2">${esc(d.course || "通用")}</span>
-                <span class="norm-card-name">${esc(d.title)}</span>
-              </div>
-              <div class="norm-code">${len ? `正文 ${len} 字` : "暂未导入精讲正文"} · 更新于 ${esc((d.updated_at || "").slice(0, 10))}</div>
-            </div>
-            <span class="norm-status-badge ${isDone ? "done" : "pending"}">${isDone ? "✦ 已精讲" : "待精讲"}</span>
-          </div>
-          <div class="norm-meta-row">
-            ${d.drive_url ? `<span class="norm-mod-tag" style="color:#1d4ed8;border-color:#bfdbfe;background:#eff6ff">📄 已绑 PDF</span>` : ""}
-          </div>
-        </article>`;
-    }).join("") : `<div class="empty">当前考试「${esc(currentExam().name)}」还没有教材精讲文档。<br>点击上方「📥 批量导入精讲 .md」直接导入蒸馏好的 Markdown 文件，或点击「＋ 新建教材精讲」。</div>`;
-
-    let wb = $("#lectureWorkbench");
-    let detailCol = $("#lectureDetailCol");
-    let cur = selectedLectureId ? allDocs.find(d => d.id === selectedLectureId) : null;
-    if (!cur) {
-      wb.className = "norm-workbench";
-      detailCol.innerHTML = "";
-      updateContentWidth();
-      return;
-    }
-
-    wb.className = "norm-workbench " + (lectureLayoutMode === "focus" ? "focus-mode" : "dual-mode");
-    let isDone = cur.status === "已精讲";
-    detailCol.innerHTML = `
-      <div class="norm-detail-pane">
-        <div class="norm-detail-head">
-          <div>
-            <div class="norm-title-row" style="margin-bottom:4px">
-              <button type="button" class="chip-btn" data-close-lecture="1" title="返回列表">← 列表</button>
-              <span class="norm-tier-tag tier-2">${esc(cur.course || "通用")}</span>
-              <span class="norm-status-badge ${isDone ? "done" : "pending"}">${isDone ? "✦ 已精讲" : "待精讲"}</span>
-            </div>
-            <h2 style="margin:6px 0 2px;font-size:18px">${esc(cur.title)}</h2>
-            <div class="norm-code">${esc(currentExam().name)} · 教材精讲蒸馏文档</div>
-          </div>
-          <div class="sn-tags">
-            <button type="button" class="chip-btn" data-toggle-lecture-layout="1" title="切换单栏专注与双栏对照">${lectureLayoutMode === "focus" ? "◫ 双栏对照" : "▢ 单栏专注"}</button>
-            <button type="button" class="icon-btn" data-close-lecture="1" title="关闭详情">×</button>
-          </div>
-        </div>
-
-        <div class="norm-action-bar">
-          ${cur.drive_url
-            ? `<a href="${esc(cur.drive_url)}" target="_blank" rel="noopener" class="chip-btn drive-chip">📄 查看教材/讲义 PDF</a>`
-            : `<button type="button" class="chip-btn drive-chip" data-toggle-lecture-drive="1">📄 绑定教材 PDF 链接</button>`}
-          <button type="button" class="chip-btn" data-toggle-lecture-drive="1">${lectureShowDriveEdit ? "收起链接编辑" : "🔗 编辑 PDF 链接"}</button>
-          <button type="button" class="chip-btn" data-toggle-lecture-status="${esc(cur.id)}">${isDone ? "设为待精讲" : "✦ 标记已精讲"}</button>
-          <button type="button" class="chip-btn" style="color:#dc2626" data-del-lecture="${esc(cur.id)}">🗑️ 删除</button>
-        </div>
-
-        ${lectureShowDriveEdit ? `
-          <div class="norm-drive-editor">
-            <input id="lectureDriveInput" type="url" value="${esc(cur.drive_url || "")}" placeholder="粘贴 Google Drive 教材/精讲 PDF 链接（https://drive.google.com/...）">
-            <button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px" data-save-lecture-drive="${esc(cur.id)}">保存链接</button>
-          </div>` : ""}
-
-        <div class="norm-skill-head">
-          <h3>📚 教材精讲内容（Markdown 蒸馏笔记）</h3>
-          <div class="sn-tags">
-            <label class="chip-btn anchor-chip" style="cursor:pointer" title="选择本地 .md / .txt 蒸馏文件载入到当前精讲">📥 导入 .md<input type="file" data-import-single-lecture="${esc(cur.id)}" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden></label>
-            <button type="button" class="chip-btn ${lectureEditorMode === "preview" ? "primary-chip" : ""}" data-lecture-editor-mode="preview">👁️ 渲染预览</button>
-            <button type="button" class="chip-btn ${lectureEditorMode === "edit" ? "primary-chip" : ""}" data-lecture-editor-mode="edit">✎ 编辑 Markdown</button>
-          </div>
-        </div>
-
-        ${lectureEditorMode === "edit" ? `
-          <div>
-            ${!cur.content ? `<div style="margin-bottom:8px"><button type="button" class="chip-btn anchor-chip" data-insert-lecture-tpl="1">📋 插入教材精讲模板</button></div>` : ""}
-            <textarea id="lectureContentInput" class="norm-skill-textarea" placeholder="在此粘贴、导入或编写 Markdown 格式的教材精讲蒸馏笔记…">${esc(cur.content || "")}</textarea>
-            <div class="form-actions" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
-              <span style="font-size:11px;color:var(--text-muted)">保存后自动写入本地并同步至云端工作台</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button type="button" class="btn btn-outline" data-save-lecture="${esc(cur.id)}" data-save-status="keep">暂存草稿</button>
-                <button type="button" class="btn btn-primary" data-save-lecture="${esc(cur.id)}" data-save-status="已精讲">💾 保存并标记已精讲</button>
-              </div>
-            </div>
-          </div>` : `
-          <div class="norm-md-preview">${renderSimpleMarkdown(cur.content)}</div>
-          <div class="form-actions">
-            <button type="button" class="btn btn-outline" data-lecture-editor-mode="edit">✎ 编辑精讲内容</button>
-          </div>`}
-      </div>`;
-    updateContentWidth();
-  }
-
   function matchCourseForMdFile(filename, content, courses) {
     let base = String(filename || "").replace(/\.(md|markdown|txt)$/i, "");
     let head = String(content || "").slice(0, 300);
@@ -2854,7 +3265,6 @@ label input, label textarea, label select { margin-top: 5px; }
     for (let c of courses) {
       let name = String(c.name || "");
       if (name && combined.includes(name.toLowerCase())) return name;
-      // Split by 与/和/（/） to match partial subject keywords (e.g. "土力学", "高等数学", "实务", "计量")
       let parts = name.split(/[与和、（）()\s]+/).filter(p => p.length >= 2);
       if (parts.some(p => combined.includes(p.toLowerCase()))) return name;
     }
@@ -2864,136 +3274,36 @@ label input, label textarea, label select { margin-top: 5px; }
   function extractMdTitle(filename, content) {
     let h1 = (String(content || "").match(/^#\s+(.+)$/m) || [])[1];
     if (h1 && h1.trim()) return h1.trim().slice(0, 80);
-    return String(filename || "未命名精讲").replace(/\.(md|markdown|txt)$/i, "").trim();
-  }
-
-  function openBatchLectureMdModal(items) {
-    let courses = currentCourses();
-    let courseOpts = sel => courses.map(c => `<option value="${esc(c.name)}" ${c.name === sel ? "selected" : ""}>${esc(c.name)}</option>`).join("");
-    openModal(`📥 批量导入教材精讲 .md（${currentExam().name} · 共 ${items.length} 份）`, `
-      <form class="form-grid">
-        <div class="hint-box">已自动识别标题与归属科目，你可以核对调整后一键导入到「${esc(currentExam().name)}」的教材精讲库（不会串到其他考试空间）。</div>
-        <div style="max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px">
-          ${items.map((it, i) => `
-            <div class="manage-row" style="flex-direction:column;align-items:stretch;gap:6px">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-                <b style="font-size:12px;color:var(--text-muted)">📄 ${esc(it.name)}（${it.content.length} 字）</b>
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 160px;gap:8px">
-                <input name="title_${i}" value="${esc(it.title)}" placeholder="精讲文档标题" required style="font-size:12px;padding:6px 8px">
-                <select name="course_${i}" style="font-size:12px;padding:6px 8px">${courseOpts(it.course)}</select>
-              </div>
-            </div>`).join("")}
-        </div>
-        <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;font-size:13px">
-          <input type="checkbox" name="mark_done" value="1" checked style="width:auto">
-          <span>导入后自动标记为「✦ 已精讲」（同名文档将自动覆盖更新）</span>
-        </label>
-        <div class="form-actions">
-          <button type="button" class="btn btn-outline" id="cancelModal">取消</button>
-          <button type="submit" class="btn btn-primary">💾 确认导入教材精讲</button>
-        </div>
-      </form>`, fd => {
-        if (!Array.isArray(data.lecture_docs)) data.lecture_docs = [];
-        let markDone = fd.get("mark_done") === "1";
-        let lastId = null;
-        items.forEach((it, i) => {
-          let title = (fd.get(`title_${i}`) || it.title).trim();
-          let course = fd.get(`course_${i}`) || it.course;
-          let existing = data.lecture_docs.find(d => d.exam_id === data.active_exam_id && d.title === title);
-          if (existing) {
-            existing.course = course;
-            existing.content = it.content;
-            if (markDone) existing.status = "已精讲";
-            existing.updated_at = new Date().toISOString();
-            lastId = existing.id;
-          } else {
-            let doc = {
-              id: uid(),
-              exam_id: data.active_exam_id,
-              course,
-              title,
-              status: markDone ? "已精讲" : "待精讲",
-              content: it.content,
-              drive_url: "",
-              updated_at: new Date().toISOString()
-            };
-            data.lecture_docs.unshift(doc);
-            lastId = doc.id;
-          }
-        });
-        if (items.length === 1 && lastId) {
-          selectedLectureId = lastId;
-          lectureEditorMode = "preview";
-        }
-        closeModal();
-        saveLocal();
-        toast(`已导入 ${items.length} 份教材精讲文档`);
-      });
-  }
-
-  function newLectureModal() {
-    let courses = currentCourses();
-    openModal(`新建教材精讲（${currentExam().name}）`, `
-      <form class="form-grid">
-        <label>所属科目<select name="course">${courses.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("")}</select></label>
-        <label>精讲标题<input name="title" required placeholder="例如：第一章 土的物理性质与工程分类精讲"></label>
-        <label>教材/讲义 PDF 云盘链接（选填）<input name="drive_url" type="url" placeholder="https://drive.google.com/..."></label>
-        <div class="form-actions">
-          <button type="button" class="btn btn-outline" id="cancelModal">取消</button>
-          <button type="submit" class="btn btn-primary">创建并开始编辑</button>
-        </div>
-      </form>`, fd => {
-        if (!Array.isArray(data.lecture_docs)) data.lecture_docs = [];
-        let doc = {
-          id: uid(),
-          exam_id: data.active_exam_id,
-          course: fd.get("course") || courses[0]?.name || "通用",
-          title: (fd.get("title") || "").trim(),
-          status: "待精讲",
-          content: "",
-          drive_url: (fd.get("drive_url") || "").trim(),
-          updated_at: new Date().toISOString()
-        };
-        data.lecture_docs.unshift(doc);
-        selectedLectureId = doc.id;
-        lectureEditorMode = "edit";
-        closeModal();
-        saveLocal();
-        toast("已新建教材精讲");
-      });
+    return String(filename || "未命名卡片").replace(/\.(md|markdown|txt)$/i, "").trim();
   }
 
   function openBatchNoteMdModal(items) {
+    let prof = getExamProfile();
     let courses = currentCourses();
     let courseOpts = sel => courses.map(c => `<option value="${esc(c.name)}" ${c.name === sel ? "selected" : ""}>${esc(c.name)}</option>`).join("");
-    openModal(`📥 导入蒸馏 .md 到讲义背诵库（${currentExam().name} · 共 ${items.length} 份）`, `
+    openModal(`📥 导入蒸馏 .md 到「${currentExam().name}」（共 ${items.length} 份）`, `
       <form class="form-grid">
-        <div class="hint-box">导入后会生成「专题考点 & 讲义背诵」卡片（正文里的 <code>【关键词】</code> 会自动变成点击挖空遮罩）。</div>
+        <div class="hint-box">导入后会进入「蒸馏知识库」（默认<b>不自动塞入</b>艾宾浩斯队列，防止待办爆炸；等你第一轮扫读时再按掌握度点【模糊/忘了】入队）。</div>
         <div style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px">
           ${items.map((it, i) => `
             <div class="manage-row" style="flex-direction:column;align-items:stretch;gap:6px">
               <b style="font-size:12px;color:var(--text-muted)">📄 ${esc(it.name)}（${it.content.length} 字）</b>
-              <div style="display:grid;grid-template-columns:1fr 160px;gap:8px">
-                <input name="title_${i}" value="${esc(it.title)}" placeholder="背诵卡片标题" required style="font-size:12px;padding:6px 8px">
+              <div style="display:grid;grid-template-columns:1fr 150px${prof === "jian_zao" ? " 110px" : ""};gap:8px">
+                <input name="title_${i}" value="${esc(it.title)}" placeholder="知识卡片标题" required style="font-size:12px;padding:6px 8px">
                 <select name="course_${i}" style="font-size:12px;padding:6px 8px">${courseOpts(it.course)}</select>
+                ${prof === "jian_zao" ? `<select name="gene_${i}" style="font-size:12px;padding:6px 8px"><option value="case">🔴 案例基因</option><option value="choice">🔵 选择基因</option></select>` : ""}
               </div>
             </div>`).join("")}
         </div>
-        <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;font-size:13px">
-          <input type="checkbox" name="add_review" value="1" checked style="width:auto">
-          <span>同时加入艾宾浩斯复习曲线</span>
-        </label>
         <div class="form-actions">
           <button type="button" class="btn btn-outline" id="cancelModal">取消</button>
-          <button type="submit" class="btn btn-primary">💾 确认导入背诵卡片</button>
+          <button type="submit" class="btn btn-primary">💾 确认导入知识库</button>
         </div>
       </form>`, fd => {
-        let addReview = fd.get("add_review") === "1";
         items.forEach((it, i) => {
           let course = fd.get(`course_${i}`) || it.course;
           let cObj = courses.find(c => c.name === course);
-          let firstTopic = cObj?.topics?.[0]?.name || "教材精讲";
+          let firstTopic = cObj?.topics?.[0]?.name || "核心目录";
           let firstPoint = cObj?.topics?.[0]?.points?.[0] || "核心考点";
           let note = {
             id: uid(),
@@ -3002,61 +3312,51 @@ label input, label textarea, label select { margin-top: 5px; }
             topic: firstTopic,
             chapter: firstPoint,
             title: (fd.get(`title_${i}`) || it.title).trim(),
+            gene: fd.get(`gene_${i}`) || (prof === "jian_zao" ? "choice" : ""),
+            card_type: prof === "grad_politics" ? "pitfall" : (prof === "grad_english" ? "vocab_context" : ""),
             trigger: "",
+            pitfalls: "",
+            guide_note: "",
             content: it.content,
             pdf_anchor: "",
-            tags: ["蒸馏精讲"],
+            tags: ["蒸馏导入"],
             images: [],
-            updated_at: new Date().toISOString()
+            updated_at: today()
           };
           data.notes.unshift(note);
-          if (addReview) enqueueEbbinghaus(note);
         });
+        recordStudyLog("learned", items.length);
         closeModal();
         saveLocal();
-        toast(`已导入 ${items.length} 条讲义背诵卡片`);
+        toast(`已导入 ${items.length} 张蒸馏卡片（未自动塞入复习队列）`);
       });
   }
 
   function renderStandardsView() {
     let showGeotechPro = isGeotechProExam();
     let btnTabNorms = $("#btnTabNorms");
-    let btnTabLectures = $("#btnTabLectures");
-    let btnTabList = $("#btnTabList");
     if (btnTabNorms) btnTabNorms.style.display = showGeotechPro ? "inline-flex" : "none";
-    if (btnTabList) btnTabList.style.display = showGeotechPro ? "inline-flex" : "none";
-    if (btnTabLectures) btnTabLectures.style.display = showGeotechPro ? "none" : "inline-flex";
-
-    if (showGeotechPro && activeStdTab === "lectures") activeStdTab = "norms";
-    if (!showGeotechPro && (activeStdTab === "norms" || activeStdTab === "list")) activeStdTab = "lectures";
+    if (!showGeotechPro) activeStdTab = "local";
+    else if (activeStdTab !== "norms" && activeStdTab !== "local") activeStdTab = "norms";
 
     $$("[data-std-tab]").forEach(btn => {
       btn.classList.toggle("btn-primary", btn.dataset.stdTab === activeStdTab);
       btn.classList.toggle("btn-outline", btn.dataset.stdTab !== activeStdTab);
     });
     $("#stdTabNorms").style.display = (showGeotechPro && activeStdTab === "norms") ? "block" : "none";
-    $("#stdTabLectures").style.display = (!showGeotechPro && activeStdTab === "lectures") ? "block" : "none";
-    $("#stdTabList").style.display = (showGeotechPro && activeStdTab === "list") ? "block" : "none";
     $("#stdTabLocal").style.display = activeStdTab === "local" ? "block" : "none";
 
     if ($("#stdViewTitle")) {
       if (showGeotechPro && activeStdTab === "norms") {
-        $("#stdViewTitle").textContent = "规范作战地图 & Skill 规则库";
-        $("#stdViewSub").textContent = "2026 版注册岩土专业 50 本规范 + 工程地质手册分级作战地图，支持云端 Skill 蒸馏与双栏对照复盘";
-      } else if (!showGeotechPro && activeStdTab === "lectures") {
-        $("#stdViewTitle").textContent = `${currentExam().name} · 教材精讲库`;
-        $("#stdViewSub").textContent = "按科目导入、阅读与管理蒸馏好的教材精讲 .md 文档，支持双栏对照与 PDF 链接绑定";
-      } else if (activeStdTab === "local") {
-        $("#stdViewTitle").textContent = "电脑本地 PDF 原书阅读器";
-        $("#stdViewSub").textContent = "挂载电脑资料文件夹，在背诵卡片点击页码锚点即可自动打开对应 PDF 跳页定位";
+        $("#stdViewTitle").textContent = "岩土专业 50 本规范作战地图 & Skill 规则库";
+        $("#stdViewSub").textContent = "仅注册岩土（专业）显示：50 本规范 + 工程地质手册分级作战地图，支持单条与批量导入 .md";
       } else {
-        $("#stdViewTitle").textContent = "个人规范台账 & 云盘链接";
-        $("#stdViewSub").textContent = "管理注册岩土专业常用规范版本与 Google Drive 直达链接";
+        $("#stdViewTitle").textContent = "电脑本地 PDF 原书定位阅读器";
+        $("#stdViewSub").textContent = "挂载电脑教材/规范文件夹，在知识卡片点击「📖 页码锚点」自动打开对应 PDF 跳页溯源";
       }
     }
 
     if (showGeotechPro && activeStdTab === "norms") renderGeotechNorms();
-    if (!showGeotechPro && activeStdTab === "lectures") renderLectureDocs();
 
     let qLocal = ($("#localFileSearch")?.value || "").toLowerCase();
     let filteredFiles = localPdfFiles.filter(f => !qLocal || f.name.toLowerCase().includes(qLocal));
@@ -3064,64 +3364,100 @@ label input, label textarea, label select { margin-top: 5px; }
       $("#localFileList").innerHTML = `<div class="side-section-title"><span>已挂载 ${filteredFiles.length} 份本地 PDF</span></div>` +
         filteredFiles.map((f, idx) => `<button type="button" class="file-item-btn" data-open-local-pdf="${idx}">📄 ${esc(f.name)}</button>`).join("");
     }
-
-    let qStd = ($("#stdSearch")?.value || "").toLowerCase();
-    let stds = (data.standards || []).filter(s => !qStd || [s.code, s.name, s.status, s.note].join(" ").toLowerCase().includes(qStd));
-    $("#stdListContainer").innerHTML = stds.length ? stds.map(s => {
-      let badgeCls = s.status === "已更新" ? "status-updated" : (s.status === "已废止" ? "status-abolished" : "status-valid");
-      return `
-        <article class="sn-card">
-          <div class="sn-card-head">
-            <div>
-              <h3>${esc(s.code)} 《${esc(s.name)}》</h3>
-              <div class="sn-parent">${esc(s.note || "暂无条文备注")}</div>
-            </div>
-            <div class="sn-tags">
-              <span class="sn-badge ${badgeCls}">${esc(s.status || "现行有效")}</span>
-              ${s.cloud_url ? `<a href="${esc(s.cloud_url)}" target="_blank" rel="noopener" class="chip-btn drive-chip">☁️ 打开云端 PDF</a>` : ""}
-              <button class="chip-btn" data-edit-std="${s.id}">编辑/绑网盘链接</button>
-              <button class="chip-btn" data-del-std="${s.id}">删除</button>
-            </div>
-          </div>
-        </article>`;
-    }).join("") : `<div class="empty">未找到匹配规范，点击右上角「＋ 添加规范与云盘链接」录入。</div>`;
   }
 
-  /* 艾宾浩斯入队与评分 */
-  function enqueueEbbinghaus(item) {
-    if (data.reviews.some(r => r.ref_id === item.id)) return;
-    data.reviews.unshift({
+  /* 分级艾宾浩斯引擎（禁止全量自动入队；三档极简反馈：忘了/模糊/秒杀） */
+  function enqueueEbbinghaus(item, itemType = "note", initialMode = "fuzzy") {
+    let existing = data.reviews.find(r => r.ref_id === item.id);
+    if (existing) {
+      existing.graduated = false;
+      if (initialMode === "forgot") {
+        existing.step = 0;
+        existing.next_date = addDays(today(), 1);
+      } else if (initialMode === "kill") {
+        existing.step = Math.min(EBBINGHAUS_STEPS.length - 1, (existing.step || 0) + 2);
+        if (existing.step >= EBBINGHAUS_STEPS.length - 1) existing.graduated = true;
+        existing.next_date = addDays(today(), EBBINGHAUS_STEPS[existing.step]);
+      }
+      return existing;
+    }
+    let step = initialMode === "kill" ? 2 : 0;
+    let nextDays = initialMode === "forgot" ? 1 : EBBINGHAUS_STEPS[step];
+    let rev = {
       id: uid(),
       ref_id: item.id,
+      item_type: itemType,
       exam_id: data.active_exam_id,
       course: item.course,
       chapter: item.chapter || "",
       title: item.title,
-      trigger: item.trigger || "",
+      trigger: item.trigger || item.sentence || "",
       pdf_anchor: item.pdf_anchor || "",
-      answer: item.content || item.ai_analysis || "",
-      std_ref: item.std_ref || "",
+      answer: item.content || item.scoring_points || item.ai_analysis || item.exam_meaning || "",
+      std_ref: item.std_ref || item.std_chain || "",
       images: item.images || [],
-      step: 0,
-      next_date: addDays(today(), EBBINGHAUS_STEPS[0])
-    });
+      step,
+      graduated: initialMode === "kill",
+      next_date: addDays(today(), nextDays)
+    };
+    data.reviews.unshift(rev);
+    return rev;
   }
 
   function gradeEbbinghaus(reviewId, rating) {
     let r = data.reviews.find(x => x.id === reviewId);
     if (!r) return;
-    if (rating === "again") {
+    let msg = "";
+    if (rating === "forgot" || rating === "again") {
       r.step = 0;
+      r.graduated = false;
       r.next_date = addDays(today(), 1);
-    } else if (rating === "hard") {
-      r.next_date = addDays(today(), Math.max(1, EBBINGHAUS_STEPS[r.step || 0]));
-    } else {
+      msg = `已记为【忘了】，明天 (${r.next_date}) 立刻重推`;
+    } else if (rating === "fuzzy" || rating === "hard") {
+      r.graduated = false;
       r.step = Math.min(EBBINGHAUS_STEPS.length - 1, (r.step || 0) + 1);
       r.next_date = addDays(today(), EBBINGHAUS_STEPS[r.step]);
+      msg = `已记为【模糊】，按遗忘曲线排至 ${r.next_date}（+${EBBINGHAUS_STEPS[r.step]} 天）`;
+    } else {
+      // kill / good: 大幅拉长周期或移出高频队列
+      r.step = (r.step || 0) + 2;
+      if (r.step >= EBBINGHAUS_STEPS.length) {
+        r.graduated = true;
+        r.next_date = addDays(today(), 60);
+        msg = "⚡ 已【秒杀】！已移出高频复习队列";
+      } else {
+        r.next_date = addDays(today(), EBBINGHAUS_STEPS[r.step]);
+        msg = `⚡ 已【秒杀】！大幅拉长周期至 ${r.next_date}（+${EBBINGHAUS_STEPS[r.step]} 天）`;
+      }
     }
     r.completed_at = today();
+    recordStudyLog(r.item_type === "quiz" ? "reviewed_quizzes" : "reviewed_cards", 1);
     saveLocal();
-    toast(`已按遗忘曲线排期，下次复习：${r.next_date}`);
+    toast(msg);
+  }
+
+  function triggerItemEbbinghaus(itemType, itemId, rating) {
+    let item = itemType === "quiz"
+      ? (data.quizzes || []).find(x => x.id === itemId)
+      : (data.notes || []).find(x => x.id === itemId);
+    if (!item) return;
+    if (itemType === "quiz") {
+      if (rating === "forgot") {
+        item.wrong_count = (item.wrong_count || 0) + 1;
+        recordStudyLog("wrong", 1);
+      } else if (rating === "kill") {
+        item.wrong_count = 0;
+      }
+      recordStudyLog("reviewed_quizzes", 1);
+    } else {
+      recordStudyLog("reviewed_cards", 1);
+    }
+    let rev = enqueueEbbinghaus(item, itemType, rating);
+    rev.completed_at = today();
+    saveLocal();
+    if (rating === "forgot") toast(`已记为【忘了】，明天 (${rev.next_date}) 立刻推送复习`);
+    else if (rating === "fuzzy") toast(`已记为【模糊】，加入艾宾浩斯队列，下次复习：${rev.next_date}`);
+    else toast("⚡ 已【秒杀】，未塞入高频复习队列");
   }
 
   /* 全真模拟考控制 */
@@ -3176,7 +3512,8 @@ label input, label textarea, label select { margin-top: 5px; }
         right++;
       } else {
         qObj.wrong_count = (qObj.wrong_count || 0) + 1;
-        enqueueEbbinghaus(qObj);
+        recordStudyLog("wrong", 1);
+        enqueueEbbinghaus(qObj, "quiz", "forgot");
       }
     });
     mockState.active = false;
@@ -3255,27 +3592,83 @@ label input, label textarea, label select { margin-top: 5px; }
   });
 
   function noteForm(n = {}) {
+    let prof = getExamProfile();
     let courses = currentCourses();
     let defaultC = n.course || (selectedCourse !== "全部" ? selectedCourse : courses[0]?.name) || "";
     let defaultPt = n.chapter || selectedPoint || "";
     tempImages = Array.isArray(n.images) ? [...n.images] : [];
-    openModal(n.id ? "编辑学习与背诵卡片" : "打卡今日所学（支持【】遮罩挖空与原书页码锚点）", `
+
+    let extraFields = "";
+    if (prof === "jian_zao") {
+      extraFields = `
+        <div class="form-grid">
+          <label>题型基因标记（按教材内容天然属性）
+            <select name="gene">
+              <option value="case" ${(n.gene || "case") === "case" ? "selected" : ""}>🔴 案例基因（工艺流程/验收条件/安全质量通病/带条件数字）</option>
+              <option value="choice" ${n.gene === "choice" ? "selected" : ""}>🔵 选择基因（概念/分类/原理）</option>
+            </select>
+          </label>
+          <label>📖 教材原书页码锚点<input name="pdf_anchor" value="${esc(n.pdf_anchor || "")}" placeholder="例如：机电教材 P128"></label>
+        </div>
+        <label>教材全量蒸馏正文（去废话留干货，【关键词】可自动遮罩挖空）<textarea name="content" rows="5" placeholder="完整保留教材干货，不删减冷门板块…">${esc(n.content || "")}</textarea></label>
+        <label>💡 讲义外挂：老师口诀 / 对比表 / 大白话解释（选填，展示在卡片底部折叠区）<textarea name="guide_note" rows="3" placeholder="没有可留空…">${esc(n.guide_note || "")}</textarea></label>`;
+    } else if (prof === "geotech_pro" || prof === "geotech_basic") {
+      extraFields = `
+        <label>⚠️ 高频排雷区（置顶高亮：荷载组合 / 地下水重度 / 折减系数 / 禁用条件）<textarea name="pitfalls" rows="3" placeholder="例如：地下水位以下取浮重度 γ'；软弱下卧层验算用标准组合…">${esc(n.pitfalls || "")}</textarea></label>
+        <div class="form-grid">
+          <label>📜 规范精确条文（含附录/条文说明）<input name="std_ref" value="${esc(n.std_ref || "")}" placeholder="例如：GB 50007 第5.2.4条及条文说明"></label>
+          <label>📖 原书/规范页码锚点<input name="pdf_anchor" value="${esc(n.pdf_anchor || "")}" placeholder="例如：地基规范 P26"></label>
+        </div>
+        <label>🧱 土力学底层物理模型与对应关系（选填）<input name="soil_link" value="${esc(n.soil_link || "")}" placeholder="例如：太沙基极限承载力公式与规范深宽修正系数对应"></label>
+        <label>适用条件（If-Then）与核心计算 SOP / 公式<textarea name="content" rows="4">${esc(n.content || "")}</textarea></label>`;
+    } else if (prof === "grad_politics") {
+      extraFields = `
+        <div class="form-grid">
+          <label>卡片类型（严禁洗教材，以题代书）
+            <select name="card_type">
+              <option value="pitfall" ${(n.card_type || "pitfall") === "pitfall" ? "selected" : ""}>⚠️ 错题排雷卡（易混词/干扰项/时间线）</option>
+              <option value="sprint" ${n.card_type === "sprint" ? "selected" : ""}>🚀 冲刺背诵卡（考前1个月主观题框架）</option>
+            </select>
+          </label>
+          <label>📖 来源锚点（如 1000题页码/肖四套卷）<input name="pdf_anchor" value="${esc(n.pdf_anchor || "")}" placeholder="例如：1000题 马原 第45题"></label>
+        </div>
+        <label>易混陷阱对比 / 冲刺背诵正文（用【...】挖空）<textarea name="content" rows="5" placeholder="例如：根本动力是【社会基本矛盾】，直接动力是【阶级斗争】…">${esc(n.content || "")}</textarea></label>`;
+    } else if (prof === "grad_english") {
+      extraFields = `
+        <div class="form-grid">
+          <label>卡片类型
+            <select name="card_type">
+              <option value="vocab_context" ${(n.card_type || "vocab_context") === "vocab_context" ? "selected" : ""}>📖 真题语境词卡（正面原句无中文，背面考义）</option>
+              <option value="logic_trap" ${n.card_type === "logic_trap" ? "selected" : ""}>🧠 阅读逻辑陷阱卡（偷换概念/过度推理）</option>
+            </select>
+          </label>
+          <label>📖 真题来源年份锚点<input name="pdf_anchor" value="${esc(n.pdf_anchor || "")}" placeholder="例如：2022 英一 Text 2 第3段"></label>
+        </div>
+        <label>正面：包含该词的完整真题英文原句（不要写中文！）<textarea name="sentence" rows="3" placeholder="Paste the full original English sentence here...">${esc(n.sentence || n.trigger || "")}</textarea></label>
+        <div class="form-grid">
+          <label>背面：该句精准考义（专治熟词僻义）<input name="exam_meaning" value="${esc(n.exam_meaning || "")}" placeholder="例如：v. 解决、处理（而非地址）"></label>
+          <label>背面：常用义<input name="common_meaning" value="${esc(n.common_meaning || "")}" placeholder="例如：n. 地址；演说"></label>
+        </div>
+        <label>背面：句子主谓宾拆解 / 逻辑陷阱解析<textarea name="syntax_split" rows="3" placeholder="主语 + 谓语 + 宾语 / 修饰成分拆解…">${esc(n.syntax_split || n.content || "")}</textarea></label>`;
+    } else {
+      extraFields = `
+        <label>⚠️ 高频易错与计算排雷（选填，置顶高亮）<textarea name="pitfalls" rows="2" placeholder="例如：泰勒展开阶数不够、极限拆项条件不满足…">${esc(n.pitfalls || "")}</textarea></label>
+        <label>📖 教材/真题页码锚点<input name="pdf_anchor" value="${esc(n.pdf_anchor || "")}" placeholder="例如：高数讲义 P88"></label>
+        <label>核心定理、适用条件与解题套路<textarea name="content" rows="5">${esc(n.content || "")}</textarea></label>`;
+    }
+
+    openModal(n.id ? `编辑知识卡片（${currentExam().name}）` : `新建知识卡片（${currentExam().name}）`, `
       <form>
         <div class="form-grid">
           <label>所属科目<select name="course" id="noteCourse">${courseOptions(defaultC)}</select></label>
-          <label>归属考点胶囊<select name="chapter" id="noteChapter">${pointOptions(defaultC, defaultPt)}</select></label>
+          <label>归属目录节点<select name="chapter" id="noteChapter">${pointOptions(defaultC, defaultPt)}</select></label>
         </div>
-        <div class="form-grid">
-          <label>卡片标题 / 单词<input name="title" required value="${esc(n.title || "")}" placeholder="例如：矛盾的普遍性与特殊性 / address"></label>
-          <label>📖 原书页码锚点（记忆宫殿定位）<input name="pdf_anchor" value="${esc(n.pdf_anchor || "")}" placeholder="例如：《精讲精练》P42 右下角"></label>
-        </div>
-        <label>🎯 考题触发问法 / 英语真题原句（卡片正面提示）<input name="trigger" value="${esc(n.trigger || "")}" placeholder="例如：材料中“因地制宜”体现什么原理？ / 真题原句…"></label>
-        <label>核心内容与采分点（用【...】括起来的词背诵时会自动遮罩！）<textarea name="content" rows="4" placeholder="例如：矛盾的普遍性与特殊性是【共性与个性】、【绝对与相对】的关系…">${esc(n.content || "")}</textarea></label>
+        <label>${prof === "grad_english" ? "目标单词 / 陷阱标题" : "知识点标题"}<input name="title" required value="${esc(n.title || "")}" placeholder="${prof === "grad_english" ? "例如：address" : "例如：吊装方案专家论证范围"}"></label>
+        ${extraFields}
         ${imageWidgetHtml()}
-        <label>标签（逗号分隔，填「核心公式」可汇总到公式速查）<input name="tags" value="${esc((n.tags || []).join(", "))}" placeholder="核心公式, 高频背诵"></label>
         <div class="form-actions">
           <button type="button" class="btn btn-outline" id="cancelModal">取消</button>
-          <button class="btn btn-primary">保存并加入遗忘曲线</button>
+          <button class="btn btn-primary">💾 保存到知识库（不自动塞队列）</button>
         </div>
       </form>`, f => {
       let v = Object.fromEntries(f.entries());
@@ -3286,53 +3679,104 @@ label input, label textarea, label select { margin-top: 5px; }
         id: n.id || uid(),
         exam_id: data.active_exam_id,
         topic: foundTopic,
-        ...v,
+        course: v.course,
+        chapter: v.chapter,
+        title: (v.title || "").trim(),
+        gene: v.gene || n.gene || "",
+        card_type: v.card_type || n.card_type || "",
+        pdf_anchor: (v.pdf_anchor || "").trim(),
+        guide_note: v.guide_note || "",
+        pitfalls: v.pitfalls || "",
+        std_ref: (v.std_ref || "").trim(),
+        soil_link: (v.soil_link || "").trim(),
+        sentence: v.sentence || "",
+        exam_meaning: (v.exam_meaning || "").trim(),
+        common_meaning: (v.common_meaning || "").trim(),
+        syntax_split: v.syntax_split || "",
+        content: v.content !== undefined ? v.content : (v.syntax_split || ""),
         images: [...tempImages],
-        tags: v.tags.split(/[,，]/).map(x => x.trim()).filter(Boolean),
+        tags: n.tags || [],
         updated_at: today()
       };
       let i = data.notes.findIndex(x => x.id === obj.id);
-      if (i >= 0) data.notes[i] = obj; else data.notes.unshift(obj);
-      enqueueEbbinghaus(obj);
+      if (i >= 0) data.notes[i] = obj; else { data.notes.unshift(obj); recordStudyLog("learned", 1); }
       saveLocal();
       closeModal();
-      toast("保存成功！已自动排入艾宾浩斯复习计划");
+      toast("已保存到知识库（可按掌握度自主点击【模糊/忘了】入队复习）");
     });
     $("#noteCourse").onchange = e => $("#noteChapter").innerHTML = pointOptions(e.target.value);
     bindImageEvents();
   }
 
   function quizForm(q = {}) {
+    let prof = getExamProfile();
+    let isGeo = prof === "geotech_pro" || prof === "geotech_basic";
     let defaultC = q.course || currentCourses()[0]?.name || "";
     let defaultPt = q.chapter || quizPointFilter || "";
+    let linkedSet = new Set(Array.isArray(q.linked_note_ids) ? q.linked_note_ids : []);
+    let notesInExam = examNotes();
     tempImages = Array.isArray(q.images) ? [...q.images] : [];
-    openModal(q.id ? "编辑真题/案例与解析" : "录入真题或案例题（支持贴题图与AI解析）", `
+
+    let examinerFields = isGeo ? `
+      <label>🧭 定性破题（第一步如何锁定对应规范与章节）<textarea name="qualitative_break" rows="2">${esc(q.qualitative_break || "")}</textarea></label>
+      <label>🔍 隐含条件挖掘<textarea name="hidden_conditions" rows="2">${esc(q.hidden_conditions || "")}</textarea></label>
+      <label>📜 规范定位链路（精确到条款及条文说明）<input name="std_chain" value="${esc(q.std_chain || q.std_ref || "")}" placeholder="例如：GB 50007 第5.2.4条 + 条文说明"></label>
+      <label>⚠️ 计算避坑点（单位 / 系数 / 荷载组合）<textarea name="calc_pitfalls" rows="2">${esc(q.calc_pitfalls || "")}</textarea></label>
+    ` : `
+      <label>🎯 考官出题意图<textarea name="examiner_intent" rows="2">${esc(q.examiner_intent || "")}</textarea></label>
+      <label>⚠️ 命题陷阱（隐含条件 / 背景坑）<textarea name="trap" rows="2">${esc(q.trap || "")}</textarea></label>
+      <label>✅ 标准踩分点（用【...】标注核心得分词）<textarea name="scoring_points" rows="3">${esc(q.scoring_points || "")}</textarea></label>
+    `;
+
+    openModal(q.id ? "编辑考官视角真题 / 变式题" : "录入考官视角真题 / AI 变式题", `
       <form>
         <div class="form-grid">
           <label>所属科目<select name="course" id="quizFormCourse">${courseOptions(defaultC)}</select></label>
-          <label>归属考点胶囊<select name="chapter" id="quizFormChapter">${pointOptions(defaultC, defaultPt)}</select></label>
+          <label>归属目录节点<select name="chapter" id="quizFormChapter">${pointOptions(defaultC, defaultPt)}</select></label>
         </div>
-        <label>题目标题<input name="title" required value="${esc(q.title || "")}" placeholder="例如：2024-Y-38 土的极限平衡条件 / 案例一 吊装专项方案"></label>
+        <div class="form-grid">
+          <label>题目来源标签
+            <select name="source_type">
+              <option value="past" ${(q.source_type || "past") === "past" ? "selected" : ""}>📜 历年真题</option>
+              <option value="ai_variant" ${q.source_type === "ai_variant" ? "selected" : ""}>🤖 AI 变式题</option>
+            </select>
+          </label>
+          <label>变式子类型（仅 AI 变式题选填）
+            <select name="variant_subtype">
+              <option value="" ${!q.variant_subtype ? "selected" : ""}>无 / 历年真题</option>
+              <option value="真题母题魔改" ${q.variant_subtype === "真题母题魔改" ? "selected" : ""}>真题母题魔改</option>
+              <option value="教材防偷袭定向案例" ${q.variant_subtype === "教材防偷袭定向案例" ? "selected" : ""}>教材防偷袭定向案例</option>
+              <option value="错题换马甲补刀题" ${q.variant_subtype === "错题换马甲补刀题" ? "selected" : ""}>错题换马甲补刀题</option>
+            </select>
+          </label>
+        </div>
+        <label>题目标题<input name="title" required value="${esc(q.title || "")}" placeholder="例如：2024真题 · 案例二 工业管道压力试验"></label>
         <label>题干 / 案例背景与设问<textarea name="question" rows="3">${esc(q.question || "")}</textarea></label>
         <div class="form-grid">
-          <label>选择题选项（案例问答题请留空）<textarea name="optionsText" rows="4" placeholder="A. 选项一&#10;B. 选项二&#10;C. 选项三&#10;D. 选项四">${esc((q.options || []).join("\n"))}</textarea></label>
+          <label>选择题选项（案例问答题留空）<textarea name="optionsText" rows="3" placeholder="A. ...&#10;B. ...">${esc((q.options || []).join("\n"))}</textarea></label>
           <div>
-            <label>标准答案字母（案例题可写核心结论）<input name="answer" value="${esc(q.answer || "")}" placeholder="例如：A 或 185.4 kPa"></label>
-            <label>规范定位依据<input name="std_ref" value="${esc(q.std_ref || "")}" placeholder="例如：《地基规范》GB 50007 第5.2.4条"></label>
+            <label>标准答案<input name="answer" value="${esc(q.answer || "")}" placeholder="例如：A 或 见踩分点"></label>
+            <label>💡 分步破题提示（选填）<input name="hint" value="${esc(q.hint || "")}" placeholder="卡壳时先看提示"></label>
           </div>
         </div>
-        <label>💡 分步破题提示（案例题卡壳时先看提示）<input name="hint" value="${esc(q.hint || "")}" placeholder="例如：第一步先判断地下水位位置，采用水土分算…"></label>
+        ${examinerFields}
+        ${notesInExam.length ? `
+          <label>📌 双向锚定 · 关联知识卡片（按住 Ctrl 可多选，手机刷题可一键弹窗看）
+            <select name="linked_note_ids" multiple size="${Math.min(5, notesInExam.length)}" style="min-height:80px">
+              ${notesInExam.map(n => `<option value="${esc(n.id)}" ${linkedSet.has(n.id) ? "selected" : ""}>[${esc(n.chapter || "核心")}] ${esc(n.title)}</option>`).join("")}
+            </select>
+          </label>` : ""}
         ${imageWidgetHtml()}
-        <label>AI 全面深度解析（解题步骤 + 公式代入 + 采分点【】标注）<textarea name="ai_analysis" rows="5">${esc(q.ai_analysis || "")}</textarea></label>
         <div class="form-actions">
           <button type="button" class="btn btn-outline" id="cancelModal">取消</button>
-          <button class="btn btn-primary">保存题目</button>
+          <button class="btn btn-primary">💾 保存题目</button>
         </div>
       </form>`, f => {
       let v = Object.fromEntries(f.entries());
+      let linkedIds = f.getAll("linked_note_ids").filter(Boolean);
       let cObj = currentCourses().find(x => x.name === v.course);
       let foundTopic = (cObj?.topics || []).find(t => (t.points || []).includes(v.chapter))?.name || "";
-      let options = v.optionsText.split("\n").map(x => x.trim()).filter(Boolean);
+      let options = (v.optionsText || "").split("\n").map(x => x.trim()).filter(Boolean);
       let obj = {
         ...q,
         id: q.id || uid(),
@@ -3340,13 +3784,22 @@ label input, label textarea, label select { margin-top: 5px; }
         course: v.course,
         topic: foundTopic,
         chapter: v.chapter,
-        title: v.title,
-        question: v.question,
+        source_type: v.source_type || "past",
+        variant_subtype: v.source_type === "ai_variant" ? (v.variant_subtype || "") : "",
+        title: (v.title || "").trim(),
+        question: v.question || "",
         options,
-        answer: v.answer.trim(),
-        std_ref: v.std_ref.trim(),
-        hint: v.hint.trim(),
-        ai_analysis: v.ai_analysis,
+        answer: (v.answer || "").trim(),
+        hint: (v.hint || "").trim(),
+        examiner_intent: v.examiner_intent || "",
+        trap: v.trap || "",
+        scoring_points: v.scoring_points || "",
+        qualitative_break: v.qualitative_break || "",
+        hidden_conditions: v.hidden_conditions || "",
+        std_chain: (v.std_chain || "").trim(),
+        std_ref: (v.std_chain || q.std_ref || "").trim(),
+        calc_pitfalls: v.calc_pitfalls || "",
+        linked_note_ids: linkedIds,
         wrong_count: q.wrong_count || 0,
         images: [...tempImages],
         created_at: q.created_at || today()
@@ -3359,6 +3812,84 @@ label input, label textarea, label select { margin-top: 5px; }
     });
     $("#quizFormCourse").onchange = e => $("#quizFormChapter").innerHTML = pointOptions(e.target.value);
     bindImageEvents();
+  }
+
+  /* 考研英语：新建/粘贴真题阅读文章 & 点词生成语境卡片 */
+  function newReadingPassageModal() {
+    openModal("📖 添加考研英语真题阅读全文", `
+      <form class="form-grid">
+        <label>文章标题（年份 + 篇目）<input name="title" required placeholder="例如：2023 英语一 Text 1"></label>
+        <label>英文原文（分段粘贴，保存后点击正文任意单词即可划词入库）<textarea name="content" rows="10" required placeholder="粘贴完整真题阅读英文正文…"></textarea></label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="cancelModal">取消</button>
+          <button type="submit" class="btn btn-primary">保存文章</button>
+        </div>
+      </form>`, fd => {
+        if (!Array.isArray(data.reading_passages)) data.reading_passages = [];
+        let doc = {
+          id: uid(),
+          exam_id: data.active_exam_id,
+          title: (fd.get("title") || "").trim(),
+          content: fd.get("content") || "",
+          updated_at: today()
+        };
+        data.reading_passages.unshift(doc);
+        activeReadingId = doc.id;
+        closeModal();
+        saveLocal();
+        toast("真题阅读文章已保存，点击正文生词即可划词入库");
+      });
+  }
+
+  function openVocabCardFromWord(word, sentence, passageTitle) {
+    let courses = currentCourses();
+    let defaultC = courses[0]?.name || "真题阅读语境词库";
+    let defaultPt = courses[0]?.topics?.[0]?.points?.[0] || "高频熟词僻义";
+    openModal(`📖 划词入库 · ${word}`, `
+      <form class="form-grid">
+        <div class="flip-card-front">
+          <div style="font-size:11px;color:#64748b;margin-bottom:4px">已自动抓取完整真题原句（卡片正面仅显示此英文句）：</div>
+          <div>${highlightWordInSentence(sentence, word)}</div>
+        </div>
+        <div class="form-grid">
+          <label>目标单词<input name="title" required value="${esc(word)}"></label>
+          <label>真题出处锚点<input name="pdf_anchor" value="${esc(passageTitle || "")}"></label>
+        </div>
+        <label>背面：该句精准考义（专治熟词僻义）<input name="exam_meaning" required placeholder="例如：v. 解决，应对"></label>
+        <label>背面：常用义（选填）<input name="common_meaning" placeholder="例如：n. 地址"></label>
+        <label>背面：句子主谓宾拆解（选填）<textarea name="syntax_split" rows="2" placeholder="主语 + 谓语 + 宾语…"></textarea></label>
+        <input type="hidden" name="sentence" value="${esc(sentence)}">
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="cancelModal">取消</button>
+          <button type="submit" class="btn btn-primary">💾 生成语境卡并入队艾宾浩斯</button>
+        </div>
+      </form>`, fd => {
+        let note = {
+          id: uid(),
+          exam_id: data.active_exam_id,
+          course: defaultC,
+          topic: courses[0]?.topics?.[0]?.name || "以篇带词 · 熟词僻义",
+          chapter: defaultPt,
+          card_type: "vocab_context",
+          title: (fd.get("title") || word).trim(),
+          pdf_anchor: (fd.get("pdf_anchor") || "").trim(),
+          sentence: fd.get("sentence") || sentence,
+          trigger: fd.get("sentence") || sentence,
+          exam_meaning: (fd.get("exam_meaning") || "").trim(),
+          common_meaning: (fd.get("common_meaning") || "").trim(),
+          syntax_split: (fd.get("syntax_split") || "").trim(),
+          content: `精准考义：${(fd.get("exam_meaning") || "").trim()}${fd.get("common_meaning") ? `\n常用义：${fd.get("common_meaning").trim()}` : ""}${fd.get("syntax_split") ? `\n主谓宾拆解：${fd.get("syntax_split").trim()}` : ""}`,
+          tags: ["真题划词"],
+          images: [],
+          updated_at: today()
+        };
+        data.notes.unshift(note);
+        enqueueEbbinghaus(note, "note", "forgot");
+        recordStudyLog("learned", 1);
+        closeModal();
+        saveLocal();
+        toast(`「${note.title}」已生成真题语境词卡，明早推入复习！`);
+      });
   }
 
   function manageExamsModal() {
@@ -3501,11 +4032,15 @@ label input, label textarea, label select { margin-top: 5px; }
   }
 
   function importAiPackModal() {
-    openModal("⚡ 导入 AI 整理数据包（专题胶囊 / 背诵卡 / 真题案例 / 思维导图）", `
+    openModal(`📥 导入蒸馏数据包（${currentExam().name}）`, `
       <form>
-        <div class="notice">把 PDF 讲义或真题发给 AI，复制 AI 生成的 JSON 数据包粘贴到下方，会自动同步建好无编号专题胶囊、讲义背诵卡和真题。</div>
-        <label>粘贴 JSON 数据包
-          <textarea name="jsonText" rows="10" required placeholder='粘贴以 { ... } 包裹的完整数据包…'></textarea>
+        <div class="notice">支持上传 Anti 蒸馏生成的 <b>.json 数据包文件</b>（或直接粘贴 JSON），一次性导入完整展开目录、分科知识卡片（自动带基因/排雷/口诀/页码锚点）、考官视角真题与 AI 变式题，并自动建立题-点双向锚定。<br><b>防队列爆炸：</b>导入后默认<b>不</b>塞入艾宾浩斯，由你扫读时按掌握度自主入队。</div>
+        <div style="margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <label class="btn btn-primary file-label" style="cursor:pointer">📂 选择本地 .json 蒸馏包文件<input type="file" id="packJsonFileInput" accept=".json,application/json" hidden></label>
+          <span id="packFileHint" style="font-size:12px;color:var(--text-muted)">选文件后自动填入下方，或直接粘贴 JSON</span>
+        </div>
+        <label>JSON 数据包内容
+          <textarea name="jsonText" id="packJsonTextarea" rows="9" required placeholder='粘贴以 { ... } 包裹的完整数据包，或点击上方按钮选择 .json 文件…'></textarea>
         </label>
         <div class="form-actions">
           <button type="button" class="btn btn-outline" id="cancelModal">取消</button>
@@ -3516,9 +4051,17 @@ label input, label textarea, label select { margin-top: 5px; }
         let raw = f.get("jsonText").trim().replace(/^```json\s*/i, "").replace(/```$/, "");
         let obj = JSON.parse(raw);
         let counts = [];
+        let ex = currentExam();
+
+        // 1. 导入完整展开的教材目录（无 1.1.1 深层编号，不丢失目录）
         if (Array.isArray(obj.topics)) {
           obj.topics.forEach(tp => {
-            let cObj = currentCourses().find(c => c.name === tp.course) || currentCourses()[0];
+            let cObj = currentCourses().find(c => c.name === tp.course);
+            if (!cObj && tp.course) {
+              cObj = { name: tp.course, topics: [] };
+              ex.courses.push(cObj);
+            }
+            if (!cObj) cObj = currentCourses()[0];
             if (cObj) {
               let existing = cObj.topics.find(x => x.name === tp.name);
               if (existing) {
@@ -3528,65 +4071,121 @@ label input, label textarea, label select { margin-top: 5px; }
               }
             }
           });
-          counts.push(`${obj.topics.length} 个专题目录`);
+          counts.push(`${obj.topics.length} 个目录章节`);
         }
+
+        // 2. 导入分科蒸馏知识卡片（默认不自动塞入艾宾浩斯！）
+        let noteKeyToId = new Map();
         if (Array.isArray(obj.notes)) {
           obj.notes.forEach(n => {
             let noteObj = {
               id: uid(),
+              note_key: n.note_key || "",
               exam_id: data.active_exam_id,
               course: n.course || currentCourses()[0]?.name || "通用",
               topic: n.topic || "",
               chapter: n.chapter || "核心考点",
               title: n.title || "未命名",
+              gene: n.gene || "",
+              card_type: n.card_type || "",
+              guide_note: n.guide_note || "",
+              pitfalls: n.pitfalls || "",
+              std_ref: n.std_ref || "",
+              soil_link: n.soil_link || "",
+              sentence: n.sentence || "",
+              exam_meaning: n.exam_meaning || "",
+              common_meaning: n.common_meaning || "",
+              syntax_split: n.syntax_split || "",
               trigger: n.trigger || "",
               pdf_anchor: n.pdf_anchor || "",
               content: n.content || "",
-              tags: n.tags || ["AI整理"],
+              tags: Array.isArray(n.tags) ? n.tags : ["蒸馏卡片"],
               images: [],
               updated_at: today()
             };
             data.notes.unshift(noteObj);
-            enqueueEbbinghaus(noteObj);
+            if (noteObj.note_key) noteKeyToId.set(noteObj.note_key, noteObj.id);
           });
-          counts.push(`${obj.notes.length} 条背诵笔记`);
+          recordStudyLog("learned", obj.notes.length);
+          counts.push(`${obj.notes.length} 张知识卡片`);
         }
+
+        // 3. 导入考官视角真题 & AI 变式题（自动解析 linked_note_keys 建立双向锚定）
         if (Array.isArray(obj.quizzes)) {
           obj.quizzes.forEach(q => {
+            let resolvedIds = Array.isArray(q.linked_note_ids) ? [...q.linked_note_ids] : [];
+            if (Array.isArray(q.linked_note_keys)) {
+              q.linked_note_keys.forEach(k => {
+                if (noteKeyToId.has(k) && !resolvedIds.includes(noteKeyToId.get(k))) {
+                  resolvedIds.push(noteKeyToId.get(k));
+                }
+              });
+            }
             data.quizzes.unshift({
               id: uid(),
               exam_id: data.active_exam_id,
               course: q.course || currentCourses()[0]?.name || "通用",
               topic: q.topic || "",
               chapter: q.chapter || "核心考点",
+              source_type: q.source_type || "past",
+              variant_subtype: q.variant_subtype || "",
               title: q.title || "真题",
               question: q.question || "",
               options: q.options || [],
               answer: q.answer || "",
-              std_ref: q.std_ref || "",
+              std_ref: q.std_ref || q.std_chain || "",
+              std_chain: q.std_chain || q.std_ref || "",
               hint: q.hint || "",
+              examiner_intent: q.examiner_intent || "",
+              trap: q.trap || "",
+              scoring_points: q.scoring_points || "",
+              qualitative_break: q.qualitative_break || "",
+              hidden_conditions: q.hidden_conditions || "",
+              calc_pitfalls: q.calc_pitfalls || "",
               ai_analysis: q.ai_analysis || "",
+              linked_note_ids: resolvedIds,
+              linked_note_keys: q.linked_note_keys || [],
               wrong_count: 0,
               images: [],
               created_at: today()
             });
           });
-          counts.push(`${obj.quizzes.length} 道真题/案例`);
+          counts.push(`${obj.quizzes.length} 道真题/变式题`);
         }
-        if (obj.mindmap && obj.mindmap.root) {
-          let mm = { id: uid(), exam_id: data.active_exam_id, course: obj.mindmap.course || currentCourses()[0]?.name || "通用", title: obj.mindmap.title || "导入导图", root: obj.mindmap.root };
-          data.mindmaps.unshift(mm);
-          activeMindmapId = mm.id;
-          counts.push("1 张思维导图");
+
+        // 4. 考研英语真题阅读全文（选填）
+        if (Array.isArray(obj.passages)) {
+          if (!Array.isArray(data.reading_passages)) data.reading_passages = [];
+          obj.passages.forEach(p => {
+            data.reading_passages.unshift({
+              id: uid(),
+              exam_id: data.active_exam_id,
+              title: p.title || "真题阅读",
+              content: p.content || "",
+              updated_at: today()
+            });
+          });
+          counts.push(`${obj.passages.length} 篇真题阅读`);
         }
-        if (!counts.length) throw Error("未检测到可导入的数据字段");
+
+        if (!counts.length) throw Error("未检测到可导入的数据字段（topics / notes / quizzes / passages）");
         saveLocal();
         closeModal();
-        toast("成功导入：" + counts.join("、"));
+        toast("成功导入：" + counts.join("、") + "（未自动塞爆艾宾浩斯队列）");
       } catch (e) {
         toast("导入失败，请检查 JSON 格式：" + e.message);
       }
     });
+    let fileInp = $("#packJsonFileInput");
+    if (fileInp) {
+      fileInp.onchange = async e => {
+        let f = e.target.files && e.target.files[0];
+        if (!f) return;
+        $("#packJsonTextarea").value = await f.text();
+        $("#packFileHint").textContent = `已载入：${f.name}`;
+        e.target.value = "";
+      };
+    }
   }
 
   function stdForm(s = {}) {
@@ -3986,6 +4585,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
         if ((!Array.isArray(data.geotech_norms) || !data.geotech_norms.length) && Array.isArray(keepNorms) && keepNorms.length) {
           data.geotech_norms = keepNorms;
         }
+        ensureExamSpaces();
         ensureGeotechNorms();
         hadLocalData = true;
         localStorage.setItem(DB_KEY, JSON.stringify(data));
@@ -4117,7 +4717,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
     }
 
     let swEx = e.target.closest("[data-switch-exam-now]")?.dataset.switchExamNow;
-    if (swEx) { data.active_exam_id = swEx; selectedCourse = "全部"; selectedTopic = ""; selectedPoint = ""; selectedNormIndex = null; selectedLectureId = null; lectureCourseFilter = "全部"; activeStdTab = isGeotechProExam() ? "norms" : "lectures"; saveLocal(); closeModal(); }
+    if (swEx) { data.active_exam_id = swEx; selectedCourse = "全部"; selectedTopic = ""; selectedPoint = ""; geneFilter = "all"; selectedNormIndex = null; activeStdTab = isGeotechProExam() ? "norms" : "local"; saveLocal(); closeModal(); }
     let delEx = e.target.closest("[data-del-exam]")?.dataset.delExam;
     if (delEx) {
       if (data.exams.length <= 1) { toast("至少保留一个考试空间"); return; }
@@ -4137,30 +4737,81 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
       manageCoursesModal();
     }
 
+    /* 正反面翻转卡片（英语真题语境词卡） */
+    let flipId = e.target.closest("[data-toggle-flip]")?.dataset.toggleFlip;
+    if (flipId) {
+      let el = $("#" + flipId);
+      if (el) el.style.display = el.style.display === "none" ? "block" : "none";
+      return;
+    }
+
+    /* 题-点双向锚定弹窗 */
+    let openNoteId = e.target.closest("[data-open-linked-note]")?.dataset.openLinkedNote;
+    if (openNoteId) { openLinkedNotePopup(openNoteId); return; }
+    let openQuizId = e.target.closest("[data-open-linked-quiz]")?.dataset.openLinkedQuiz;
+    if (openQuizId) { openQuizQuickPopup(openQuizId); return; }
+
+    /* 考研英语：点击真题正文任意单词 -> 划词入库 */
+    let vocabEl = e.target.closest("[data-vocab-word]");
+    if (vocabEl) {
+      let word = vocabEl.dataset.vocabWord;
+      let pIdx = Number(vocabEl.dataset.paraIdx);
+      let curP = examPassages().find(p => p.id === activeReadingId);
+      if (curP) {
+        let paras = String(curP.content || "").split(/\n+/).filter(x => x.trim());
+        let sent = extractSentenceFromParagraph(paras[pIdx] || "", word);
+        openVocabCardFromWord(word, sent, curP.title);
+      }
+      return;
+    }
+    let engTab = e.target.closest("[data-eng-tab]")?.dataset.engTab;
+    if (engTab) { activeEngTab = engTab; renderQuiz(); return; }
+
+    /* 首页今日待复习揭晓与三档评分 */
     let revDue = e.target.closest("[data-reveal-due]")?.dataset.revealDue;
     if (revDue) {
       let r = data.reviews.find(x => x.id === revDue);
       if (r) {
-        $("#homeDueReveal").innerHTML = `
-          <div class="ai-box">${renderClozeHtml(r.answer || "见右侧对照面板", false)}</div>
-          <div class="sn-tags" style="margin-top:12px">
-            <button class="chip-btn" data-eb-grade="again" data-id="${r.id}">没记住（明天再练）</button>
-            <button class="chip-btn" data-eb-grade="hard" data-id="${r.id}">有点模糊（保持周期）</button>
-            <button class="chip-btn primary-chip" data-eb-grade="good" data-id="${r.id}">彻底掌握（进入下一周期）</button>
-          </div>`;
+        let prof = getExamProfile();
+        let srcNote = r.item_type !== "quiz" ? (data.notes || []).find(n => n.id === r.ref_id) : null;
+        let srcQuiz = r.item_type === "quiz" ? (data.quizzes || []).find(q => q.id === r.ref_id) : null;
+        let revealHtml = "";
+        if (srcQuiz) {
+          revealHtml = `<div style="margin-top:10px">${renderExaminerAnalysisHtml(srcQuiz, prof)}</div>`;
+        } else if (srcNote && prof === "grad_english" && srcNote.card_type !== "logic_trap") {
+          let backText = [
+            srcNote.exam_meaning ? `🎯 该句精准考义：${srcNote.exam_meaning}` : "",
+            srcNote.common_meaning ? `📘 常用义：${srcNote.common_meaning}` : "",
+            srcNote.syntax_split ? `🧩 主谓宾拆解：\n${srcNote.syntax_split}` : ""
+          ].filter(Boolean).join("\n\n") || srcNote.content || "";
+          revealHtml = `<div class="flip-card-back">${renderClozeHtml(backText, false)}</div>`;
+        } else if (srcNote) {
+          revealHtml = `<div style="margin-top:10px">${renderNoteBodySections(srcNote, prof, false, "due-reveal")}</div>`;
+        } else {
+          revealHtml = `<div class="ai-box">${renderClozeHtml(r.answer || "暂无内容", false)}</div>`;
+        }
+        $("#homeDueReveal").innerHTML = revealHtml;
       }
+      return;
     }
     let ebG = e.target.closest("[data-eb-grade]");
-    if (ebG) gradeEbbinghaus(ebG.dataset.id, ebG.dataset.ebGrade);
+    if (ebG) { gradeEbbinghaus(ebG.dataset.id, ebG.dataset.ebGrade); return; }
+    let noteEb = e.target.closest("[data-note-eb]");
+    if (noteEb) { triggerItemEbbinghaus("note", noteEb.dataset.id, noteEb.dataset.noteEb); return; }
+    let quizEb = e.target.closest("[data-quiz-eb]");
+    if (quizEb) { triggerItemEbbinghaus("quiz", quizEb.dataset.id, quizEb.dataset.quizEb); return; }
     let delRev = e.target.closest("[data-delete-review]")?.dataset.deleteReview;
     if (delRev) { data.reviews = data.reviews.filter(x => x.id !== delRev); saveLocal(); }
 
     let b = e.target.closest("[data-edit-note]");
     if (b) noteForm(data.notes.find(x => x.id === b.dataset.editNote));
     b = e.target.closest("[data-delete-note]");
-    if (b && confirm("确定删除这条记录？")) { data.notes = data.notes.filter(x => x.id !== b.dataset.deleteNote); saveLocal(); }
-    b = e.target.closest("[data-review-note]");
-    if (b) { let n = data.notes.find(x => x.id === b.dataset.reviewNote); if (n) { enqueueEbbinghaus(n); saveLocal(); toast("已加入艾宾浩斯复习队列"); } }
+    if (b && confirm("确定删除这条知识卡片？")) {
+      let nid = b.dataset.deleteNote;
+      data.notes = data.notes.filter(x => x.id !== nid);
+      data.reviews = data.reviews.filter(x => x.ref_id !== nid);
+      saveLocal();
+    }
 
     /* 选择题与案例题判分 */
     let pickOpt = e.target.closest("[data-pick-opt]");
@@ -4168,31 +4819,23 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
       let qid = pickOpt.dataset.pickOpt, val = pickOpt.dataset.optVal;
       userQuizAnswers[qid] = val;
       let qObj = data.quizzes.find(x => x.id === qid);
+      recordStudyLog("reviewed_quizzes", 1);
       if (qObj && qObj.answer && val !== qObj.answer.trim().toUpperCase()) {
         qObj.wrong_count = (qObj.wrong_count || 0) + 1;
-        enqueueEbbinghaus(qObj);
+        recordStudyLog("wrong", 1);
+        enqueueEbbinghaus(qObj, "quiz", "forgot");
+        saveLocal();
+        toast("做错了！已自动加入顽固错题池，明早推送复习");
+      } else {
         saveLocal();
       }
       renderQuiz();
+      return;
     }
     let togHint = e.target.closest("[data-toggle-hint]")?.dataset.toggleHint;
     if (togHint) { let el = $("#hint-box-" + togHint); if (el) el.style.display = el.style.display === "none" ? "block" : "none"; }
     let revCase = e.target.closest("[data-reveal-case]")?.dataset.revealCase;
     if (revCase) { let el = $("#case-reveal-" + revCase); if (el) el.style.display = "block"; }
-    let caseJudge = e.target.closest("[data-case-judge]");
-    if (caseJudge) {
-      let qObj = data.quizzes.find(x => x.id === caseJudge.dataset.id);
-      if (qObj) {
-        if (caseJudge.dataset.caseJudge === "wrong") {
-          qObj.wrong_count = (qObj.wrong_count || 0) + 1;
-          enqueueEbbinghaus(qObj);
-          saveLocal();
-          toast("已记入顽固错题池并加入明日复习");
-        } else {
-          toast("已标记掌握！");
-        }
-      }
-    }
 
     let redoQ = e.target.closest("[data-redo-quiz]")?.dataset.redoQuiz;
     if (redoQ) { delete userQuizAnswers[redoQ]; renderQuiz(); }
@@ -4206,59 +4849,13 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
         toast("⚔️ 已成功斩掉此错题，移出错题池！");
       }
     }
-    let swRevQuiz = e.target.closest("[data-switch-review-quiz]");
-    if (swRevQuiz) { $("#quizModeFilter").value = "review"; renderQuiz(); }
     let editQ = e.target.closest("[data-edit-quiz]")?.dataset.editQuiz;
     if (editQ) quizForm(data.quizzes.find(x => x.id === editQ));
     let delQ = e.target.closest("[data-del-quiz]")?.dataset.delQuiz;
-    if (delQ && confirm("确定删除这道真题？")) { data.quizzes = data.quizzes.filter(x => x.id !== delQ); saveLocal(); }
-    let addQRev = e.target.closest("[data-add-quiz-review]")?.dataset.addQuizReview;
-    if (addQRev) {
-      let qObj = data.quizzes.find(x => x.id === addQRev);
-      if (qObj) { enqueueEbbinghaus(qObj); saveLocal(); toast("已将该真题加入艾宾浩斯复习队列"); }
-    }
-
-    /* 思维导图交互 */
-    let mmTog = e.target.closest("[data-mm-toggle]")?.dataset.mmToggle;
-    if (mmTog) {
-      let el = $("#mm-kids-" + mmTog);
-      if (el) { el.classList.toggle("collapsed"); e.target.textContent = el.classList.contains("collapsed") ? "▸" : "▾"; }
-    }
-    let mmAdd = e.target.closest("[data-mm-add]")?.dataset.mmAdd;
-    if (mmAdd) {
-      let curMap = examMindmaps().find(m => m.id === activeMindmapId);
-      let node = getNodeByPath(curMap.root, mmAdd);
-      let txt = prompt("输入新子节点内容：");
-      if (txt && txt.trim()) {
-        if (!Array.isArray(node.children)) node.children = [];
-        node.children.push({ text: txt.trim(), children: [] });
-        saveLocal();
-      }
-    }
-    let mmEdit = e.target.closest("[data-mm-edit]")?.dataset.mmEdit;
-    if (mmEdit) {
-      let curMap = examMindmaps().find(m => m.id === activeMindmapId);
-      let node = getNodeByPath(curMap.root, mmEdit);
-      let txt = prompt("修改节点文字：", node.text);
-      if (txt && txt.trim()) { node.text = txt.trim(); saveLocal(); }
-    }
-    let mmDel = e.target.closest("[data-mm-del]")?.dataset.mmDel;
-    if (mmDel && confirm("确定删除该分支及所有子节点？")) {
-      let curMap = examMindmaps().find(m => m.id === activeMindmapId);
-      let parts = mmDel.split("-").map(Number);
-      let parentPath = parts.slice(0, -1).join("-");
-      let parent = getNodeByPath(curMap.root, parentPath);
-      parent.children.splice(parts[parts.length - 1], 1);
+    if (delQ && confirm("确定删除这道题目？")) {
+      data.quizzes = data.quizzes.filter(x => x.id !== delQ);
+      data.reviews = data.reviews.filter(x => x.ref_id !== delQ);
       saveLocal();
-    }
-    let mmRev = e.target.closest("[data-mm-to-review]")?.dataset.mmToReview;
-    if (mmRev) {
-      let curMap = examMindmaps().find(m => m.id === activeMindmapId);
-      let node = getNodeByPath(curMap.root, mmRev);
-      let subText = (node.children || []).map(c => "• " + c.text).join("\n");
-      enqueueEbbinghaus({ id: "mm_" + uid(), course: curMap.course || "导图考点", chapter: curMap.title, title: node.text, content: subText || node.text });
-      saveLocal();
-      toast("已将导图节点加入艾宾浩斯复习");
     }
 
     /* 规范作战地图 & Skill 规则库交互 */
@@ -4390,113 +4987,19 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
         $("#pdfFrame").src = URL.createObjectURL(file);
       }
     }
-    let editStd = e.target.closest("[data-edit-std]")?.dataset.editStd;
-    if (editStd) stdForm(data.standards.find(x => x.id === editStd));
-    let delStd = e.target.closest("[data-del-std]")?.dataset.delStd;
-    if (delStd && confirm("确定删除该规范条目？")) { data.standards = data.standards.filter(x => x.id !== delStd); saveLocal(); }
-
-    let lecCourseBtn = e.target.closest("[data-lecture-course]");
-    if (lecCourseBtn) {
-      lectureCourseFilter = lecCourseBtn.dataset.lectureCourse;
-      renderLectureDocs();
-      return;
-    }
-    let selLecBtn = e.target.closest("[data-select-lecture]");
-    if (selLecBtn) {
-      selectedLectureId = selLecBtn.dataset.selectLecture;
-      lectureShowDriveEdit = false;
-      let d = (data.lecture_docs || []).find(x => x.id === selectedLectureId);
-      lectureEditorMode = (d && d.content && d.content.trim()) ? "preview" : "edit";
-      renderLectureDocs();
-      if (window.innerWidth <= 900) $("#lectureDetailCol")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
-    if (e.target.closest("[data-close-lecture]")) {
-      selectedLectureId = null;
-      lectureShowDriveEdit = false;
-      renderLectureDocs();
-      return;
-    }
-    if (e.target.closest("[data-toggle-lecture-layout]")) {
-      lectureLayoutMode = lectureLayoutMode === "focus" ? "dual" : "focus";
-      renderLectureDocs();
-      return;
-    }
-    if (e.target.closest("[data-toggle-lecture-drive]")) {
-      lectureShowDriveEdit = !lectureShowDriveEdit;
-      renderLectureDocs();
-      if (lectureShowDriveEdit) setTimeout(() => $("#lectureDriveInput")?.focus(), 40);
-      return;
-    }
-    let saveLecDrive = e.target.closest("[data-save-lecture-drive]");
-    if (saveLecDrive) {
-      let id = saveLecDrive.dataset.saveLectureDrive;
-      let d = (data.lecture_docs || []).find(x => x.id === id);
-      if (d) {
-        d.drive_url = ($("#lectureDriveInput")?.value || "").trim();
-        d.updated_at = new Date().toISOString();
-        lectureShowDriveEdit = false;
-        saveLocal();
-        toast("教材 PDF 链接已保存");
-      }
-      return;
-    }
-    let lecEdMode = e.target.closest("[data-lecture-editor-mode]");
-    if (lecEdMode) {
-      lectureEditorMode = lecEdMode.dataset.lectureEditorMode;
-      renderLectureDocs();
-      return;
-    }
-    if (e.target.closest("[data-insert-lecture-tpl]")) {
-      let ta = $("#lectureContentInput");
-      if (ta) {
-        ta.value = `## 核心考点框架\n- 必背结论：\n- 关键公式与参数：\n\n## 高频考法与解题套路\n1. 题干特征：\n2. 解题步骤：\n\n## 易错点与口诀\n- 避坑提示：\n- 速记口诀：\n`;
-        ta.focus();
-      }
-      return;
-    }
-    let saveLecBtn = e.target.closest("[data-save-lecture]");
-    if (saveLecBtn) {
-      let id = saveLecBtn.dataset.saveLecture;
-      let statusMode = saveLecBtn.dataset.saveStatus;
-      let d = (data.lecture_docs || []).find(x => x.id === id);
-      if (d) {
-        let content = $("#lectureContentInput")?.value ?? d.content ?? "";
-        d.content = content;
-        if (statusMode === "已精讲") d.status = "已精讲";
-        d.updated_at = new Date().toISOString();
-        lectureEditorMode = content.trim() ? "preview" : "edit";
-        saveLocal();
-        toast(statusMode === "已精讲" ? "✦ 已保存并标记已精讲" : "精讲草稿已保存");
-      }
-      return;
-    }
-    let togLecStatus = e.target.closest("[data-toggle-lecture-status]");
-    if (togLecStatus) {
-      let d = (data.lecture_docs || []).find(x => x.id === togLecStatus.dataset.toggleLectureStatus);
-      if (d) {
-        d.status = d.status === "已精讲" ? "待精讲" : "已精讲";
-        d.updated_at = new Date().toISOString();
-        saveLocal();
-        toast(`状态已切换为「${d.status}」`);
-      }
-      return;
-    }
-    let delLec = e.target.closest("[data-del-lecture]")?.dataset.delLecture;
-    if (delLec && confirm("确定删除这篇教材精讲文档？")) {
-      data.lecture_docs = (data.lecture_docs || []).filter(x => x.id !== delLec);
-      if (selectedLectureId === delLec) selectedLectureId = null;
-      saveLocal();
-      toast("已删除教材精讲");
-      return;
-    }
-
     if (e.target.id === "cancelModal") closeModal();
   });
 
   /* 控件事件绑定 */
   $("#menuBtn").onclick = () => $("#sidebar").classList.toggle("open");
-  $("#examSelect").onchange = e => { data.active_exam_id = e.target.value; selectedCourse = "全部"; selectedTopic = ""; selectedPoint = ""; selectedNormIndex = null; selectedLectureId = null; lectureCourseFilter = "全部"; activeStdTab = isGeotechProExam() ? "norms" : "lectures"; saveLocal(); };
+  $("#examSelect").onchange = e => {
+    data.active_exam_id = e.target.value;
+    selectedCourse = "全部"; selectedTopic = ""; selectedPoint = "";
+    quizTopicFilter = ""; quizPointFilter = ""; geneFilter = "all";
+    selectedNormIndex = null;
+    activeStdTab = isGeotechProExam() ? "norms" : "local";
+    saveLocal();
+  };
   $("#manageExamsBtn").onclick = manageExamsModal;
   $("#manageCoursesSideBtn").onclick = manageCoursesModal;
   $("#manageCoursesBtn").onclick = manageCoursesModal;
@@ -4511,9 +5014,10 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
   $("#newNoteBtn").onclick = () => noteForm();
   $("#btnClozeToggle").onclick = () => { clozeEnabled = !clozeEnabled; renderKnowledge(); };
   $("#btnFormulaFilter").onclick = () => { formulaOnly = !formulaOnly; renderKnowledge(); };
+  $("#geneFilterSelect").onchange = e => { geneFilter = e.target.value; renderKnowledge(); };
   $("#btnQuickAiPack").onclick = importAiPackModal;
   $("#btnImportQuiz").onclick = importAiPackModal;
-  $("#btnImportMap").onclick = importAiPackModal;
+  $("#btnImportKnowledgePack").onclick = importAiPackModal;
   $("#btnNewQuiz").onclick = () => quizForm();
   $("#btnStartMock").onclick = startMockExamModal;
   $("#btnFinishMock").onclick = finishMockExam;
@@ -4521,24 +5025,34 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
 
   $("#quizSearch").oninput = renderQuiz;
   $("#quizCourseFilter").onchange = () => { quizTopicFilter = ""; quizPointFilter = ""; renderQuiz(); };
+  $("#quizSourceFilter").onchange = renderQuiz;
   $("#quizPoolFilter").onchange = renderQuiz;
   $("#quizModeFilter").onchange = renderQuiz;
   $("#courseSearch").oninput = renderKnowledge;
 
-  $("#mindmapSelect").onchange = e => { activeMindmapId = e.target.value; renderMindmapView(); };
-  $("#btnNewMap").onclick = () => {
-    let title = prompt("输入新思维导图名称（例如：土的抗剪强度知识树）：");
-    if (!title || !title.trim()) return;
-    let mm = { id: uid(), exam_id: data.active_exam_id, course: currentCourses()[0]?.name || "通用", title: title.trim(), root: { text: title.trim(), children: [{ text: "核心概念", children: [] }, { text: "关键公式", children: [] }] } };
-    data.mindmaps.unshift(mm);
-    activeMindmapId = mm.id;
+  /* 考研英语真题阅读文章控件 */
+  $("#readingPassageSelect").onchange = e => { activeReadingId = e.target.value; renderEnglishReading(); };
+  $("#btnNewReading").onclick = newReadingPassageModal;
+  $("#btnDelReading").onclick = () => {
+    if (!activeReadingId || !confirm("确定删除这篇真题阅读文章？")) return;
+    data.reading_passages = (data.reading_passages || []).filter(x => x.id !== activeReadingId);
+    activeReadingId = null;
     saveLocal();
+    toast("已删除文章");
   };
-  $("#btnDelMap").onclick = () => {
-    if (!activeMindmapId || !confirm("确定删除当前思维导图？")) return;
-    data.mindmaps = data.mindmaps.filter(x => x.id !== activeMindmapId);
-    activeMindmapId = null;
+  $("#importReadingInput").onchange = async e => {
+    let files = [...(e.target.files || [])];
+    e.target.value = "";
+    if (!files.length) return;
+    if (!Array.isArray(data.reading_passages)) data.reading_passages = [];
+    for (let f of files) {
+      let content = await f.text();
+      let doc = { id: uid(), exam_id: data.active_exam_id, title: extractMdTitle(f.name, content), content, updated_at: today() };
+      data.reading_passages.unshift(doc);
+      activeReadingId = doc.id;
+    }
     saveLocal();
+    toast(`已导入 ${files.length} 篇真题阅读全文，点击正文生词即可划词入库`);
   };
 
   $("#btnMountFolder").onclick = async () => {
@@ -4552,6 +5066,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
       await scanDirHandle(dirHandle, list);
       localPdfFiles = list.sort((a, b) => a.name.localeCompare(b.name, "zh-CN"));
       renderStandardsView();
+      renderSidebarMeta();
       if (localPdfFiles.length) {
         $("#pdfFrame").src = URL.createObjectURL(localPdfFiles[0]);
         toast(`成功挂载 ${localPdfFiles.length} 份本地 PDF 资料！`);
@@ -4567,29 +5082,15 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
     if (files.length) {
       localPdfFiles = [...files, ...localPdfFiles];
       renderStandardsView();
+      renderSidebarMeta();
       $("#pdfFrame").src = URL.createObjectURL(files[0]);
       toast(`已加载 ${files.length} 份本地 PDF`);
     }
     e.target.value = "";
   };
   $("#localFileSearch").oninput = renderStandardsView;
-  $("#stdSearch").oninput = renderStandardsView;
   $("#normSearch").oninput = renderGeotechNorms;
   $("#normStatusFilter").onchange = renderGeotechNorms;
-  $("#lectureSearch").oninput = renderLectureDocs;
-  $("#lectureStatusFilter").onchange = renderLectureDocs;
-  $("#btnNewLecture").onclick = newLectureModal;
-  $("#batchLectureMdInput").onchange = async e => {
-    let files = [...(e.target.files || [])];
-    e.target.value = "";
-    if (!files.length) return;
-    let courses = currentCourses();
-    let items = await Promise.all(files.map(async f => {
-      let content = await f.text();
-      return { name: f.name, content, title: extractMdTitle(f.name, content), course: matchCourseForMdFile(f.name, content, courses) };
-    }));
-    openBatchLectureMdModal(items);
-  };
   $("#batchNoteMdInput").onchange = async e => {
     let files = [...(e.target.files || [])];
     e.target.value = "";
@@ -4630,33 +5131,13 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
         ta.focus();
       }
       toast(`已载入「${file.name}」，请核对后点击「💾 保存并成丹」或「暂存草稿」`);
-      return;
-    }
-    let singleLecInput = e.target.closest("[data-import-single-lecture]");
-    if (singleLecInput) {
-      let file = singleLecInput.files && singleLecInput.files[0];
-      singleLecInput.value = "";
-      if (!file) return;
-      let id = singleLecInput.dataset.importSingleLecture;
-      let d = (data.lecture_docs || []).find(x => x.id === id);
-      if (!d) return;
-      let content = await file.text();
-      lectureEditorMode = "edit";
-      renderLectureDocs();
-      let ta = $("#lectureContentInput");
-      if (ta) {
-        ta.value = content;
-        ta.focus();
-      }
-      toast(`已载入「${file.name}」，请核对后点击「💾 保存并标记已精讲」或「暂存草稿」`);
     }
   });
-  $("#btnAddStd").onclick = () => stdForm();
 
   $("#modalClose").onclick = closeModal;
   $("#modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") closeModal(); };
   $("#exportData").onclick = () => {
-    let blob = new Blob([JSON.stringify({ version: 5, exported_at: new Date().toISOString(), data }, null, 2)], { type: "application/json" });
+    let blob = new Blob([JSON.stringify({ version: 6, exported_at: new Date().toISOString(), data }, null, 2)], { type: "application/json" });
     let a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "全周期备考库备份-" + today() + ".json";
@@ -4669,17 +5150,23 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
     r.onload = () => {
       try {
         let obj = JSON.parse(r.result), incoming = obj.data || obj;
-        for (let k of ["notes", "quizzes", "reviews", "mindmaps", "standards", "lecture_docs"]) {
+        for (let k of ["notes", "quizzes", "reviews", "reading_passages"]) {
           if (Array.isArray(incoming[k])) {
             let map = new Map([...(data[k] || []), ...incoming[k]].map(x => [x.id, x]));
             data[k] = [...map.values()];
           }
         }
+        if (incoming.study_logs && typeof incoming.study_logs === "object") {
+          data.study_logs = { ...(data.study_logs || {}), ...incoming.study_logs };
+        }
         if (Array.isArray(incoming.geotech_norms)) {
           let nmap = new Map([...(data.geotech_norms || []), ...incoming.geotech_norms].map(x => [Number(x.norm_index), x]));
           data.geotech_norms = [...nmap.values()];
         }
-        if (Array.isArray(incoming.exams) && incoming.exams.length) data.exams = incoming.exams;
+        if (Array.isArray(incoming.exams) && incoming.exams.length) {
+          data.exams = incoming.exams;
+          ensureExamSpaces();
+        }
         saveLocal();
         toast("备份已合并导入");
       } catch (err) { toast("导入失败：" + err.message); }
