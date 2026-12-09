@@ -1,5 +1,5 @@
 {
-  "version": "2026.5",
+  "version": "2026.full",
   "packs": [
     {
       "id": "yijian_jidian_ch01_v1",
@@ -72,6 +72,30 @@
       "exam_id": "exam_constructor_1",
       "file": "data/yijian_jidian/ch12.json",
       "title": "第12章 施工安全管理 (P434-P452)"
+    },
+    {
+      "id": "yijian_jidian_ch13_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch13.json",
+      "title": "第13章 绿色建造及施工现场环境管理 (P453-P465)"
+    },
+    {
+      "id": "yijian_jidian_ch14_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch14.json",
+      "title": "第14章 机电工程项目资源与协调管理 (P466-P489)"
+    },
+    {
+      "id": "yijian_jidian_ch15_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch15.json",
+      "title": "第15章 机电工程试运行及竣工验收管理 (P490-P517)"
+    },
+    {
+      "id": "yijian_jidian_ch16_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch16.json",
+      "title": "第16章 机电工程运维与保修管理 (P518-P527)"
     }
   ]
 }
