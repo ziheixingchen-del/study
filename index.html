@@ -1680,23 +1680,32 @@ label input, label textarea, label select { margin-top: 5px; }
         {
           name: "机电工程技术",
           topics: [
-            { name: "机电工程常用材料与设备", points: ["金属与非金属材料", "电气材料与通用设备", "专用设备分类与性能"] },
-            { name: "机电工程专业技术", points: ["工程测量技术", "起重技术与吊装方案", "焊接技术与无损检测"] },
-            { name: "建筑机电工程施工技术", points: ["建筑给排水与供暖", "建筑电气与防雷接地", "通风与空调工程", "智能化与电梯工程", "建筑消防工程"] },
-            { name: "工业机电工程施工技术", points: ["机械设备安装", "工业管道安装", "电气装置与自动化仪表", "静置设备与动力设备", "防腐蚀与绝热工程"] }
-          ]
-        },
-        {
-          name: "机电工程项目施工管理",
-          topics: [
-            { name: "招投标与合同成本管理", points: ["施工招投标与合同索赔", "采购与设备监造", "成本控制与结算"] },
-            { name: "进度、质量与安全管理", points: ["施工组织设计与进度网络图", "质量验收与通病防治", "安全与绿色施工管理", "试运行与竣工验收"] }
+            { name: "第1章 机电工程常用材料与设备", points: ["机电工程常用材料", "机电工程常用设备"] },
+            { name: "第2章 机电工程专业技术", points: ["工程测量技术", "起重技术", "焊接技术"] },
+            { name: "第3章 建筑机电工程施工技术", points: ["建筑给排水与供暖工程施工技术", "建筑电气工程施工技术", "通风与空调工程施工技术", "智能化系统工程施工技术", "电梯工程安装技术", "消防工程施工技术"] },
+            { name: "第4章 工业机电工程安装技术", points: ["机械设备安装技术", "工业管道施工技术", "电气装置安装技术", "自动化仪表工程安装技术", "防腐蚀工程施工技术", "绝热工程施工技术", "石油化工设备安装技术", "发电设备安装技术", "冶炼设备安装技术"] }
           ]
         },
         {
           name: "机电工程相关法规与标准",
           topics: [
-            { name: "计量、电力与特种设备法", points: ["计量器具检定管理", "电力设施保护与用电", "特种设备制造安装改造维修"] }
+            { name: "第5章 相关法规", points: ["计量的规定", "建设用电及施工的规定", "特种设备的规定"] },
+            { name: "第6章 相关标准", points: ["建筑机电工程设计与施工标准", "工业机电工程设计与施工标准"] }
+          ]
+        },
+        {
+          name: "机电工程项目管理实务",
+          topics: [
+            { name: "第7章 机电工程企业资质与施工组织", points: ["机电工程企业资质", "施工项目管理机构", "施工组织设计"] },
+            { name: "第8章 工程招标投标与合同管理", points: ["工程招标投标", "工程合同管理"] },
+            { name: "第9章 施工进度管理", points: ["施工进度计划", "施工进度控制", "工程费用-进度偏差分析与控制"] },
+            { name: "第10章 施工质量管理", points: ["施工质量控制策划", "施工质量预控", "施工质量检验", "施工质量统计与分析", "施工质量问题和质量事故处理"] },
+            { name: "第11章 施工成本管理", points: ["施工图预算", "施工成本分析与控制", "项目资金管理"] },
+            { name: "第12章 施工安全管理", points: ["安全风险管理策划", "施工安全管理规定与实施", "施工安全事故处理与职业健康"] },
+            { name: "第13章 绿色建造及施工现场环境管理", points: ["绿色施工", "施工现场环境管理"] },
+            { name: "第14章 机电工程项目资源与协调管理", points: ["人力资源管理", "工程设备管理", "工程材料管理", "施工机械管理", "施工协调管理"] },
+            { name: "第15章 机电工程试运行及竣工验收管理", points: ["试运行管理", "竣工验收管理"] },
+            { name: "第16章 机电工程运维与保修管理", points: ["运维管理", "保修与回访管理"] }
           ]
         }
       ]
@@ -1943,6 +1952,7 @@ label input, label textarea, label select { margin-top: 5px; }
     reviews: [],
     reading_passages: [],
     study_logs: {},
+    synced_packs: {},
     geotech_norms: defaultGeotechNorms(),
     updated_at: new Date().toISOString()
   });
@@ -2099,6 +2109,32 @@ label input, label textarea, label select { margin-top: 5px; }
     }
     if (!data.study_logs || typeof data.study_logs !== "object") data.study_logs = {};
     if (!Array.isArray(data.reading_passages)) data.reading_passages = [];
+    if (!data.synced_packs || typeof data.synced_packs !== "object") data.synced_packs = {};
+
+    // 将一建机电目录平滑升级为 2026 版官方 3 篇 16 章 50 节完整目录（保留用户自定义节点）
+    let yjExam = data.exams.find(e => e.id === "exam_constructor_1");
+    let yjSeed = INITIAL_EXAMS.find(e => e.id === "exam_constructor_1");
+    if (yjExam && yjSeed && yjExam.toc_version !== "2026_official_16ch") {
+      let officialCourses = JSON.parse(JSON.stringify(yjSeed.courses));
+      let oldCourses = Array.isArray(yjExam.courses) ? yjExam.courses : [];
+      let isOldDefault = oldCourses.some(c => c.name === "机电工程项目施工管理" || (c.topics || []).some(t => t.name === "机电工程常用材料与设备"));
+      if (!isOldDefault && oldCourses.length) {
+        oldCourses.forEach(oc => {
+          let matchC = officialCourses.find(nc => nc.name === oc.name);
+          if (!matchC) {
+            officialCourses.push(oc);
+          } else {
+            (oc.topics || []).forEach(ot => {
+              let matchT = matchC.topics.find(nt => nt.name === ot.name);
+              if (!matchT) matchC.topics.push(ot);
+              else (ot.points || []).forEach(pt => { if (!matchT.points.includes(pt)) matchT.points.push(pt); });
+            });
+          }
+        });
+      }
+      yjExam.courses = officialCourses;
+      yjExam.toc_version = "2026_official_16ch";
+    }
   }
 
   function recordStudyLog(field, delta = 1) {
@@ -2148,6 +2184,117 @@ label input, label textarea, label select { margin-top: 5px; }
     }
   }
 
+  /* 自动同步仓库内置的教材蒸馏包（只增量入库，不覆盖用户修改，绝不自动塞爆艾宾浩斯队列） */
+  async function syncBuiltInDistilledPacks() {
+    const manifestUrls = ["./data/yijian_jidian/manifest.json"];
+    if (!data.synced_packs || typeof data.synced_packs !== "object") data.synced_packs = {};
+    let totalAddedNotes = 0, totalAddedQuizzes = 0, syncedTitles = [];
+
+    for (let mUrl of manifestUrls) {
+      let manifest = null;
+      try {
+        let resp = await fetch(`${mUrl}?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) continue;
+        manifest = await resp.json();
+      } catch (e) { continue; }
+      if (!manifest || !Array.isArray(manifest.packs)) continue;
+
+      let existingNoteKeys = new Set((data.notes || []).map(n => n.note_key).filter(Boolean));
+      let existingQuizKeys = new Set((data.quizzes || []).map(q => q.quiz_key).filter(Boolean));
+
+      for (let packMeta of manifest.packs) {
+        if (!packMeta?.id || !packMeta?.file) continue;
+        if (data.synced_packs[packMeta.id]) continue;
+        try {
+          let pResp = await fetch(`./${String(packMeta.file).replace(/^\.?\//, "")}?t=${Date.now()}`, { cache: "no-store" });
+          if (!pResp.ok) continue;
+          let pack = await pResp.json();
+          let targetExamId = pack.exam_id || packMeta.exam_id || "exam_constructor_1";
+          let packNotesAdded = 0;
+
+          if (Array.isArray(pack.notes)) {
+            for (let raw of pack.notes) {
+              if (!raw || !raw.title) continue;
+              if (raw.note_key && existingNoteKeys.has(raw.note_key)) continue;
+              let note = {
+                id: uid(),
+                exam_id: targetExamId,
+                note_key: raw.note_key || "",
+                course: raw.course || "机电工程技术",
+                topic: raw.topic || "",
+                chapter: raw.chapter || "核心考点",
+                gene: raw.gene || "choice",
+                card_type: raw.card_type || "",
+                title: raw.title,
+                pdf_anchor: raw.pdf_anchor || "",
+                trigger: raw.trigger || "",
+                pitfalls: raw.pitfalls || "",
+                std_ref: raw.std_ref || "",
+                soil_link: raw.soil_link || "",
+                guide_note: raw.guide_note || "",
+                content: raw.content || "",
+                images: Array.isArray(raw.images) ? raw.images : [],
+                tags: Array.isArray(raw.tags) ? raw.tags : [],
+                updated_at: today()
+              };
+              data.notes.push(note);
+              if (note.note_key) existingNoteKeys.add(note.note_key);
+              packNotesAdded++;
+              totalAddedNotes++;
+            }
+          }
+
+          if (Array.isArray(pack.quizzes)) {
+            for (let rq of pack.quizzes) {
+              if (!rq || !rq.question) continue;
+              if (rq.quiz_key && existingQuizKeys.has(rq.quiz_key)) continue;
+              let quiz = {
+                id: uid(),
+                exam_id: targetExamId,
+                quiz_key: rq.quiz_key || "",
+                course: rq.course || "机电工程技术",
+                topic: rq.topic || "",
+                chapter: rq.chapter || "",
+                source_type: rq.source_type || "past",
+                variant_subtype: rq.variant_subtype || "",
+                title: rq.title || rq.question.slice(0, 28),
+                question: rq.question,
+                options: Array.isArray(rq.options) ? rq.options : [],
+                answer: rq.answer || "",
+                examiner_intent: rq.examiner_intent || "",
+                trap: rq.trap || "",
+                scoring_points: rq.scoring_points || "",
+                qualitative_break: rq.qualitative_break || "",
+                hidden_conditions: rq.hidden_conditions || "",
+                std_chain: rq.std_chain || "",
+                calc_pitfalls: rq.calc_pitfalls || "",
+                ai_analysis: rq.ai_analysis || "",
+                linked_note_keys: Array.isArray(rq.linked_note_keys) ? rq.linked_note_keys : [],
+                linked_note_ids: [],
+                wrong_count: 0,
+                created_at: today()
+              };
+              data.quizzes.push(quiz);
+              if (quiz.quiz_key) existingQuizKeys.add(quiz.quiz_key);
+              totalAddedQuizzes++;
+            }
+          }
+
+          data.synced_packs[packMeta.id] = new Date().toISOString();
+          if (packNotesAdded > 0) syncedTitles.push(packMeta.title || pack.title || packMeta.id);
+        } catch (err) {
+          console.warn("Built-in pack sync skipped:", packMeta.id, err);
+        }
+      }
+    }
+
+    if (totalAddedNotes > 0 || totalAddedQuizzes > 0) {
+      saveLocal(true);
+      let label = syncedTitles.length === 1 ? syncedTitles[0] : `${syncedTitles.length} 个章节蒸馏包`;
+      toast(`已自动导入内置蒸馏库：${label}（+${totalAddedNotes} 卡片${totalAddedQuizzes ? ` / +${totalAddedQuizzes} 题目` : ""}）`);
+    }
+  }
+
   async function load() {
     try {
       let v = await idbGet();
@@ -2168,6 +2315,7 @@ label input, label textarea, label select { margin-top: 5px; }
     activeStdTab = isGeotechProExam() ? "norms" : "local";
     $("#todayText").textContent = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long", day: "numeric", weekday: "long" }).format(new Date());
     renderAll();
+    await syncBuiltInDistilledPacks();
     initCloud();
   }
 
@@ -2908,7 +3056,7 @@ label input, label textarea, label select { margin-top: 5px; }
 
     let filtered = notes.filter(n => {
       if (selectedCourse !== "全部" && n.course !== selectedCourse) return false;
-      if (selectedTopic && n.topic && n.topic !== selectedTopic) return false;
+      if (selectedTopic && (n.topic || "") !== selectedTopic) return false;
       if (selectedPoint && n.chapter !== selectedPoint) return false;
       if (prof === "jian_zao" && geneFilter !== "all" && (n.gene || "choice") !== geneFilter) return false;
       if (formulaOnly) {
@@ -4592,6 +4740,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
         idbPut(data);
         renderAll();
         setCloudStatus("已从云端同步最新数据。", true);
+        await syncBuiltInDistilledPacks();
       }
     }
     await pullGeotechNorms();

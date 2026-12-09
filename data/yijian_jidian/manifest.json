@@ -1,0 +1,11 @@
+{
+  "version": "2026.1",
+  "packs": [
+    {
+      "id": "yijian_jidian_ch01_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/ch01.json",
+      "title": "第1章 机电工程常用材料与设备 (P1-P22)"
+    }
+  ]
+}
