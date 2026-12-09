@@ -1,5 +1,5 @@
 {
-  "version": "2025.2",
+  "version": "2025.3",
   "packs": [
     {
       "id": "yizao_anzhuang_ch01_v1",
@@ -24,6 +24,12 @@
       "exam_id": "exam_cost_install",
       "file": "data/yizao_anzhuang/ch04.json",
       "title": "第4章 通用设备工程 (P134-P252)"
+    },
+    {
+      "id": "yizao_anzhuang_ch05_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/ch05.json",
+      "title": "第5章 管道和设备工程 (P253-P393)"
     }
   ]
 }
