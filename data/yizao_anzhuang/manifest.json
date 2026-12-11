@@ -1,5 +1,5 @@
 {
-  "version": "2025.full",
+  "version": "2025.full+guide1",
   "packs": [
     {
       "id": "yizao_anzhuang_ch01_v1",
@@ -36,6 +36,12 @@
       "exam_id": "exam_cost_install",
       "file": "data/yizao_anzhuang/ch06.json",
       "title": "第6章 电气和自动化控制工程 (P394-P514)"
+    },
+    {
+      "id": "yizao_anzhuang_guide_233_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/guide_notes_233.json",
+      "title": "一造安装计量精讲外挂（考频 / 口诀 / 对比 / 避坑）"
     }
   ]
 }
