@@ -1732,7 +1732,12 @@ label input, label textarea, label select { margin-top: 5px; }
         {
           name: "造价案例分析（安装）",
           topics: [
-            { name: "财务评价与招投标结算", points: ["还本付息与总成本现金流", "招投标与合同价款索赔", "工程量清单算量与综合单价"] }
+            { name: "第1章 建设项目投资估算与财务分析", points: ["投资估算与总投资构成", "还本付息与总成本费用", "财务报表与盈利偿债分析", "不确定性分析与典型案例SOP"] },
+            { name: "第2章 工程设计、施工方案技术经济分析", points: ["资金时间价值与多方案选优", "价值工程与寿命周期成本", "决策树与网络计划工期优化", "方案比选典型案例SOP"] },
+            { name: "第3章 工程计量与计价（安装专业）", points: ["安装工程量清单算量与综合单价"] },
+            { name: "第4章 工程招标投标", points: ["招投标法规与数字条款汇总", "2024清单标准与招投标程序", "评标办法、联合体与投标技巧", "EPC、电子招投标与典型案例SOP"] },
+            { name: "第5章 工程合同价款管理", points: ["工程变更、清单缺陷与价款调整", "工程索赔、不可抗力与工期计算", "合同价款管理典型案例SOP"] },
+            { name: "第6章 工程结算与决算", points: ["预付款与安全生产措施费支付", "进度款、过程结算与竣工结算", "投资偏差与进度偏差分析", "结算与决算典型案例SOP"] }
           ]
         }
       ]
@@ -2145,14 +2150,15 @@ label input, label textarea, label select { margin-top: 5px; }
       yjExam.toc_version = "2026_official_16ch_v2";
     }
 
-    // 将一造安装目录平滑升级为 2025 版官方 6 章 24 节完整目录（自动清理早期 0 卡片占位目录，保留造价案例分析及用户自定义节点）
+    // 将一造安装目录平滑升级为 2025 版官方计量 6 章 + 造价案例 6 章完整目录（自动清理早期 0 卡片占位目录，保留用户自定义节点）
     let yzExam = data.exams.find(e => e.id === "exam_cost_install");
     let yzSeed = INITIAL_EXAMS.find(e => e.id === "exam_cost_install");
-    if (yzExam && yzSeed && yzExam.toc_version !== "2025_official_6ch_v2") {
+    if (yzExam && yzSeed && yzExam.toc_version !== "2025_official_6ch_case_v3") {
       const LEGACY_YZ_COURSES = new Set(["安装技术与计量"]);
       const LEGACY_YZ_TOPICS = new Set([
         "安装工程材料与施工技术", "通用与管道电气设备工程",
-        "通用与管道电气设备", "安装计量与结算", "财务评价与招投标"
+        "通用与管道电气设备", "安装计量与结算", "财务评价与招投标",
+        "财务评价与招投标结算"
       ]);
       let officialCourses = JSON.parse(JSON.stringify(yzSeed.courses));
       let oldCourses = Array.isArray(yzExam.courses) ? yzExam.courses : [];
@@ -2176,7 +2182,7 @@ label input, label textarea, label select { margin-top: 5px; }
         }
       });
       yzExam.courses = officialCourses;
-      yzExam.toc_version = "2025_official_6ch_v2";
+      yzExam.toc_version = "2025_official_6ch_case_v3";
     }
   }
 

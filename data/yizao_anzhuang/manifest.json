@@ -1,5 +1,5 @@
 {
-  "version": "2025.full+guide1",
+  "version": "2025.full+guide1+case5",
   "packs": [
     {
       "id": "yizao_anzhuang_ch01_v1",
@@ -42,6 +42,36 @@
       "exam_id": "exam_cost_install",
       "file": "data/yizao_anzhuang/guide_notes_233.json",
       "title": "一造安装计量精讲外挂（考频 / 口诀 / 对比 / 避坑）"
+    },
+    {
+      "id": "yizao_case_ch01_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/case_ch01.json",
+      "title": "案例第1章 建设项目投资估算与财务分析"
+    },
+    {
+      "id": "yizao_case_ch02_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/case_ch02.json",
+      "title": "案例第2章 工程设计、施工方案技术经济分析"
+    },
+    {
+      "id": "yizao_case_ch04_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/case_ch04.json",
+      "title": "案例第4章 工程招标投标"
+    },
+    {
+      "id": "yizao_case_ch05_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/case_ch05.json",
+      "title": "案例第5章 工程合同价款管理"
+    },
+    {
+      "id": "yizao_case_ch06_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/case_ch06.json",
+      "title": "案例第6章 工程结算与决算"
     }
   ]
 }
