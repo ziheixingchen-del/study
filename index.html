@@ -2048,22 +2048,24 @@ progress{width:100%;height:7px;accent-color:#16745b}
         {
           name: "浅基础与深基础",
           topics: [
-            { name: "浅基础设计计算", points: ["承载力深宽修正表5.2.4", "软弱下卧层验算", "偏心荷载基底压力"] },
-            { name: "桩基础设计计算", points: ["单桩竖向极限承载力", "负摩阻力与中性点深度", "承台受冲切受剪切验算"] }
+            { name: "第2章 天然地基上浅基础的设计", points: ["浅基础设计方法与埋置深度", "地基承载力、变形与稳定验算", "无筋扩展基础与扩展基础计算", "减轻不均匀沉降危害措施"] },
+            { name: "第3章 柱下条形、筏形与箱形基础", points: ["上部结构-基础-地基共同作用与地基模型", "柱下条形基础与十字交叉基础", "筏形基础与箱形基础设计计算"] },
+            { name: "第4章 桩基础与深基础", points: ["桩型分类与竖向承压荷载传递", "单桩承载力、抗拔与负摩阻力", "水平受荷桩与桩基沉降计算", "群桩效应、承台计算、墩基础与沉井"] }
           ]
         },
         {
           name: "地基处理与基坑边坡",
           topics: [
-            { name: "复合地基与垫层", points: ["换填垫层压力扩散角", "CFG桩与碎石桩置换率", "堆载预压固结度计算"] },
-            { name: "基坑支护与边坡", points: ["水土分算与水土合算", "排桩嵌固深度与抗隆起", "边坡稳定性与锚杆拉力"] }
+            { name: "第5章 地基处理", points: ["换土垫层与复合地基（置换法）", "压密、强夯与预压加固（加密法）", "灌浆、冷热处理与土工合成材料（胶结/加筋法）"] },
+            { name: "第6章 基坑开挖与地下水控制", points: ["基坑支护类型与水土压力计算", "基坑整体稳定与支挡结构内力变形", "锚杆内支撑与基坑降水变形控制"] }
           ]
         },
         {
           name: "勘察、特殊土与地震工程",
           topics: [
-            { name: "岩土勘察与特殊性岩土", points: ["勘察等级与原位测试", "湿陷性黄土与膨胀土"] },
-            { name: "抗震与液化判别", points: ["建筑场地类别划分", "标贯液化判别与液化指数"] }
+            { name: "第1章 地基勘察", points: ["勘察任务、勘探点布置与勘探方法", "地基岩土分类、室内外试验与勘察报告"] },
+            { name: "第7章 特殊土地基", points: ["湿陷性黄土地基评价与工程措施", "膨胀土地基指标、胀缩等级与设计"] },
+            { name: "第8章 地基抗震分析和设计", points: ["地震波、震级烈度与加速度反应谱", "场地分类、液化判别与地基震陷", "天然地基与桩基抗震验算及措施"] }
           ]
         }
       ]
@@ -2475,6 +2477,38 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(installChapter){
       installChapter.points||=[];
       for(const name of Object.values(standardGroups)) if(!installChapter.points.includes(name))installChapter.points.push(name);
+    }
+
+    // 将注册岩土（专业）目录平滑升级为清华《基础工程（第3版）》8 章 24 节完整目录（自动清理早期 0 卡片占位目录，保留用户自定义节点）
+    let gpExam = data.exams.find(e => e.id === "exam_geotech_pro");
+    let gpSeed = INITIAL_EXAMS.find(e => e.id === "exam_geotech_pro");
+    if (gpExam && gpSeed && gpExam.toc_version !== "geotech_pro_jcgc_v1") {
+      const LEGACY_GP_TOPICS = new Set([
+        "浅基础设计计算", "桩基础设计计算", "复合地基与垫层",
+        "基坑支护与边坡", "岩土勘察与特殊性岩土", "抗震与液化判别"
+      ]);
+      let officialCourses = JSON.parse(JSON.stringify(gpSeed.courses));
+      let oldCourses = Array.isArray(gpExam.courses) ? gpExam.courses : [];
+      let gpNotes = (data.notes || []).filter(n => n.exam_id === "exam_geotech_pro");
+      oldCourses.forEach(oc => {
+        if (!oc || !oc.name) return;
+        let hasNotesInCourse = gpNotes.some(n => n.course === oc.name);
+        let matchC = officialCourses.find(nc => nc.name === oc.name);
+        if (!matchC) {
+          if (hasNotesInCourse) officialCourses.push(oc);
+        } else {
+          (oc.topics || []).forEach(ot => {
+            if (!ot || !ot.name) return;
+            let hasNotesInTopic = gpNotes.some(n => n.topic === ot.name);
+            if (LEGACY_GP_TOPICS.has(ot.name) && !hasNotesInTopic) return;
+            let matchT = matchC.topics.find(nt => nt.name === ot.name);
+            if (!matchT) matchC.topics.push(ot);
+            else (ot.points || []).forEach(pt => { if (!matchT.points.includes(pt)) matchT.points.push(pt); });
+          });
+        }
+      });
+      gpExam.courses = officialCourses;
+      gpExam.toc_version = "geotech_pro_jcgc_v1";
     }
   }
 
@@ -3109,7 +3143,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       return res.json();
     };
     let failures=0, added=0, newQuiz=0, dirty=false;
-    const bundles=await Promise.all(['yijian_jidian','yizao_anzhuang'].map(async dir=>{
+    const bundles=await Promise.all(['yijian_jidian','yizao_anzhuang','geotech_pro'].map(async dir=>{
       try {
         const manifest=await readJson('data/'+dir+'/manifest.json');
         const packs=await Promise.all(manifest.packs.map(async m=>{
@@ -3166,7 +3200,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const book=text.replace(/[PpＰｐ]\s*\d+.*|第\s*\d+\s*页.*/,'').replace(/[《》]/g,'').trim();
     const ch=Number(book.match(/第\s*(\d+)\s*章/)?.[1]);
     const isCase=book.includes('造价公共案例');
-    const series=book.includes('机电教材')?'yijian_jidian':book.includes('一造安装教材')?'yizao_anzhuang':'';
+    const series=book.includes('机电教材')?'yijian_jidian':book.includes('一造安装教材')?'yizao_anzhuang':book.includes('基础工程')?'geotech_pro_jcgc':'';
     const part=series && [...chapters].find(([k,v])=>k.startsWith(series+'_ch')&&page>=v.start&&page<=v.end);
     const chapter=isCase?ch:part?Number(part[0].match(/_ch(\d+)/)[1]):0;
     return {book,page,chapter,series,isCase,start:part?part[1].start:1,title:part?part[1].title:''};
@@ -3182,6 +3216,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(a.book && name.includes(a.book)) return 3;
     if(a.series==='yijian_jidian' && /机电工程/.test(name)&&/教材|实务/.test(name)&&!/真题|精讲/.test(name))return 2;
     if(a.series==='yizao_anzhuang' && /安装/.test(name)&&/教材/.test(name)&&!/真题|精讲/.test(name))return 2;
+    if(a.series==='geotech_pro_jcgc' && /基础工程/.test(name)&&!/真题|精讲/.test(name))return 2;
     return 0;
   }
   let pdfUrl='';
