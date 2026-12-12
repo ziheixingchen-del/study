@@ -1594,6 +1594,18 @@ progress{width:100%;height:7px;accent-color:#16745b}
 #view-home .jr-entry .jr-link{margin-top:3px}
 @media(max-width:760px){#journal>.jr-foot>.jr-sub{flex-basis:100%}.jr-form .jr-error:not(:empty){padding-bottom:60px}}
 
+
+.bm-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #e0ebe6}
+.bm-row input{width:18px;height:18px;accent-color:#18634c}
+.bm-row small{display:block;color:#547062;line-height:1.6}
+.bm-row label{cursor:pointer;overflow-wrap:anywhere}
+.bm-summary{margin-top:12px;gap:8px}
+.bm-summary span,#batchStatus:not(:empty){border-radius:9px;padding:7px 10px;font-size:13px;background:#e9f5f0;color:#175c49}
+.bm-lesson{background:#edf7f2;color:#155946}
+#batchList:empty{display:none}
+#batchForm .jr-foot{display:flex;justify-content:flex-end}
+#batchForm summary{cursor:pointer;font-size:13px;color:#536964}
+#batchForm button:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -2587,6 +2599,160 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(data.active_exam_id==='exam_cost_install')b.add(standardBook);
     return [...b].sort((a,b)=>a.localeCompare(b,'zh'));
   }
+  // 教材按资料包的实际页码范围匹配，配套讲义按知识卡所在小节匹配。
+  const normalizeFile=s=>String(s||'').normalize('NFKC').replace(/\.pdf$/i,'').replace(/[\s·《》、，,._()（）\-—]/g,'').toLowerCase();
+  function driveId(s){
+    const url=webUrl(driveUrl(s));
+    if(!url||url.hostname!=='drive.google.com'||url.pathname.includes('/folders/'))return '';
+    return url.pathname.match(/\/file\/(?:u\/\d+\/)?d\/([\w-]+)/)?.[1]||url.searchParams.get('id')||'';
+  }
+  function seriesBooks(){
+    return books().flatMap(book=>{
+      const series=parseAnchor(book+' P1').series;
+      return series?[...chapters].filter(([k])=>k.startsWith(series+'_ch')).map(([k,v])=>({
+        book,chapter:+k.match(/_ch(\d+)/)[1],title:v.title,start:v.start,end:v.end,
+        course:examNotes().find(n=>n.pdf_anchor&&parseAnchor(n.pdf_anchor).book===book&&parseAnchor(n.pdf_anchor).chapter===+k.match(/_ch(\d+)/)[1])?.course
+      })).sort((a,b)=>a.chapter-b.chapter):[];
+    });
+  }
+  function lectureInfo(name){
+    if(data.active_exam_id!=='exam_constructor_1')return null;
+    const key=normalizeFile(name).replace(/^\d+/,'').replace(/\d+$/,'');
+    const rules=[
+      [1,/常用材料/,/常用材料/],[1,/常用设备/,/常用设备/],
+      [2,/测量技术/,/测量/],[2,/起重技术/,/起重/],[2,/焊接技术/,/焊接/],
+      [3,/建筑管道|建筑给排水/,/给排水/],[3,/建筑电气/,/建筑电气/],[3,/通风.*空调/,/通风/],[3,/智能化/,/智能化/],[3,/电梯/,/电梯/],[3,/消防/,/消防/],
+      [4,/机械设备安装/,/机械设备/],[4,/工业管道/,/工业管道/],[4,/电气装置/,/电气装置/],[4,/自动化仪表/,/仪表/],
+      [4,/防腐/,/防腐/],[4,/绝热/,/绝热/],[4,/石油化工/,/石油化工/],[4,/发电设备/,/发电设备/],[4,/冶炼/,/冶炼/],
+      [5,/计量.*规定/,/计量/],[5,/建设用电/,/用电/],[5,/特种设备/,/特种设备/],
+      [6,/建筑机电.*标准/,/建筑机电/],[6,/工业机电.*标准/,/工业机电/],
+      [7,/企业资质|管理机构/,/资质|管理机构/],[7,/施工组织设计/,/施工组织设计/],
+      [8,/招投标|招标投标/,/招标/],[8,/合同管理/,/合同/],[9,/进度管理/],[10,/质量管理/],[11,/成本管理/],[12,/安全管理/],
+      [13,/绿色建造|现场环境/],[14,/资源与协调/],[15,/试运行|竣工验收/],[16,/运维与保修/]
+    ];
+    const rule=rules.find(([,test])=>test.test(key));
+    if(!rule)return null;
+    const matched=examNotes().filter(n=>n.pdf_anchor&&parseAnchor(n.pdf_anchor).chapter===rule[0]&&(!rule[2]||rule[2].test(n.chapter)));
+    if(!matched.length)return null;
+    return {lessonChapter:rule[0],sections:[...new Set(matched.map(n=>n.chapter))],course:matched[0].course};
+  }
+  function parseLinks(text){
+    const found=[];
+    for(const line of text.split(/\r?\n/)){
+      const hits=[...line.matchAll(/https:\/\/drive\.google\.com\/[^\s,，;；<>"]+/gi)];
+      const label=hits.length===1?line.replace(hits[0][0],'').replace(/^[\s,，;；|]+|[\s,，;；|]+$/g,''):'';
+      for(const h of hits)if(driveId(h[0]))found.push({url:h[0],name:label});
+    }
+    return found;
+  }
+  function matchBatch(raw,mode='auto'){
+    const known=new Set(activeFiles().map(r=>driveId(r.url)));
+    const index=seriesBooks(), all=books();
+    const slots=new Set(activeFiles().filter(r=>r.book).map(r=>r.book+'|'+r.chapter));
+    const unnamed=raw.every(r=>!r.name);
+    const sequential=unnamed && index.length>0 && [index.length,index.length+1].includes(raw.length);
+    const offset=raw.length-index.length;
+    const results=raw.map(({name,url},i)=>{
+      let r={name,url,exam:data.active_exam_id,kind:'file',category:'其他',book:'',chapter:0,offset:0,course:'全科通用'};
+      const id=driveId(url);
+      if(!id||known.has(id))return null;
+      known.add(id);
+      if(!name&&sequential&&mode==='order'){
+        const row=index[i-offset];
+        name=r.name=row?'第'+row.chapter+'章 '+row.title+'.pdf':'封面与目录.pdf';
+      }
+      if(!name){r.name='网盘资料 '+(i+1);return r;}
+      const key=normalizeFile(name);
+      if(/真题|习题|模拟题|题库|试卷|练习/.test(key))return {...r,category:'真题'};
+      if(/封面|目录/.test(key))return {...r,category:'教材'};
+      const ch=+key.match(/第0*(\d+)章/)?.[1];
+      const hit=index.filter(x=>(!ch||ch===x.chapter)&&key.includes(normalizeFile(x.title))&&(!/20\d\d/.test(key)||key.includes(x.book.slice(0,4))));
+      if(mode!=='lesson'&&(ch||!/^\d+[.、_ -]/.test(name))&&!/讲义|精讲|冲刺|笔记/.test(key)&&hit.length===1){
+        const x=hit[0];return {...r,category:'教材',book:x.book,chapter:x.chapter,offset:1-x.start,course:x.course||r.course};
+      }
+      if(mode!=='lesson'&&!/讲义|精讲|冲刺|笔记/.test(key)){
+        const exact=all.filter(b=>key===normalizeFile(b));
+        if(exact.length===1)return {...r,category:'教材',book:exact[0]};
+      }
+      if(mode==='lesson'||/讲义|精讲/.test(key)||(!ch&&/^\d+[.、_ -]/.test(name))){
+        return {...r,category:'讲义',...lectureInfo(name)};
+      }
+      if(/规范|标准/.test(key))r.category='规范';
+      return r;
+    }).filter(Boolean);
+    for(const r of results.filter(r=>r.book)){
+      const k=r.book+'|'+r.chapter;
+      if(slots.has(k)||results.filter(x=>x.book===r.book&&x.chapter===r.chapter).length>1)r.ambiguous=true;
+    }
+    return {results,sequential,unnamed};
+  }
+  function batchDialog(){
+    const folder=driveUrl(folderLink());
+    const exam=data.active_exam_id;
+    const title='批量匹配 · '+currentExam().name;
+    openModal(title,'<form class="jr-form" id="batchForm">'+
+      '<div class="jr-sub">在网盘打开装有 PDF 的子文件夹，按名称升序排列，选中所有 PDF，点「复制链接」，再粘贴到这里。文件名和链接也可以一起粘贴。</div>'+
+      (folder?'<a class="jr-link" target="_blank" rel="noopener noreferrer" href="'+esc(folder)+'">打开已关联文件夹 ↗</a>':'')+
+      '<label>批量粘贴<textarea name="links" rows="4" placeholder="粘贴多条 Google Drive 文件链接，或每行一个文件名和链接" required></textarea></label>'+
+      '<label id="batchMode" hidden>匹配方式<select name="mode"><option value="auto">按文件名识别</option><option value="order">按教材章节顺序（需核对）</option><option value="lesson">按讲义主题识别</option><option value="plain">仅加入资料库</option></select></label>'+
+      '<details><summary>只有网址？可一次补充全部文件名</summary><textarea name="names" rows="4" placeholder="按链接顺序，每行一个文件名"></textarea></details>'+
+      '<div id="batchStatus" role="status"></div><div id="batchList"></div><div class="jr-error" role="alert"></div>'+
+      '<div class="jr-foot"><button class="btn btn-primary" id="batchOK" disabled>确认导入</button></div></form>',()=>{
+        if(data.active_exam_id!==exam||!preview.length)return;
+        if($('#batchOrder')&&!$('#batchOrder').checked)return formError('请核对章节顺序后勾选确认。');
+        const imported=new Set(activeFiles().map(r=>driveId(r.url)));
+        const chosen=preview.filter((r,i)=>$('#pick'+i)?.checked&&!imported.has(driveId(r.url)));
+        if(!chosen.length)return formError('没有可导入的新文件。');
+        for(const r of chosen){
+          if(r.ambiguous||mode.value==='plain'){r.book='';r.chapter=0;r.offset=0;delete r.ambiguous;delete r.sections;delete r.lessonChapter;}
+          if(r.book&&activeFiles().some(f=>f.book===r.book&&f.chapter===r.chapter)){r.book='';r.chapter=0;r.offset=0;}
+          saveItem(r,true);
+        }
+        closeModal();persist();renderAll();syncItems(false);
+        toast('已加入 '+chosen.length+' 份资料，仅保存链接和索引');
+      });
+    const form=$('#batchForm'), input=form.elements.links, mode=form.elements.mode, names=form.elements.names;
+    let preview=[];
+    function refresh(){
+      const raw=parseLinks(input.value);
+      const labels=names.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+      const status=$('#batchStatus'), list=$('#batchList'), ok=$('#batchOK');
+      form.querySelector('.jr-error').textContent='';
+      list.innerHTML='';ok.disabled=true;preview=[];
+      $('#batchMode').hidden=!raw.length;
+      if(!raw.length){status.textContent='请粘贴 PDF 文件链接。文件夹地址本身不包含文件清单。';return;}
+      if(labels.length&&labels.length!==raw.length){status.textContent='文件名 '+labels.length+' 个，链接 '+raw.length+' 条，请检查数量。';return;}
+      if(labels.length)raw.forEach((x,i)=>x.name=labels[i]);
+      const {results,sequential,unnamed}=matchBatch(raw,mode.value);
+      mode.querySelector('[value="order"]').disabled=!sequential;
+      if(mode.value==='order'&&!sequential){mode.value='auto';return refresh();}
+      if(!results.length){status.textContent='所有文件均已关联，无需重复导入。';return;}
+      if(unnamed&&mode.value!=='order'&&mode.value!=='plain'){
+        status.textContent=sequential?'这组链接和教材目录数量相符。选择「按教材章节顺序」后核对首尾文件。':'链接不带文件名，请批量补充文件名，或选择「仅加入资料库」。';
+        return;
+      }
+      preview=results;
+      const count=results.filter(r=>r.book&&!r.ambiguous).length;
+      const lessons=results.filter(r=>r.sections).length;
+      status.textContent='共 '+results.length+' 份 · '+(mode.value==='plain'?'仅入库':'教材匹配 '+count+' · 讲义匹配 '+lessons+' · 仅入库 '+(results.length-count-lessons))+' · 跳过重复 '+(raw.length-results.length);
+      list.innerHTML=results.map((r,i)=>'<div class="bm-row"><input type="checkbox" checked id="pick'+i+'"><label for="pick'+i+'">'+esc(r.name)+'<small>'+esc(mode.value==='plain'?'仅入库':r.ambiguous?'有多个候选，仅入库，不覆盖原书':r.book?r.book+(r.chapter?' · 第 '+r.chapter+' 章':''):r.sections?'配套讲义 · 第 '+r.lessonChapter+' 章':r.category+' · 仅入库')+'</small></label><a class="jr-link" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">核对 ↗</a></div>').join('')+
+      (mode.value==='order'?'<label><input type="checkbox" style="width:auto" id="batchOrder"> 已核实链接顺序与目录一致</label>':'');
+      ok.disabled=false;
+    }
+    for(const el of [input,mode,names])el.oninput=refresh;
+    input.onpaste=e=>{
+      const html=e.clipboardData?.getData('text/html');
+      if(!html)return;
+      const tmp=document.createElement('template');tmp.innerHTML=html;
+      const links=[...tmp.content.querySelectorAll('a[href]')].filter(a=>driveId(a.getAttribute('href')));
+      if(links.length&&links.every(a=>/\.pdf$/i.test(a.textContent.trim()))){
+        e.preventDefault();input.value=links.map(a=>a.textContent.trim()+'\t'+a.getAttribute('href')).join('\n');refresh();
+      }
+    };
+    input.focus();
+  }
+
+
   function renderDrive(){
     const items=activeFiles(), folder=driveUrl(folderLink());
     const linked=items.filter(x=>x.book).map(x=>x.book);
@@ -2597,16 +2763,17 @@ progress{width:100%;height:7px;accent-color:#16745b}
       <span class="jr-sub">${items.length} 份资料 · ${folder?'已关联文件夹':'尚未关联文件夹'}</span></div>
       <div class="jr-foot">${folder?'<a class="chip-btn" target="_blank" rel="noopener noreferrer" href="'+esc(folder)+'">打开文件夹 ↗</a>':''}
       <button class="chip-btn" data-folder="1">${folder?'更换':'关联'}文件夹</button>
-      <button class="btn btn-primary jr-main" data-file-new="1">＋ 关联资料</button></div></div>
-      <p class="jr-sub">文件留在 Google Drive。文件夹用于浏览，绑定单份 PDF 后，知识卡可直接打开原书。</p>
+      <button class="chip-btn" data-file-new="1">单个添加</button><button class="btn btn-primary jr-main" data-batch-drive="1">批量匹配 PDF</button></div></div>
+      <p class="jr-sub">文件留在 Google Drive。首次批量粘贴文件链接，之后从知识卡直接打开教材和配套讲义。</p>
       ${items.length?'<input type="search" id="fileFilter" placeholder="搜索教材、讲义或科目" aria-label="搜索云端资料">':''}
+      <div class="jr-foot bm-summary">${items.length?'<span>教材分章 '+items.filter(r=>r.book&&r.chapter).length+' 份</span><span>配套讲义 '+items.filter(r=>r.sections?.length).length+' 份</span><span id="driveSync">'+esc($('#itemState').textContent)+'</span>':''}</div>
       <div id="fileRows"></div>
       ${unbound.length?'<div class="section-divider"><span>知识卡引用的原书 · 待关联</span></div><div class="jr-foot">'+unbound.map(b=>'<button class="chip-btn" data-file-book="'+esc(b)+'">＋ '+esc(b)+'</button>').join('')+'</div>':''}
       </section>`;
     function showRows(query=''){
       const rows=items.filter(r=>[r.name,r.course,r.book,r.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
       $('#fileRows').innerHTML=rows.map(r=>`<div class="jr-line jr-entry">
-        <div><b>${r.conflict?"并发修改副本 · ":""}${esc(r.name)}</b><div class="jr-sub">${esc([r.category,r.course,r.book&&'关联 '+r.book,r.chapter&&'第 '+r.chapter+' 章'].filter(Boolean).join(' · '))}</div></div>
+        <div><b>${r.conflict?"并发修改副本 · ":""}${esc(r.name)}</b><div class="jr-sub">${esc([r.category,r.course,r.book&&'关联 '+r.book,r.chapter&&'第 '+r.chapter+' 章',r.sections?.length&&'配套讲义 · 第 '+r.lessonChapter+' 章'].filter(Boolean).join(' · '))}</div></div>
         <div class="jr-foot"><button class="jr-link" data-file-edit="${esc(r.id)}">编辑</button>
         ${driveUrl(r.url)?'<a class="chip-btn drive-chip" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">打开原文 ↗</a>':''}</div>
       </div>`).join('')||(query?'<p>没有匹配的资料</p>':'');
@@ -2627,7 +2794,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const names=books();
     const title=r.book??book;
     if(title&&!names.includes(title))names.unshift(title);
-    const chapter=r.chapter||anchor?.chapter||0;
+    const chapter=r.chapter||anchor?.chapter||parseAnchor(r.book||title).chapter||0;
     openModal((r.id?'编辑':'关联')+'网盘资料 · '+currentExam().name,`
       <form class="jr-form">
         <label>资料名称<input name="name" required maxlength="200" value="${esc(r.name||title)}" placeholder="例如 2026 机电教材"></label>
@@ -2647,11 +2814,14 @@ progress{width:100%;height:7px;accent-color:#16745b}
         if(!v.name||!driveUrl(v.url)||/\/folders\/|\/drive\/(?:u\/\d+\/)?(?:home|my-drive)/.test(v.url))return formError('请填写名称和单个 Google Drive 文件链接。');
         v.chapter=v.book&&v.part?chapter:0;v.offset=Number(v.offset)||0;
         if(v.book&&activeFiles().some(x=>x.id!==r.id&&x.book===v.book&&x.chapter===v.chapter))return formError('这本书已有同范围的关联，请编辑原关联或选择“只加入资料库”。');
-        closeModal();saveItem({...r,...v,conflict:false,kind:'file',exam:data.active_exam_id});
+        const lesson=v.category==='讲义'&&!v.book?lectureInfo(v.name):null;
+        closeModal();saveItem({...r,...v,sections:lesson?.sections,lessonChapter:lesson?.lessonChapter,conflict:false,kind:'file',exam:data.active_exam_id});
         toast('已保存网盘链接，原文件仍在 Google Drive。');
       });
   }
-  function chooseSource(text,a){
+  function chooseSource(text,a,noteId){
+    const note=examNotes().find(n=>n.id===noteId)||examNotes().find(n=>n.pdf_anchor===text);
+    const lessons=activeFiles().filter(r=>driveUrl(r.url)&&r.lessonChapter===a.chapter&&r.sections?.includes(note?.chapter));
     const matches=activeFiles().filter(x=>x.book&&x.book===a.book&&(!x.chapter||x.chapter===a.chapter)&&driveUrl(x.url)).sort((x,y)=>y.chapter-x.chapter);
     const norm=isGeotechAnyExam()&&(data.geotech_norms||[]).find(n=>a.book&&(a.book===n.name||a.book===n.code)&&webUrl(n.drive_url));
     const file=matches[0]||(norm?{url:norm.drive_url,name:norm.name}:null);
@@ -2659,8 +2829,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const folder=driveUrl(folderLink());
     openModal('查看原书 · '+text,`
       <div class="jr-form">
-        ${file?'<div><strong>'+esc(file.name)+'</strong><p>'+(page>0?'请翻到 PDF 第 '+page+' 页。':'请检查资料的页码偏移。')+'网盘预览可能需要手动翻页。</p><a target="_blank" class="chip-btn drive-chip" href="'+esc(file.url)+'" rel="noopener noreferrer">打开网盘原书 ↗</a></div>':'<div>这本书还没有关联单个文件。绑定一次后，同一本书的卡片都能找到它。</div>'}
+        ${file?'<div><strong>'+esc(file.name)+'</strong><p>'+(page>0?'请翻到 PDF 第 '+page+' 页。':'请检查资料的页码偏移。')+'网盘预览可能需要手动翻页。</p><a target="_blank" class="chip-btn drive-chip" href="'+esc(file.url)+'" rel="noopener noreferrer">打开教材 PDF ↗</a></div>':'<div>这处页码尚未关联。可在云端资料库批量匹配教材。</div>'}
         <div class="jr-foot">
+          ${lessons.map(r=>'<a class="chip-btn bm-lesson" target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">精讲 · '+esc(r.name)+' ↗</a>').join('')}
+          ${!file?'<button class="chip-btn" data-batch-drive="1">批量匹配 PDF</button>':''}
           ${folder?'<a class="chip-btn" href="'+esc(folder)+'" target="_blank" rel="noopener noreferrer">浏览网盘文件夹 ↗</a>':''}
           ${file?.id?'<button class="chip-btn" data-file-edit="'+esc(file.id)+'">编辑关联</button>':''}
           ${!file||(!file.chapter&&a.chapter)?'<button class="chip-btn" id="anchorBind">'+(file?'关联分章文件':'关联云端原书')+'</button>':''}
@@ -2672,7 +2844,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
   function learningAction(a){
     const item=id=>(data.learning_items||[]).find(x=>x.id===id&&!x.removed);
-    if(a.day)goDay(a.day);
+    if(a.batchDrive)batchDialog();
+    else if(a.day)goDay(a.day);
     else if(a.jrNew)journalForm();
     else if(a.jrEdit)journalForm(item(a.jrEdit));
     else if('jrCard' in a)journalForm({},data.notes.find(n=>n.id===a.jrCard));
@@ -2706,6 +2879,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   function itemStatus(msg){
 
     $('#itemState').textContent=msg;
+    if($('#driveSync'))$('#driveSync').textContent=msg;
     if($('#itemSync'))$('#itemSync').textContent=msg;
   }
   function saveItem(value, defer=false){
@@ -3016,10 +3190,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
     pdfUrl=URL.createObjectURL(file);
     $("#pdfFrame").src=pdfUrl+'#page='+page;
   }
-  function jumpToPdfAnchor(text,manual=false,localOnly=false) {
+  function jumpToPdfAnchor(text,manual=false,localOnly=false,noteId) {
     if(!text)return;
     const a=parseAnchor(text), pageNum=a.page, bookKeyword=a.book.toLowerCase();
-    if(!manual&&!localOnly)return chooseSource(text,a);
+    if(!manual&&!localOnly)return chooseSource(text,a,noteId);
     if(localPdfFiles.length) {
       const key=a.book+'|'+a.chapter;
       let bindings={};
@@ -3783,7 +3957,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
         <div class="sn-tags" style="margin-bottom:10px">
           ${renderNoteBadgeHtml(n, prof)}
           <span class="sn-badge">${esc(n.course)} · ${esc(n.chapter || "核心考点")}</span>
-          ${n.pdf_anchor ? `<button type="button" class="chip-btn anchor-chip" data-jump-anchor="${esc(n.pdf_anchor)}">📖 ${esc(n.pdf_anchor)}</button>` : ""}
+          ${n.pdf_anchor ? `<button type="button" class="chip-btn anchor-chip" data-source-note="${esc(n.id)}" data-jump-anchor="${esc(n.pdf_anchor)}">📖 ${esc(n.pdf_anchor)}</button>` : ""}
         </div>
         ${renderNoteBodySections(n, prof, false, "popup")}
         <div class="form-actions" style="margin-top:14px">
@@ -3932,7 +4106,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
               <div class="sn-parent">${esc(cur.course)} · ${esc(cur.chapter || "核心考点")}</div>
             </div>
             <div class="sn-tags">
-              ${cur.pdf_anchor ? `<button class="chip-btn anchor-chip" data-jump-anchor="${esc(cur.pdf_anchor)}">📖 ${esc(cur.pdf_anchor)}</button>` : ""}
+              ${cur.pdf_anchor ? `<button class="chip-btn anchor-chip" data-source-note="${esc(cur.parent_id||cur.ref_id)}" data-jump-anchor="${esc(cur.pdf_anchor)}">📖 ${esc(cur.pdf_anchor)}</button>` : ""}
               ${linkedNotesForQuiz.map(ln => `<button class="chip-btn" data-open-linked-note="${ln.id}">📌 关联卡片：${esc(ln.title.slice(0, 12))}</button>`).join("")}
             </div>
           </div>
@@ -3964,7 +4138,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
             <div class="sn-parent">▤ ${esc(n.course)} · ${esc(n.topic || "")} · ${esc(n.chapter || "核心考点")}</div>
           </div>
           <div class="sn-tags">
-            ${n.pdf_anchor ? `<button class="chip-btn anchor-chip" data-jump-anchor="${esc(n.pdf_anchor)}">📖 ${esc(n.pdf_anchor)}</button>` : ""}
+            ${n.pdf_anchor ? `<button class="chip-btn anchor-chip" data-source-note="${esc(n.id)}" data-jump-anchor="${esc(n.pdf_anchor)}">📖 ${esc(n.pdf_anchor)}</button>` : ""}
             <span class="sn-badge">${esc((n.updated_at || "").slice(0, 10))}</span>
           </div>
         </div>
@@ -4248,7 +4422,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
               <div class="manage-row" style="flex-direction:column;align-items:flex-start;gap:6px;background:#fff">
                 <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px">
                   <b style="cursor:pointer;color:var(--accent)" data-open-linked-note="${n.id}">${esc(n.title)}</b>
-                  ${n.pdf_anchor ? `<button class="chip-btn anchor-chip" data-jump-anchor="${esc(n.pdf_anchor)}">📖 ${esc(n.pdf_anchor)}</button>` : ""}
+                  ${n.pdf_anchor ? `<button class="chip-btn anchor-chip" data-source-note="${esc(n.id)}" data-jump-anchor="${esc(n.pdf_anchor)}">📖 ${esc(n.pdf_anchor)}</button>` : ""}
                 </div>
                 <div style="font-size:12px;color:#2c313a;white-space:pre-wrap;line-height:1.6">${renderClozeHtml((n.content || "").slice(0, 220), false)}${(n.content || "").length > 220 ? "…" : ""}</div>
               </div>`).join("") : `<div class="empty">当前筛选题目暂未绑定知识卡片。</div>`}
@@ -4336,7 +4510,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
               <div class="sn-parent">▤ ${esc(n.course)} · ${esc(n.topic || "")} · ${esc(n.chapter || "核心考点")}</div>
             </div>
             <div class="sn-tags">
-              ${n.pdf_anchor ? `<button class="chip-btn anchor-chip" data-jump-anchor="${esc(n.pdf_anchor)}">📖 ${esc(n.pdf_anchor)}</button>` : ""}
+              ${n.pdf_anchor ? `<button class="chip-btn anchor-chip" data-source-note="${esc(n.id)}" data-jump-anchor="${esc(n.pdf_anchor)}">📖 ${esc(n.pdf_anchor)}</button>` : ""}
               <span class="sn-badge">${esc((n.updated_at || "").slice(0, 10))}</span>
             </div>
           </div>
@@ -5893,7 +6067,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if (rmImg) { tempImages.splice(Number(rmImg.dataset.rmTempImg), 1); refreshImgPreviews(); return; }
 
     let anchor = e.target.closest("[data-jump-anchor]")?.dataset.jumpAnchor;
-    if (anchor) { jumpToPdfAnchor(anchor); return; }
+    if (anchor) { jumpToPdfAnchor(anchor,false,false,e.target.closest("[data-jump-anchor]").dataset.sourceNote); return; }
 
     if (e.target.id === "topCountdownBadge" || e.target.closest("#bannerCountdownCard")) { manageExamsModal(); return; }
     if (e.target.closest("[data-jump-wrong-pool]")) {
