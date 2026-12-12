@@ -2,12 +2,12 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f9fa">
 <title>全周期个人备考工作台</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- 配置云同步后再加载客户端，避免阻塞本地复习。 -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+
 
 :root {
   --bg-canvas: #f8f9fa;
@@ -1412,6 +1412,127 @@ progress{width:100%;height:7px;accent-color:#16745b}
 @media(max-width:590px){.spec-hub{padding:12px}.spec-hub .sn-tags button{flex:1 1 40%}.spec-hub header b{font-size:15px}.spec-hub .chip-btn{font-size:12px;padding:5px 8px}}
 
 
+
+/* 手机复习：底部导航、学习区和弹窗共用安全边距。 */
+.phone-ui{display:none}
+.usage-report{margin:12px 0;padding:12px 14px;background:#f0f7f5;color:#245445;border-radius:10px;font-size:14px}
+@media(max-width:900px){
+ :root{--foot:calc(62px + env(safe-area-inset-bottom));--head:calc(54px + env(safe-area-inset-top));--read:16px;--text-muted:#636f80}
+ :root.large-print{--read:19px}
+ html{scroll-padding:calc(var(--head) + 8px) 0 calc(var(--foot) + 8px);-webkit-text-size-adjust:100%}
+ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+ button,select,summary,.quiz-opt,.cloze-mask{touch-action:manipulation}
+ .phone-ui{display:block}
+ .main,.content,.view,.sn-card>*{min-width:0;overflow-wrap:anywhere}
+ .content{padding:12px max(12px,env(safe-area-inset-right)) calc(var(--foot) + 22px) max(12px,env(safe-area-inset-left))}
+ .rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100%;height:var(--foot);inset:auto 0 0;z-index:7;background:white;border:0;border-top:1px solid #dce5e4;padding:4px max(6px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ .rail-logo,.rail-btn>.desktop-icon,.crumb-pill,.top-actions,.topbar .countdown-pill{display:none}
+ .rail-bottom{display:contents}
+ .rail-btn{width:100%;height:52px;align-content:center;gap:1px;background:none;color:#586677;font:inherit;border-radius:12px}
+ .rail-btn .phone-ui{font-size:12px;font-weight:600}
+ .rail-btn.active{background:#e4f3ec;color:#105b48}
+ .rail-btn svg{width:21px;height:21px}
+ .topbar{height:var(--head);min-height:0;flex-wrap:nowrap;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));border-bottom:1px solid #e3e9ec;background:#fff}
+ .topbar-left{width:100%;flex-wrap:nowrap;gap:5px;min-width:0}
+ .mobile-menu,#typeSize,#modalClose,#closeDrawer{flex:0 0 44px;height:44px;min-width:44px;padding:0;border:0;background:none;color:#1a5246;font-size:21px}
+ #typeSize{font-size:16px;font-weight:700;border-radius:10px}
+ #typeSize[aria-pressed=true]{background:#d9f2e9}
+ #phoneExam{flex:1 1 0;min-width:0;max-width:420px;margin:0 auto;border:0;background-color:#f0f6f4;color:#153e33;font-weight:600;text-align:center;text-align-last:center}
+ #drawerShade{position:fixed;inset:0;background:#0e263e66;z-index:8;border:0}
+ .sidebar{width:min(86vw,340px);padding:calc(8px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overscroll-behavior:contain;visibility:hidden}
+ .sidebar.open{visibility:visible;box-shadow:4px 0 18px #14283625}
+ .drawer-head,.drawer-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+ .drawer-tools>*{flex:1 1 40%}.drawer-tools #phoneCountdownBadge{flex-basis:100%}
+ .sidebar>*{flex-shrink:0}.side-outline{overflow:visible;flex:none}
+ body:has(.sidebar.open),body:has(.modal-backdrop.show){overflow:hidden}
+ .feed-header{margin:3px 0 10px}.feed-header h1{font-size:19px}
+ #view-home.active,#studyPanel{display:flex;flex-direction:column}
+ #studyPanel{gap:14px;margin-top:14px}
+ #studyPanel:empty{display:none}
+ #studyPanel .study-panel{order:-1;background:#fff;border-color:#d6e2e1;gap:10px;margin:0;padding:14px}
+ #studyPanel .study-panel b{font-size:16px}
+ #studyPanel .study-panel span{display:inline-block;margin:0}
+ #studyPanel .study-panel .sn-tags button{flex:1 0 auto}
+ .study-panel [data-quick=new]{background:#155d4b;color:white;border-color:#155d4b}
+ #view-home.has-due #studyPanel{order:3}
+ #view-home .section-divider{margin:12px 0 8px}
+ #view-home:not(.has-due):has(.study-panel) #homeDueContainer,#view-home:not(.has-due):has(.study-panel) .section-divider{display:none}
+ .today-log-strip{display:none}
+ #todayMobile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border:1px solid #dfe7e8;padding:12px 0;text-align:center;border-radius:14px}
+ #todayMobile div+div{border-left:1px solid #e5eaec}
+ #todayMobile b{display:block;color:#175a4a;font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums}
+ #todayMobile span{font-size:13px;color:#566773}
+ .spec-hub{padding:14px;margin:0}.spec-hub .sn-tags,.spec-hub .spec-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .spec-hub .spec-actions button:only-child,.spec-hub .spec-actions button:nth-child(3){grid-column:1/-1}
+ .spec-hub .chip-btn,.chip-btn,.study-panel .chip-btn,.note-tools button,.btn,.course-pill,.quiz-opt,#specTest label,.spec-jump,.nav-item{min-height:44px;font-size:14px;justify-content:center}
+ .nav-item,.spec-jump{justify-content:space-between}
+ .spec-hub small,.spec-score{font-size:13px}
+ .sn-card-body,.examiner-block,.guide-collapse-body,.quiz-opt,#specTest legend,#specTest label,.micro-prompt,#modalBody>p,.ai-box,.pitfall-top-box,.flip-card-front,.sn-card .notice{font-size:var(--read);line-height:1.8}
+ .sn-card-body,.micro-prompt,.sn-card-head>*,.cloze-mask,.guide-collapse summary>*,.sn-tags>*{max-width:100%;min-width:0;overflow-wrap:anywhere;white-space:normal}
+ .sn-card-body,.micro-prompt,.cloze-mask{white-space:pre-wrap}
+ .sn-card{padding:15px}.sn-card h3{font-size:calc(var(--read) + 2px)}
+ .sn-parent{font-size:13px}
+ .sn-card-head{flex-wrap:wrap;gap:8px}
+ .sn-card-head>.sn-tags:has(.anchor-chip){width:100%}
+ .sn-card-head>.sn-tags:has(.anchor-chip)>.sn-badge:last-child{display:none}
+ .sn-card-foot .sn-tags:has(:is([data-note-eb],[data-eb-grade],[data-quiz-eb])),#homeDueContainer [data-reveal-due]{width:100%}
+ .sn-card-foot :is([data-note-eb],[data-eb-grade],[data-quiz-eb]){flex:1 1 0%;padding:8px 3px}
+ .sn-card-foot [data-eb-grade]{font-size:13px}
+ .guide-collapse summary{min-height:44px;gap:8px;flex-wrap:wrap}
+ .quiz-opt{padding:10px 12px}
+ input:not([type=radio]):not([type=checkbox]),select,textarea,.toolbar input,.toolbar select{font-size:16px;min-width:0;min-height:44px;max-width:100%}
+ .toolbar,.form-grid,.form-grid>*{min-width:0}
+ .toolbar.phone-filter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:10px}
+ .phone-filter :is(input,select){width:100%}
+ .phone-filter .filter-btn{min-width:76px}
+ .phone-filter select:not([hidden]){grid-column:1/-1}
+ .phone-filter #geneFilterSelect{grid-column:1}
+ .phone-filter:not(.expanded) :is(select,#btnClozeToggle),#view-knowledge:not(.expanded) :is(#librarySpec,#courseTree,.course-index),#quizMainPane:not(.expanded) #quizIndex{display:none!important}
+ #librarySpec:not(:empty){margin-bottom:10px}
+ .note-nav{margin:9px 0 12px;gap:6px;justify-content:space-between}
+ .note-nav span:first-child{width:100%}.note-nav .chip-btn{padding:6px 9px}
+ .note-nav [data-reset-notes]{border:0;background:transparent;color:#186456}
+ .course-pill{white-space:normal}
+ .modal-backdrop{padding:calc(8px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ .modal{max-height:100%;padding:0 15px 14px;overscroll-behavior:contain;scroll-padding-top:54px;scroll-padding-bottom:8px}
+ .modal-head{position:sticky;top:0;margin:0 0 10px;padding:4px 0;gap:6px;z-index:2;background:white;border-bottom:1px solid #e5ebed}
+ #modalClose{font-size:24px}
+ .micro-prompt{font-size:calc(var(--read) + 1px);padding:14px;line-height:1.8}
+ .micro-buttons{margin:10px 0 0}.micro-buttons button{min-height:48px}
+ #microBack .notice{margin-top:10px}
+ .toast{bottom:calc(var(--foot) + 6px);width:max-content;max-width:92%;border-radius:14px;text-align:center}
+ body:has(.modal-backdrop.show) .toast{opacity:0}
+ #specTest fieldset{margin:10px 0 18px}
+ .file-tree-box,.pdf-box,.local-lib-grid>*,.dual-pane>*,.norm-workbench>*{min-width:0;max-width:100%}
+}
+@media(max-width:360px){
+ .sn-card,.spec-hub{padding:12px}.note-nav .chip-btn{font-size:13px;padding:5px 7px}
+ .sn-tags{gap:6px}.spec-hub header{flex-wrap:wrap}
+}
+@media(max-height:500px) and (max-width:900px){
+ .topbar,.modal-head{position:static}
+ html{scroll-padding-top:8px}
+ .rail{height:calc(48px + env(safe-area-inset-bottom));padding-top:0}.rail-btn{height:44px}.rail-btn svg{display:none}
+}
+
+
+@media(max-width:900px){
+ .rail-btn{transition:none}
+ .phone-ui.filter-btn{padding:6px 12px}
+ .spec-hub .spec-actions,.spec-hub .sn-tags{gap:8px}
+ #specTest label{justify-content:flex-start}
+ #notePagination [data-spec-practice]{margin:0 0 10px;width:100%}
+ #view-knowledge.expanded #notePagination [data-spec-practice]{display:none}
+ #view-knowledge .toolbar [type=button]{max-width:100%}
+ .sn-card-body .cloze-mask{line-height:1.65}
+ #todayMobile,#studyPanel,.study-panel,.study-panel>*{min-width:0}
+ .toolbar.phone-filter .filter-btn[aria-expanded=true]{background:#e6f4ed;color:#165b48;border-color:#b7dbcd}
+ .sn-card-foot .anchor-chip{width:100%;line-height:1.45}
+ .modal:has(#microBack:not([hidden])) #microBack .micro-buttons{position:sticky;bottom:0;background:white;padding:5px 0}
+ .modal:has(#microBack:not([hidden])) #microBack{padding-bottom:3px}
+ .modal:has(#microBack:not([hidden])) #microBack .notice{font-weight:600;background:#ebf6f0;color:#15503c}
+}
+
 </style>
 </head>
 <body>
@@ -1427,7 +1548,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
     </div>
   </div>
 
+  <button id="drawerShade" class="phone-ui" aria-label="关闭菜单" hidden></button>
   <aside class="sidebar" id="sidebar">
+    <div class="phone-ui drawer-head"><b>学习菜单</b><button id="closeDrawer" aria-label="关闭菜单">×</button></div>
+    <div class="phone-ui drawer-tools"><button class="chip-btn" id="phoneCountdownBadge"></button><button class="chip-btn" id="phoneDriveBtn">谷歌网盘</button><button class="chip-btn" id="phoneNotebookBtn">Notebook</button></div>
     <div class="exam-switcher">
       <div class="exam-switcher-top">
         <span>当前考试空间</span>
@@ -1481,7 +1605,9 @@ progress{width:100%;height:7px;accent-color:#16745b}
   <main class="main">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="mobile-menu" id="menuBtn">☰</button>
+        <button class="mobile-menu" id="menuBtn" aria-label="展开菜单" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <select class="phone-ui" aria-label="切换考试" id="phoneExam"></select>
+        <button class="phone-ui" id="typeSize">大字</button>
         <div class="crumb-pill"><span id="crumbExamName">注册岩土工程师（基础）</span> · <span id="breadcrumb">今日复习 & 挖空抽卡</span></div>
         <span class="countdown-pill" id="topCountdownBadge" title="点击设置考试日期">设置考试倒计时</span>
       </div>
@@ -1503,7 +1629,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
         </div>
 
         <div id="persistError" role="alert" hidden class="notice"></div><div class="today-log-strip" id="todayLogStrip"></div>
-        <div id="studyPanel"></div><div class="sprint-banner desktop-only" id="sprintBanner"></div>
+        <div id="todayMobile" class="phone-ui"></div><div id="studyPanel"></div><div class="sprint-banner desktop-only" id="sprintBanner"></div>
 
         <div class="quick-create-bar desktop-only" id="quickLogBar">
           <span>电脑端生产中心：支持批量导入蒸馏包（JSON / .md），默认只入库不塞爆复习队列</span>
@@ -1624,7 +1750,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
 
         <div class="std-tab-bar">
           <button class="btn btn-primary" data-std-tab="norms" id="btnTabNorms">🗺️ 岩土专业 50 本规范作战地图</button>
-          <button class="btn btn-outline" data-std-tab="local" id="btnTabLocal">📂 电脑本地 PDF 阅读器</button>
+          <button class="btn btn-outline" data-std-tab="local" id="btnTabLocal">📂 本地 PDF 阅读器</button>
         </div>
 
         <div id="stdTabNorms">
@@ -1647,13 +1773,13 @@ progress{width:100%;height:7px;accent-color:#16745b}
 
         <div id="stdTabLocal" style="display:none">
           <div class="toolbar">
-            <button class="btn btn-primary" id="btnMountFolder">📂 一键挂载电脑总资料文件夹</button>
+            <button class="btn btn-primary" id="btnMountFolder">📂 打开资料文件夹</button>
             <label class="btn btn-outline file-label">＋ 打开单个本地 PDF<input type="file" id="singlePdfInput" accept=".pdf" multiple hidden></label>
             <input id="localFileSearch" placeholder="按文件名筛选本地 PDF…">
           </div>
           <div class="notice" id="pdfLocation">支持整本和分章教材。定位后可校正页码。</div><div class="local-lib-grid">
             <div class="file-tree-box" id="localFileList">
-              <div class="empty">点击上方「📂 一键挂载电脑总资料文件夹」，选中存放教材、规范和真题的文件夹。挂载后，在任何知识卡片点击「📖 页码锚点」都会自动打开对应文件并跳到那一页。</div>
+              <div class="empty">选择本机 PDF 或资料文件夹后，可从卡片页码回查原文。手机不支持文件夹或页码跳转时，可单独打开 PDF 并按页码查阅。</div>
             </div>
             <div>
               <iframe id="pdfFrame" class="pdf-viewer-frame" title="本地PDF阅读器"></iframe>
@@ -1667,12 +1793,13 @@ progress{width:100%;height:7px;accent-color:#16745b}
         <div class="feed-header">
           <div class="feed-icon">⚙</div>
           <h1>云端同步与数据管理</h1>
-          <p class="feed-sub">已预设你的 Supabase 云端服务地址，换手机或新电脑打开后直接输入账号密码登录即可自动同步</p>
+          <p class="feed-sub">下方可查看本机数据大小、配置同步或导出备份。</p>
         </div>
 
+        <div class="usage-report" id="storageReport"></div>
         <article class="sn-card">
           <h2>Supabase 自动云端同步配置</h2>
-          <p class="muted">修改任何数据后会自动在后台静默同步到云端，只存储轻量文本、云盘链接与压缩图。</p>
+          <p class="muted">未登录时，进度只保存在当前浏览器。跨设备复习时，请先备份，再在两台设备配置同一项目并登录同一账号。同步按整份数据更新时间覆盖，请在换设备前确认已同步，避免同时修改。</p>
           <label>Supabase Project URL
             <input id="supabaseUrl" placeholder="https://jaahjocvhlhsqgnetfbt.supabase.co">
           </label>
@@ -1714,7 +1841,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
 
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal">
-    <div class="modal-head"><h2 id="modalTitle">编辑</h2><button class="icon-btn" id="modalClose">×</button></div>
+    <div class="modal-head"><h2 id="modalTitle">编辑</h2><button class="icon-btn" aria-label="关闭" id="modalClose">×</button></div>
     <div id="modalBody"></div>
   </div>
 </div>
@@ -2437,7 +2564,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(!hadLocalData)data.seed_only=true;
     if(dirty) {await persist(); renderAll();}
     if(failures) toast('部分资料未加载，原有笔记已保留。联网后刷新重试。');
-    else if(added||newQuiz) toast('新增 '+added+' 张知识卡、'+newQuiz+' 道练习，未加入复习队列');
+    else if((added||newQuiz)&&(!phoneScreen()||hadLocalData)) toast('新增 '+added+' 张知识卡、'+newQuiz+' 道练习，未加入复习队列');
   }
 
   function parseAnchor(text) {
@@ -2727,7 +2854,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
     selectedPoint=group==='base'?'安装工程量清单算量与综合单价':standardGroups[group]||'';
     $('#courseSearch').value='';$('#focusFilter').value='';geneFilter='all';pageIndex=0;
     switchView('knowledge');
-    $('#librarySpec').scrollIntoView({block:'start'});
+    if(phoneScreen()){
+      toggleFilters($('#view-knowledge'),false);
+      window.scrollTo(0,0);
+    }else $('#librarySpec').scrollIntoView({block:'start'});
   }
   function standardPractice(){
     if(mockState.active){toast('请先结束模拟考');return;}
@@ -2908,11 +3038,18 @@ progress{width:100%;height:7px;accent-color:#16745b}
       cards=weakReviews().slice(0,10).map(r=>({id:r.ref_id,parent_id:r.parent_id,trigger:r.trigger,content:r.answer,title:r.title,course:r.course,chapter:r.chapter,pdf_anchor:r.pdf_anchor}));
     } else {
       const seen=new Set(data.reviews.filter(r=>r.item_type==='micro').map(r=>r.ref_id));
-      const byNote=notes.map(n=>makeMicros(n).filter(c=>!seen.has(c.id))).filter(x=>x.length);
-      while(byNote.length&&cards.length<10){
-        const i=Math.floor(Math.random()*byNote.length), pool=byNote[i];
-        cards.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
-        if(!pool.length || byNote.length>=10-cards.length+1)byNote.splice(i,1);
+      const remaining=notes.filter(n=>n.content?.includes('【')),extras=[];
+      const draw=pool=>pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+      while(remaining.length&&cards.length<10){
+        const pool=makeMicros(draw(remaining)).filter(c=>!seen.has(c.id));
+        if(!pool.length)continue;
+        cards.push(draw(pool));
+        if(pool.length)extras.push(pool);
+      }
+      while(extras.length&&cards.length<10){
+        const pool=draw(extras);
+        cards.push(draw(pool));
+        if(pool.length)extras.push(pool);
       }
     }
     if(!cards.length){toast('当前没有可练习的小卡');return;}
@@ -3010,9 +3147,17 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if (v === "mindmap") v = "knowledge";
     $$(".view").forEach(x => x.classList.toggle("active", x.id === "view-" + v));
     $$(".nav-item").forEach(x => x.classList.toggle("active", x.dataset.view === v));
-    $$(".rail-btn").forEach(x => x.classList.toggle("active", x.dataset.view === v));
+    $$(".rail-btn").forEach(x=>{
+      x.classList.toggle("active",x.dataset.view===v);
+      if(x.dataset.view===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');
+    });
     $("#breadcrumb").textContent = ({ home: "今日待复习清单", quiz: getExamProfile() === "grad_english" ? "真题阅读与逻辑陷阱" : "真题与变式练习", knowledge: "蒸馏知识卡片库", standards: isGeotechProExam() ? "岩土专业规范地图 & PDF" : "原书 PDF 定位阅读器", settings: "云端同步与数据管理" })[v] || v;
-    $("#sidebar").classList.remove("open");
+    drawer(false);
+    if(v==='settings')storageReport();
+    if(phoneScreen()){
+      window.scrollTo(0,0);
+      $('#toast').classList.remove('show');
+    }
     if (v === "standards") {
       activeStdTab = isGeotechProExam() ? (activeStdTab === "local" ? "local" : "norms") : "local";
       renderStandardsView();
@@ -3034,6 +3179,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
 
   function renderAll() {
+    if($("#view-settings").classList.contains("active"))storageReport();
     renderExamSelector();
     renderSidebarMeta();
     renderCalendar();
@@ -3052,9 +3198,11 @@ progress{width:100%;height:7px;accent-color:#16745b}
   function renderExamSelector() {
     let ex = currentExam();
     $("#examSelect").innerHTML = data.exams.map(e => `<option value="${esc(e.id)}" ${e.id === ex.id ? "selected" : ""}>${esc(e.name)}</option>`).join("");
+    $("#phoneExam").innerHTML=$("#examSelect").innerHTML;
     $("#crumbExamName").textContent = ex.name;
     let days = getDaysLeft(ex.target_date);
     $("#topCountdownBadge").textContent = days !== null ? (days >= 0 ? `距考试 ${days} 天` : `已过考试日 ${Math.abs(days)} 天`) : "点击设置考试日期";
+    $("#phoneCountdownBadge").textContent=$("#topCountdownBadge").textContent;
   }
 
   function examNotes() { return (data.notes || []).filter(x => (x.exam_id || data.active_exam_id) === data.active_exam_id); }
@@ -3294,6 +3442,9 @@ progress{width:100%;height:7px;accent-color:#16745b}
     let days = getDaysLeft(ex.target_date);
     let tLog = getTodayLog();
 
+    $('#view-home').classList.toggle('has-due',due.length>0);
+    $('#todayMobile').innerHTML=[[due.length,'待复习'],[tLog.reviewed_cards,'已复习'],[tLog.reviewed_quizzes,'已刷题']]
+      .map(([count,label])=>'<div><b>'+(Number(count)||0)+'</b><span>'+label+'</span></div>').join('');
     $("#todayLogStrip").innerHTML = `
       <div>📊 <b>今日学习记录（${esc(ex.name)}）：</b>新学 <b>${tLog.learned || 0}</b> 张 · 复习卡片 <b>${tLog.reviewed_cards || 0}</b> 张 · 刷题 <b>${tLog.reviewed_quizzes || 0}</b> 道</div>
       <div style="font-size:12px">待清清单：<b>${dueCards.length} 卡片 / ${dueQuizzes.length} 题目</b></div>`;
@@ -3754,7 +3905,9 @@ progress{width:100%;height:7px;accent-color:#16745b}
     pageIndex=Math.min(pages-1,Math.max(pageIndex,0));
     const nav='<div class="note-nav"><span>'+esc(selectedTopic||selectedCourse)+' · '+filtered.length+' 张</span>'+
       '<button class="chip-btn" data-page="-1" '+(pageIndex===0?'disabled':'')+'>上一页</button><span>'+(pageIndex+1)+' / '+pages+'</span><button class="chip-btn" data-page="1" '+(pageIndex>=pages-1?'disabled':'')+'>下一页</button><button class="chip-btn" data-reset-notes>清除筛选</button></div>';
-    $('#notePagination').innerHTML=nav;
+    const practice=isCost()&&selectedTopic===standardTopic
+      ? '<button class="chip-btn phone-ui primary-chip" data-spec-practice>练当前分组</button>' : '';
+    $('#notePagination').innerHTML=nav+practice;
     $('#notePaginationEnd').innerHTML=pages>1?nav:'';
     $("#notesList").innerHTML = filtered.length ? filtered.slice(pageIndex*pageSize,(pageIndex+1)*pageSize).map(n => {
       let linkedQuizzes = getQuizzesForNote(n);
@@ -4177,7 +4330,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
         $("#stdViewTitle").textContent = "岩土专业 50 本规范作战地图 & Skill 规则库";
         $("#stdViewSub").textContent = "仅注册岩土（专业）显示：50 本规范 + 工程地质手册分级作战地图，支持单条与批量导入 .md";
       } else {
-        $("#stdViewTitle").textContent = "电脑本地 PDF 原书定位阅读器";
+        $("#stdViewTitle").textContent = "本地 PDF 原书定位阅读器";
         $("#stdViewSub").textContent = "挂载电脑教材/规范文件夹，在知识卡片点击「📖 页码锚点」自动打开对应 PDF 跳页溯源";
       }
     }
@@ -4365,6 +4518,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     $("#modalTitle").textContent = title;
     $("#modalBody").innerHTML = html;
     $("#modalBackdrop").classList.add("show");
+    $(".modal").scrollTop=0;
     $("#modalBody").onsubmit = submit ? e => { e.preventDefault(); submit(new FormData(e.target)); } : null;
   }
   function closeModal() { $("#modalBackdrop").classList.remove("show"); tempImages = [];session=null; }
@@ -5096,6 +5250,15 @@ progress{width:100%;height:7px;accent-color:#16745b}
     $("#supabaseKey").value = c.key || "";
     if (!c.url || !c.key) { setCloudStatus("已预设云端地址，请填入 Publishable key 并登录账号。"); return; }
     try {
+      if (!window.supabase) {
+        setCloudStatus("正在加载同步组件…");
+        await new Promise((resolve,reject)=>{
+          const script=document.createElement("script");
+          script.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+          script.onload=resolve;script.onerror=()=>reject(new Error("同步组件未加载，进度保存在本机。"));
+          document.head.appendChild(script);
+        });
+      }
       if (!window.supabase) {setCloudStatus("当前使用本地保存，云端组件尚未加载。");return;}
       sbClient = window.supabase.createClient(c.url, c.key);
       let { data: { session } } = await sbClient.auth.getSession();
@@ -5656,7 +5819,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
       return;
     }
     let ebG = e.target.closest("[data-eb-grade]");
-    if (ebG) { gradeEbbinghaus(ebG.dataset.id, ebG.dataset.ebGrade); return; }
+    if (ebG) { gradeEbbinghaus(ebG.dataset.id, ebG.dataset.ebGrade); if(phoneScreen())$('#homeDueContainer').scrollIntoView({block:'start'});return; }
     let noteEb = e.target.closest("[data-note-eb]");
     if (noteEb) { triggerItemEbbinghaus("note", noteEb.dataset.id, noteEb.dataset.noteEb); return; }
     let quizEb = e.target.closest("[data-quiz-eb]");
@@ -5857,8 +6020,79 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
   });
 
   /* 控件事件绑定 */
-  $("#menuBtn").onclick = () => $("#sidebar").classList.toggle("open");
+  // 手机布局复用桌面端的切换考试、目录与答题逻辑。
+  const phoneScreen=()=>window.matchMedia?.('(max-width:900px)').matches;
+  const tabs={
+    home:['复习','M4 10a8 8 0 1 1 2 8M4 4v6h6M12 8v5l3 2'],
+    knowledge:['卡片','M3 8h18v13H3zM6 5h12M9 2h6M7 13h10M7 17h6'],
+    quiz:['刷题','M14 4H4v17h16V11M10 11l9-9 3 3-9 9-4 1z'],
+    standards:['原书','M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5Q16 3 12 6v15'],
+    settings:['设置','M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0']
+  };
+  for(const btn of $$('.rail-btn')){
+    const [label,path]=tabs[btn.dataset.view];
+    btn.setAttribute('aria-label',label);
+    btn.innerHTML='<span class="desktop-icon">'+btn.textContent+'</span><svg aria-hidden="true" class="phone-ui" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><span class="phone-ui">'+label+'</span>';
+  }
+  function drawer(open){
+    $('#sidebar').classList.toggle('open',open);
+    $('#drawerShade').hidden=!open;
+    $('#menuBtn').setAttribute('aria-expanded',String(open));
+  }
+  $('#menuBtn').onclick=()=>drawer(!$('#sidebar').classList.contains('open'));
+  $('#drawerShade').onclick=$('#closeDrawer').onclick=()=>drawer(false);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && !$('#modalBackdrop').classList.contains('show'))drawer(false);
+  });
+  $('#phoneExam').onchange=e=>{
+    $('#examSelect').value=e.target.value;
+    $('#examSelect').dispatchEvent(new Event('change'));
+  };
+  for(const id of ['DriveBtn','NotebookBtn','CountdownBadge']){
+    $('#phone'+id).onclick=()=>$('#top'+id).click();
+  }
+  function typeSize(large){
+    document.documentElement.classList.toggle('large-print',large);
+    $('#typeSize').setAttribute('aria-pressed',String(large));
+    $('#typeSize').textContent=large?'标准':'大字';
+    $('#typeSize').setAttribute('aria-label',large?'切换到标准字号':'切换到大字号');
+  }
+  try{typeSize(localStorage.getItem('study_large')==='1')}catch{typeSize(false)}
+  $('#typeSize').onclick=()=>{
+    const large=!document.documentElement.classList.contains('large-print');
+    typeSize(large);
+    try{localStorage.setItem('study_large',large?'1':'0')}catch{}
+  };
+  function toggleFilters(pane,open){
+    const bar=pane.querySelector('.phone-filter');
+    pane.classList.toggle('expanded',open);bar.classList.toggle('expanded',open);
+    const b=bar.querySelector('.filter-btn');
+    b.textContent=open?'收起 ↑':'筛选 ▾';b.setAttribute('aria-expanded',String(open));
+  }
+  for(const pane of [$('#view-knowledge'),$('#quizMainPane')]){
+    const bar=pane.querySelector('.toolbar');
+    const search=bar.querySelector('input');
+    search.setAttribute('aria-label',search.placeholder);
+    if(phoneScreen())search.placeholder=pane.id==='view-knowledge'?'搜索卡片、考点或正文':'搜索题干或考点';
+    bar.classList.add('phone-filter');
+    bar.querySelector('input').insertAdjacentHTML('afterend','<button class="phone-ui btn btn-outline filter-btn" aria-expanded="false">筛选 ▾</button>');
+    bar.querySelector('.filter-btn').onclick=()=>toggleFilters(pane,!bar.classList.contains('expanded'));
+  }
+  function storageReport(){
+    const size=value=>{
+      const bytes=new Blob([JSON.stringify(value)]).size;
+      return bytes<1000?bytes+' B':bytes<1e6?(bytes/1000).toFixed(1)+' KB':(bytes/1e6).toFixed(2)+' MB';
+    };
+    $('#storageReport').textContent='本机学习数据约 '+size(data)+'，含 '+data.notes.length+' 张卡片、'+data.quizzes.length+' 道题。其中复习记录 '+data.reviews.length+' 条，约 '+(data.reviews.length?size(data.reviews):"0 B")+'。按未压缩文本估算，不含浏览器缓存和本地 PDF。';
+  }
+
+
   $("#examSelect").onchange = e => {
+    drawer(false);
+    if(phoneScreen())window.scrollTo(0,0);
+    if(location.hash==="#installation"){
+      try{history.replaceState(null,"",location.href.split("#")[0])}catch{}
+    }
     resetSearch();data.active_exam_id = e.target.value;
     selectedCourse = "全部"; selectedTopic = ""; selectedPoint = "";
     quizTopicFilter = ""; quizPointFilter = ""; geneFilter = "all";
