@@ -1,5 +1,5 @@
 {
-  "version": "2026.full+guide1",
+  "version": "2026.practice.1",
   "packs": [
     {
       "id": "yijian_jidian_ch01_v1",
@@ -102,6 +102,12 @@
       "exam_id": "exam_constructor_1",
       "file": "data/yijian_jidian/guide_notes_xiaocao.json",
       "title": "精讲讲义外挂（口诀 / 对比表 / 大白话 / 避坑）"
+    },
+    {
+      "id": "yijian_jidian_practice_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/practice.json",
+      "title": "机电专项练习"
     }
   ]
 }

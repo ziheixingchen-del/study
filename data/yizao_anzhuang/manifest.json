@@ -1,5 +1,5 @@
 {
-  "version": "2025.full+guide1+case5",
+  "version": "2025.practice.1",
   "packs": [
     {
       "id": "yizao_anzhuang_ch01_v1",
@@ -56,6 +56,12 @@
       "title": "案例第2章 工程设计、施工方案技术经济分析"
     },
     {
+      "id": "yizao_anzhuang_case_ch03_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/case_ch03.json",
+      "title": "案例第3章 安装专业 · 原创基础练习"
+    },
+    {
       "id": "yizao_case_ch04_v1",
       "exam_id": "exam_cost_install",
       "file": "data/yizao_anzhuang/case_ch04.json",
@@ -72,6 +78,12 @@
       "exam_id": "exam_cost_install",
       "file": "data/yizao_anzhuang/case_ch06.json",
       "title": "案例第6章 工程结算与决算"
+    },
+    {
+      "id": "yizao_anzhuang_practice_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/practice.json",
+      "title": "安装与案例专项练习"
     }
   ]
 }

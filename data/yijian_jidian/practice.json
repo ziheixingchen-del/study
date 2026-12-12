@@ -1,0 +1,156 @@
+{
+  "pack_id": "yijian_jidian_practice_v1",
+  "exam_id": "exam_constructor_1",
+  "title": "机电专项练习",
+  "source": "自主命题与历年考点改编。题号采用本地回忆版编排，题干与选项均已改写。",
+  "notes": [],
+  "quizzes": [
+    {
+      "quiz_key": "practice_yj_jd_ch01_08",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用材料",
+      "title": "母线槽选型",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第1题考点改编",
+      "question": "按教材典型应用，哪种母线槽结构紧凑、便于分接，常用于高层建筑垂直配电？",
+      "options": [
+        "A. 空气型",
+        "B. 紧密型",
+        "C. 滑触式",
+        "D. 架空裸导线"
+      ],
+      "answer": "B",
+      "ai_analysis": "紧密型结构紧凑，适合树干式配电。注意题目给出的是垂直配电场景。",
+      "linked_note_keys": [
+        "yj_jd_ch01_08"
+      ]
+    },
+    {
+      "quiz_key": "practice_yj_jd_ch01_13",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用设备",
+      "title": "变频器的能量转换",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第2题考点改编",
+      "question": "在交流输入、直流中间环节、可变频交流输出的主回路中，最后完成直流转交流的是哪个单元？",
+      "options": [
+        "A. 整流",
+        "B. 滤波",
+        "C. 控制",
+        "D. 逆变"
+      ],
+      "answer": "D",
+      "ai_analysis": "整流把交流转为直流，逆变完成相反方向的变换。",
+      "linked_note_keys": [
+        "yj_jd_ch01_13"
+      ]
+    },
+    {
+      "quiz_key": "practice_yj_jd_ch02_01",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "工程测量技术",
+      "title": "高程测量方法辨别",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第3题考点改编",
+      "question": "某方法通过气压差估算高差。与精密水准测量相比，它的典型特点是什么？",
+      "options": [
+        "A. 观测简便但易受气象影响",
+        "B. 必须在两点间直接通视",
+        "C. 精度更高",
+        "D. 不受天气影响"
+      ],
+      "answer": "A",
+      "ai_analysis": "气压受天气影响，观测方便与精度高是两个不同的判断。",
+      "linked_note_keys": [
+        "yj_jd_ch02_01"
+      ]
+    },
+    {
+      "quiz_key": "practice_yj_jd_ch02_05",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "title": "设备分类",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第4题考点改编",
+      "question": "哪一项与桥式起重机同属桥架型？",
+      "options": [
+        "A. 汽车起重机",
+        "B. 塔式起重机",
+        "C. 半门式起重机",
+        "D. 履带式起重机"
+      ],
+      "answer": "C",
+      "ai_analysis": "半门式属于桥架型，注意区别“门式”和“门座式”。",
+      "linked_note_keys": [
+        "yj_jd_ch02_05"
+      ]
+    },
+    {
+      "quiz_key": "practice_yj_jd_ch09_01",
+      "course": "机电工程项目管理实务",
+      "topic": "第9章 施工进度管理",
+      "chapter": "施工进度计划",
+      "title": "进度计划分类",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "周作业计划和年度计划的划分依据相同，属于按什么分类？",
+      "options": [
+        "A. 项目层次",
+        "B. 专业类别",
+        "C. 计划周期",
+        "D. 施工地点"
+      ],
+      "answer": "C",
+      "ai_analysis": "周、月、季、年都描述计划覆盖的时间跨度。",
+      "linked_note_keys": [
+        "yj_jd_ch09_01"
+      ]
+    },
+    {
+      "quiz_key": "practice_yj_jd_ch04_01",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "title": "设备基础选型",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "教材中允许产生沉降的大型储罐，外围设置圈梁挡砂，对应哪类基础？",
+      "options": [
+        "A. 垫层基础",
+        "B. 沉井基础",
+        "C. 框架基础",
+        "D. 桩基础"
+      ],
+      "answer": "A",
+      "ai_analysis": "题干给出填砂并设置圈梁的构造特征。",
+      "linked_note_keys": [
+        "yj_jd_ch04_01"
+      ]
+    },
+    {
+      "quiz_key": "practice_yj_jd_ch11_02",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "施工图预算",
+      "title": "清单编码",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "一个 12 位项目编码，已知前 9 位按标准确定，剩下多少位由编制人编号？",
+      "options": [
+        "A. 1",
+        "B. 2",
+        "C. 4",
+        "D. 3"
+      ],
+      "answer": "D",
+      "ai_analysis": "12 − 9 = 3，注意区分完整编码与自行编制部分。",
+      "linked_note_keys": [
+        "yj_jd_ch11_02"
+      ]
+    }
+  ]
+}

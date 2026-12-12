@@ -1,0 +1,408 @@
+{
+  "pack_id": "yizao_anzhuang_practice_v1",
+  "exam_id": "exam_cost_install",
+  "title": "安装与案例专项练习",
+  "source": "自主命题与历年考点改编。题号采用本地回忆版编排，题干与选项均已改写。",
+  "notes": [],
+  "quizzes": [
+    {
+      "quiz_key": "practice_yz_az_ch01_02",
+      "course": "安装工程技术与计量",
+      "topic": "第1章 安装工程材料",
+      "chapter": "建设工程材料",
+      "title": "钢材牌号辨析",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第1题考点改编",
+      "question": "材料表中标有 Q235AF。数字 235 与末尾的 F 各指什么？",
+      "options": [
+        "A. 最大屈服强度与镇静钢",
+        "B. 抗拉强度与沸腾钢",
+        "C. 最小屈服强度与沸腾钢",
+        "D. 最小屈服强度与镇静钢"
+      ],
+      "answer": "C",
+      "ai_analysis": "按教材牌号示例，235 对应最小屈服强度值，A 是质量等级，F 是沸腾钢。",
+      "linked_note_keys": [
+        "yz_az_ch01_02"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_az_ch01_03",
+      "course": "安装工程技术与计量",
+      "topic": "第1章 安装工程材料",
+      "chapter": "建设工程材料",
+      "title": "碳素结构钢用途",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第2题考点改编",
+      "question": "从下列牌号中选出强度相对较低、塑性好，常用于制造薄板和盘条的一项。",
+      "options": [
+        "A. Q195",
+        "B. Q235",
+        "C. Q275",
+        "D. Q355"
+      ],
+      "answer": "A",
+      "ai_analysis": "题干组合指向 Q195。先识别用途，再用牌号中的强度值排除。",
+      "linked_note_keys": [
+        "yz_az_ch01_03"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_az_ch01_04",
+      "course": "安装工程技术与计量",
+      "topic": "第1章 安装工程材料",
+      "chapter": "建设工程材料",
+      "title": "铸铁的组织特征",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第3题考点改编",
+      "question": "石墨主要呈球状，综合机械性能可接近钢，属于哪类铸铁？",
+      "options": [
+        "A. 白口铸铁",
+        "B. 灰口铸铁",
+        "C. 蠕墨铸铁",
+        "D. 球墨铸铁"
+      ],
+      "answer": "D",
+      "ai_analysis": "球状石墨对金属基体的割裂作用较小。",
+      "linked_note_keys": [
+        "yz_az_ch01_04"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_az_ch01_06",
+      "course": "安装工程技术与计量",
+      "topic": "第1章 安装工程材料",
+      "chapter": "建设工程材料",
+      "title": "耐火材料的化学性质",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第4题考点改编",
+      "question": "从抗碱性炉渣侵蚀的角度看，哪一项属于典型的碱性耐火材料？",
+      "options": [
+        "A. 硅砖",
+        "B. 镁砖",
+        "C. 石英玻璃",
+        "D. 黏土砖"
+      ],
+      "answer": "B",
+      "ai_analysis": "镁砖的主要成分是氧化镁，属于碱性耐火材料。",
+      "linked_note_keys": [
+        "yz_az_ch01_06"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_az_ch01_09",
+      "course": "安装工程技术与计量",
+      "topic": "第1章 安装工程材料",
+      "chapter": "建设工程材料",
+      "title": "树脂分类",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第5题考点改编",
+      "question": "胶黏剂中用到一种含环氧基团、固化后粘接性好且尺寸稳定的材料，它是什么？",
+      "options": [
+        "A. 环氧树脂",
+        "B. 酚醛树脂",
+        "C. 聚乙烯",
+        "D. 聚丙烯"
+      ],
+      "answer": "A",
+      "ai_analysis": "含环氧基团是决定性线索。",
+      "linked_note_keys": [
+        "yz_az_ch01_09"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_az_ch01_11",
+      "course": "安装工程技术与计量",
+      "topic": "第1章 安装工程材料",
+      "chapter": "安装工程常用材料",
+      "title": "金属板材辨析",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第6题考点改编",
+      "question": "哪类板材具有良好的延展性、耐腐蚀性，且摩擦时不易产生火花？",
+      "options": [
+        "A. 普通碳钢板",
+        "B. 铝合金板",
+        "C. 铸铁板",
+        "D. 硅钢片"
+      ],
+      "answer": "B",
+      "ai_analysis": "教材将延展性、咬口连接、摩擦时不易产生火花归于铝合金板。",
+      "linked_note_keys": [
+        "yz_az_ch01_11"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_az_ch01_14",
+      "course": "安装工程技术与计量",
+      "topic": "第1章 安装工程材料",
+      "chapter": "安装工程常用材料",
+      "title": "塑料管材辨别",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第7题考点改编",
+      "question": "给水材料表中出现“无规共聚聚丙烯”，对应的缩写是哪一项？",
+      "options": [
+        "A. PP-H",
+        "B. PE",
+        "C. PP-B",
+        "D. PP-R"
+      ],
+      "answer": "D",
+      "ai_analysis": "PP-H 为均聚，PP-B 为嵌段共聚，PP-R 为无规共聚。",
+      "linked_note_keys": [
+        "yz_az_ch01_14"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_az_ch01_21",
+      "course": "安装工程技术与计量",
+      "topic": "第1章 安装工程材料",
+      "chapter": "安装工程常用管件和附件",
+      "title": "法兰密封面辨别",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第8题考点改编",
+      "question": "利用弹性圆环受挤压产生接触压力，并能借助介质压力自封的密封面是哪种？",
+      "options": [
+        "A. 榫槽面",
+        "B. 全平面",
+        "C. O 形圈面",
+        "D. 凸面"
+      ],
+      "answer": "C",
+      "ai_analysis": "圆环截面和自封特性共同指向 O 形圈面。",
+      "linked_note_keys": [
+        "yz_az_ch01_21"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_az_ch01_23",
+      "course": "安装工程技术与计量",
+      "topic": "第1章 安装工程材料",
+      "chapter": "安装工程常用管件和附件",
+      "title": "阀门类型辨别",
+      "source_type": "ai_variant",
+      "variant_subtype": "2025 第9题考点改编",
+      "question": "以圆盘状启闭件绕轴回转，可用于大口径流量调节的阀门是哪种？",
+      "options": [
+        "A. 闸阀",
+        "B. 蝶阀",
+        "C. 截止阀",
+        "D. 升降式止回阀"
+      ],
+      "answer": "B",
+      "ai_analysis": "圆盘状蝶板是区分蝶阀与球阀的关键。",
+      "linked_note_keys": [
+        "yz_az_ch01_23"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_az_ch05_01",
+      "course": "安装工程技术与计量",
+      "topic": "第5章 管道和设备工程",
+      "chapter": "给排水、采暖、燃气工程",
+      "title": "泵站分类",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "在给水系统中，从水源抽取原水的泵站是哪类？",
+      "options": [
+        "A. 二级泵站",
+        "B. 一级泵站",
+        "C. 中途加压泵站",
+        "D. 污水泵站"
+      ],
+      "answer": "B",
+      "ai_analysis": "以所输送的水来区分，一级抽取原水，二级输送清水。",
+      "linked_note_keys": [
+        "yz_az_ch05_01"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_az_ch06_01",
+      "course": "安装工程技术与计量",
+      "topic": "第6章 电气和自动化控制工程",
+      "chapter": "电气工程",
+      "title": "变配电所区别",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "仅接收并分配电能，内部没有电力变压器，对应哪项？",
+      "options": [
+        "A. 配电所",
+        "B. 总降压变电所",
+        "C. 车间变电所",
+        "D. 杆上变电所"
+      ],
+      "answer": "A",
+      "ai_analysis": "关键是是否设置电力变压器进行电压变换。",
+      "linked_note_keys": [
+        "yz_az_ch06_01"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_case_ch01_14",
+      "course": "造价案例分析（安装）",
+      "topic": "第1章 建设项目投资估算与财务分析",
+      "chapter": "不确定性分析与典型案例SOP",
+      "title": "净现值变化",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "当前净现值为 90 万元，年销量 8 万件，年金现值系数为 5。其他因素不变且不计税，单价降低多少元使净现值为零？",
+      "options": [
+        "A. 1.80",
+        "B. 11.25",
+        "C. 2.25",
+        "D. 3.60"
+      ],
+      "answer": "C",
+      "ai_analysis": "每降 1 元，净现值减少 8 × 5 = 40 万元。90 ÷ 40 = 2.25 元。",
+      "linked_note_keys": [
+        "yz_case_ch01_14"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_case_ch04_15",
+      "course": "造价案例分析（安装）",
+      "topic": "第4章 工程招标投标",
+      "chapter": "EPC、电子招投标与典型案例SOP",
+      "title": "分段折现",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "第 9 至第 14 月每月末等额收款。先用年金现值系数计算，再折到第 0 月，应再折现多少期？",
+      "options": [
+        "A. 6",
+        "B. 9",
+        "C. 14",
+        "D. 8"
+      ],
+      "answer": "D",
+      "ai_analysis": "6 次收款折到首次收款前一期，即第 8 月末。",
+      "linked_note_keys": [
+        "yz_case_ch04_15"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_case_ch05_08",
+      "course": "造价案例分析（安装）",
+      "topic": "第5章 工程合同价款管理",
+      "chapter": "工程索赔、不可抗力与工期计算",
+      "title": "工期影响",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "某非关键工作总时差 4 天，自由时差 1 天。单独延误 3 天，对紧后工作最早开始与总工期的影响分别是多少天？",
+      "options": [
+        "A. 2、0",
+        "B. 3、0",
+        "C. 2、2",
+        "D. 0、0"
+      ],
+      "answer": "A",
+      "ai_analysis": "对紧后工作的影响为 3 − 1 = 2 天。延误未超过总时差。",
+      "linked_note_keys": [
+        "yz_case_ch05_08"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_case_ch03_01",
+      "course": "造价案例分析（安装）",
+      "topic": "第3章 工程计量与计价（安装专业）",
+      "chapter": "安装工程量清单算量与综合单价",
+      "title": "配管路径",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "平面段 18 m，两端均由标高 1.2 m 升至 3.0 m，按中心线计长且无额外预留，共计多少米？",
+      "options": [
+        "A. 19.8",
+        "B. 21.6",
+        "C. 24",
+        "D. 20.4"
+      ],
+      "answer": "B",
+      "ai_analysis": "每端高差 1.8 m。18 + 2 × 1.8 = 21.6 m。",
+      "linked_note_keys": [
+        "yz_case_ch03_01"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_case_ch03_02",
+      "course": "造价案例分析（安装）",
+      "topic": "第3章 工程计量与计价（安装专业）",
+      "chapter": "安装工程量清单算量与综合单价",
+      "title": "穿线根数",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "主干 8 m 穿 5 根线，支路 6 m 穿 3 根，另有 5 个线端各预留 0.4 m。总长度多少米？",
+      "options": [
+        "A. 58",
+        "B. 70",
+        "C. 60",
+        "D. 64"
+      ],
+      "answer": "C",
+      "ai_analysis": "8 × 5 + 6 × 3 + 5 × 0.4 = 60 m。",
+      "linked_note_keys": [
+        "yz_case_ch03_02"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_case_ch03_03",
+      "course": "造价案例分析（安装）",
+      "topic": "第3章 工程计量与计价（安装专业）",
+      "chapter": "安装工程量清单算量与综合单价",
+      "title": "单价换算",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "每 10 m 的人工、材料、机械分别为 50、120、10 元，管理费为人工的 10%，利润为人工的 6%，无其他费用。每米单价是多少元？",
+      "options": [
+        "A. 18.80",
+        "B. 18.00",
+        "C. 188.00",
+        "D. 20.88"
+      ],
+      "answer": "A",
+      "ai_analysis": "每 10 m 共 50 + 120 + 10 + 5 + 3 = 188 元，除以 10。",
+      "linked_note_keys": [
+        "yz_case_ch03_03"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_case_ch03_04",
+      "course": "造价案例分析（安装）",
+      "topic": "第3章 工程计量与计价（安装专业）",
+      "chapter": "安装工程量清单算量与综合单价",
+      "title": "分支计量",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "共用干管 12 m，单价 60 元/m，支管 5 m 和 8 m，单价均为 40 元/m。无其他费用，合价多少元？",
+      "options": [
+        "A. 1960",
+        "B. 1500",
+        "C. 1000",
+        "D. 1240"
+      ],
+      "answer": "D",
+      "ai_analysis": "共用段计一次。12 × 60 + (5 + 8) × 40 = 1240 元。",
+      "linked_note_keys": [
+        "yz_case_ch03_04"
+      ]
+    },
+    {
+      "quiz_key": "practice_yz_case_ch03_05",
+      "course": "造价案例分析（安装）",
+      "topic": "第3章 工程计量与计价（安装专业）",
+      "chapter": "安装工程量清单算量与综合单价",
+      "title": "损耗与计价",
+      "source_type": "ai_variant",
+      "variant_subtype": "原创练习",
+      "question": "净量 200 m，材料消耗量按净量增加 3%，单价 12 元/m。材料费多少元？",
+      "options": [
+        "A. 2400",
+        "B. 2472",
+        "C. 2544",
+        "D. 2424"
+      ],
+      "answer": "B",
+      "ai_analysis": "200 × 1.03 × 12 = 2472 元。",
+      "linked_note_keys": [
+        "yz_case_ch03_05"
+      ]
+    }
+  ]
+}
