@@ -1,5 +1,5 @@
 {
-  "version": "2025.practice.1",
+  "version": "2025.practice.1+50856.1",
   "packs": [
     {
       "id": "yizao_anzhuang_ch01_v1",
@@ -60,6 +60,12 @@
       "exam_id": "exam_cost_install",
       "file": "data/yizao_anzhuang/case_ch03.json",
       "title": "案例第3章 安装专业 · 原创基础练习"
+    },
+    {
+      "id": "yizao_anzhuang_standard_50856_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/standard_50856.json",
+      "title": "安装案例第三章 · GB/T 50856—2024 计量专题"
     },
     {
       "id": "yizao_case_ch04_v1",

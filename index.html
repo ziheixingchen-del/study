@@ -1389,6 +1389,29 @@ progress{width:100%;height:7px;accent-color:#16745b}
 
 #quizWorkArea.exam-mode .sn-card-foot,#quizWorkArea.exam-mode .sn-card-head button{display:none!important}
 [hidden]{display:none!important}.form-actions{flex-wrap:wrap}.study-panel .sn-tags{align-items:stretch}
+
+.spec-hub{margin:12px 0 18px;padding:15px 18px;border:1px solid #cbded7;border-radius:14px;background:linear-gradient(108deg,#f1f8f4,#fbfdfc);color:#1d4c40;font-size:14px}
+.spec-hub header,.spec-actions,.spec-jump{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.spec-hub header b{font-size:16px}.spec-hub p{color:#426356;margin:6px 0 12px;font-size:13px}
+.spec-hub .chip-btn{justify-content:center;min-height:35px;color:#1e5141;border-color:#bcd4cb;font-size:13px}
+.spec-hub .spec-actions{margin-top:10px;justify-content:flex-start;flex-wrap:wrap}
+.spec-hub .spec-actions .chip-btn,.spec-hub .primary-chip{background:#195a48;color:white;border-color:#195a48}
+.spec-hub .sn-tags button{flex:1}.spec-hub small{display:block;margin-top:9px;color:#496358}
+.spec-score{margin-top:13px;padding-top:11px;border-top:1px solid #d5e5df;font-size:13px}
+.spec-ref{font-size:13px;color:#205e50;border-left:3px solid #42967d;padding-left:10px}
+.spec-jump{font:inherit;font-size:14px;width:100%;background:white;border:0;padding:11px 2px;text-align:left;border-bottom:1px solid #e5edea;cursor:pointer}
+.spec-jump small{flex-shrink:0;color:#366755}
+.spec-jump:hover,#specTest label:hover{background:#ecf6f0}
+#specHits{max-height:54vh;overflow:auto;margin:10px 0}
+#specSearch{width:100%;margin:8px 0}
+#specTest fieldset{min-width:0;margin:16px 0;padding:8px;border-radius:10px;border:1px solid #ccd8d3}
+#specTest legend{font-weight:600;font-size:15px;line-height:1.6;max-width:100%;padding:0 5px}
+#specTest label{display:flex;align-items:center;gap:9px;padding:9px 8px;cursor:pointer;margin:0;color:#203c33;font-size:14px;font-weight:400}
+#specTest input{appearance:auto;flex:0 0 17px;margin:0;width:17px;height:17px;accent-color:#195a48}
+#specTest label:has(:checked){background:#e3f3ed;border-radius:7px}
+@media(max-width:590px){.spec-hub{padding:12px}.spec-hub .sn-tags button{flex:1 1 40%}.spec-hub header b{font-size:15px}.spec-hub .chip-btn{font-size:12px;padding:5px 8px}}
+
+
 </style>
 </head>
 <body>
@@ -1585,7 +1608,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
           <button class="btn btn-primary desktop-only-inline" id="newNoteBtn">＋ 新建知识卡</button>
         </div>
 
-        <div class="course-pills" id="courseTree"></div>
+        <div id="librarySpec"></div><div class="course-pills" id="courseTree"></div>
         <!-- 扁平展开的教材完整目录（无 1.1.1 深层编号） -->
         <details class="course-index"><summary>按章节和考点筛选</summary><div id="knowledgeTopicDeck" class="topic-deck"></div></details><div id="notePagination"></div>
         <div id="notesList" class="card-feed"></div><div id="notePaginationEnd"></div>
@@ -1771,7 +1794,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
           topics: [
             { name: "第1章 建设项目投资估算与财务分析", points: ["投资估算与总投资构成", "还本付息与总成本费用", "财务报表与盈利偿债分析", "不确定性分析与典型案例SOP"] },
             { name: "第2章 工程设计、施工方案技术经济分析", points: ["资金时间价值与多方案选优", "价值工程与寿命周期成本", "决策树与网络计划工期优化", "方案比选典型案例SOP"] },
-            { name: "第3章 工程计量与计价（安装专业）", points: ["安装工程量清单算量与综合单价"] },
+            { name: "第3章 工程计量与计价（安装专业）", points: ["安装工程量清单算量与综合单价","计量标准 · 通用与清单编制","计量标准 · 管道与绝热","计量标准 · 电气与预留","计量标准 · 跨专业与措施"] },
             { name: "第4章 工程招标投标", points: ["招投标法规与数字条款汇总", "2024清单标准与招投标程序", "评标办法、联合体与投标技巧", "EPC、电子招投标与典型案例SOP"] },
             { name: "第5章 工程合同价款管理", points: ["工程变更、清单缺陷与价款调整", "工程索赔、不可抗力与工期计算", "合同价款管理典型案例SOP"] },
             { name: "第6章 工程结算与决算", points: ["预付款与安全生产措施费支付", "进度款、过程结算与竣工结算", "投资偏差与进度偏差分析", "结算与决算典型案例SOP"] }
@@ -2241,6 +2264,12 @@ progress{width:100%;height:7px;accent-color:#16745b}
       yzExam.courses = officialCourses;
       yzExam.toc_version = "2025_official_6ch_case_v3";
     }
+    const installCourse=yzExam?.courses?.find(c=>c.name===standardCourse);
+    const installChapter=installCourse?.topics?.find(t=>t.name===standardTopic);
+    if(installChapter){
+      installChapter.points||=[];
+      for(const name of Object.values(standardGroups)) if(!installChapter.points.includes(name))installChapter.points.push(name);
+    }
   }
 
   function recordStudyLog(field, delta = 1) {
@@ -2423,6 +2452,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
   function pdfMatch(a,f) {
     const name=f.name.replace(/\s+/g,'');
+    if(a.book===standardBook)return name.includes(standardBook)&&!name.includes('2013')?6:0;
     const num=['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六'][a.chapter];
     const chapter=a.chapter && (name.includes('第'+a.chapter+'章')||name.includes('第'+num+'章'));
     if (a.isCase) return chapter && /公共案例|投资估算|技术经济分析|工程招标投标|合同价款管理|工程结算与决算/.test(name)?4:0;
@@ -2449,7 +2479,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       const saved=bindings[key];
       const ranks=localPdfFiles.map(f=>pdfMatch(a,f)), best=Math.max(...ranks);
       let idx=saved?localPdfFiles.findIndex(f=>f.name===saved.name&&f.size===saved.size):-1;
-      let offset=idx>=0?saved.offset:0;
+      let offset=idx>=0?saved.offset:(a.book===standardBook?12:0);
       if(idx<0 && best && ranks.indexOf(best)===ranks.lastIndexOf(best)){
         idx=ranks.indexOf(best);
         if(best===5) offset=1-a.start;
@@ -2483,8 +2513,316 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
 
 
+  // 安装案例的两条路线共享原有笔记、题库与 PDF 阅读器。
+  const standardBook='通用安装工程工程量计算标准';
+  const standardCourse='造价案例分析（安装）', standardTopic='第3章 工程计量与计价（安装专业）';
+  const standardGroups={"C":"计量标准 · 通用与清单编制","P":"计量标准 · 管道与绝热","D":"计量标准 · 电气与预留","X":"计量标准 · 跨专业与措施"};
+  const standardDirectory=[
+    ["1","总则",1,"",""],
+    ["2","术语",2,"",""],
+    ["3","工程计量与专业分界",3,"",""],
+    ["4.1","清单编制一般规定",5,"",""],
+    ["4.2","分部分项工程",5,"",""],
+    ["4.3","措施项目",6,"",""],
+    ["A.1","切削设备",7,"030101","机械设备"],
+    ["A.2","锻压设备",7,"030102","机械设备"],
+    ["A.3","铸造设备",8,"030103","机械设备"],
+    ["A.4","起重设备",9,"030104","机械设备"],
+    ["A.5","起重机轨道",10,"030105","机械设备"],
+    ["A.6","输送设备",10,"030106","机械设备"],
+    ["A.7","电梯",12,"030107","机械设备"],
+    ["A.8","风机",13,"030108","机械设备"],
+    ["A.9","泵",13,"030109","机械设备"],
+    ["A.10","压缩机",13,"030110","机械设备"],
+    ["A.11","煤气发生设备",14,"030111","机械设备"],
+    ["A.12","制冷设备",15,"030112","机械设备"],
+    ["A.13","其他机械",15,"030113","机械设备"],
+    ["A.14","其他规定",18,"","机械设备"],
+    ["B.1","中高压锅炉本体",20,"030201","热力设备"],
+    ["B.2","锅炉清洗试验",22,"030202","热力设备"],
+    ["B.3","锅炉风机",23,"030203","热力设备"],
+    ["B.4","锅炉除尘",23,"030204","热力设备"],
+    ["B.5","锅炉制粉",23,"030205","热力设备"],
+    ["B.6","烟风煤管道",24,"030206","热力设备"],
+    ["B.7","其他辅助设备",24,"030207","热力设备"],
+    ["B.8","锅炉炉墙",25,"030208","热力设备"],
+    ["B.9","汽轮发电机本体",26,"030209","热力设备"],
+    ["B.10","汽轮发电机辅助设备",27,"030210","热力设备"],
+    ["B.11","汽轮发电机附属设备",28,"030211","热力设备"],
+    ["B.12","卸煤",29,"030212","热力设备"],
+    ["B.13","煤场",29,"030213","热力设备"],
+    ["B.14","碎煤",30,"030214","热力设备"],
+    ["B.15","上煤",30,"030215","热力设备"],
+    ["B.16","气力除灰",31,"030216","热力设备"],
+    ["B.17","化学水预处理",33,"030217","热力设备"],
+    ["B.18","锅炉补给水除盐",33,"030218","热力设备"],
+    ["B.19","锅炉防腐蚀保护",34,"030219","热力设备"],
+    ["B.20","凝结水处理",34,"030220","热力设备"],
+    ["B.21","循环水处理",34,"030221","热力设备"],
+    ["B.22","给水炉水校正处理",35,"030222","热力设备"],
+    ["B.23","脱硫",35,"030223","热力设备"],
+    ["B.24","脱硝",36,"030224","热力设备"],
+    ["B.25","低压锅炉本体",37,"030225","热力设备"],
+    ["B.26","低压锅炉附属辅助设备",38,"030226","热力设备"],
+    ["B.27","燃机余热锅炉",39,"030227","热力设备"],
+    ["B.28","三联供锅炉",41,"030228","热力设备"],
+    ["B.29","工业炉",41,"030229","热力设备"],
+    ["B.30","锅炉调试及测试",43,"030230","热力设备"],
+    ["B.31","其他规定",45,"","热力设备"],
+    ["C.1","静置设备",47,"030301","静置设备与工艺金属结构"],
+    ["C.2","金属油罐",48,"030302","静置设备与工艺金属结构"],
+    ["C.3","球形罐",49,"030303","静置设备与工艺金属结构"],
+    ["C.4","气柜",50,"030304","静置设备与工艺金属结构"],
+    ["C.5","工艺金属结构",50,"030305","静置设备与工艺金属结构"],
+    ["C.6","铝制铸铁非金属设备",51,"030306","静置设备与工艺金属结构"],
+    ["C.7","撬块",51,"030307","静置设备与工艺金属结构"],
+    ["C.8","无损检测与热处理",52,"030308","静置设备与工艺金属结构"],
+    ["C.9","其他规定",53,"","静置设备与工艺金属结构"],
+    ["D.1","变压器",55,"030401","电气设备"],
+    ["D.2","配电装置",56,"030402","电气设备"],
+    ["D.3","母线",58,"030403","电气设备"],
+    ["D.4","控制保护直流装置",60,"030404","电气设备"],
+    ["D.5","低压电器",61,"030405","电气设备"],
+    ["D.6","光伏组件",63,"030406","电气设备"],
+    ["D.7","电机检查接线",64,"030407","电气设备"],
+    ["D.8","滑触线",65,"030408","电气设备"],
+    ["D.9","电缆",66,"030409","电气设备"],
+    ["D.10","防雷及接地",67,"030410","电气设备"],
+    ["D.11","架空配电线路",68,"030411","电气设备"],
+    ["D.12","配管配线",69,"030412","电气设备"],
+    ["D.13","照明器具",70,"030413","电气设备"],
+    ["D.14","起重运输电气装置",72,"030414","电气设备"],
+    ["D.15","附属工程",73,"030415","电气设备"],
+    ["D.16","电气调整试验",73,"030416","电气设备"],
+    ["D.17","其他规定及预留表",76,"","电气设备"],
+    ["E.1","计算机与网络",82,"030501","建筑智能化"],
+    ["E.2","综合布线",83,"030502","建筑智能化"],
+    ["E.3","建筑设备自动化",85,"030503","建筑智能化"],
+    ["E.4","有线电视卫星接收",87,"030504","建筑智能化"],
+    ["E.5","音频视频",89,"030505","建筑智能化"],
+    ["E.6","安全防范",91,"030506","建筑智能化"],
+    ["E.7","智能家居",93,"030507","建筑智能化"],
+    ["E.8","其他规定",94,"","建筑智能化"],
+    ["F.1","过程检测仪表",96,"030601","自动化控制仪表"],
+    ["F.2","显示及调节控制",97,"030602","自动化控制仪表"],
+    ["F.3","执行仪表",98,"030603","自动化控制仪表"],
+    ["F.4","集中检测监控",99,"030604","自动化控制仪表"],
+    ["F.5","过程分析和物性检测",100,"030605","自动化控制仪表"],
+    ["F.6","回路模拟试验",101,"030606","自动化控制仪表"],
+    ["F.7","工厂对讲",102,"030607","自动化控制仪表"],
+    ["F.8","工业计算机",103,"030608","自动化控制仪表"],
+    ["F.9","仪表管路",105,"030609","自动化控制仪表"],
+    ["F.10","仪表盘箱柜",106,"030610","自动化控制仪表"],
+    ["F.11","仪表附件",106,"030611","自动化控制仪表"],
+    ["F.12","其他规定",107,"","自动化控制仪表"],
+    ["G.1","设备及部件",108,"030701","通风空调"],
+    ["G.2","通风管道",109,"030702","通风空调"],
+    ["G.3","通风管道部件",110,"030703","通风空调"],
+    ["G.4","检测调试试验",112,"030704","通风空调"],
+    ["G.5","其他规定",113,"","通风空调"],
+    ["H.1","低压管道",114,"030801","工业管道"],
+    ["H.2","中压管道",116,"030802","工业管道"],
+    ["H.3","高压管道",117,"030803","工业管道"],
+    ["H.4","低压管件",118,"030804","工业管道"],
+    ["H.5","中压管件",120,"030805","工业管道"],
+    ["H.6","高压管件",120,"030806","工业管道"],
+    ["H.7","低压阀门",121,"030807","工业管道"],
+    ["H.8","中压阀门",121,"030808","工业管道"],
+    ["H.9","高压阀门",122,"030809","工业管道"],
+    ["H.10","低压法兰",123,"030810","工业管道"],
+    ["H.11","中压法兰",123,"030811","工业管道"],
+    ["H.12","高压法兰",124,"030812","工业管道"],
+    ["H.13","无损检测与热处理",125,"030813","工业管道"],
+    ["H.14","其他项目制作安装",126,"030814","工业管道"],
+    ["H.15","其他规定及分级",127,"","工业管道"],
+    ["J.1","水灭火",129,"030901","消防"],
+    ["J.2","气体灭火",130,"030902","消防"],
+    ["J.3","泡沫灭火",131,"030903","消防"],
+    ["J.4","火灾自动报警",131,"030904","消防"],
+    ["J.5","空气采样探测",133,"030905","消防"],
+    ["J.6","防火门监控",134,"030906","消防"],
+    ["J.7","电气火灾监控",134,"030907","消防"],
+    ["J.8","消防电源监控",134,"030908","消防"],
+    ["J.9","消防系统调试",135,"030909","消防"],
+    ["J.10","其他消防器具",136,"030910","消防"],
+    ["J.11","其他规定",136,"","消防"],
+    ["K.1","给排水采暖燃气管道",138,"031001","给排水、采暖、燃气"],
+    ["K.2","管道附件",139,"031002","给排水、采暖、燃气"],
+    ["K.3","卫生器具",140,"031003","给排水、采暖、燃气"],
+    ["K.4","供暖器具",141,"031004","给排水、采暖、燃气"],
+    ["K.5","采暖给排水设备",142,"031005","给排水、采暖、燃气"],
+    ["K.6","燃气器具及其他",144,"031006","给排水、采暖、燃气"],
+    ["K.7","医疗气体设备附件",145,"031007","给排水、采暖、燃气"],
+    ["K.8","采暖空调水系统调试",146,"031008","给排水、采暖、燃气"],
+    ["K.9","其他规定及分界",147,"","给排水、采暖、燃气"],
+    ["L.1","有线通信",149,"031101","通信设备及线路"],
+    ["L.2","无线通信",153,"031102","通信设备及线路"],
+    ["L.3","通信线路",160,"031103","通信设备及线路"],
+    ["L.4","其他规定",164,"","通信设备及线路"],
+    ["M.1","刷油",166,"031201","刷油、防腐蚀、绝热"],
+    ["M.2","防腐蚀涂料",167,"031202","刷油、防腐蚀、绝热"],
+    ["M.3","手工糊衬玻璃钢",169,"031203","刷油、防腐蚀、绝热"],
+    ["M.4","橡胶板及塑料板衬里",169,"031204","刷油、防腐蚀、绝热"],
+    ["M.5","衬铅及搪铅",170,"031205","刷油、防腐蚀、绝热"],
+    ["M.6","喷镀涂",171,"031206","刷油、防腐蚀、绝热"],
+    ["M.7","耐酸砖板衬里",171,"031207","刷油、防腐蚀、绝热"],
+    ["M.8","绝热工程",172,"031208","刷油、防腐蚀、绝热"],
+    ["M.9","管道补口补伤",173,"031209","刷油、防腐蚀、绝热"],
+    ["M.10","阴极保护及牺牲阳极",174,"031210","刷油、防腐蚀、绝热"],
+    ["M.11","其他规定及公式",174,"","刷油、防腐蚀、绝热"],
+    ["N.1","开槽开孔套管支架",178,"031301","其他及附属"],
+    ["N.2","其他规定",178,"","其他及附属"],
+    ["P.1","专业措施",180,"031401","措施项目"],
+    ["P.2","其他规定",181,"","措施项目"],
+    ["D.17.3-1","软母线预留",76,"","速查表"],
+    ["D.17.3-2","硬母线预留",76,"","速查表"],
+    ["D.17.3-3","盘箱柜外部进出线预留",76,"","速查表"],
+    ["D.17.3-4","滑触线预留",77,"","速查表"],
+    ["D.17.3-5","电缆预留",77,"","速查表"],
+    ["D.17.3-6","接地母线、引下线、接闪带附加长度",77,"","速查表"],
+    ["D.17.3-7","架空导线预留",78,"","速查表"],
+    ["D.17.3-8","配线进入箱柜板预留",78,"","速查表"],
+    ["M.11.10-1","法兰、阀门绝热盒保护层",176,"","速查表"],
+    ["M.11.10-2","法兰、阀门绝热盒绝热层",177,"","速查表"],
+    ["用词","标准用词说明",182,"",""],
+    ["引用","引用标准名录",183,"",""]
+  ];
+  const isCost=()=>data.active_exam_id==='exam_cost_install';
+  const standardLabels={C:'通用规则',P:'管道',D:'电气',X:'跨专业'};
+  function standardPanel(inLibrary=false){
+    if(!isCost())return '';
+    const active=inLibrary&&selectedTopic===standardTopic;
+    const results=data.spec_scores||{};
+    const scores=['P','D'].map(k=>{
+      const r=results[k];
+      return standardLabels[k]+' '+(r?Number(r.right)+'/'+Number(r.total)+' · '+Number(r.seconds)+' 秒':'未测');
+    }).join('　');
+    const calcScores=['P','D'].map(k=>{
+      const r=results['calc'+k];
+      return standardLabels[k]+' '+(r?Number(r.right)+'/4 · '+Number(r.seconds)+' 秒':'未测');
+    }).join('　');
+    let hint='短测各 8 题，识图各 4 问。记录本次成绩和用时，不计入错题。';
+    if(results.D && results.P){
+      const diff=results.P.right-results.D.right;
+      hint=diff===0?'两组得分相同。再各做一套识图题，比较漏项和用时。':
+        '本轮'+(diff>0?'管道':'电气')+'多答对 '+Math.abs(diff)+' 题。建议再用完整图纸检验速度和漏项。';
+    }
+    if(results.calcP && results.calcD){
+      const diff=results.calcP.right-results.calcD.right;
+      hint=diff===0?'两组识图得分相同。可比较用时，再用完整案例复核。':'这一组识图中'+(diff>0?'管道':'电气')+'多答对 '+Math.abs(diff)+' 问。建议再用完整案例复核。';
+    }
+    const nav=Object.keys(standardGroups).map(k=>{
+      const n=examNotes().filter(x=>x.chapter===standardGroups[k]).length;
+      return '<button class="chip-btn '+(active&&selectedPoint===standardGroups[k]?'primary-chip':'')+'" data-standard="'+k+'">'+standardLabels[k]+' · '+n+'</button>';
+    }).join('');
+    return '<section class="spec-hub"><header><b>安装案例 · 第三章</b><button class="chip-btn" data-spec-index>查规范目录</button></header>'+
+      '<p>GB/T 50856—2024　工程量计算 · 清单编制</p><div class="sn-tags">'+nav+'</div>'+
+      (inLibrary?'<div class="spec-actions"><button class="chip-btn" data-standard="all">全章</button><button class="chip-btn" data-standard="base">原有算例</button>'+
+        (active?'<button class="chip-btn" data-spec-practice>练当前分组</button>':'')+'</div>':
+        '<div class="spec-score">'+esc(scores)+'</div><div class="spec-actions"><button class="chip-btn" data-trial="P">管道短测</button><button class="chip-btn" data-trial="D">电气短测</button></div><div class="spec-score">'+esc(calcScores)+'</div><div class="spec-actions"><button class="chip-btn" data-measure="P">管道识图</button><button class="chip-btn" data-measure="D">电气识图</button></div><small>'+esc(hint)+'</small>')+'</section>';
+  }
+  function openStandard(group){
+    closeModal();
+    selectedCourse=standardCourse;selectedTopic=standardTopic;
+    selectedPoint=group==='base'?'安装工程量清单算量与综合单价':standardGroups[group]||'';
+    $('#courseSearch').value='';$('#focusFilter').value='';geneFilter='all';pageIndex=0;
+    switchView('knowledge');
+    $('#librarySpec').scrollIntoView({block:'start'});
+  }
+  function standardPractice(){
+    if(mockState.active){toast('请先结束模拟考');return;}
+    quizTopicFilter=standardTopic;quizPointFilter=selectedPoint;
+    $('#quizSearch').value='';$('#quizSourceFilter').value='all';$('#quizPoolFilter').value='all';
+    $('#quizModeFilter').value='practice';mockState.recap=false;
+    switchView('quiz');$('#quizCourseFilter').value=standardCourse;renderQuiz();
+    $('#quizWorkArea').scrollIntoView({block:'start'});
+  }
+  function showStandardIndex(){
+    openModal('安装计量标准 · 原书目录',
+      '<p class="sn-parent">GB/T 50856—2024　印刷页码与本地扫描件相差 12 页。选中目录可定位已打开的原书。</p>'+
+      '<input id="specSearch" placeholder="搜管件、预留、D.12、030412…" aria-label="检索规范目录">'+
+      '<div id="specHits"></div><a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_d4d841f262b5415dae61fc9aa11da9d4.html" target="_blank" rel="noopener">住建部发布公告与附件</a>');
+    const search=()=>{
+      const term=$('#specSearch').value.trim().toLowerCase().replace(/\s/g,'');
+      const matches=standardDirectory.filter(([ref,name,page,code,group])=>
+        (ref+name+code+group+'p'+page).toLowerCase().includes(term)||(code && term.startsWith(code)));
+      $('#specHits').innerHTML=matches.map(([ref,name,page,code])=>'<button class="spec-jump" type="button" data-jump-anchor="'+standardBook+' P'+page+'"><span>'+esc(ref)+'　'+esc(name)+'</span><small>'+esc(code)+'　P'+page+'</small></button>').join('')||'<p>目录没有匹配项。可在知识库搜索条文号或具体参数。</p>';
+    };
+    $('#specSearch').oninput=search;search();
+  }
+  function startTrial(k){
+    if(!isCost()||!['P','D'].includes(k))return;
+    if(mockState.active){toast('请先结束模拟考');return;}
+    const questions=examQuizzes().filter(q=>q.quiz_key?.startsWith('s56_q_'+k));
+    if(questions.length!==8 || questions.some(q=>!q.options?.length||!q.options.some(o=>o.startsWith(q.answer+'.')))){
+      toast('短测题组尚未完整载入，请检查资料包或已编辑的题目');return;
+    }
+    const start=Date.now();
+    const rows=questions.map((q,i)=>'<fieldset><legend>'+(i+1)+'. '+esc(q.question)+'</legend>'+
+       q.options.map((v,j)=>'<label><input type="radio" required name="a'+i+'" value="'+esc(v[0])+'"><span>'+esc(v)+'</span></label>').join('')+'</fieldset>').join('');
+    openModal(standardLabels[k]+'短测 · 8 题',
+      '<form id="specTest"><p>按 GB/T 50856—2024 作答。单选，提交后显示用时与解析。短测不改动错题和复习安排。</p>'+
+      rows+'<button class="btn btn-primary">交卷并对照规范</button></form>',f=>{
+        const seconds=Math.max(1,Math.round((Date.now()-start)/1000));
+        let right=0;
+        const detail=questions.map((q,i)=>{
+          const chosen=f.get('a'+i),ok=chosen===q.answer;
+          if(ok)right++;
+          const link=getNotesForQuiz(q)[0];
+          return '<details class="guide-collapse" '+(ok?'':'open')+'><summary>'+(ok?'✓':'×')+' '+(i+1)+'　'+esc(q.title)+'　作答 '+esc(chosen)+' / 答案 '+esc(q.answer)+'</summary><div class="guide-collapse-body">'+esc(q.question)+'<br>'+esc(q.options.join('　'))+'<br>'+esc(q.ai_analysis)+(link?'<br>'+esc(link.std_ref)+'　'+esc(link.pdf_anchor):'')+'</div></details>';
+        }).join('');
+        const scores=data.spec_scores||={};
+        scores[k]={right,total:questions.length,seconds,date:today(),first:scores[k]?.first||{right,seconds}};
+        saveLocal();
+        const other=k==='P'?'D':'P',first=scores[k].first;
+        openModal(standardLabels[k]+' · '+right+'/8　'+seconds+' 秒',
+          '<p>首次 '+Number(first.right)+'/8 · '+Number(first.seconds)+' 秒。错题已展开。</p><div class="sn-tags"><button class="chip-btn primary-chip" data-standard="'+k+'">复习'+standardLabels[k]+'规则</button><button class="chip-btn" data-trial="'+other+'">测'+standardLabels[other]+'</button></div>'+detail);
+      });
+  }
+
+
+  // 以下两图是独立编写的对照练习，不使用原书图纸。
+  const measureCases={
+    P:{
+      caption:'一条干管，两条支管',
+      intro:'图示为同一平面内的工业管道。标注尺寸为中心线长度，阀门已经在干管长度内，支管各自从分支点起算。',
+      svg:'<path d="M25 104H186" stroke="#116552" stroke-width="6"/><path d="M186 104V28H365M186 104V177H309" stroke="#3168a2" fill="none" stroke-width="4"/><circle cx="186" cy="104" r="6" fill="#17374c"/><path d="M83 94L113 114V94L83 114Z" fill="white" stroke="#116552" stroke-width="2"/><text x="19" y="76">DN80　12 m</text><text x="48" y="139">阀门 0.3 m</text><text x="198" y="52">2 m</text><text x="242" y="20">DN40　6 m</text><text x="198" y="148">2 m</text><text x="214" y="199">DN40　4 m</text>',
+      desc:'DN80 干管 12 m。两条 DN40 支管第一条由 2 m 和 6 m 组成，第二条由 2 m 和 4 m 组成。',
+      rate:'只计管道两项，单价分别为 DN80 每米 90 元、DN40 每米 50 元。阀门另列，本问不计其价。',
+      items:[['DN80 干管长度','m',12,'12 m 包含阀门，按 H.15.6 不扣。'],['DN40 支管合计','m',14,'(2＋6)＋(2＋4)＝14 m。'],['干管和支管总长度','m',26,'12＋14＝26 m，共用段只计一次。'],['两项合价','元',1780,'12×90＋14×50＝1780 元。']]
+    },
+    D:{
+      caption:'一条配管，分段穿线',
+      intro:'配电箱 A 经接线盒 B 到终点 C，管径相同。图中已标注完整路径。只计算 A 端进箱预留，B、C 端和其他预留不计。',
+      svg:'<rect x="17" y="45" width="68" height="95" rx="4" fill="#d7eee5" stroke="#116552"/><path d="M85 93H356" stroke="#3168a2" stroke-width="5"/><rect x="222" y="81" width="24" height="24" fill="#fff" stroke="#3168a2" stroke-width="3"/><circle cx="356" cy="93" r="6" fill="#17374c"/><text x="43" y="99">A</text><text x="226" y="69">B</text><text x="350" y="69">C</text><text x="117" y="76">10 m</text><text x="277" y="76">6 m</text><text x="119" y="122">4 根</text><text x="278" y="122">3 根</text><text x="17" y="172">箱面宽 0.4 m，高 0.6 m</text>',
+      desc:'A 至 B 长 10 m 穿 4 根，B 至 C 长 6 m 穿 3 根，A 箱面宽 0.4 m、高 0.6 m。',
+      rate:'只计配管和配线两项。配管每米 20 元，配线每米 4 元。各根导线同规格，按盘面尺寸计算预留。',
+      items:[['配管长度','m',16,'10＋6＝16 m，不乘根数。'],['A 端全部导线预留','m',4,'按表 D.17.3-8，(0.4＋0.6)×4＝4 m。'],['配线含预留总长度','m',62,'10×4＋6×3＋4＝62 m。'],['两项合价','元',568,'16×20＋62×4＝568 元。']]
+    }
+  };
+  function measureTrial(k){
+    if(!isCost()||!['P','D'].includes(k))return;
+    const c=measureCases[k],start=Date.now();
+    const drawing='<p>'+c.intro+'</p><figure class="study-figure"><svg role="img" aria-label="'+c.desc+'" viewBox="0 0 390 210" fill="#16394f">'+c.svg+'</svg><figcaption>原创示意图 · 不按比例</figcaption></figure><p>'+c.rate+'</p>';
+    const inputs=c.items.map(([name,unit],i)=>'<label>'+name+'（'+unit+'）<input required type="number" step="any" min="0" inputmode="decimal" name="v'+i+'"></label>').join('');
+    openModal(standardLabels[k]+'识图 · '+c.caption,drawing+'<form><div class="form-grid">'+inputs+'</div><button class="btn btn-primary">查看结果与计算过程</button></form>',f=>{
+      const seconds=Math.max(1,Math.round((Date.now()-start)/1000));
+      let right=0;
+      const details=c.items.map(([name,unit,value,explanation],i)=>{
+        const v=Number(f.get('v'+i)),ok=Math.abs(v-value)<0.00001;
+        if(ok)right++;
+        return '<p><b>'+(ok?'✓':'×')+' '+name+'　'+v+' '+unit+'</b><br>'+explanation+'</p>';
+      }).join('');
+      (data.spec_scores||={})['calc'+k]={right,total:4,seconds,date:today()};
+      saveLocal();
+      const other=k==='P'?'D':'P';
+      openModal(standardLabels[k]+'识图 · '+right+'/4　'+seconds+' 秒',drawing+details+'<div class="sn-tags"><button class="chip-btn primary-chip" data-measure="'+other+'">试试'+standardLabels[other]+'识图</button><button class="chip-btn" data-standard="'+k+'">回到规则卡</button></div>');
+    });
+  }
+
+
   const focusRules={
-    '计算公式':n=>/公式|计算式|[=＝][^\n]{0,45}[×÷+*/∑Σ√^]|[A-Za-z][\dA-Za-z]*\s*[=＝]\s*\d+\.\d+/.test(n.title+'\n'+n.content),
+    '计算公式':n=>/公式|[＝=].{0,30}[πδ]|[＝=].{0,30}[＋×÷]|[πδ].{0,10}[＝=]|计算式|[=＝][^\n]{0,45}[×÷+*/∑Σ√^]|[A-Za-z][\dA-Za-z]*\s*[=＝]\s*\d+\.\d+/.test(n.title+'\n'+n.content),
     '数字参数':n=>/【[^】\n]{0,12}\d+(?:\.\d+)?\s*(?:mm|cm|m|kV|MPa|Pa|h|min|%|％|℃|天|日|年|周|倍|个|层|次|级|台|元)/i.test(n.content),
     '强制要求':n=>/严禁|禁止|不得|绝不允许|强制性/.test(n.content),
     '易混对比':n=>/对比|区别|辨析|易混|区分|混淆/.test([n.title,n.trigger,n.guide_note,n.pitfalls].join(' ')),
@@ -2661,6 +2999,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
     renderAll();
     await syncBuiltInDistilledPacks();
     $("#oldBackup").hidden=!(await idbGet("pre-upgrade"));
+    if(location.hash==='#installation' && data.exams.some(e=>e.id==='exam_cost_install')){
+      data.active_exam_id='exam_cost_install';
+      resetSearch();renderAll();switchView('home');
+    }
     initCloud();
   }
 
@@ -2843,6 +3185,11 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if ((prof === "geotech_pro" || prof === "geotech_basic") && n.soil_link) {
       html += `<div class="notice"><b>🧱 土力学底层物理模型与对应关系：</b>${esc(n.soil_link)}</div>`;
     }
+    if(n.note_key?.startsWith("s56_")){
+      const pages={'C01':[2,3],'C05':[178,179],'C09':[6,181],'P01':[113],'P03':[127],'P05':[120,127],'P07':[128],'P08':[128],'P09':[124,128],'P13':[147],'P16':[147],'P17':[140,148],'P18':[146],'P19':[136],'P20':[136],'P24':[177],'P25':[139],'D02':[80],'D03':[80],'D08':[80],'D09':[79],'D10':[77,79],'D13':[66],'D14':[79],'D15':[77],'D17':[59,78],'D19':[77,78],'D20':[78],'D21':[72,80],'D22':[78],'D23':[75,81],'D24':[79],'D25':[65],'D26':[74,81],'X08':[179],'X09':[181]};
+      const related=(pages[n.note_key.slice(4)]||[]).map(p=>'<button type="button" class="chip-btn" data-jump-anchor="'+standardBook+' P'+p+'">另见 P'+p+'</button>').join(' ');
+      html+='<p class="spec-ref">'+esc(n.std_ref)+' · 规则摘要 '+related+'</p>';
+    }
     if (n.trigger) {
       html += `<div class="notice"><b>🎯 考题触发问法 / 适用前提：</b>${esc(n.trigger)}</div>`;
     }
@@ -2854,7 +3201,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if (prof === "jian_zao" && n.guide_note && n.guide_note.trim()) {
       html += `
         <details class="guide-collapse">
-          <summary><span>💡 讲义外挂：老师口诀 / 对比表 / 大白话解释</span><span style="font-size:11px;color:#64748b">点击展开 ▾</span></summary>
+          <summary><span>${n.note_key?.startsWith("s56_") ? "作答提示与原创算例" : "💡 讲义外挂：老师口诀 / 对比表 / 大白话解释"}</span><span style="font-size:11px;color:#64748b">点击展开 ▾</span></summary>
           <div class="guide-collapse-body">${renderClozeHtml(n.guide_note, false)}</div>
         </details>`;
     }
@@ -2940,7 +3287,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     let notes = examNotes();
     let revs = examReviews();
     let due = revs.filter(x => x.next_date <= today()).sort((a,b)=>a.next_date.localeCompare(b.next_date));
-    $("#studyPanel").innerHTML=prof==="jian_zao"?studyPanel(notes):"";
+    $("#studyPanel").innerHTML=standardPanel()+(prof==="jian_zao"?studyPanel(notes):"");
     let dueCards = due.filter(x => x.item_type !== "quiz");
     let dueQuizzes = due.filter(x => x.item_type === "quiz");
     let wrongPoolCnt = examQuizzes().filter(q => (q.wrong_count || 0) > 0).length;
@@ -3355,6 +3702,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(mockState.active){clearInterval(mockState.timerHandle);mockState.active=false;$('#mockTimerBanner').style.display='none';}
   }
   function renderKnowledge() {
+    $("#librarySpec").innerHTML=standardPanel(true);
     let prof = getExamProfile();
     let courses = currentCourses();
     let notes = examNotes();
@@ -3384,7 +3732,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       if (selectedPoint && n.chapter !== selectedPoint) return false;
       if (prof === "jian_zao" && geneFilter !== "all" && (n.gene || "choice") !== geneFilter) return false;
       if(focus && !focusRules[focus](n))return false;
-      if (q && ![n.title, n.personal_note, n.content, n.pitfalls, n.guide_note, n.std_ref, n.chapter, n.topic, n.course, n.trigger, n.sentence, n.exam_meaning].join(" ").toLowerCase().includes(q)) return false;
+      if (q && ![n.title, n.pdf_anchor, n.personal_note, n.content, n.pitfalls, n.guide_note, n.std_ref, n.chapter, n.topic, n.course, n.trigger, n.sentence, n.exam_meaning].join(" ").toLowerCase().includes(q)) return false;
       return true;
     });
 
@@ -4177,7 +4525,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
         pdf_anchor: (v.pdf_anchor || "").trim(),
         guide_note: v.guide_note || "",
         pitfalls: v.pitfalls || "",
-        std_ref: (v.std_ref || "").trim(),
+        std_ref: (v.std_ref ?? n.std_ref ?? "").trim(),
         soil_link: (v.soil_link || "").trim(),
         sentence: v.sentence || "",
         exam_meaning: (v.exam_meaning || "").trim(),
@@ -5109,6 +5457,11 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
     /* 遮罩挖空点击切换显示/隐藏 */
     const action=e.target.closest('button')?.dataset;
     if(action){
+      if(action.measure){measureTrial(action.measure);return;}
+      if(action.standard){openStandard(action.standard);return;}
+      if(action.trial){startTrial(action.trial);return;}
+      if('specIndex' in action){showStandardIndex();return;}
+      if('specPractice' in action){standardPractice();return;}
       if(action.adjust){jumpToPdfAnchor(action.adjust,true);return;}
       if(action.compare){compareVersion(action.compare);return;}
       if(action.memo){editMemo(action.memo);return;}
@@ -5689,6 +6042,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
             data[k] = [...map.values()];
           }
         }
+        if(incoming.spec_scores) data.spec_scores={...data.spec_scores,...incoming.spec_scores};
         if (incoming.study_logs && typeof incoming.study_logs === "object") {
           data.study_logs = { ...(data.study_logs || {}), ...incoming.study_logs };
         }
