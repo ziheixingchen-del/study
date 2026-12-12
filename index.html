@@ -1533,13 +1533,74 @@ progress{width:100%;height:7px;accent-color:#16745b}
  .modal:has(#microBack:not([hidden])) #microBack .notice{font-weight:600;background:#ebf6f0;color:#15503c}
 }
 
+/* 学习日记与资料索引 */
+#journal,.jr-box{padding:20px 22px;border:1px solid #d8e5df;border-radius:16px;background:#fff;box-shadow:0 3px 12px #162f2505;overflow-wrap:anywhere;margin:0 0 16px}
+#journal{background:linear-gradient(110deg,#f1faf5,#fff 63%);border-top:3px solid #267358}
+.jr-line,.jr-tools,.jr-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.jr-line{justify-content:space-between}
+.jr-line>*{max-width:100%;min-width:0}
+.jr-line h2{font-size:19px;letter-spacing:.015em;margin:0 0 4px}
+.jr-sub{font-size:13px;color:#566a66;line-height:1.7}
+.jr-tools{gap:4px}
+.jr-tools input,.jr-tools button{width:auto;min-width:0;font:inherit;min-height:34px;padding:4px 9px;background:white;border:1px solid #dce6e1;border-radius:8px;margin:0}
+.jr-tools button{cursor:pointer;min-width:34px}
+.jr-tools button:disabled{color:#c3ccc8;cursor:default}
+.jr-foot>.jr-sub{flex:1 1 230px}
+#journal>.jr-foot,.jr-plan{margin-top:16px}
+.jr-main.btn{background:#18634c;color:white;border:1px solid #18634c;padding:9px 15px;font-weight:600}
+.jr-main.btn:hover{background:#104d39}
+.jr-entry{margin-top:14px;padding-top:12px;border-top:1px solid #e0ece6;line-height:1.8}
+.jr-entry>div:not(.jr-line),.jr-plan>div{white-space:pre-wrap}
+.jr-plan{padding:10px 13px;background:#fcf6e8;color:#73501a;border-radius:10px;font-size:13px;line-height:1.75}
+.jr-plan summary{cursor:pointer;font-weight:600}
+.jr-meta,.jr-link{color:#17634e;font-size:13px;font-weight:600}
+.jr-link{display:inline-flex;align-items:center;padding:4px 6px;background:none;border:0;border-radius:6px;cursor:pointer;text-decoration:none}
+.jr-link:hover,.jr-tools button:enabled:hover{background:#e2f2eb}
+.jr-form{display:grid;gap:11px}
+.jr-form label{margin:0;min-width:0}
+.jr-form textarea{min-height:62px}
+.jr-form textarea[name=text]{min-height:106px}
+.jr-form .jr-foot{position:sticky;bottom:-1px;background:white;padding:10px 0;border-top:1px solid var(--border)}
+.jr-error,[data-jr-remove]{color:#a43434}
+.jr-error:empty{display:none}
+#calGrid button{border:0;background:transparent;cursor:pointer;padding:0}
+#calGrid button.today{background:#20332d;color:white}
+#calGrid button.has-act:not(.today){background:#e3f2ea;color:#17583e}
+#calGrid button.has-journal{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#calGrid button[aria-pressed=true],#calGrid button:hover{outline:1px solid #25765d;outline-offset:-1px}
+#calGrid button:disabled{opacity:.42;cursor:default}
+#itemState{font-size:12px;color:#536964}
+#view-home .feed-header{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin:4px 0 13px}
+#view-home .feed-icon{display:none}
+#view-home .feed-sub{margin:0}
+#view-home .today-log-strip{margin-top:0}
+#homeDueContainer .empty{border:0;padding:10px;background:transparent;color:#65756e}
+@media(max-width:760px){
+ #journal,.jr-box{padding:15px;border-radius:14px;margin-bottom:12px}
+ .jr-foot{gap:7px}
+ .jr-tools input{padding:4px;max-width:145px}
+ .jr-tools button,.jr-foot button,.jr-link{min-height:38px}
+ .jr-form input,.jr-form textarea,.jr-form select{font-size:16px}
+ #view-home .feed-header{justify-content:space-between;margin-bottom:10px}
+ #view-standards .std-tab-bar{flex-wrap:wrap}
+ .jr-form .jr-foot{bottom:-14px}
+ .jr-entry .jr-meta{flex:1}
+}
+#calGrid{grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:auto}
+#calGrid .cal-day{width:100%;min-width:0;min-height:0;max-width:100%;height:auto;aspect-ratio:1;line-height:1;align-self:start;justify-self:center}
+#calGrid button.cal-day{font-size:12px}
+#view-home .jr-foot button,#view-standards .jr-foot a{justify-content:center}
+#view-home .jr-foot button{min-height:38px}
+#view-home .jr-entry .jr-link{margin-top:3px}
+@media(max-width:760px){#journal>.jr-foot>.jr-sub{flex-basis:100%}.jr-form .jr-error:not(:empty){padding-bottom:60px}}
+
 </style>
 </head>
 <body>
 <div class="app-shell">
   <div class="rail">
     <div class="rail-logo" title="个人备考工作台">学</div>
-    <button class="rail-btn active" data-view="home" title="今日复习与学习记录">⌂</button>
+    <button class="rail-btn active" data-view="home" title="今日学习与日记">⌂</button>
     <button class="rail-btn" data-view="knowledge" title="蒸馏知识卡片库">▤</button>
     <button class="rail-btn" data-view="quiz" title="考官视角真题与变式库">✎</button>
     <button class="rail-btn" data-view="standards" title="原书PDF与规范地图">§</button>
@@ -1565,7 +1626,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       <span class="badge-mini" id="syncBadge">本地</span>
     </div>
     <nav id="mainNav" class="side-nav">
-      <button class="nav-item active" data-view="home"><span class="nav-ico">⌂</span><span class="nav-txt">今日复习</span><span class="nav-cnt" id="navCntDue">0</span></button>
+      <button class="nav-item active" data-view="home"><span class="nav-ico">⌂</span><span class="nav-txt">今日学习</span><span class="nav-cnt" id="navCntDue">0</span></button>
       <button class="nav-item" data-view="knowledge"><span class="nav-ico">▤</span><span class="nav-txt" id="navKnowTxt">蒸馏知识库</span><span class="nav-cnt" id="navCntNotes">0</span></button>
       <button class="nav-item" data-view="quiz"><span class="nav-ico">✎</span><span class="nav-txt" id="navQuizTxt">真题与变式库</span><span class="nav-cnt" id="navCntQuiz">0</span></button>
       <button class="nav-item" data-view="standards"><span class="nav-ico">§</span><span class="nav-txt" id="navStdTxt">原书 PDF 阅读器</span><span class="nav-cnt" id="navCntStd">0</span></button>
@@ -1608,7 +1669,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
         <button class="mobile-menu" id="menuBtn" aria-label="展开菜单" aria-controls="sidebar" aria-expanded="false">☰</button>
         <select class="phone-ui" aria-label="切换考试" id="phoneExam"></select>
         <button class="phone-ui" id="typeSize">大字</button>
-        <div class="crumb-pill"><span id="crumbExamName">注册岩土工程师（基础）</span> · <span id="breadcrumb">今日复习 & 挖空抽卡</span></div>
+        <div class="crumb-pill"><span id="crumbExamName">注册岩土工程师（基础）</span> · <span id="breadcrumb">今日学习</span></div>
         <span class="countdown-pill" id="topCountdownBadge" title="点击设置考试日期">设置考试倒计时</span>
       </div>
       <div class="top-actions">
@@ -1620,14 +1681,15 @@ progress{width:100%;height:7px;accent-color:#16745b}
     </header>
 
     <div class="content" id="content">
-      <!-- 1. 首页：今日待复习清单（手机端首屏直达）+ 学习记录 -->
+      <!-- 今日学习 -->
       <section class="view active" id="view-home">
         <div class="feed-header">
           <div class="feed-icon">⌂</div>
-          <h1 id="homeTitle">今日待复习清单</h1>
-          <p class="feed-sub" id="homeSubStats">只推你自主入队的难点与错题，手机端打开直接连刷清空</p>
+          <h1 id="homeTitle">今日学习</h1><span id="itemState" role="status">日记与网盘 · 仅本机</span>
+          <p class="feed-sub" id="homeSubStats"></p>
         </div>
 
+        <section id="journal" aria-label="学习日记"></section>
         <div id="persistError" role="alert" hidden class="notice"></div><div class="today-log-strip" id="todayLogStrip"></div>
         <div id="todayMobile" class="phone-ui"></div><div id="studyPanel"></div><div class="sprint-banner desktop-only" id="sprintBanner"></div>
 
@@ -1749,6 +1811,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
         </div>
 
         <div class="std-tab-bar">
+          <button class="btn btn-outline" data-std-tab="drive" id="btnTabDrive">云端资料库</button>
           <button class="btn btn-primary" data-std-tab="norms" id="btnTabNorms">🗺️ 岩土专业 50 本规范作战地图</button>
           <button class="btn btn-outline" data-std-tab="local" id="btnTabLocal">📂 本地 PDF 阅读器</button>
         </div>
@@ -1771,6 +1834,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
           </div>
         </div>
 
+        <div id="stdTabDrive" hidden></div>
         <div id="stdTabLocal" style="display:none">
           <div class="toolbar">
             <button class="btn btn-primary" id="btnMountFolder">📂 打开资料文件夹</button>
@@ -1799,7 +1863,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
         <div class="usage-report" id="storageReport"></div>
         <article class="sn-card">
           <h2>Supabase 自动云端同步配置</h2>
-          <p class="muted">未登录时，进度只保存在当前浏览器。跨设备复习时，请先备份，再在两台设备配置同一项目并登录同一账号。同步按整份数据更新时间覆盖，请在换设备前确认已同步，避免同时修改。</p>
+          <p class="muted">未登录时，进度只保存在当前浏览器。跨设备复习时，请先备份，再在两台设备配置同一项目并登录同一账号。日记和网盘关联按条增量同步。知识库、刷题进度和岩土规范仍按整份数据更新时间覆盖，请在换设备前确认已同步，避免同时修改。</p>
           <label>Supabase Project URL
             <input id="supabaseUrl" placeholder="https://jaahjocvhlhsqgnetfbt.supabase.co">
           </label>
@@ -1808,10 +1872,11 @@ progress{width:100%;height:7px;accent-color:#16745b}
           </label>
           <div class="button-row">
             <button class="btn btn-primary" id="saveCloud">保存配置并连接</button>
-            <button class="btn btn-outline" id="syncNow">立即强制同步</button>
+            <button class="btn btn-outline" id="syncNow">同步全部学习数据</button>
             <button class="btn btn-outline" id="signOut">退出登录</button>
           </div>
           <div id="cloudStatus" class="notice">正在检测云端连接…</div>
+          <div id="itemSync" class="notice">日记与网盘 · 仅本机</div><button class="chip-btn" id="syncItemsBtn">仅同步日记和网盘链接</button>
 
           <div id="authPanel" class="auth-box">
             <h3>账号登录 / 注册</h3>
@@ -1828,7 +1893,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
 
         <article class="sn-card">
           <h2>全量本地备份（JSON，可存进 Google Drive 双重保险）</h2>
-          <p class="muted">包含所有考试空间、专题考点胶囊、背诵卡片、真题案例解析、思维导图与网盘链接。</p>
+          <p class="muted">包含所有考试空间、专题考点胶囊、背诵卡片、真题案例解析、学习日记与网盘链接。</p>
           <div class="button-row">
             <button class="btn btn-primary" id="exportData">导出完整备份 (JSON)</button><button class="btn btn-outline" id="oldBackup" hidden>下载升级前备份</button>
             <label class="btn btn-outline file-label">导入合并备份 (JSON)<input type="file" id="importBackup" accept=".json"></label>
@@ -2148,6 +2213,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     reviews: [],
     reading_passages: [],
     study_logs: {},
+    learning_items: [],
     synced_packs: {},
     geotech_norms: defaultGeotechNorms(),
     updated_at: new Date().toISOString()
@@ -2162,9 +2228,9 @@ progress{width:100%;height:7px;accent-color:#16745b}
   let userQuizAnswers = {};
   let activeReadingId = null, activeEngTab = "reading";
   let mockState = { active: false, ids: [], endTime: 0, timerHandle: null };
-  let activeStdTab = "local";
+  let activeStdTab = "drive";
   let normTierFilter = "全部", selectedNormIndex = null, normLayoutMode = "dual", normEditorMode = "preview", normShowDriveEdit = false, normQuestionTypeFilter = "all";
-  let normCloudState = { synced: false, tableMissing: false, message: "" };
+
 
   const IDB_NAME = "geotech-study-db", IDB_STORE = "appdata";
   function idbOpen() {
@@ -2239,6 +2305,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
   let saveSequence=0;
   function persist(){
+    data._cached=Date.now();
     const seq=++saveSequence;
     let saved=false;
     try{localStorage.setItem(DB_KEY,JSON.stringify(data)); saved=true;}catch{}
@@ -2398,6 +2465,359 @@ progress{width:100%;height:7px;accent-color:#16745b}
       for(const name of Object.values(standardGroups)) if(!installChapter.points.includes(name))installChapter.points.push(name);
     }
   }
+
+  // 日记按本地日历日期归档，卡片只保留引用，避免复制整份教材。
+  let journalDate = today();
+  const entries = (kind, exam) => (data.learning_items || []).filter(x=>!x.removed && x.kind===kind && (!exam || exam===x.exam));
+  const dayEntries = date => entries('diary').filter(x=>x.date===date).sort((a,b)=>a.created.localeCompare(b.created));
+  const activeFiles = () => entries('file',data.active_exam_id);
+  const fileName = id => data.exams.find(e=>e.id===id)?.name || '已归档考试';
+  const resolveNote = r => data.notes.find(n=>n.exam_id===r.exam && (r.noteKey ? n.note_key===r.noteKey : n.id===r.noteId));
+
+  function goDay(day){
+    if (!day || day>today() || !/^\d{4}-\d\d-\d\d$/.test(day)) return;
+    journalDate=day;
+    calDate=new Date(day+'T12:00:00');
+    renderCalendar(); renderJournal();
+    switchView('home');
+    $('#journal').scrollIntoView({block:'nearest'});
+  }
+  function renderJournal(){
+    const list=dayEntries(journalDate), isToday=journalDate===today();
+    const minutes=list.reduce((s,r)=>s+(Number(r.minutes)||0),0);
+    const plans=dayEntries(addDays(journalDate,-1)).filter(r=>r.plan);
+    const stats=Object.entries(data.study_logs?.[journalDate]||{}).map(([id,s])=>esc(fileName(id))+' · 新学 '+(+s.learned||0)+' · 复习 '+(+s.reviewed_cards||0)+' · 做题 '+(+s.reviewed_quizzes||0)).join('　');
+    $('#journal').innerHTML=`
+      <div class="jr-line"><div><h2>学习日记</h2><span class="jr-sub">全部考试 · ${list.length} 条 · ${minutes} 分钟</span></div>
+        <div class="jr-tools">
+          <button aria-label="前一天" data-day="${addDays(journalDate,-1)}">‹</button>
+          <input type="date" aria-label="日记日期" id="jrDate" value="${journalDate}" max="${today()}">
+          <button aria-label="后一天" data-day="${addDays(journalDate,1)}" ${isToday?'disabled':''}>›</button>
+          ${isToday?'':'<button data-day="'+today()+'">今天</button>'}
+        </div>
+      </div>
+      ${plans.length?'<details class="jr-plan" open><summary>前一天的计划</summary>'+plans.map(p=>'<div>'+esc(fileName(p.exam))+' · '+esc(p.plan)+'</div>').join('')+'</details>':''}
+      ${!isToday&&stats?'<p class="jr-sub">'+stats+'</p>':''}
+      ${list.map(r=>`<article class="jr-entry">
+        <div class="jr-line"><span class="jr-meta">${r.conflict?"并发修改副本 · ":""}${esc(fileName(r.exam))} · ${esc(r.course)}${r.minutes?' · '+Number(r.minutes)+' 分钟':''}${r.level?' · '+esc(r.level):''}</span>
+        <button class="jr-link" data-jr-edit="${esc(r.id)}">编辑</button></div>
+        ${r.subject?'<strong>'+esc(r.subject)+'</strong>':''}
+        ${r.text?'<div>'+esc(r.text)+'</div>':''}
+        ${r.weak?'<div><b>待巩固</b>　'+esc(r.weak)+'</div>':''}
+        ${r.plan?'<div><b>明日计划</b>　'+esc(r.plan)+'</div>':''}
+        ${resolveNote(r)?'<button class="jr-link" data-jr-note="'+esc(r.id)+'">回看知识卡 ↗</button>':''}
+        ${driveUrl(r.url)?'<a class="jr-link" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">网盘附件 ↗</a>':''}
+      </article>`).join('')}
+      <div class="jr-foot">
+        ${list.length?'':'<span class="jr-sub">'+(isToday?'今天学到了哪里？记下进度，明天从这里继续。':'这天还没有日记，可以补记。')+'</span>'}
+        <button class="btn btn-primary jr-main" data-jr-new="1">＋ ${isToday?'记录学习':'补写日记'}</button>
+        <button class="chip-btn" data-view="knowledge">读知识卡</button>
+        <button class="chip-btn" data-coach="general">AI 陪练</button>
+      </div>`;
+    $('#jrDate').onchange=e=>goDay(e.target.value);
+  }
+  function journalForm(r={},note){
+    const exam=r.exam||data.active_exam_id;
+    const date=r.date||(note?today():journalDate);
+    const subject=r.subject??(note?[note.title,note.pdf_anchor].filter(Boolean).join(' · '):'');
+    const courses=data.exams.find(e=>e.id===exam)?.courses?.map(x=>x.name)||[];
+    const course=r.course||note?.course||(!note && selectedCourse!=='全部'?selectedCourse:'');
+    openModal('学习日记 · '+fileName(exam),`
+      <form id="jrForm" class="jr-form">
+        <div class="form-grid">
+          <label>学习日期<input name="date" type="date" required value="${date}" max="${today()}"></label>
+          <label>科目<input name="course" list="jrCourses" value="${esc(course)}" placeholder="选择或输入科目" maxlength="100"><datalist id="jrCourses">${courses.map(c=>'<option value="'+esc(c)+'"></option>').join('')}</datalist></label>
+        </div>
+        <label>学到哪里<input name="subject" maxlength="500" placeholder="章节、知识点或页码" value="${esc(subject)}"></label>
+        <div class="form-grid">
+          <label>学习时长（分钟）<input name="minutes" type="number" min="0" max="1440" placeholder="选填" value="${Number(r.minutes)||''}"></label>
+          <label>掌握情况<select name="level">${['','已掌握','需巩固','有困难'].map(x=>'<option value="'+x+'" '+(r.level===x?'selected':'')+'>'+(x||'暂不评价')+'</option>').join('')}</select></label>
+        </div>
+        <label>学习随笔<textarea name="text" rows="5" placeholder="今天学了什么？试着用自己的话讲一遍。">${esc(r.text)}</textarea></label>
+        <label>待巩固<textarea rows="2" name="weak" placeholder="还没弄懂的地方，或想让 AI 追问的问题">${esc(r.weak)}</textarea></label>
+        <label>明日计划<textarea rows="2" name="plan" placeholder="会显示在下一天的日记里">${esc(r.plan)}</textarea></label>
+        <label>Google Drive 附件（选填）<input type="url" name="url" placeholder="粘贴已有的网盘分享链接" value="${esc(r.url)}"></label>
+        <div class="jr-error" role="alert"></div>
+        <div class="jr-foot"><button class="btn btn-primary">保存日记</button>
+        ${r.id?'<button type="button" class="jr-link" data-jr-remove="'+esc(r.id)+'">删除这条</button>':''}</div>
+      </form>`,fd=>{
+        const v=Object.fromEntries([...fd].map(([k,x])=>[k,x.trim()]));
+        if(![v.subject,v.text,v.weak,v.plan,v.url].some(Boolean))return formError('写下一点学习内容、随笔或计划再保存。');
+        if(v.url&&!driveUrl(v.url))return formError('请使用 Google Drive 或 Google 文档的 HTTPS 链接。');
+        const entry={...r,...v,conflict:false,minutes:+v.minutes,course:v.course||'综合',kind:'diary',exam,created:r.created||new Date().toISOString()};
+        if(note){entry.noteId=note.id; entry.noteKey=note.note_key;}
+        closeModal(); saveItem(entry);goDay(v.date);
+      });
+  }
+  function formError(msg){const el=$('#modalBody .jr-error');el.textContent=msg;el.scrollIntoView({block:'nearest'});}
+  function coach(n){
+    const ex=currentExam();
+    const recent=entries('diary',ex.id).filter(x=>x.weak).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
+    const material=n?[n.course,n.title,n.pdf_anchor,n.content,n.pitfalls].filter(Boolean).join('\n'):'我会另附讲义或原题。请先问我今天要学哪一节。';
+    const prompt=`我在备考${ex.name}，请做我的一对一老师。根据我提供的材料，先出一道不带答案的诊断题，等我作答，再按我的错误讲解。每次只问一题，已掌握就跳过。\n涉及规范、公式或教材页码时，引用所给原文，标明适用条件、单位和版本，无法核实就让我补充原书。自编题标成模拟题。\n讲解后换一个情境让我独立作答，最后请我闭卷复述。结束时按“学到哪里、学习随笔、待巩固、明日计划”给出简短日记草稿，别虚构我的表现或学习时长。\n\n学习材料\n${material}`;
+    openModal('AI 陪练 · '+(n?.title||ex.name),`<p>复制到你常用的 AI，先答一道题，再决定哪里需要细讲。这里只生成文字，不会自动发送。</p>
+      <label>可修改后复制<textarea id="coachText" rows="11">${esc(prompt)}</textarea></label>
+      ${recent.length?'<label><input type="checkbox" style="width:auto" id="coachWeak"> 加上最近的待巩固内容（最多 3 条）</label>':''}
+      <div class="jr-foot"><button class="btn btn-primary" id="coachCopy">复制陪练提示词</button><button class="chip-btn" data-jr-card="${esc(n?.id||'')}">写学习日记</button></div><small id="copyResult" role="status"></small>`);
+    const box=$('#coachText');
+    if($('#coachWeak')) {
+      const suffix='\n\n最近的待巩固内容\n'+recent.map(x=>x.date+' '+x.weak).join('\n');
+      $('#coachWeak').onchange=e=>{box.value=e.target.checked?box.value+suffix:box.value.replace(suffix,'');};
+    }
+    $('#coachCopy').onclick=async()=>{
+      try{await navigator.clipboard.writeText(box.value);$('#copyResult').textContent='已复制，可粘贴到 AI 对话中。';}
+      catch{box.select();$('#copyResult').textContent='已选中文字，请手动复制。';}
+    };
+  }
+
+  // 资料索引只存位置。原文件留在 Drive，权限沿用原文件。
+  function webUrl(s){
+    try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u:null;}catch{return null;}
+  }
+  function driveUrl(s){
+    const u=webUrl(s);
+    return u && ['drive.google.com','docs.google.com'].includes(u.hostname) && (u.pathname!=='/' || u.searchParams.has('id')) ? u.href : '';
+  }
+  function folderInfo(){
+    return entries('folder',data.active_exam_id).sort((a,b)=>b.modified.localeCompare(a.modified))[0];
+  }
+  function folderLink(){return folderInfo()?.url ?? currentExam().drive_url ?? '';}
+  function books(){
+    const b=new Set(examNotes().filter(n=>n.pdf_anchor).map(n=>parseAnchor(n.pdf_anchor).book).filter(Boolean));
+    if(data.active_exam_id==='exam_cost_install')b.add(standardBook);
+    return [...b].sort((a,b)=>a.localeCompare(b,'zh'));
+  }
+  function renderDrive(){
+    const items=activeFiles(), folder=driveUrl(folderLink());
+    const linked=items.filter(x=>x.book).map(x=>x.book);
+    const unbound=books().filter(b=>!linked.includes(b));
+    const box=$('#stdTabDrive');
+    box.innerHTML=`<section class="jr-box drive-box">
+      <div class="jr-line"><div><h2>${esc(currentExam().name)}</h2>
+      <span class="jr-sub">${items.length} 份资料 · ${folder?'已关联文件夹':'尚未关联文件夹'}</span></div>
+      <div class="jr-foot">${folder?'<a class="chip-btn" target="_blank" rel="noopener noreferrer" href="'+esc(folder)+'">打开文件夹 ↗</a>':''}
+      <button class="chip-btn" data-folder="1">${folder?'更换':'关联'}文件夹</button>
+      <button class="btn btn-primary jr-main" data-file-new="1">＋ 关联资料</button></div></div>
+      <p class="jr-sub">文件留在 Google Drive。文件夹用于浏览，绑定单份 PDF 后，知识卡可直接打开原书。</p>
+      ${items.length?'<input type="search" id="fileFilter" placeholder="搜索教材、讲义或科目" aria-label="搜索云端资料">':''}
+      <div id="fileRows"></div>
+      ${unbound.length?'<div class="section-divider"><span>知识卡引用的原书 · 待关联</span></div><div class="jr-foot">'+unbound.map(b=>'<button class="chip-btn" data-file-book="'+esc(b)+'">＋ '+esc(b)+'</button>').join('')+'</div>':''}
+      </section>`;
+    function showRows(query=''){
+      const rows=items.filter(r=>[r.name,r.course,r.book,r.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+      $('#fileRows').innerHTML=rows.map(r=>`<div class="jr-line jr-entry">
+        <div><b>${r.conflict?"并发修改副本 · ":""}${esc(r.name)}</b><div class="jr-sub">${esc([r.category,r.course,r.book&&'关联 '+r.book,r.chapter&&'第 '+r.chapter+' 章'].filter(Boolean).join(' · '))}</div></div>
+        <div class="jr-foot"><button class="jr-link" data-file-edit="${esc(r.id)}">编辑</button>
+        ${driveUrl(r.url)?'<a class="chip-btn drive-chip" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">打开原文 ↗</a>':''}</div>
+      </div>`).join('')||(query?'<p>没有匹配的资料</p>':'');
+    }
+    showRows();
+    if($('#fileFilter'))$('#fileFilter').oninput=e=>showRows(e.target.value);
+  }
+  function folderForm(){
+    const old=folderInfo();
+    openModal('关联文件夹 · '+currentExam().name,`<form class="jr-form"><label>Google Drive 文件夹链接<input type="url" name="url" placeholder="https://drive.google.com/drive/folders/…" value="${esc(driveUrl(folderLink()))}"></label>
+      <div class="jr-sub">留空可取消关联。不会移动文件或更改网盘权限。</div><div role="alert" class="jr-error"></div><button class="btn btn-primary">保存关联</button></form>`,fd=>{
+      const url=fd.get('url').trim();
+      if(url&&(!driveUrl(url)||!url.includes('/folders/')))return formError('请粘贴 Google Drive 文件夹链接。');
+      closeModal();saveItem({...old,kind:'folder',exam:data.active_exam_id,url});
+    });
+  }
+  function fileForm(r={},book='',anchor){
+    const names=books();
+    const title=r.book??book;
+    if(title&&!names.includes(title))names.unshift(title);
+    const chapter=r.chapter||anchor?.chapter||0;
+    openModal((r.id?'编辑':'关联')+'网盘资料 · '+currentExam().name,`
+      <form class="jr-form">
+        <label>资料名称<input name="name" required maxlength="200" value="${esc(r.name||title)}" placeholder="例如 2026 机电教材"></label>
+        <label>Google Drive 单个文件链接<input type="url" required name="url" value="${esc(r.url)}" placeholder="https://drive.google.com/file/d/…/view"></label>
+        <div class="form-grid">
+          <label>分类<select name="category">${['教材','讲义','规范','真题','学习笔记','其他'].map(c=>'<option '+(r.category===c?'selected':'')+'>'+c+'</option>').join('')}</select></label>
+          <label>科目<select name="course"><option>全科通用</option>${courseOptions(r.course)}</select></label>
+        </div>
+        <label>自动匹配知识卡中的原书<select name="book"><option value="">只加入资料库</option>${names.map(b=>'<option '+(title===b?'selected':'')+'>'+esc(b)+'</option>').join('')}</select></label>
+        ${chapter?'<label><input type="checkbox" name="part" style="width:auto" '+(r.chapter?'checked':'')+'> 只用于第 '+Number(chapter)+' 章（分章 PDF）</label>':''}
+        <label>页码偏移<input type="number" name="offset" min="-9999" max="9999" value="${Number(r.offset)||0}"></label>
+        <small class="jr-sub">若书上第 1 页是 PDF 第 13 页，填 12。网盘不支持自动跳页时按提示翻页。</small>
+        <div class="jr-error" role="alert"></div>
+        <div class="jr-foot"><button class="btn btn-primary">保存资料</button>${r.id?'<button type="button" class="jr-link" data-jr-remove="'+esc(r.id)+'">解除关联</button>':''}</div>
+      </form>`,fd=>{
+        const v=Object.fromEntries([...fd].map(([k,x])=>[k,x.trim()]));
+        if(!v.name||!driveUrl(v.url)||/\/folders\/|\/drive\/(?:u\/\d+\/)?(?:home|my-drive)/.test(v.url))return formError('请填写名称和单个 Google Drive 文件链接。');
+        v.chapter=v.book&&v.part?chapter:0;v.offset=Number(v.offset)||0;
+        if(v.book&&activeFiles().some(x=>x.id!==r.id&&x.book===v.book&&x.chapter===v.chapter))return formError('这本书已有同范围的关联，请编辑原关联或选择“只加入资料库”。');
+        closeModal();saveItem({...r,...v,conflict:false,kind:'file',exam:data.active_exam_id});
+        toast('已保存网盘链接，原文件仍在 Google Drive。');
+      });
+  }
+  function chooseSource(text,a){
+    const matches=activeFiles().filter(x=>x.book&&x.book===a.book&&(!x.chapter||x.chapter===a.chapter)&&driveUrl(x.url)).sort((x,y)=>y.chapter-x.chapter);
+    const norm=isGeotechAnyExam()&&(data.geotech_norms||[]).find(n=>a.book&&(a.book===n.name||a.book===n.code)&&webUrl(n.drive_url));
+    const file=matches[0]||(norm?{url:norm.drive_url,name:norm.name}:null);
+    const page=a.page+(Number(file?.offset)||0);
+    const folder=driveUrl(folderLink());
+    openModal('查看原书 · '+text,`
+      <div class="jr-form">
+        ${file?'<div><strong>'+esc(file.name)+'</strong><p>'+(page>0?'请翻到 PDF 第 '+page+' 页。':'请检查资料的页码偏移。')+'网盘预览可能需要手动翻页。</p><a target="_blank" class="chip-btn drive-chip" href="'+esc(file.url)+'" rel="noopener noreferrer">打开网盘原书 ↗</a></div>':'<div>这本书还没有关联单个文件。绑定一次后，同一本书的卡片都能找到它。</div>'}
+        <div class="jr-foot">
+          ${folder?'<a class="chip-btn" href="'+esc(folder)+'" target="_blank" rel="noopener noreferrer">浏览网盘文件夹 ↗</a>':''}
+          ${file?.id?'<button class="chip-btn" data-file-edit="'+esc(file.id)+'">编辑关联</button>':''}
+          ${!file||(!file.chapter&&a.chapter)?'<button class="chip-btn" id="anchorBind">'+(file?'关联分章文件':'关联云端原书')+'</button>':''}
+          <button class="chip-btn" id="anchorLocal">使用本地 PDF</button>
+        </div>
+      </div>`);
+    if($('#anchorBind'))$('#anchorBind').onclick=()=>fileForm(file?{chapter:a.chapter}: {},a.book,a);
+    $('#anchorLocal').onclick=()=>{closeModal();jumpToPdfAnchor(text,false,true);};
+  }
+  function learningAction(a){
+    const item=id=>(data.learning_items||[]).find(x=>x.id===id&&!x.removed);
+    if(a.day)goDay(a.day);
+    else if(a.jrNew)journalForm();
+    else if(a.jrEdit)journalForm(item(a.jrEdit));
+    else if('jrCard' in a)journalForm({},data.notes.find(n=>n.id===a.jrCard));
+    else if(a.jrNote){
+      const r=item(a.jrNote),n=resolveNote(r);
+      if(!n)return toast('原知识卡已不在知识库中');
+      if(n.exam_id!==data.active_exam_id){$('#examSelect').value=n.exam_id;$('#examSelect').dispatchEvent(new Event('change'));}
+      openLinkedNotePopup(n.id);
+    }
+    else if(a.coach)coach(data.notes.find(n=>n.id===a.coach));
+    else if(a.folder)folderForm();
+    else if(a.fileNew)fileForm();
+    else if(a.fileEdit)fileForm(item(a.fileEdit));
+    else if(a.fileBook)fileForm({},a.fileBook);
+    else if(a.jrRemove){
+      const r=item(a.jrRemove);
+      if(r&&confirm(r.kind==='diary'?'确认删除这条日记？':'解除与该资料的关联？网盘原文件不会删除。')){
+        closeModal();saveItem({id:r.id,exam:r.exam,kind:r.kind,removed:true});
+      }
+    }
+    else return false;
+    return true;
+  }
+
+  // 新记录独立增量同步。与旧 study_data 的整包更新时间和上传队列分离。
+  const itemTable='study_learning_items';
+  let learningQueue=Promise.resolve();
+  function localItems(){
+    return data.learning_items ||= [];
+  }
+  function itemStatus(msg){
+
+    $('#itemState').textContent=msg;
+    if($('#itemSync'))$('#itemSync').textContent=msg;
+  }
+  function saveItem(value, defer=false){
+    const arr=localItems();
+    const id=value.id||uid();
+    const ix=arr.findIndex(x=>x.id===id);
+    const old=arr[ix];
+    const record={...value,id,modified:new Date().toISOString(),_dirty:true,_version:old?._version||null,_op:uid()};
+    if(ix<0)arr.push(record);else arr[ix]=record;
+    if(!defer){
+      persist();renderAll();
+      itemStatus(currentUser?'日记与网盘 · 同步中':'日记与网盘 · 仅本机');
+      if(currentUser)syncItems(false);
+    }
+  }
+  function mergeLearningBackup(arr){
+    if(!Array.isArray(arr))return;
+    for(const raw of arr){
+      if(!raw?.id||!['diary','folder','file'].includes(raw.kind))continue;
+      const r=localItems().find(v=>v.id===raw.id);
+      if(!r||r.modified<raw.modified)saveItem(raw,true);
+    }
+    persist();syncItems(true);
+  }
+  function syncItems(pull=true){
+    const user=currentUser?.id, client=sbClient;
+    if(!client||!user){itemStatus('日记与网盘 · 仅本机');return Promise.resolve();}
+    const valid=()=>user===currentUser?.id&&client===sbClient;
+    learningQueue=learningQueue.then(async()=>{
+      if(!valid())return;
+      const owner=client.supabaseUrl+'|'+user;
+      if(data.learning_owner&&data.learning_owner!==owner){
+        await idbPut({items:localItems(),cursor:data.learning_cursor},'learning:'+data.learning_owner);
+        const cache=await idbGet('learning:'+owner);
+        if(!valid())return;
+        data.learning_items=cache?.items||[];
+        data.learning_cursor=cache?.cursor||null;
+        renderAll();
+      }
+      data.learning_owner=owner;
+      itemStatus('日记与网盘 · 同步中');
+      const fields='item_id,item,changed_at';
+      const incoming=row=>({...row.item,id:row.item_id,_version:row.changed_at,_dirty:false});
+      function accept(row){
+        const arr=localItems(),ix=arr.findIndex(r=>r.id===row.item_id);
+        const old=arr[ix];
+        if(!old){arr.push(incoming(row));return;}
+        if(old._version && row.changed_at===old._version)return;
+        if(old._dirty){
+          if(old._op===row.item._op){arr[ix]=incoming(row);return;}
+
+          // 两台设备同时修改时保留两个版本，避免静默覆盖。
+          if(!old.removed)arr.push({...old,id:uid(),_version:null,_op:uid(),conflict:true});
+        }
+        arr[ix]=incoming(row);
+      }
+      try{
+        if(pull){
+          for(;;){
+            let req=client.from(itemTable).select(fields).eq('user_id',user).order('changed_at').limit(100);
+            if(data.learning_cursor)req=req.gt('changed_at',data.learning_cursor);
+            const {data:rows,error}=await req;
+            if(error)throw error;
+            if(!valid())return;
+            for(const row of rows){accept(row);data.learning_cursor=row.changed_at;}
+            if(rows.length<100)break;
+          }
+        }
+        for(const record of localItems().filter(r=>r._dirty)){
+          if(!valid())return;
+          const {_version,_dirty,id,...item}=record;
+          const req=_version?
+            client.from(itemTable).update({item}).eq('user_id',user).eq('item_id',id).eq('changed_at',_version):
+            client.from(itemTable).insert({user_id:user,item_id:id,item});
+          const {data:row,error}=await req.select('changed_at').maybeSingle();
+          if(!valid())return;
+          if(error&&error.code!=='23505')throw error;
+          if(!row){
+            const other=await client.from(itemTable).select(fields).eq('user_id',user).eq('item_id',id).single();
+            if(!valid())return;
+            if(other.error)throw other.error;
+            accept(other.data);
+            continue;
+          }
+          const current=localItems().find(r=>r.id===id);
+          if(current){current._version=row.changed_at;if(current._op===item._op)current._dirty=false;}
+        }
+        if(valid()){
+          const dirty=localItems().some(x=>x._dirty);
+          itemStatus(dirty?'日记与网盘 · 有待同步记录':'日记与网盘 · 已同步');
+          if(dirty)syncItems(false);
+        }
+      } finally {
+        if(valid()){
+          await persist();
+          renderJournal();renderCalendar();renderSidebarMeta();
+          if(activeStdTab==='drive'&&$('#view-standards').classList.contains('active')&&!$('#fileFilter')?.value)renderDrive();
+        }
+      }
+    }).catch(err=>{
+      if(!valid())return;
+      itemStatus('日记与网盘 · 同步失败，已保留本机修改');
+      $('#itemSync').textContent+=' · '+(err.code||'请检查网络后重试');
+    });
+    return learningQueue;
+  }
+  window.addEventListener('online',()=>syncItems());
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)return;
+    if(currentUser)syncItems();
+    if($('#jrDate')?.max!==today()){journalDate=today();calDate=new Date();renderCalendar();renderHome();}
+  });
 
   function recordStudyLog(field, delta = 1) {
     if (!data.study_logs || typeof data.study_logs !== "object") data.study_logs = {};
@@ -2596,9 +3016,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
     pdfUrl=URL.createObjectURL(file);
     $("#pdfFrame").src=pdfUrl+'#page='+page;
   }
-  function jumpToPdfAnchor(text,manual=false) {
+  function jumpToPdfAnchor(text,manual=false,localOnly=false) {
     if(!text)return;
     const a=parseAnchor(text), pageNum=a.page, bookKeyword=a.book.toLowerCase();
+    if(!manual&&!localOnly)return chooseSource(text,a);
     if(localPdfFiles.length) {
       const key=a.book+'|'+a.chapter;
       let bindings={};
@@ -2630,12 +3051,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
           show(i,d);
         });
     } else {
-      const normHit=(data.geotech_norms||[]).find(s=>bookKeyword&&((s.name||'').toLowerCase().includes(bookKeyword)||(s.code||'').toLowerCase().includes(bookKeyword)));
-      if(normHit?.drive_url) {window.open(normHit.drive_url,'_blank','noopener');toast('请翻至第 '+pageNum+' 页');}
-      else {
-        closeModal();activeStdTab='local';switchView('standards');
-        $('#pdfLocation').innerHTML='请先打开本地 PDF，再点击 <button class="chip-btn" data-jump-anchor="'+esc(text)+'">'+esc(text)+'</button>';
-      }
+      closeModal();activeStdTab='local';switchView('standards');
+      $('#pdfLocation').innerHTML='打开本地 PDF 后，请点击 <button class="chip-btn" data-local-anchor="'+esc(text)+'">'+esc(text)+'</button>';
     }
   }
 
@@ -3018,7 +3435,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   function noteTools(n){
     const count=(n.content||'').match(/【[^【】\n]+】/g)?.length||0;
     return '<div class="sn-tags note-tools">'+(count?'<button class="chip-btn primary-chip" data-micro="'+esc(n.id)+'">逐空练习 · '+count+' 题</button>':'')+
-      '<button class="chip-btn" data-memo="'+esc(n.id)+'">'+(n.personal_note?'修改笔记':'写笔记')+'</button>'+updateButton(n)+'</div>'+
+      '<button class="chip-btn" data-memo="'+esc(n.id)+'">'+(n.personal_note?'修改笔记':'写笔记')+'</button>'+ '<button type="button" class="chip-btn" data-jr-card="'+esc(n.id)+'">记日记</button><button type="button" class="chip-btn" data-coach="'+esc(n.id)+'">AI 陪练</button>'+updateButton(n)+'</div>'+
       (n.personal_note?'<div class="notice sn-card-body">我的笔记 · '+esc(n.personal_note)+'</div>':'')+figure(n);
   }
   function editMemo(id){
@@ -3115,7 +3532,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       let v = await idbGet();
       try {
         const cached=JSON.parse(localStorage.getItem(DB_KEY)||'null');
-        if(cached&&(!v||Date.parse(cached.updated_at)>Date.parse(v.updated_at)))v=cached;
+        if(cached&&(!v||(cached._cached||Date.parse(cached.updated_at))>(v._cached||Date.parse(v.updated_at))))v=cached;
       } catch {}
 
       if(v && !v.source_keys && (v.notes?.length||v.quizzes?.length||v.reviews?.length) && !(await idbGet("pre-upgrade"))){
@@ -3131,7 +3548,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     } catch (e) { data = defaultData(); }
     ensureExamSpaces();
     ensureGeotechNorms();
-    activeStdTab = isGeotechProExam() ? "norms" : "local";
+    activeStdTab = isGeotechProExam() ? "norms" : "drive";
     $("#todayText").textContent = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long", day: "numeric", weekday: "long" }).format(new Date());
     renderAll();
     await syncBuiltInDistilledPacks();
@@ -3151,7 +3568,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       x.classList.toggle("active",x.dataset.view===v);
       if(x.dataset.view===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');
     });
-    $("#breadcrumb").textContent = ({ home: "今日待复习清单", quiz: getExamProfile() === "grad_english" ? "真题阅读与逻辑陷阱" : "真题与变式练习", knowledge: "蒸馏知识卡片库", standards: isGeotechProExam() ? "岩土专业规范地图 & PDF" : "原书 PDF 定位阅读器", settings: "云端同步与数据管理" })[v] || v;
+    $("#breadcrumb").textContent = ({ home: "今日学习", quiz: getExamProfile() === "grad_english" ? "真题阅读与逻辑陷阱" : "真题与变式练习", knowledge: "蒸馏知识卡片库", standards: isGeotechProExam() ? "岩土专业规范地图 & PDF" : "云端资料与本地原书", settings: "云端同步与数据管理" })[v] || v;
     drawer(false);
     if(v==='settings')storageReport();
     if(phoneScreen()){
@@ -3159,7 +3576,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       $('#toast').classList.remove('show');
     }
     if (v === "standards") {
-      activeStdTab = isGeotechProExam() ? (activeStdTab === "local" ? "local" : "norms") : "local";
+      if(!isGeotechProExam()&&activeStdTab==='norms')activeStdTab='drive';
       renderStandardsView();
     }
     updateContentWidth();
@@ -3225,8 +3642,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if ($("#navQuizTxt")) {
       $("#navQuizTxt").textContent = prof === "grad_english" ? "真题阅读 & 逻辑题" : "真题与变式库";
     }
-    if ($("#navStdTxt")) $("#navStdTxt").textContent = isPro ? "规范地图 & PDF阅读器" : "原书 PDF 阅读器";
-    $("#navCntStd").textContent = isPro ? (data.geotech_norms || []).length : localPdfFiles.length;
+    if ($("#navStdTxt")) $("#navStdTxt").textContent = isPro ? "规范地图 & PDF阅读器" : "云端资料与原书";
+    $("#navCntStd").textContent = isPro ? (data.geotech_norms || []).length : activeFiles().length+localPdfFiles.length;
 
     $("#sideOutline").innerHTML = courses.map(c => {
       let cnt = notes.filter(n => n.course === c.name).length;
@@ -3240,11 +3657,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
     let firstDay = new Date(y, m, 1).getDay();
     let offset = (firstDay + 6) % 7;
     let daysInMonth = new Date(y, m + 1, 0).getDate();
-    let activeDates = new Set([
-      ...data.notes.map(x => (x.updated_at || "").slice(0, 10)),
-      ...data.quizzes.map(x => (x.created_at || "").slice(0, 10)),
-      ...data.reviews.map(x => (x.completed_at || "").slice(0, 10))
-    ]);
+    const journalDays=new Set(entries('diary').map(x=>x.date));
+    const activeDates=new Set([...Object.keys(data.study_logs||{}),...journalDays]);
     let cells = [];
     for (let i = 0; i < offset; i++) cells.push(`<div class="cal-day empty"></div>`);
     let tStr = today();
@@ -3253,7 +3667,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
       let cls = ["cal-day"];
       if (activeDates.has(ds)) cls.push("has-act");
       if (ds === tStr) cls.push("today");
-      cells.push(`<div class="${cls.join(" ")}" title="${ds}">${d}</div>`);
+      if(journalDays.has(ds))cls.push('has-journal');
+      cells.push('<button type="button" class="'+cls.join(' ')+'" title="'+ds+'" aria-label="'+ds+(journalDays.has(ds)?' 有日记':'')+'" data-day="'+ds+'" aria-pressed="'+(ds===journalDate)+'" '+(ds>tStr?'disabled':'')+'>'+d+'</button>');
     }
     $("#calGrid").innerHTML = cells.join("");
   }
@@ -3430,6 +3845,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
 
   /* 1. 首页：手机端首屏直达「今日待复习清单（X 卡片 / Y 题目）」+ 每日学习记录 */
   function renderHome() {
+    renderJournal();
     let ex = currentExam();
     let prof = getExamProfile();
     let notes = examNotes();
@@ -3472,7 +3888,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       </div>`;
 
     $("#dueSectionLabel").textContent = `今日待复习清单（${dueCards.length} 卡片 / ${dueQuizzes.length} 题目）`;
-    $("#homeSubStats").textContent = `${ex.name} · 三档艾宾浩斯反馈 [忘了次日推 / 整卡按阶段排期，逐空练习单独排期 / 秒杀拉长移出]`;
+    $('#homeSubStats').textContent = ex.name+' · '+notes.length+' 张知识卡 · '+due.length+' 项待复习';
 
     if (due.length) {
       let cur = due[0];
@@ -3534,11 +3950,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     } else {
       $("#homeDueContainer").innerHTML = `
         <div class="empty">
-          🎉 今日「${esc(ex.name)}」待复习清单已全部清空！<br>
-          <div style="margin-top:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-primary" data-view="knowledge">去蒸馏知识库扫新卡片 →</button>
-            <button class="btn btn-outline" data-view="quiz">去做题 →</button>
-          </div>
+          今天暂无到期任务。蒸馏资料可直接阅读，难点和错题按计划复习。
         </div>`;
     }
 
@@ -4068,17 +4480,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       `<button type="button" class="norm-tier-pill ${normTierFilter === p.key ? "active" : ""}" data-norm-tier="${esc(p.key)}">${esc(p.label)}</button>`
     ).join("");
 
-    let banner = $("#normSyncBanner");
-    if (normCloudState.tableMissing) {
-      banner.style.display = "flex";
-      banner.innerHTML = `<span>⚠️ Supabase 尚未检测到 <code>geotech_norms</code> 表，当前以本地离线模式运行（数据已安全保存在本机）。执行建表 SQL 后即可自动云同步。</span>
-        <button type="button" class="chip-btn" data-copy-norm-sql="1">📋 复制建表 SQL</button>`;
-    } else if (normCloudState.message) {
-      banner.style.display = "flex";
-      banner.innerHTML = `<span>${esc(normCloudState.message)}</span>`;
-    } else {
-      banner.style.display = "none";
-    }
+    $('#normSyncBanner').style.display='none';
 
     let q = ($("#normSearch")?.value || "").trim().toLowerCase();
     let stFilter = $("#normStatusFilter")?.value || "all";
@@ -4169,7 +4571,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
         </div>
 
         <div class="norm-action-bar">
-          ${cur.drive_url
+          ${webUrl(cur.drive_url)
             ? `<a href="${esc(cur.drive_url)}" target="_blank" rel="noopener" class="chip-btn drive-chip">📄 查看原文 PDF</a>`
             : `<button type="button" class="chip-btn drive-chip" data-toggle-drive-edit="1">📄 查看原文 PDF（点击配置链接）</button>`}
           <button type="button" class="chip-btn" data-toggle-drive-edit="1">${normShowDriveEdit ? "收起链接编辑" : "🔗 编辑 PDF 链接"}</button>
@@ -4197,7 +4599,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
             ${!cur.skill_content ? `<div style="margin-bottom:8px"><button type="button" class="chip-btn anchor-chip" data-insert-skill-tpl="1">📋 插入 Skill 蒸馏模板</button></div>` : ""}
             <textarea id="normSkillInput" class="norm-skill-textarea" placeholder="在此粘贴或编写 Markdown 格式的蒸馏规则（Trigger 触发条件、SOP 计算流、排雷反例库）…">${esc(cur.skill_content || "")}</textarea>
             <div class="form-actions" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
-              <span style="font-size:11px;color:var(--text-muted)">保存后自动同步至 Supabase 云端 geotech_norms 表</span>
+              <span style="font-size:11px;color:var(--text-muted)">登录后随个人学习数据同步</span>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button type="button" class="btn btn-outline" data-save-norm-skill="${cur.norm_index}" data-save-status="keep">暂存草稿</button>
                 <button type="button" class="btn btn-primary" data-save-norm-skill="${cur.norm_index}" data-save-status="已成丹">💾 保存并成丹</button>
@@ -4315,8 +4717,9 @@ progress{width:100%;height:7px;accent-color:#16745b}
     let showGeotechPro = isGeotechProExam();
     let btnTabNorms = $("#btnTabNorms");
     if (btnTabNorms) btnTabNorms.style.display = showGeotechPro ? "inline-flex" : "none";
-    if (!showGeotechPro) activeStdTab = "local";
-    else if (activeStdTab !== "norms" && activeStdTab !== "local") activeStdTab = "norms";
+    if(!showGeotechPro&&activeStdTab==='norms')activeStdTab='drive';
+    $('#stdTabDrive').hidden=activeStdTab!=='drive';
+    if(activeStdTab==='drive'&&$('#view-standards').classList.contains('active'))renderDrive();
 
     $$("[data-std-tab]").forEach(btn => {
       btn.classList.toggle("btn-primary", btn.dataset.stdTab === activeStdTab);
@@ -4329,6 +4732,9 @@ progress{width:100%;height:7px;accent-color:#16745b}
       if (showGeotechPro && activeStdTab === "norms") {
         $("#stdViewTitle").textContent = "岩土专业 50 本规范作战地图 & Skill 规则库";
         $("#stdViewSub").textContent = "仅注册岩土（专业）显示：50 本规范 + 工程地质手册分级作战地图，支持单条与批量导入 .md";
+      } else if(activeStdTab==='drive'){
+        $('#stdViewTitle').textContent='云端资料库';
+        $('#stdViewSub').textContent='教材、讲义和真题 · Google Drive';
       } else {
         $("#stdViewTitle").textContent = "本地 PDF 原书定位阅读器";
         $("#stdViewSub").textContent = "挂载电脑教材/规范文件夹，在知识卡片点击「📖 页码锚点」自动打开对应 PDF 跳页溯源";
@@ -4906,7 +5312,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
             <input type="date" name="target_date" value="${esc(cur.target_date || "")}">
           </label>
           <label>☁️ 绑定 Google Drive 资料文件夹链接
-            <input type="url" name="drive_url" value="${esc(cur.drive_url || "https://drive.google.com")}" placeholder="https://drive.google.com/drive/folders/...">
+            <input type="url" name="drive_url" value="${esc(driveUrl(folderLink()))}" placeholder="https://drive.google.com/drive/folders/...">
           </label>
         </div>
         <label>📓 绑定 Gemini Notebook 笔记本链接（点击顶部按钮直达）
@@ -4933,8 +5339,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
     $("#curExamDateForm").onsubmit = e => {
       e.preventDefault();
       let fd = new FormData(e.target);
+      const folder=fd.get('drive_url').trim();
+      if(folder&&(!driveUrl(folder)||!folder.includes('/folders/'))){alert('请填写 Google Drive 文件夹链接或留空');return;}
+      if(folder!==driveUrl(folderLink()))saveItem({...folderInfo(),kind:'folder',exam:cur.id,url:folder});
       cur.target_date = fd.get("target_date");
-      cur.drive_url = fd.get("drive_url").trim() || "https://drive.google.com";
       cur.notebook_url = fd.get("notebook_url").trim() || "https://notebook.google.com";
       saveLocal();
       toast("考试空间与网盘/Notebook 链接已更新");
@@ -5266,7 +5674,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       updateUser();
       if (currentUser) {
         setCloudStatus("已登录：" + currentUser.email + "（自动同步已开启）", true);
-        await pullCloud();
+        await Promise.all([pullCloud(),syncItems()]);
       } else {
         setCloudStatus("配置已就绪，请在下方输入邮箱和密码登录。");
       }
@@ -5285,176 +5693,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if (res.error) { toast("失败：" + res.error.message); return; }
     currentUser = res.data.user;
     updateUser();
-    await pullCloud();
+    await Promise.all([pullCloud(),syncItems()]);
     toast("登录成功");
   }
-  /* Supabase geotech_norms 表云端同步与首次空表自动初始化 */
-  const GEOTECH_NORMS_DDL = `create table if not exists public.geotech_norms (
-  id int8 generated by default as identity primary key,
-  norm_index int4 not null unique,
-  tier text not null,
-  code text not null,
-  name text not null,
-  exam_modules text[] not null default '{}',
-  exam_comment text not null default '',
-  skill_status text not null default '待提纯',
-  skill_content text not null default '',
-  drive_url text not null default '',
-  updated_at timestamptz not null default now()
-);
-alter table public.geotech_norms enable row level security;
-drop policy if exists "Authenticated users can manage geotech_norms" on public.geotech_norms;
-create policy "Authenticated users can manage geotech_norms"
-on public.geotech_norms for all to authenticated using (true) with check (true);`;
-
-  function isMissingTableErr(err) {
-    if (!err) return false;
-    let msg = String(err.message || err.details || "").toLowerCase();
-    return err.code === "42P01" || err.code === "PGRST205" || msg.includes("geotech_norms") && (msg.includes("does not exist") || msg.includes("not found") || msg.includes("schema cache"));
-  }
-
-  async function pullGeotechNorms() {
-    if (!sbClient || !currentUser) return;
-    try {
-      let { data: rows, error } = await sbClient
-        .from("geotech_norms")
-        .select("*")
-        .order("norm_index", { ascending: true });
-      if (error) {
-        if (isMissingTableErr(error)) {
-          normCloudState = { synced: false, tableMissing: true, message: "" };
-          renderGeotechNorms();
-        } else {
-          normCloudState = { synced: false, tableMissing: false, message: "规范库读取提示：" + error.message };
-          renderGeotechNorms();
-        }
-        return;
-      }
-      normCloudState = { synced: true, tableMissing: false, message: "" };
-      if (!rows || rows.length === 0) {
-        /* 首次加载表为空：自动批量写入 51 条 2026 版注册岩土规范分级数据 */
-        let seedPayload = INITIAL_GEOTECH_NORMS.map(n => ({
-          norm_index: n.norm_index,
-          tier: n.tier,
-          code: n.code,
-          name: n.name,
-          exam_modules: n.exam_modules,
-          exam_comment: n.exam_comment,
-          skill_status: n.skill_status || "待提纯",
-          skill_content: n.skill_content || "",
-          drive_url: n.drive_url || ""
-        }));
-        let { data: inserted, error: insErr } = await sbClient
-          .from("geotech_norms")
-          .insert(seedPayload)
-          .select("*")
-          .order("norm_index", { ascending: true });
-        if (insErr) {
-          normCloudState = { synced: false, tableMissing: false, message: "规范库初始化写入失败：" + insErr.message };
-          renderGeotechNorms();
-          return;
-        }
-        if (Array.isArray(inserted) && inserted.length) {
-          data.geotech_norms = inserted;
-          persist();
-          renderAll();
-          toast("已自动初始化 51 条 2026 版注册岩土规范至 Supabase");
-        }
-        return;
-      }
-      data.geotech_norms = rows;
-      ensureGeotechNorms();
-      persist();
-      renderAll();
-    } catch (e) {
-      console.warn("pullGeotechNorms error:", e);
-    }
-  }
-
-  async function saveGeotechNormToCloud(norm) {
-    if (!sbClient || !currentUser || !norm) return false;
-    try {
-      let rowPayload = {
-        norm_index: Number(norm.norm_index),
-        tier: norm.tier,
-        code: norm.code,
-        name: norm.name,
-        exam_modules: Array.isArray(norm.exam_modules) ? norm.exam_modules : [],
-        exam_comment: norm.exam_comment || "",
-        skill_status: norm.skill_status || "待提纯",
-        skill_content: norm.skill_content || "",
-        drive_url: norm.drive_url || ""
-      };
-      let res = await sbClient
-        .from("geotech_norms")
-        .upsert(rowPayload, { onConflict: "norm_index" })
-        .select("*")
-        .maybeSingle();
-      if (res.error) {
-        if (isMissingTableErr(res.error)) {
-          normCloudState = { synced: false, tableMissing: true, message: "" };
-          renderGeotechNorms();
-          toast("已保存到本地（请先在 Supabase 建表以开启云端同步）");
-        } else {
-          toast("云端规范同步失败：" + res.error.message);
-        }
-        return false;
-      }
-      if (res.data) {
-        let idx = (data.geotech_norms || []).findIndex(x => Number(x.norm_index) === Number(norm.norm_index));
-        if (idx >= 0) data.geotech_norms[idx] = res.data;
-      }
-      normCloudState = { synced: true, tableMissing: false, message: "" };
-      persist();
-      return true;
-    } catch (e) {
-      console.warn("saveGeotechNormToCloud error:", e);
-      return false;
-    }
-  }
-
-  async function saveGeotechNormsBatchToCloud(norms) {
-    if (!sbClient || !currentUser || !Array.isArray(norms) || !norms.length) return false;
-    try {
-      let payloads = norms.map(norm => ({
-        norm_index: Number(norm.norm_index),
-        tier: norm.tier,
-        code: norm.code,
-        name: norm.name,
-        exam_modules: Array.isArray(norm.exam_modules) ? norm.exam_modules : [],
-        exam_comment: norm.exam_comment || "",
-        skill_status: norm.skill_status || "待提纯",
-        skill_content: norm.skill_content || "",
-        drive_url: norm.drive_url || ""
-      }));
-      let res = await sbClient
-        .from("geotech_norms")
-        .upsert(payloads, { onConflict: "norm_index" })
-        .select("*");
-      if (res.error) {
-        if (isMissingTableErr(res.error)) {
-          normCloudState = { synced: false, tableMissing: true, message: "" };
-          renderGeotechNorms();
-        } else {
-          toast("云端批量同步失败：" + res.error.message);
-        }
-        return false;
-      }
-      if (Array.isArray(res.data)) {
-        for (let row of res.data) {
-          let idx = (data.geotech_norms || []).findIndex(x => Number(x.norm_index) === Number(row.norm_index));
-          if (idx >= 0) data.geotech_norms[idx] = row;
-        }
-      }
-      normCloudState = { synced: true, tableMissing: false, message: "" };
-      persist();
-      return true;
-    } catch (e) {
-      console.warn("saveGeotechNormsBatchToCloud error:", e);
-      return false;
-    }
-  }
-
+  // 规范原文索引随个人 study_data 同步，不再读写共享规范表。
   function normalizeCodeKey(str) {
     return String(str || "").toUpperCase().replace(/[\/_\-\s]+T(?=[\/_\-\s]*\d)/g, "").replace(/[^A-Z0-9]/g, "");
   }
@@ -5570,9 +5812,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
         closeModal();
         saveLocal();
         renderGeotechNorms();
-        saveGeotechNormsBatchToCloud(updated).then(ok => {
-          toast(`已导入 ${updated.length} 份蒸馏 Skill 规则${ok ? "并同步至 Supabase" : "（已保存本地）"}`);
-        });
+        toast("已导入 "+updated.length+" 份蒸馏规则，随个人学习数据保存");
       });
   }
 
@@ -5584,7 +5824,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
       let remoteTime = new Date(row.updated_at || 0).getTime(), localTime = new Date(data.updated_at || 0).getTime();
       if (!hadLocalData || remoteTime > localTime) {
         let keepNorms = data.geotech_norms;
-        data = { ...defaultData(), ...row.payload };
+        data = { ...defaultData(), ...row.payload, learning_items:localItems(), learning_cursor:data.learning_cursor, learning_owner:data.learning_owner };
         if ((!Array.isArray(data.geotech_norms) || !data.geotech_norms.length) && Array.isArray(keepNorms) && keepNorms.length) {
           data.geotech_norms = keepNorms;
         }
@@ -5597,11 +5837,12 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
         await syncBuiltInDistilledPacks();
       }
     }
-    await pullGeotechNorms();
+
   }
   async function pushCloud(isSilent = false) {
     if (!sbClient || !currentUser) { if (!isSilent) toast("请先登录账号"); return; }
     let payload = { ...data, updated_at: new Date().toISOString() };
+    for(const key of ["learning_items","learning_cursor","learning_owner","_cached"])delete payload[key];
     let { error } = await sbClient.from("study_data").upsert({ user_id: currentUser.id, payload, updated_at: payload.updated_at }, { onConflict: "user_id" });
     if (error) {
       setCloudStatus("同步失败：" + error.message);
@@ -5621,6 +5862,8 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
     const action=e.target.closest('button')?.dataset;
     if(action){
       if(action.measure){measureTrial(action.measure);return;}
+      if(learningAction(action))return;
+      if(action.localAnchor){jumpToPdfAnchor(action.localAnchor,false,true);return;}
       if(action.standard){openStandard(action.standard);return;}
       if(action.trial){startTrial(action.trial);return;}
       if('specIndex' in action){showStandardIndex();return;}
@@ -5741,7 +5984,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
     }
 
     let swEx = e.target.closest("[data-switch-exam-now]")?.dataset.switchExamNow;
-    if (swEx) { resetSearch();data.active_exam_id = swEx; selectedCourse = "全部"; selectedTopic = ""; selectedPoint = ""; geneFilter = "all"; selectedNormIndex = null; activeStdTab = isGeotechProExam() ? "norms" : "local"; saveLocal(); closeModal(); }
+    if (swEx) { resetSearch();data.active_exam_id = swEx; selectedCourse = "全部"; selectedTopic = ""; selectedPoint = ""; geneFilter = "all"; selectedNormIndex = null; activeStdTab = isGeotechProExam() ? "norms" : "drive"; saveLocal(); closeModal(); }
     let delEx = e.target.closest("[data-del-exam]")?.dataset.delExam;
     if (delEx) {
       if (data.exams.length <= 1) { toast("至少保留一个考试空间"); return; }
@@ -5927,12 +6170,11 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
       let idx = Number(saveDriveBtn.dataset.saveNormDrive);
       let n = (data.geotech_norms || []).find(x => Number(x.norm_index) === idx);
       if (n) {
-        n.drive_url = ($("#normDriveInput")?.value || "").trim();
-        normShowDriveEdit = false;
+        const url=($('#normDriveInput')?.value||'').trim();
+        if(url&&!driveUrl(url)){alert('请使用有效的 Google Drive 文件链接');return;}
+        n.drive_url=url;normShowDriveEdit=false;
         saveLocal();
-        saveGeotechNormToCloud(n).then(ok => {
-          toast(ok ? "PDF 链接已保存并同步至云端" : "PDF 链接已保存到本地");
-        });
+        toast("已保存规范链接，随个人学习数据同步");
       }
       return;
     }
@@ -5963,13 +6205,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
         }
         normEditorMode = content.trim() ? "preview" : "edit";
         saveLocal();
-        saveGeotechNormToCloud(n).then(ok => {
-          if (statusMode === "已成丹") {
-            toast(ok ? "✦ Skill 已成丹并同步至 Supabase" : "✦ Skill 已成丹（已保存本地）");
-          } else {
-            toast(ok ? "草稿已保存并同步至 Supabase" : "草稿已保存到本地");
-          }
-        });
+        toast("已保存规则，随个人学习数据同步");
       }
       return;
     }
@@ -5980,9 +6216,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
       if (n) {
         n.skill_status = (n.skill_status === "已成丹") ? "待提纯" : "已成丹";
         saveLocal();
-        saveGeotechNormToCloud(n).then(ok => {
-          toast(`状态已切换为「${n.skill_status}」${ok ? "（已同步云端）" : ""}`);
-        });
+        toast("已保存状态，随个人学习数据同步");
       }
       return;
     }
@@ -5992,10 +6226,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
       renderGeotechNorms();
       return;
     }
-    if (e.target.closest("[data-copy-norm-sql]")) {
-      navigator.clipboard?.writeText(GEOTECH_NORMS_DDL).then(() => toast("已复制 geotech_norms 建表 SQL")).catch(() => toast("复制失败，请手动复制 SQL 文件"));
-      return;
-    }
+
 
     /* 规范台账与本地 PDF 阅读器切换 */
     let stdTab = e.target.closest("[data-std-tab]")?.dataset.stdTab;
@@ -6023,7 +6254,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
   // 手机布局复用桌面端的切换考试、目录与答题逻辑。
   const phoneScreen=()=>window.matchMedia?.('(max-width:900px)').matches;
   const tabs={
-    home:['复习','M4 10a8 8 0 1 1 2 8M4 4v6h6M12 8v5l3 2'],
+    home:['学习','M4 10a8 8 0 1 1 2 8M4 4v6h6M12 8v5l3 2'],
     knowledge:['卡片','M3 8h18v13H3zM6 5h12M9 2h6M7 13h10M7 17h6'],
     quiz:['刷题','M14 4H4v17h16V11M10 11l9-9 3 3-9 9-4 1z'],
     standards:['原书','M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5Q16 3 12 6v15'],
@@ -6083,7 +6314,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
       const bytes=new Blob([JSON.stringify(value)]).size;
       return bytes<1000?bytes+' B':bytes<1e6?(bytes/1000).toFixed(1)+' KB':(bytes/1e6).toFixed(2)+' MB';
     };
-    $('#storageReport').textContent='本机学习数据约 '+size(data)+'，含 '+data.notes.length+' 张卡片、'+data.quizzes.length+' 道题。其中复习记录 '+data.reviews.length+' 条，约 '+(data.reviews.length?size(data.reviews):"0 B")+'。按未压缩文本估算，不含浏览器缓存和本地 PDF。';
+    $('#storageReport').textContent='本机学习数据约 '+size(data)+'，含 '+data.notes.length+' 张卡片、'+data.quizzes.length+' 道题。其中复习记录 '+data.reviews.length+' 条，约 '+(data.reviews.length?size(data.reviews):"0 B")+'。按未压缩文本估算，不含浏览器缓存和本地 PDF。日记与网盘索引 ' +entries('diary').length+' 条日记、'+entries('file').length+' 份关联资料，约 '+size(localItems())+'。';
   }
 
 
@@ -6097,16 +6328,19 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
     selectedCourse = "全部"; selectedTopic = ""; selectedPoint = "";
     quizTopicFilter = ""; quizPointFilter = ""; geneFilter = "all";
     selectedNormIndex = null;
-    activeStdTab = isGeotechProExam() ? "norms" : "local";
+    activeStdTab = isGeotechProExam() ? "norms" : "drive";
     saveLocal();
   };
   $("#manageExamsBtn").onclick = manageExamsModal;
   $("#manageCoursesSideBtn").onclick = manageCoursesModal;
   $("#manageCoursesBtn").onclick = manageCoursesModal;
-  $("#calPrev").onclick = () => { calDate.setMonth(calDate.getMonth() - 1); renderCalendar(); };
-  $("#calNext").onclick = () => { calDate.setMonth(calDate.getMonth() + 1); renderCalendar(); };
+  $("#calPrev").onclick = () => { calDate.setDate(1); calDate.setMonth(calDate.getMonth() - 1); renderCalendar(); };
+  $("#calNext").onclick = () => { calDate.setDate(1); calDate.setMonth(calDate.getMonth() + 1); renderCalendar(); };
 
-  $("#topDriveBtn").onclick = () => window.open(currentExam().drive_url || "https://drive.google.com", "_blank", "noopener");
+  $('#topDriveBtn').onclick=()=>{
+    const url=driveUrl(folderLink());
+    if(url)window.open(url,'_blank','noopener,noreferrer');else{drawer(false);folderForm();}
+  };
   $("#topNotebookBtn").onclick = () => window.open(currentExam().notebook_url || "https://notebook.google.com", "_blank", "noopener");
 
   $("#quickLogBar").onclick = e => { if (!e.target.closest("button")) noteForm(); };
@@ -6172,7 +6406,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
       renderStandardsView();
       renderSidebarMeta();
       if (localPdfFiles.length) {
-        displayPdf(localPdfFiles[0]);if(!$("#pdfLocation button[data-jump-anchor]"))$("#pdfLocation").textContent=localPdfFiles[0].name;
+        displayPdf(localPdfFiles[0]);if(!$("#pdfLocation button[data-local-anchor]"))$("#pdfLocation").textContent=localPdfFiles[0].name;
         toast(`成功挂载 ${localPdfFiles.length} 份本地 PDF 资料！`);
       } else {
         toast("所选文件夹中未找到 PDF 文件");
@@ -6187,7 +6421,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
       localPdfFiles = [...files, ...localPdfFiles];
       renderStandardsView();
       renderSidebarMeta();
-      displayPdf(files[0]);if(!$("#pdfLocation button[data-jump-anchor]"))$("#pdfLocation").textContent=files[0].name;
+      displayPdf(files[0]);if(!$("#pdfLocation button[data-local-anchor]"))$("#pdfLocation").textContent=files[0].name;
       toast(`已加载 ${files.length} 份本地 PDF`);
     }
     e.target.value = "";
@@ -6277,6 +6511,7 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
           }
         }
         if(incoming.spec_scores) data.spec_scores={...data.spec_scores,...incoming.spec_scores};
+        mergeLearningBackup(incoming.learning_items);
         if (incoming.study_logs && typeof incoming.study_logs === "object") {
           data.study_logs = { ...(data.study_logs || {}), ...incoming.study_logs };
         }
@@ -6307,8 +6542,9 @@ on public.geotech_norms for all to authenticated using (true) with check (true);
   };
   $("#signIn").onclick = () => auth("signin");
   $("#signUp").onclick = () => auth("signup");
-  $("#signOut").onclick = async () => { if (sbClient) await sbClient.auth.signOut(); currentUser = null; updateUser(); setCloudStatus("已退出登录。"); };
-  $("#syncNow").onclick = () => pushCloud(false);
+  $("#signOut").onclick = async () => { if (sbClient) await sbClient.auth.signOut(); currentUser = null; itemStatus("日记与网盘 · 仅本机"); updateUser(); setCloudStatus("已退出登录。"); };
+  $("#syncNow").onclick = () => Promise.all([pushCloud(false),syncItems()]);
+  $("#syncItemsBtn").onclick = ()=>syncItems();
 
   load();
 })();
