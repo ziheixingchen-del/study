@@ -1,5 +1,5 @@
 {
-  "version": "jcgc3.3",
+  "version": "jcgc3.full",
   "packs": [
     {
       "id": "geotech_pro_jcgc_ch01_v1",
@@ -36,6 +36,18 @@
       "exam_id": "exam_geotech_pro",
       "file": "data/geotech_pro/jcgc_ch06.json",
       "title": "第6章 基坑开挖与地下水控制 (P281-P327)"
+    },
+    {
+      "id": "geotech_pro_jcgc_ch07_v1",
+      "exam_id": "exam_geotech_pro",
+      "file": "data/geotech_pro/jcgc_ch07.json",
+      "title": "第7章 特殊土地基 (P328-P356)"
+    },
+    {
+      "id": "geotech_pro_jcgc_ch08_v1",
+      "exam_id": "exam_geotech_pro",
+      "file": "data/geotech_pro/jcgc_ch08.json",
+      "title": "第8章 地基抗震分析和设计 (P357-P403)"
     }
   ]
 }
