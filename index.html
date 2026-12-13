@@ -1619,7 +1619,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
 #batchForm .jr-foot{display:flex;justify-content:flex-end}
 #batchForm summary{cursor:pointer;font-size:13px;color:#536964}
 #batchForm button:disabled{opacity:.45}
-</style>
+#quizMainPane.xf-open > :is(#jd-panel,#quizWorkArea,#quizIndex,.toolbar,#mockRecap){display:none!important} #xf-panel{border:1px solid #14715b55;padding:14px;margin:12px 0;border-radius:14px;font-size:14px;line-height:1.7;scroll-margin-top:85px} #xf-panel :is(select,input,textarea){max-width:100%;min-width:0;padding:7px;border:1px solid #82988e70;border-radius:8px} #xf-panel textarea{width:100%} #xf-panel .sn-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}</style>
 </head>
 <body>
 <div class="app-shell">
@@ -1792,6 +1792,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
           </div>
 
           <!-- 展开式无编号教材目录筛选器 -->
+          <section id="xf-panel" hidden></section>
           <section id="jd-panel" hidden style="margin:12px 0;padding:14px;border:1px solid #14715b44;border-radius:12px;font-size:13px;line-height:1.65"></section>
           <details class="course-index" id="quizIndex"><summary>按章节和考点筛题</summary><div id="quizTopicDeck" class="topic-deck"></div></details>
 
@@ -3214,7 +3215,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const byNote=new Map(data.notes.map(n=>[n.note_key,n]));
     const byQuiz=new Map(data.quizzes.map(q=>[q.quiz_key,q]));
     for(const p of packs) {
-      if(p.pack_id==='jd_papers_v1'){jdCatalog=p.quizzes;jdGuides=p.case_guides;if(!jd)continue;}
+      if(p.pack_id==='jd_papers_v1'){xfNav=p.tiger;jdCatalog=p.quizzes;jdGuides=p.case_guides;if(!jd)continue;}
       if(p.pack_id==='geotech_pro_lxy_case14')caseDirectory=p.case_index||[];
       if(p.pack_id==='geotech_pro_fei27')feiIndex=p.manual_index||[];
       if(p.pack_id==='geotech_pro_manual26')manualIndex=p.manual_index||[];
@@ -3839,7 +3840,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       resetSearch();renderAll();switchView('home');
     }
     const startRoute=location.hash;
-    if(startRoute==='#jd-papers'){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
+    if(startRoute==='#jd-tiger'){xfOpen=true;jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();await xfLoad()}}else if(startRoute==='#jd-papers'){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
       const opening=beginSoilRoute();
       await initCloud();
       if(opening && location.hash===startRoute && selectedCourse===opening &&
@@ -4169,6 +4170,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
   function renderExaminerAnalysisHtml(item, prof) {
     item=jdView(item);
     let blocks = [];
+    const pair=xfNav?.cross?.[item.quiz_key]
+    if(pair&&!mockState.active)blocks.push('<div>小肥虎第 '+pair[0]+' 题 · 请按题干核对 <button class="chip-btn" data-xf-compare="'+pair[1]+'">原题</button> <button class="chip-btn" data-xf-compare="'+pair[2]+'">对照解析</button></div>')
     if(item.answer)blocks.push('<div class="examiner-block"><b>参考答案</b>'+esc(item.answer)+'</div>');
     if (prof === "geotech_pro" || prof === "geotech_basic") {
       if (item.qualitative_break) blocks.push(`<div class="examiner-block"><b>🧭 定性破题（第一步锁定规范与章节）</b>${renderClozeHtml(item.qualitative_break, false)}</div>`);
@@ -4408,6 +4411,118 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
 
   /* 2. 考官视角真题库 & AI 变式题库 & 双向锚定 */
+  let xfNav,xfOpen=false,xfBlob,xfIndex,xfURL,xfBusy=false,xfMsg='',xfHits=[],xfTerm=''
+const xfBooks=['一本通','历年真题解析','口袋书','案例百题斩','题目书'],xfLen=[397,165,118,133,358]
+let xf={b:0,p:1,s:0,n:1,c:0,ans:false}
+try{Object.assign(xf,JSON.parse(localStorage.getItem('xf-position1')))}catch{}
+async function xfLoad(file){
+ if(xfBusy||xfIndex)return
+ xfBusy=true
+ try{
+ const f=file||await idbGet('xf-books-v1')
+ if(!f)return
+ xfMsg='正在校验本机资料…';xfRender()
+ if(f.size!==320254889)throw Error('文件大小不符')
+ const raw=await f.slice(4,2220799).arrayBuffer()
+ const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),n=>n.toString(16).padStart(2,'0')).join('')
+ if(h!=='91853f9ef1e97f619c74760493160f196d56524f01351fd05b3bc584963d5862')throw Error('索引不符')
+ xfBlob=file?new Blob([await file.arrayBuffer()]):f
+ xfIndex=JSON.parse(new TextDecoder().decode(raw))
+ xfMsg=file&&!await idbPut(xfBlob,'xf-books-v1')?'本机存储不足，仅本次可用':''
+ }catch(e){xfMsg='无法读取资料，'+e.message}
+ finally{xfBusy=false;xfRender()}
+}
+function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.active){
+ const el=$('#xf-panel')
+ show=show&&!!xfNav
+ el.hidden=!show
+ $('#quizMainPane').classList.toggle('xf-open',show&&xfOpen)
+ if(xfURL){URL.revokeObjectURL(xfURL);xfURL=null}
+ if(!show)return
+ const btn=(k,t,on=false)=>`<button type="button" class="chip-btn ${on?'primary-chip':''}" data-xf="${k}">${esc(t)}</button>`
+ const sel=(id,label,arr,i)=>`<select aria-label="${label}" id="xf-${id}">${arr.map((v,j)=>`<option value="${j}" ${i===j?'selected':''}>${esc(v)}</option>`).join('')}</select>`
+ let html=`<div class="sn-tags"><b>小肥虎五件套 · 2026 机电</b>${btn('toggle',xfOpen?'返回原题库':'打开五件套',true)}</div>`
+ if(!xfOpen){el.innerHTML=html+'35 个专题 · 100 道案例 · 10 套历年卷';return}
+ const {sections:S,guides:G,years:Y,ys,ya}=xfNav
+ const {b,p,s,n,c,ans}=xf,g=G[c],sec=S[s],count=sec.q.length
+ const year=Math.max(0,Y.findLastIndex((_,i)=>p>=ys[i]))
+ const key=b===3?'c'+c:b===4?'q'+s+'-'+n:'',draft='xf-draft-'+key
+ const pos=b===4?(ans?sec.a:sec.q)[n-1]:null
+ const row=t=>'<div class="sn-tags" style="margin:9px 0">'+t+'</div>'
+ html+=row(xfBooks.map((v,i)=>btn('b'+i,v,b===i)).join(''))
+ if(b===1)html+=row(sel('year','试卷',Y.map(x=>x+' 年'),year)+btn('paper','试题首页')+btn('solution','解析首页'))+'各版本题号和选项有差异，请按题干对照。'
+ else{
+ if(b===3)html+=row(btn('prev','上一例')+sel('case','案例',G.map((x,i)=>`${i+1} · ${x[1]}`),c)+btn('next','下一例'))+`<b>自测 · PDF ${g[0]}–${(G[c+1]?.[0]||134)-1} 页</b>　${esc(g[3])}（破题提示，原书未附答案）`
+ const note=examNotes().find(x=>x.note_key===sec.link)
+ html+=row((b===3?esc(sec.name):sel('section','专题',S.map(x=>x.name),s))+[0,2,4].filter(i=>i!==b).map(i=>btn('b'+i,'对照'+xfBooks[i])).join('')+(note?`<button class="chip-btn" data-open-linked-note="${esc(note.id)}">教材知识卡</button>`:''))
+ if(b===4)html+=row(btn('prev','上一题')+sel('question','题号',sec.q.map((_,i)=>`第 ${i+1} / ${count} 题`),n-1)+btn('next','下一题')+btn('questionStart','看题干',!ans)+btn('answer','看解析',ans))+'扫描定位可能偏移，请以原页题号为准，可翻相邻页。'+(s===22&&n===42?'<b> 注意：第 42 题的答案页重复标为 40，请核对题干。</b>':'')
+ }
+ if(key)html+=`<textarea id="xf-draft" rows="2" placeholder="先写下你的答案或疑问，仅保留在本机">${esc(localStorage.getItem(draft)||'')}</textarea>`+row(sel('mark','掌握情况',['未标记','需复习','已掌握'],Number(localStorage.getItem('xf-mark-'+key)))+btn('review','下一道需复习')+'<span id="xf-info"></span>')
+ if(xfMsg)html+='<p>'+esc(xfMsg)+'</p>'
+ if(!xfIndex)html+=`<p>原页仅存本机。首次使用请选择「一建机电-小肥虎五件套.xft」，换设备或清理站点数据后需重新导入。</p><input id="xf-import" aria-label="导入小肥虎五件套" type="file" accept=".xft" ${xfBusy?'disabled':''}>`
+ else{
+ const [off,len]=xfIndex[b*1000+p]
+ xfURL=URL.createObjectURL(xfBlob.slice(2220799+off,2220799+off+len,'image/webp'))
+ html+=`<details ${xfTerm?'open':''}><summary>五本已就绪 · 搜索 1171 页扫描文字</summary>`+row(`<input id="xf-search" placeholder="关键词，如 焊接" value="${esc(xfTerm)}">`+btn('find','搜索')+(xfTerm?sel('hits','命中页',[`${xfHits.length} 页匹配`,...xfHits.map(i=>xfBooks[Math.floor(i/1000)]+' P'+i%1000)],0):''))+'</details>'
+ html+=row(btn('back','上一页')+`PDF <input type="number" id="xf-page" min="1" max="${xfLen[b]}" style="width:75px" value="${p}"> / ${xfLen[b]}`+btn('forward','下一页')+`<a href="${xfURL}" target="_blank" rel="noopener">放大原页 ↗</a>`)+`<div style="position:relative"><img id="xf-image" alt="${xfBooks[b]} 第 ${p} 页" style="width:100%;display:block" src="${xfURL}">${pos&&p===pos[0]&&pos[1]?`<b style="position:absolute;left:0;color:#c54114;top:${pos[1]}%;line-height:1">▶</b>`:''}</div>`
+ }
+ el.innerHTML=html
+ const bind=(id,fn)=>{const x=$('#xf-'+id);if(x)x.onchange=()=>fn(Number(x.value),x)}
+ function go(book,page){
+ xf.b=book;xf.p=Math.min(xfLen[book],Math.max(1,Math.round(page)||1))
+ try{localStorage.setItem('xf-position1',JSON.stringify(xf))}catch{}
+ xfRender()
+ }
+ function question(i,a=false){xf.n=Math.min(S[xf.s].q.length,Math.max(1,i));xf.ans=a;go(4,S[xf.s][a?'a':'q'][xf.n-1][0])}
+ function example(i){xf.c=Math.min(99,Math.max(0,i));xf.s=G[xf.c][2];xf.n=1;go(3,G[xf.c][0])}
+ function book(i){if(i===4)question(xf.n);else if(i===3)example(c);else go(i,i===1?ys[0]:S[xf.s].p[i])}
+ function jump(i,page){
+ if(i===3){xf.c=Math.max(0,G.findLastIndex(x=>x[0]<=page));xf.s=G[xf.c][2];xf.n=1}
+ else if(i!==1){
+ xf.s=Math.max(0,S.findLastIndex(x=>(i===4&&page>=S[0].a[0][0]?x.a[0][0]:x.p[i])<=page));xf.n=1
+ if(i===4){const z=S[xf.s];xf.ans=page>=z.a[0][0];xf.n=Math.max(1,z[xf.ans?'a':'q'].findIndex(t=>t[0]===page)+1)}
+ }
+ go(i,page)
+ }
+ bind('section',i=>{xf.s=i;xf.n=1;book(b)})
+ bind('case',example);bind('year',i=>go(1,ys[i]));bind('question',i=>question(i+1))
+ bind('page',i=>jump(b,i));bind('hits',i=>{if(i){let v=xfHits[i-1];jump(Math.floor(v/1000),v%1000)}})
+ bind('import',(_,x)=>xfLoad(x.files[0]))
+ bind('mark',i=>localStorage.setItem('xf-mark-'+key,i))
+ if(key)$('#xf-draft').oninput=e=>{try{localStorage.setItem(draft,e.target.value)}catch{$('#xf-info').textContent='本机保存失败'}}
+ el.onclick=e=>{
+ const k=e.target.closest('[data-xf]')?.dataset.xf
+ if(!k||k==='toggle')return
+ if(/^b\d$/.test(k))book(+k[1])
+ if(k==='next'||k==='prev'){let d=k==='next'?1:-1;b===3?example(c+d):question(n+d)}
+ if(k==='answer'||k==='questionStart')question(n,k==='answer')
+ if(k==='back'||k==='forward'){let v=p+(k==='back'?-1:1);b===3?jump(b,v):go(b,v)}
+ if(k==='solution'||k==='paper')go(1,(k==='solution'?ya:ys)[year])
+ if(k==='find'){
+ xfTerm=$('#xf-search').value.trim()
+ const term=xfTerm.toLowerCase().replace(/[^一-鿿a-z0-9]/g,'')
+ xfHits=term?Object.keys(xfIndex).filter(i=>xfIndex[i][2].includes(term)).map(Number):[]
+ xfRender()
+ }
+ if(k==='review'){
+ let all=b===3?G.map((_,i)=>'c'+i):S.flatMap((z,i)=>z.q.map((_,j)=>'q'+i+'-'+(j+1)))
+ const a=all.indexOf(key)+1,v=all.slice(a).concat(all.slice(0,a)).find(t=>localStorage.getItem('xf-mark-'+t)==='1')
+ if(!v)$('#xf-info').textContent='本书暂无标记'
+ else if(b===3)example(+v.slice(1))
+ else{let [i,j]=v.slice(1).split('-').map(Number);xf.s=i;question(j)}
+ }
+ }
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-xf="toggle"],[data-xf-compare]')
+ if(!t)return
+ if(t.dataset.xfCompare){xf.b=1;xf.p=+t.dataset.xfCompare;xfOpen=true}
+ else xfOpen=!xfOpen
+ xfRender();if(xfOpen)xfLoad()
+ $('#xf-panel').scrollIntoView({block:'start'})
+})
+window.addEventListener('hashchange',()=>{if(location.hash==='#jd-tiger'){xfOpen=true;jdOpen();xfLoad()}else if(location.hash==='#jd-papers'){xfOpen=false;xfRender()}})
+
   let jd=null,jdYear='',jdKind='',jdPage=2,jdCatalog=[],jdDraft={},jdGuides={},jdShow=false;
   const jdId='private-jidian-v1',jdYears=['2026','2025','2024','2023','2022补考','2022','2021','2020'];
   const jdSections=[[2,'常用材料'],[3,'常用设备'],[5,'测量'],[9,'起重'],[18,'焊接'],[24,'建筑管道'],[29,'建筑电气'],[42,'通风空调'],[55,'智能化'],[59,'电梯'],[63,'消防'],[65,'机械安装'],[76,'工业管道'],[89,'电气装置'],[102,'自动化仪表'],[104,'防腐与绝热'],[106,'石油化工'],[116,'发电'],[119,'冶炼'],[124,'质量'],[129,'成本'],[130,'安全'],[134,'绿色建造'],[136,'资源协调'],[145,'试运行与验收'],[147,'运维与保修']];
@@ -4457,7 +4572,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
   function jdPanel(){
     const root=$('#jd-panel');
-    root.hidden=data.active_exam_id!=='exam_constructor_1'||mockState.active;
+    root.hidden=data.active_exam_id!=='exam_constructor_1'||mockState.active;xfRender(!root.hidden);
     if(root.hidden)return;
     const group={};
     for(const q of jdCatalog)group[q.chapter]=(group[q.chapter]||0)+1;
@@ -6930,7 +7045,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   $("#examSelect").onchange = e => {
     drawer(false);
     if(phoneScreen())window.scrollTo(0,0);
-    if(location.hash==="#installation" || location.hash==="#jd-papers" || soilRoutes.includes(location.hash)){
+    if(location.hash==="#installation" || location.hash==="#jd-papers" || location.hash==="#jd-tiger" || soilRoutes.includes(location.hash)){
       try{history.replaceState(null,"",location.href.split("#")[0])}catch{}
     }
     resetSearch();data.active_exam_id = e.target.value;
