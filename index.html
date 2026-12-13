@@ -2716,10 +2716,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
       const key=normalizeFile(name);
       if(/真题|习题|模拟题|题库|试卷|练习/.test(key))return {...r,category:'真题'};
       if(isGeotechProExam()){
-        const soil=all.find(book=>/^(土力学（第三版）·|清华大学土力学-)/.test(book)&&pdfMatch({book},{name})===6);
+        const soil=all.find(book=>/^(土力学（第三版）·|清华大学土力学-|27华山土力学一本通)/.test(book)&&pdfMatch({book},{name})===6);
         if(soil){
-          const lecture=soil.startsWith('清华大学');
-          return {...r,category:lecture?'讲义':'教材',book:soil,course:soilBooks[Number(lecture)]};
+          const hs=soil.startsWith('27华山'),lecture=hs||soil.startsWith('清华大学');
+          return {...r,category:lecture?'讲义':'教材',book:soil,course:soilBooks[hs?2:Number(lecture)]};
         }
       }
       if(/封面|目录/.test(key))return {...r,category:'教材'};
@@ -3158,13 +3158,13 @@ progress{width:100%;height:7px;accent-color:#16745b}
         reconcileMicros();closeModal(); saveLocal();
       });
   }
-  const soilBooks = ['土力学（第三版）','土力学 · 清华讲义（2023）'];
-  const soilRoutes = ['#soil-book','#soil-lectures'];
+  const soilBooks = ['土力学（第三版）','土力学 · 清华讲义（2023）','华山土力学一本通（2027）'];
+  const soilRoutes = ['#soil-book','#soil-lectures','#soil-huashan'];
   const soilPairs = new Map();
   function indexSoilNotes(notes) {
     for(const n of notes) {
       if(!n.textbook_key) continue;
-      for(const [a,b] of [[n.note_key,n.textbook_key],[n.textbook_key,n.note_key]]) {
+      for(const key of [n.textbook_key,...(n.lecture_keys||[])]) for(const [a,b] of [[n.note_key,key],[key,n.note_key]]) {
         if(!soilPairs.has(a)) soilPairs.set(a,new Set());
         soilPairs.get(a).add(b);
       }
@@ -3213,7 +3213,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const byQuiz=new Map(data.quizzes.map(q=>[q.quiz_key,q]));
     for(const p of packs) {
       if(addPackTopics(p))dirty=true;
-      if(p.pack_id==='geotech_pro_soil_lectures')indexSoilNotes(p.notes);
+      if(['geotech_pro_soil_lectures','geotech_pro_huashan27'].includes(p.pack_id))indexSoilNotes(p.notes);
       const legacy=!!data.synced_packs[p.pack_id] && !known[p.pack_id];
       const seen=new Set(known[p.pack_id]||[]);
       const range=p.title.match(/\(P(\d+)[\-–]P?(\d+)\)/);
@@ -3267,7 +3267,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
   function pdfMatch(a,f) {
     const name=f.name.replace(/\s+/g,'');
-    if(/^(土力学（第三版）·|清华大学土力学-)/.test(a.book)){
+    if(/^(土力学（第三版）·|清华大学土力学-|27华山土力学一本通)/.test(a.book)){
       const stem=a.book.replace(/^土力学（第三版）·/,'').replace(/\s+/g,'');
       return name.replace(/\.pdf$/i,'')===stem?6:0;
     }
@@ -4027,7 +4027,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(related.length){
       out='<div class="sn-tags soil-related">'+related.map(x=>
         '<button type="button" class="chip-btn anchor-chip" data-open-linked-note="'+esc(x.id)+'">'+
-        (x.course===soilBooks[0]?'教材对照':'讲义对照')+' · '+esc(x.title)+' ↗</button>').join('')+'</div>';
+        (x.course===soilBooks[0]?'教材对照':x.course===soilBooks[2]?'华山对照':'讲义对照')+' · '+esc(x.title)+' ↗</button>').join('')+'</div>';
     }
     const i=soilModelKeys.indexOf(n.note_key);
     if(i<0)return out;
@@ -4614,9 +4614,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const soilIndex=soilBooks.indexOf(selectedCourse);
     $('#soilNav').innerHTML=prof!=='geotech_pro'?'':soilBooks.map((course,i)=>
       '<button class="chip-btn '+(soilIndex===i?'primary-chip':'')+'" data-soil="'+i+'">'+
-      (i?'清华讲义':'土力学第三版')+' · '+notes.filter(n=>n.course===course).length+' 张</button>'
+      ['土力学第三版','清华讲义','华山一本通'][i]+' · '+notes.filter(n=>n.course===course).length+' 张</button>'
     ).join('')+(soilIndex>=0?'<button class="chip-btn" data-soil-quiz="'+soilIndex+'">配套自测 · '+
       examQuizzes().filter(q=>q.course===selectedCourse).length+' 题</button>':'');
+    if(soilIndex===2 && prof==='geotech_pro') $('#soilNav').insertAdjacentHTML('beforeend','<button class="chip-btn" data-soil="2" data-errata="1">12 月 02 日勘误速查</button>');
     let geneSel = $("#geneFilterSelect");
     if (geneSel) {
       geneSel.style.display = prof === "jian_zao" ? "inline-block" : "none";
@@ -4660,7 +4661,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     let inQueueIds = new Set(examReviews().map(r => r.ref_id));
     const filter=JSON.stringify([data.active_exam_id,selectedCourse,selectedTopic,selectedPoint,geneFilter,q,focus]);
     if(lastFilter!==filter) {pageIndex=0;lastFilter=filter;}
-    const pageSize=8,pages=Math.max(1,Math.ceil(filtered.length/pageSize));
+    const pageSize=(soilIndex===2 && q==='勘误')?10:8,pages=Math.max(1,Math.ceil(filtered.length/pageSize));
     pageIndex=Math.min(pages-1,Math.max(pageIndex,0));
     const nav='<div class="note-nav"><span>'+esc(selectedTopic||selectedCourse)+' · '+filtered.length+' 张</span>'+
       '<button class="chip-btn" data-page="-1" '+(pageIndex===0?'disabled':'')+'>上一页</button><span>'+(pageIndex+1)+' / '+pages+'</span><button class="chip-btn" data-page="1" '+(pageIndex>=pages-1?'disabled':'')+'>下一页</button><button class="chip-btn" data-reset-notes>清除筛选</button></div>';
@@ -6222,6 +6223,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(action){
       if(action.soil!==undefined){
         resetSearch();selectedCourse=soilBooks[+action.soil];selectedTopic=selectedPoint='';
+        if(action.errata) $('#courseSearch').value='勘误';
         if(soilRoutes.includes(location.hash))history.replaceState(null,'',soilRoutes[+action.soil]);
         renderKnowledge();return;
       }
