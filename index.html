@@ -1619,7 +1619,16 @@ progress{width:100%;height:7px;accent-color:#16745b}
 #batchForm .jr-foot{display:flex;justify-content:flex-end}
 #batchForm summary{cursor:pointer;font-size:13px;color:#536964}
 #batchForm button:disabled{opacity:.45}
-#quizMainPane.xf-open > :is(#jd-panel,#quizWorkArea,#quizIndex,.toolbar,#mockRecap){display:none!important} #xf-panel{border:1px solid #14715b55;padding:14px;margin:12px 0;border-radius:14px;font-size:14px;line-height:1.7;scroll-margin-top:85px} #xf-panel :is(select,input,textarea){max-width:100%;min-width:0;padding:7px;border:1px solid #82988e70;border-radius:8px} #xf-panel textarea{width:100%} #xf-panel .sn-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}</style>
+#quizMainPane.xf-open > :is(#jd-panel,#quizWorkArea,#quizIndex,.toolbar,#mockRecap){display:none!important} #xf-panel{border:1px solid #14715b55;padding:14px;margin:12px 0;border-radius:14px;font-size:14px;line-height:1.7;scroll-margin-top:85px} #xf-panel :is(select,input,textarea){max-width:100%;min-width:0;padding:7px;border:1px solid #82988e70;border-radius:8px} #xf-panel textarea{width:100%}
+.xf-lesson{border:1px solid #729b913d;border-left:3px solid #20836e;border-radius:10px;margin:14px 0;padding:14px;line-height:1.8;font-size:14px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.xf-lesson strong{font-size:16px}
+.xf-lesson p{margin:7px 0}
+.xf-lesson details{padding:9px 12px;background:#3b967411;border-radius:8px}
+.xf-lesson details summary{cursor:pointer;display:block;font-weight:600}
+.xf-lesson details summary:before{content:'＋ '}
+.xf-lesson details[open] summary:before{content:'－ '}
+.xf-lesson .sn-tags,#xf-query{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+ #xf-panel .sn-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}</style>
 </head>
 <body>
 <div class="app-shell">
@@ -3840,7 +3849,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       resetSearch();renderAll();switchView('home');
     }
     const startRoute=location.hash;
-    if(startRoute==='#jd-tiger'){xfOpen=true;jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();await xfLoad()}}else if(startRoute==='#jd-papers'){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
+    if(['#jd-tiger','#jd-tiger-study'].includes(startRoute)){xfFocus=startRoute==='#jd-tiger-study';xfOpen=true;jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();await xfLoad()}}else if(startRoute==='#jd-papers'){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
       const opening=beginSoilRoute();
       await initCloud();
       if(opening && location.hash===startRoute && selectedCourse===opening &&
@@ -4111,6 +4120,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
           <summary><span>${n.note_key?.startsWith("s56_") ? "作答提示与原创算例" : "💡 讲义外挂：老师口诀 / 对比表 / 大白话解释"}</span><span style="font-size:11px;color:#64748b">点击展开 ▾</span></summary>
           <div class="guide-collapse-body">${renderClozeHtml(n.guide_note, false)}</div>
         </details>`;
+    }
+    if(n.note_key?.startsWith('yj_jd_')){
+      const tips=xfLessons(n.note_key,false)
+      if(tips)html+='<details class="guide-collapse xf-notes"><summary>小肥虎 · 一本通蒸馏与自测 ▾</summary>'+tips+'</details>'
     }
     html += renderImagesHtml(n.images);
     return html;
@@ -4411,12 +4424,48 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
 
   /* 2. 考官视角真题库 & AI 变式题库 & 双向锚定 */
-  let xfNav,xfOpen=false,xfBlob,xfIndex,xfURL,xfBusy=false,xfMsg='',xfHits=[],xfTerm=''
+  let xfFocus=false,xfFilter=''
+function xfLessons(idx,reader){
+ const units=xfNav?.lessons||[]
+ const results=reader?units.filter(r=>xfFilter?r.join('').includes(xfFilter):r[0]===idx):units.filter(r=>r[1]===idx)
+ return results.map(([i,key,p,q,title,body,ask,why])=>{
+ const note=reader&&examNotes().find(x=>x.note_key===key)
+ const link=(b,page,label)=>`<button type="button" class="chip-btn" data-xf-read="${i},${b},${page}">${label}</button>`
+ return `<article class="xf-lesson"><strong>${xfFilter&&reader?esc(xfNav.sections[i].name)+' · ':''}${esc(title)}</strong><p>${esc(body)}</p><details><summary>自测　${esc(ask)}</summary><p>${esc(why)}</p></details><div class="sn-tags">${link(0,p,'一本通 P'+p)}${q?link(2,q,'口袋书 P'+q):''}${note?`<button type="button" class="chip-btn" data-open-linked-note="${esc(note.id)}">对照教材卡</button>`:''}${reader?'':link(-1,0,'本专题蒸馏')}</div></article>`
+ }).join('')
+}
+function xfStudy(){
+ const {sections:S,lessons:L}=xfNav
+ const idx=xf.s
+ const opt=S.map((v,i)=>`<option value="${i}" ${idx===i?'selected':''}>${i+1}　${esc(v.name)} · ${L.filter(x=>x[0]===i).length} 条</option>`).join('')
+ return `<p>35 个专题 · ${L.length} 条讲解与自测　书页按钮按 PDF 页码定位。例题为学习改编，按讲义口径复习。</p>
+ <div class="sn-tags"><select id="xf-unit" aria-label="蒸馏专题">${opt}</select><button class="chip-btn" data-xf-unit="${(idx+1)%S.length}">下一专题</button><button class="chip-btn" data-xf-read="${idx},4,${S[idx].q[0][0]}">练本章题目</button></div>
+ <form id="xf-query" class="sn-tags"><input placeholder="搜讲解与自测" value="${esc(xfFilter)}"><button class="chip-btn">搜索蒸馏</button>${xfFilter?`<button type="button" class="chip-btn" data-xf-unit="${idx}">清除</button>`:''}</form>
+ ${xfLessons(idx,true)||'<p>未找到相关讲解，请换个关键词。</p>'}`
+}
+function xfSetUnit(i){
+ xfFilter='';xf.s=i;xf.n=1;xf.ans=false;xf.b=0;xf.p=xfNav.sections[i].p[0];xfFocus=true;xfRender()
+ $('#xf-panel').scrollIntoView({block:'start'})
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-xf-read],[data-xf-unit]')
+ if(!btn||mockState.active)return
+ if(btn.dataset.xfUnit){xfSetUnit(+btn.dataset.xfUnit);return}
+ const [i,b,p]=btn.dataset.xfRead.split(',').map(Number)
+ if(btn.closest('#modalBackdrop'))closeModal()
+ xfOpen=true;xfFocus=b===-1;xfFilter=''
+ Object.assign(xf,{s:i,n:1,ans:false,b:Math.max(0,b),p:p||xfNav.sections[i].p[0]})
+ if(!$('#xf-panel').getClientRects().length)switchView('quiz')
+ xfRender();xfLoad()
+ $('#xf-panel').scrollIntoView({block:'start'})
+})
+
+let xfNav,xfOpen=false,xfBlob,xfIndex,xfURL,xfBusy=false,xfMsg='',xfHits=[],xfTerm=''
 const xfBooks=['一本通','历年真题解析','口袋书','案例百题斩','题目书'],xfLen=[397,165,118,133,358]
 let xf={b:0,p:1,s:0,n:1,c:0,ans:false}
 try{Object.assign(xf,JSON.parse(localStorage.getItem('xf-position1')))}catch{}
 async function xfLoad(file){
- if(xfBusy||xfIndex)return
+ if(xfBusy||xfIndex||xfFocus)return
  xfBusy=true
  try{
  const f=file||await idbGet('xf-books-v1')
@@ -4442,6 +4491,7 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
  const btn=(k,t,on=false)=>`<button type="button" class="chip-btn ${on?'primary-chip':''}" data-xf="${k}">${esc(t)}</button>`
  const sel=(id,label,arr,i)=>`<select aria-label="${label}" id="xf-${id}">${arr.map((v,j)=>`<option value="${j}" ${i===j?'selected':''}>${esc(v)}</option>`).join('')}</select>`
  let html=`<div class="sn-tags"><b>小肥虎五件套 · 2026 机电</b>${btn('toggle',xfOpen?'返回原题库':'打开五件套',true)}</div>`
+ if(xfNav.lessons)html+='<button type="button" class="chip-btn primary-chip" data-xf-read="'+xf.s+',-1,0">一本通蒸馏 · 120 条</button>'
  if(!xfOpen){el.innerHTML=html+'35 个专题 · 100 道案例 · 10 套历年卷';return}
  const {sections:S,guides:G,years:Y,ys,ya}=xfNav
  const {b,p,s,n,c,ans}=xf,g=G[c],sec=S[s],count=sec.q.length
@@ -4450,6 +4500,13 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
  const pos=b===4?(ans?sec.a:sec.q)[n-1]:null
  const row=t=>'<div class="sn-tags" style="margin:9px 0">'+t+'</div>'
  html+=row(xfBooks.map((v,i)=>btn('b'+i,v,b===i)).join(''))
+ if(xfFocus&&xfNav.lessons){
+  el.innerHTML=html+xfStudy()
+  el.onclick=e=>{const v=e.target.closest('[data-xf]')?.dataset.xf;if(/^b[0-4]$/.test(v)){xfFocus=false;book(+v[1]);xfLoad()}}
+  $('#xf-unit').onchange=e=>xfSetUnit(+e.target.value)
+  $('#xf-query').onsubmit=e=>{e.preventDefault();xfFilter=e.target.querySelector('input').value.trim();xfRender()}
+  return
+ }
  if(b===1)html+=row(sel('year','试卷',Y.map(x=>x+' 年'),year)+btn('paper','试题首页')+btn('solution','解析首页'))+'各版本题号和选项有差异，请按题干对照。'
  else{
  if(b===3)html+=row(btn('prev','上一例')+sel('case','案例',G.map((x,i)=>`${i+1} · ${x[1]}`),c)+btn('next','下一例'))+`<b>自测 · PDF ${g[0]}–${(G[c+1]?.[0]||134)-1} 页</b>　${esc(g[3])}（破题提示，原书未附答案）`
@@ -4516,12 +4573,12 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-xf="toggle"],[data-xf-compare]')
  if(!t)return
- if(t.dataset.xfCompare){xf.b=1;xf.p=+t.dataset.xfCompare;xfOpen=true}
- else xfOpen=!xfOpen
+ if(t.dataset.xfCompare){xfFocus=false;xf.b=1;xf.p=+t.dataset.xfCompare;xfOpen=true}
+ else {xfOpen=!xfOpen;xfFocus=false}
  xfRender();if(xfOpen)xfLoad()
  $('#xf-panel').scrollIntoView({block:'start'})
 })
-window.addEventListener('hashchange',()=>{if(location.hash==='#jd-tiger'){xfOpen=true;jdOpen();xfLoad()}else if(location.hash==='#jd-papers'){xfOpen=false;xfRender()}})
+window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].includes(location.hash)){xfFocus=location.hash==='#jd-tiger-study';xfOpen=true;jdOpen();xfLoad()}else if(location.hash==='#jd-papers'){xfOpen=false;xfRender()}})
 
   let jd=null,jdYear='',jdKind='',jdPage=2,jdCatalog=[],jdDraft={},jdGuides={},jdShow=false;
   const jdId='private-jidian-v1',jdYears=['2026','2025','2024','2023','2022补考','2022','2021','2020'];
@@ -4986,7 +5043,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#jd-tiger'){xfOpen
       if (selectedPoint && n.chapter !== selectedPoint) return false;
       if (prof === "jian_zao" && geneFilter !== "all" && (n.gene || "choice") !== geneFilter) return false;
       if(focus && !focusRules[focus](n))return false;
-      if (q && ![n.title, n.pdf_anchor, n.personal_note, n.content, n.pitfalls, n.guide_note, n.std_ref, n.chapter, n.topic, n.course, n.trigger, n.sentence, n.exam_meaning].join(" ").toLowerCase().includes(q)) return false;
+      if (q && ![...(xfNav?.lessons||[]).filter(r=>r[1]===n.note_key).map(r=>r.slice(4).join(" ")),n.title, n.pdf_anchor, n.personal_note, n.content, n.pitfalls, n.guide_note, n.std_ref, n.chapter, n.topic, n.course, n.trigger, n.sentence, n.exam_meaning].join(" ").toLowerCase().includes(q)) return false;
       return true;
     });
 
@@ -7045,7 +7102,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#jd-tiger'){xfOpen
   $("#examSelect").onchange = e => {
     drawer(false);
     if(phoneScreen())window.scrollTo(0,0);
-    if(location.hash==="#installation" || location.hash==="#jd-papers" || location.hash==="#jd-tiger" || soilRoutes.includes(location.hash)){
+    if(location.hash==="#installation" || location.hash==="#jd-papers" || location.hash==="#jd-tiger" || location.hash==="#jd-tiger-study" || soilRoutes.includes(location.hash)){
       try{history.replaceState(null,"",location.href.split("#")[0])}catch{}
     }
     resetSearch();data.active_exam_id = e.target.value;
