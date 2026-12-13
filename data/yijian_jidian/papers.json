@@ -1,0 +1,4410 @@
+{
+  "pack_id": "jd_papers_v1",
+  "exam_id": "exam_constructor_1",
+  "title": "机电历年真题 · 2020—2026",
+  "notes": [],
+  "quizzes": [
+    {
+      "quiz_key": "jd_past_2026_1",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用材料",
+      "linked_note_keys": [
+        "yj_jd_ch01_01"
+      ],
+      "title": "2026 · 单选 1",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 1 · PDF 第 2 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_2",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用设备",
+      "linked_note_keys": [
+        "yj_jd_ch01_12"
+      ],
+      "title": "2026 · 单选 2",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 2 · PDF 第 3 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_3",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "工程测量技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_03"
+      ],
+      "title": "2026 · 单选 3",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 3 · PDF 第 4 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_4",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_06"
+      ],
+      "title": "2026 · 单选 4",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 4 · PDF 第 5 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_5",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "焊接技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_13"
+      ],
+      "title": "2026 · 单选 5",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 5 · PDF 第 6 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_6",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "绝热工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_37"
+      ],
+      "title": "2026 · 单选 6",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 6 · PDF 第 7 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_7",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "防腐蚀工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_34"
+      ],
+      "title": "2026 · 单选 7",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 7 · PDF 第 8 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_8",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "计量的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_02"
+      ],
+      "title": "2026 · 单选 8",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 8 · PDF 第 9 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_9",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "建设用电及施工的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_06"
+      ],
+      "title": "2026 · 单选 9",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 9 · PDF 第 10 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_10",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "特种设备的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_12"
+      ],
+      "title": "2026 · 单选 10",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 10 · PDF 第 11 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_11",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "消防工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_33"
+      ],
+      "title": "2026 · 单选 11",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 11 · PDF 第 12 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_12",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_04"
+      ],
+      "title": "2026 · 单选 12",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 12 · PDF 第 13 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_13",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_12"
+      ],
+      "title": "2026 · 单选 13",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 13 · PDF 第 14 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_14",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_19"
+      ],
+      "title": "2026 · 单选 14",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 14 · PDF 第 15 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_15",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "自动化仪表工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_30"
+      ],
+      "title": "2026 · 单选 15",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 15 · PDF 第 16 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_16",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "通风与空调工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_15"
+      ],
+      "title": "2026 · 单选 16",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 16 · PDF 第 17 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_17",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "智能化系统工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_25"
+      ],
+      "title": "2026 · 单选 17",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 17 · PDF 第 18 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_18",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "电梯工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_31"
+      ],
+      "title": "2026 · 单选 18",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 18 · PDF 第 19 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_19",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_20"
+      ],
+      "title": "2026 · 单选 19",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 19 · PDF 第 20 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_20",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑给排水与供暖工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_03"
+      ],
+      "title": "2026 · 单选 20",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 单选 20 · PDF 第 21 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_21",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_12"
+      ],
+      "title": "2026 · 多选 21",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 多选 21 · PDF 第 22 页",
+      "options": [],
+      "answer": "BDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_22",
+      "course": "机电工程项目管理实务",
+      "topic": "第8章 工程招标投标与合同管理",
+      "chapter": "工程合同管理",
+      "linked_note_keys": [
+        "yj_jd_ch08_06"
+      ],
+      "title": "2026 · 多选 22",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 多选 22 · PDF 第 23 页",
+      "options": [],
+      "answer": "ABE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_23",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_11"
+      ],
+      "title": "2026 · 多选 23",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 多选 23 · PDF 第 24 页",
+      "options": [],
+      "answer": "ABDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_24",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "建筑机电工程设计与施工标准",
+      "linked_note_keys": [
+        "yj_jd_ch06_02"
+      ],
+      "title": "2026 · 多选 24",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 多选 24 · PDF 第 25 页",
+      "options": [],
+      "answer": "BCDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_25",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "石油化工设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_42"
+      ],
+      "title": "2026 · 多选 25",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 多选 25 · PDF 第 26 页",
+      "options": [],
+      "answer": "ABCD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_26",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_51"
+      ],
+      "title": "2026 · 多选 26",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 多选 26 · PDF 第 27 页",
+      "options": [],
+      "answer": "ACD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_27",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "冶炼设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_60"
+      ],
+      "title": "2026 · 多选 27",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 多选 27 · PDF 第 28 页",
+      "options": [],
+      "answer": "ABCD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_28",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "施工成本分析与控制",
+      "linked_note_keys": [
+        "yj_jd_ch11_09"
+      ],
+      "title": "2026 · 多选 28",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 多选 28 · PDF 第 29 页",
+      "options": [],
+      "answer": "ABDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_29",
+      "course": "机电工程项目管理实务",
+      "topic": "第12章 施工安全管理",
+      "chapter": "施工安全管理规定与实施",
+      "linked_note_keys": [
+        "yj_jd_ch12_09"
+      ],
+      "title": "2026 · 多选 29",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 多选 29 · PDF 第 30 页",
+      "options": [],
+      "answer": "ACD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_30",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "工程设备管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_04"
+      ],
+      "title": "2026 · 多选 30",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 多选 30 · PDF 第 31 页",
+      "options": [],
+      "answer": "ABE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_31",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "建设用电及施工的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_06",
+        "yj_jd_ch03_34"
+      ],
+      "title": "2026 · 案例 31",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 案例 31 · PDF 第 32 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_32",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "石油化工设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_40",
+        "yj_jd_ch02_10"
+      ],
+      "title": "2026 · 案例 32",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 案例 32 · PDF 第 37 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_33",
+      "course": "机电工程项目管理实务",
+      "topic": "第9章 施工进度管理",
+      "chapter": "工程费用-进度偏差分析与控制",
+      "linked_note_keys": [
+        "yj_jd_ch09_06",
+        "yj_jd_ch04_56"
+      ],
+      "title": "2026 · 案例 33",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 案例 33 · PDF 第 40 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_34",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "通风与空调工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_16",
+        "yj_jd_ch07_13"
+      ],
+      "title": "2026 · 案例 34",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 案例 34 · PDF 第 43 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2026_35",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_08",
+        "yj_jd_ch07_10"
+      ],
+      "title": "2026 · 案例 35",
+      "source_type": "past",
+      "question": "机电真题 · 2026 · 案例 35 · PDF 第 47 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_1",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用材料",
+      "linked_note_keys": [
+        "yj_jd_ch01_08"
+      ],
+      "title": "2025 · 单选 1",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 1 · PDF 第 2 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_2",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用设备",
+      "linked_note_keys": [
+        "yj_jd_ch01_13"
+      ],
+      "title": "2025 · 单选 2",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 2 · PDF 第 2 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_3",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "工程测量技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_01"
+      ],
+      "title": "2025 · 单选 3",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 3 · PDF 第 2 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_4",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_05"
+      ],
+      "title": "2025 · 单选 4",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 4 · PDF 第 2 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_5",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "焊接技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_13"
+      ],
+      "title": "2025 · 单选 5",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 5 · PDF 第 2 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_6",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_51"
+      ],
+      "title": "2025 · 单选 6",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 6 · PDF 第 2 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_7",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑电气工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_08"
+      ],
+      "title": "2025 · 单选 7",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 7 · PDF 第 3 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_8",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "通风与空调工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_17"
+      ],
+      "title": "2025 · 单选 8",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 8 · PDF 第 3 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_9",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "智能化系统工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_25"
+      ],
+      "title": "2025 · 单选 9",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 9 · PDF 第 3 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_10",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "电梯工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_27"
+      ],
+      "title": "2025 · 单选 10",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 10 · PDF 第 3 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_11",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "消防工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_35"
+      ],
+      "title": "2025 · 单选 11",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 11 · PDF 第 3 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_12",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_03"
+      ],
+      "title": "2025 · 单选 12",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 12 · PDF 第 3 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_13",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_15"
+      ],
+      "title": "2025 · 单选 13",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 13 · PDF 第 3 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_14",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_21"
+      ],
+      "title": "2025 · 单选 14",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 14 · PDF 第 4 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_15",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "自动化仪表工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_30"
+      ],
+      "title": "2025 · 单选 15",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 15 · PDF 第 4 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_16",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "防腐蚀工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_34"
+      ],
+      "title": "2025 · 单选 16",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 16 · PDF 第 4 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_17",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "绝热工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_38"
+      ],
+      "title": "2025 · 单选 17",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 17 · PDF 第 4 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_18",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "计量的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_04"
+      ],
+      "title": "2025 · 单选 18",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 18 · PDF 第 4 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_19",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "建设用电及施工的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_08"
+      ],
+      "title": "2025 · 单选 19",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 19 · PDF 第 4 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_20",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "特种设备的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_10"
+      ],
+      "title": "2025 · 单选 20",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 单选 20 · PDF 第 4 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_21",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "石油化工设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_41"
+      ],
+      "title": "2025 · 多选 21",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 多选 21 · PDF 第 4 页",
+      "options": [],
+      "answer": "ABCE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_22",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_54"
+      ],
+      "title": "2025 · 多选 22",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 多选 22 · PDF 第 5 页",
+      "options": [],
+      "answer": "ABDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_23",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "冶炼设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_56"
+      ],
+      "title": "2025 · 多选 23",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 多选 23 · PDF 第 5 页",
+      "options": [],
+      "answer": "BCDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_24",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "建筑机电工程设计与施工标准",
+      "linked_note_keys": [
+        "yj_jd_ch06_02"
+      ],
+      "title": "2025 · 多选 24",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 多选 24 · PDF 第 5 页",
+      "options": [],
+      "answer": "BC",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_25",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "工业机电工程设计与施工标准",
+      "linked_note_keys": [
+        "yj_jd_ch06_14"
+      ],
+      "title": "2025 · 多选 25",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 多选 25 · PDF 第 5 页",
+      "options": [],
+      "answer": "CDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_26",
+      "course": "机电工程项目管理实务",
+      "topic": "第8章 工程招标投标与合同管理",
+      "chapter": "工程合同管理",
+      "linked_note_keys": [
+        "yj_jd_ch08_06"
+      ],
+      "title": "2025 · 多选 26",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 多选 26 · PDF 第 5 页",
+      "options": [],
+      "answer": "ABE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_27",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量检验",
+      "linked_note_keys": [
+        "yj_jd_ch10_07"
+      ],
+      "title": "2025 · 多选 27",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 多选 27 · PDF 第 5 页",
+      "options": [],
+      "answer": "AE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_28",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "施工成本分析与控制",
+      "linked_note_keys": [
+        "yj_jd_ch11_08"
+      ],
+      "title": "2025 · 多选 28",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 多选 28 · PDF 第 6 页",
+      "options": [],
+      "answer": "ABCE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_29",
+      "course": "机电工程项目管理实务",
+      "topic": "第12章 施工安全管理",
+      "chapter": "施工安全管理规定与实施",
+      "linked_note_keys": [
+        "yj_jd_ch12_09"
+      ],
+      "title": "2025 · 多选 29",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 多选 29 · PDF 第 6 页",
+      "options": [],
+      "answer": "AC",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_30",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "工程设备管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_07"
+      ],
+      "title": "2025 · 多选 30",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 多选 30 · PDF 第 6 页",
+      "options": [],
+      "answer": "BE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_31",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "石油化工设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_48",
+        "yj_jd_ch12_04"
+      ],
+      "title": "2025 · 案例 31",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 案例 31 · PDF 第 6 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_32",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "冶炼设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_61",
+        "yj_jd_ch04_62"
+      ],
+      "title": "2025 · 案例 32",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 案例 32 · PDF 第 7 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_33",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "通风与空调工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_19",
+        "yj_jd_ch03_26"
+      ],
+      "title": "2025 · 案例 33",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 案例 33 · PDF 第 8 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_34",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_07",
+        "yj_jd_ch05_11"
+      ],
+      "title": "2025 · 案例 34",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 案例 34 · PDF 第 9 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2025_35",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_20",
+        "yj_jd_ch10_02"
+      ],
+      "title": "2025 · 案例 35",
+      "source_type": "past",
+      "question": "机电真题 · 2025 · 案例 35 · PDF 第 10 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_1",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "焊接技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_12"
+      ],
+      "title": "2024 · 单选 1",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 1 · PDF 第 20 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_2",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "防腐蚀工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_32"
+      ],
+      "title": "2024 · 单选 2",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 2 · PDF 第 20 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_3",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "建设用电及施工的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_08"
+      ],
+      "title": "2024 · 单选 3",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 3 · PDF 第 20 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_4",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用材料",
+      "linked_note_keys": [
+        "yj_jd_ch01_02"
+      ],
+      "title": "2024 · 单选 4",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 4 · PDF 第 20 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_5",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用设备",
+      "linked_note_keys": [
+        "yj_jd_ch01_10"
+      ],
+      "title": "2024 · 单选 5",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 5 · PDF 第 20 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_6",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "工程测量技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_01"
+      ],
+      "title": "2024 · 单选 6",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 6 · PDF 第 20 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_7",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_07"
+      ],
+      "title": "2024 · 单选 7",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 7 · PDF 第 20 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_8",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑给排水与供暖工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_03"
+      ],
+      "title": "2024 · 单选 8",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 8 · PDF 第 21 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_9",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_19"
+      ],
+      "title": "2024 · 单选 9",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 9 · PDF 第 21 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_10",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "自动化仪表工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_31"
+      ],
+      "title": "2024 · 单选 10",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 10 · PDF 第 21 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_11",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_02"
+      ],
+      "title": "2024 · 单选 11",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 11 · PDF 第 21 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_12",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_18"
+      ],
+      "title": "2024 · 单选 12",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 12 · PDF 第 21 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_13",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "计量的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_01"
+      ],
+      "title": "2024 · 单选 13",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 13 · PDF 第 21 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_14",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "特种设备的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_11"
+      ],
+      "title": "2024 · 单选 14",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 14 · PDF 第 21 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_15",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "智能化系统工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_26"
+      ],
+      "title": "2024 · 单选 15",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 15 · PDF 第 22 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_16",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "电梯工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_31"
+      ],
+      "title": "2024 · 单选 16",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 16 · PDF 第 22 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_17",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "建筑机电工程设计与施工标准",
+      "linked_note_keys": [
+        "yj_jd_ch06_10"
+      ],
+      "title": "2024 · 单选 17",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 17 · PDF 第 22 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_18",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑电气工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_12"
+      ],
+      "title": "2024 · 单选 18",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 18 · PDF 第 22 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_19",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "通风与空调工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_17"
+      ],
+      "title": "2024 · 单选 19",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 19 · PDF 第 22 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_20",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "绝热工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_37"
+      ],
+      "title": "2024 · 单选 20",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 单选 20 · PDF 第 22 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_21",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "焊接技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_15"
+      ],
+      "title": "2024 · 多选 21",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 多选 21 · PDF 第 22 页",
+      "options": [],
+      "answer": "BCE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_22",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_53"
+      ],
+      "title": "2024 · 多选 22",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 多选 22 · PDF 第 22 页",
+      "options": [],
+      "answer": "BDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_23",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "冶炼设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_61"
+      ],
+      "title": "2024 · 多选 23",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 多选 23 · PDF 第 23 页",
+      "options": [],
+      "answer": "ABCE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_24",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "建筑机电工程设计与施工标准",
+      "linked_note_keys": [
+        "yj_jd_ch06_07"
+      ],
+      "title": "2024 · 多选 24",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 多选 24 · PDF 第 23 页",
+      "options": [],
+      "answer": "ABDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_25",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "工业机电工程设计与施工标准",
+      "linked_note_keys": [
+        "yj_jd_ch06_11"
+      ],
+      "title": "2024 · 多选 25",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 多选 25 · PDF 第 23 页",
+      "options": [],
+      "answer": "ABD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_26",
+      "course": "机电工程项目管理实务",
+      "topic": "第7章 机电工程企业资质与施工组织",
+      "chapter": "施工组织设计",
+      "linked_note_keys": [
+        "yj_jd_ch07_15"
+      ],
+      "title": "2024 · 多选 26",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 多选 26 · PDF 第 23 页",
+      "options": [],
+      "answer": "ABD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_27",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "项目资金管理",
+      "linked_note_keys": [
+        "yj_jd_ch11_11"
+      ],
+      "title": "2024 · 多选 27",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 多选 27 · PDF 第 23 页",
+      "options": [],
+      "answer": "ABD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_28",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "施工机械管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_12"
+      ],
+      "title": "2024 · 多选 28",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 多选 28 · PDF 第 23 页",
+      "options": [],
+      "answer": "BDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_29",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_14"
+      ],
+      "title": "2024 · 多选 29",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 多选 29 · PDF 第 24 页",
+      "options": [],
+      "answer": "ACDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_30",
+      "course": "机电工程项目管理实务",
+      "topic": "第16章 机电工程运维与保修管理",
+      "chapter": "运维管理",
+      "linked_note_keys": [
+        "yj_jd_ch16_04"
+      ],
+      "title": "2024 · 多选 30",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 多选 30 · PDF 第 24 页",
+      "options": [],
+      "answer": "BC",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_31",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "电梯工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_28",
+        "yj_jd_ch13_04"
+      ],
+      "title": "2024 · 案例 31",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 案例 31 · PDF 第 24 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_32",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "石油化工设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_40",
+        "yj_jd_ch08_05"
+      ],
+      "title": "2024 · 案例 32",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 案例 32 · PDF 第 25 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_33",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "建设用电及施工的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_06",
+        "yj_jd_ch02_10"
+      ],
+      "title": "2024 · 案例 33",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 案例 33 · PDF 第 25 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_34",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "冶炼设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_60",
+        "yj_jd_ch04_04"
+      ],
+      "title": "2024 · 案例 34",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 案例 34 · PDF 第 26 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2024_35",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "通风与空调工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_20",
+        "yj_jd_ch07_12"
+      ],
+      "title": "2024 · 案例 35",
+      "source_type": "past",
+      "question": "机电真题 · 2024 · 案例 35 · PDF 第 27 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_1",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_07"
+      ],
+      "title": "2023 · 单选 1",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 1 · PDF 第 37 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_2",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_55"
+      ],
+      "title": "2023 · 单选 2",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 2 · PDF 第 37 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_3",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_54"
+      ],
+      "title": "2023 · 单选 3",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 3 · PDF 第 37 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_4",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "冶炼设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_64"
+      ],
+      "title": "2023 · 单选 4",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 4 · PDF 第 37 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_5",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_15"
+      ],
+      "title": "2023 · 单选 5",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 5 · PDF 第 37 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_6",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "焊接技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_15"
+      ],
+      "title": "2023 · 单选 6",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 6 · PDF 第 37 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_7",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "自动化仪表工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_28"
+      ],
+      "title": "2023 · 单选 7",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 7 · PDF 第 37 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_8",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "防腐蚀工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_36"
+      ],
+      "title": "2023 · 单选 8",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 8 · PDF 第 38 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_9",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "绝热工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_38"
+      ],
+      "title": "2023 · 单选 9",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 9 · PDF 第 38 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_10",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑给排水与供暖工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_04"
+      ],
+      "title": "2023 · 单选 10",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 10 · PDF 第 38 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_11",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "电梯工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_28"
+      ],
+      "title": "2023 · 单选 11",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 11 · PDF 第 38 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_12",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑电气工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_11"
+      ],
+      "title": "2023 · 单选 12",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 12 · PDF 第 38 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_13",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "通风与空调工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_15"
+      ],
+      "title": "2023 · 单选 13",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 13 · PDF 第 38 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_14",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "智能化系统工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_24"
+      ],
+      "title": "2023 · 单选 14",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 14 · PDF 第 38 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_15",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "消防工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_36"
+      ],
+      "title": "2023 · 单选 15",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 15 · PDF 第 39 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_16",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "施工机械管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_12"
+      ],
+      "title": "2023 · 单选 16",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 16 · PDF 第 39 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_17",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "施工协调管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_15"
+      ],
+      "title": "2023 · 单选 17",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 17 · PDF 第 39 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_18",
+      "course": "机电工程项目管理实务",
+      "topic": "第9章 施工进度管理",
+      "chapter": "施工进度控制",
+      "linked_note_keys": [
+        "yj_jd_ch09_04"
+      ],
+      "title": "2023 · 单选 18",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 18 · PDF 第 39 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_19",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_17"
+      ],
+      "title": "2023 · 单选 19",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 19 · PDF 第 39 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_20",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_09"
+      ],
+      "title": "2023 · 单选 20",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 单选 20 · PDF 第 39 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_21",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用材料",
+      "linked_note_keys": [
+        "yj_jd_ch01_01"
+      ],
+      "title": "2023 · 多选 21",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 多选 21 · PDF 第 39 页",
+      "options": [],
+      "answer": "ACDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_22",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用设备",
+      "linked_note_keys": [
+        "yj_jd_ch01_11"
+      ],
+      "title": "2023 · 多选 22",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 多选 22 · PDF 第 39 页",
+      "options": [],
+      "answer": "BDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_23",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "焊接技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_13"
+      ],
+      "title": "2023 · 多选 23",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 多选 23 · PDF 第 40 页",
+      "options": [],
+      "answer": "BDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_24",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "工程测量技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_01"
+      ],
+      "title": "2023 · 多选 24",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 多选 24 · PDF 第 40 页",
+      "options": [],
+      "answer": "ABCD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_25",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_06"
+      ],
+      "title": "2023 · 多选 25",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 多选 25 · PDF 第 40 页",
+      "options": [],
+      "answer": "ABDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_26",
+      "course": "机电工程项目管理实务",
+      "topic": "第8章 工程招标投标与合同管理",
+      "chapter": "工程合同管理",
+      "linked_note_keys": [
+        "yj_jd_ch08_08"
+      ],
+      "title": "2023 · 多选 26",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 多选 26 · PDF 第 40 页",
+      "options": [],
+      "answer": "ACE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_27",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "工程设备管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_06"
+      ],
+      "title": "2023 · 多选 27",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 多选 27 · PDF 第 40 页",
+      "options": [],
+      "answer": "ADE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_28",
+      "course": "机电工程项目管理实务",
+      "topic": "第7章 机电工程企业资质与施工组织",
+      "chapter": "施工组织设计",
+      "linked_note_keys": [
+        "yj_jd_ch07_09"
+      ],
+      "title": "2023 · 多选 28",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 多选 28 · PDF 第 40 页",
+      "options": [],
+      "answer": "ABDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_29",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "施工图预算",
+      "linked_note_keys": [
+        "yj_jd_ch11_04"
+      ],
+      "title": "2023 · 多选 29",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 多选 29 · PDF 第 41 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_30",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_14"
+      ],
+      "title": "2023 · 多选 30",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 多选 30 · PDF 第 41 页",
+      "options": [],
+      "answer": "AB",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_31",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑给排水与供暖工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_03",
+        "yj_jd_ch14_04"
+      ],
+      "title": "2023 · 案例 31",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 案例 31 · PDF 第 41 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_32",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_51",
+        "yj_jd_ch07_10"
+      ],
+      "title": "2023 · 案例 32",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 案例 32 · PDF 第 41 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_33",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_54",
+        "yj_jd_ch04_17"
+      ],
+      "title": "2023 · 案例 33",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 案例 33 · PDF 第 42 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_34",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_02",
+        "yj_jd_ch04_05"
+      ],
+      "title": "2023 · 案例 34",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 案例 34 · PDF 第 43 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2023_35",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_20",
+        "yj_jd_ch09_02"
+      ],
+      "title": "2023 · 案例 35",
+      "source_type": "past",
+      "question": "机电真题 · 2023 · 案例 35 · PDF 第 44 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_1",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_03"
+      ],
+      "title": "2022补考 · 单选 1",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 1 · PDF 第 55 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_2",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_23"
+      ],
+      "title": "2022补考 · 单选 2",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 2 · PDF 第 55 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_3",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_12"
+      ],
+      "title": "2022补考 · 单选 3",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 3 · PDF 第 55 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_4",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "自动化仪表工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_30"
+      ],
+      "title": "2022补考 · 单选 4",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 4 · PDF 第 55 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_5",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "石油化工设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_47"
+      ],
+      "title": "2022补考 · 单选 5",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 5 · PDF 第 55 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_6",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_55"
+      ],
+      "title": "2022补考 · 单选 6",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 6 · PDF 第 55 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_7",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "防腐蚀工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_34"
+      ],
+      "title": "2022补考 · 单选 7",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 7 · PDF 第 55 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_8",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "绝热工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_39"
+      ],
+      "title": "2022补考 · 单选 8",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 8 · PDF 第 56 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_9",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑给排水与供暖工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_03"
+      ],
+      "title": "2022补考 · 单选 9",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 9 · PDF 第 56 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_10",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑电气工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_12"
+      ],
+      "title": "2022补考 · 单选 10",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 10 · PDF 第 56 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_11",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "智能化系统工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_26"
+      ],
+      "title": "2022补考 · 单选 11",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 11 · PDF 第 56 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_12",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "通风与空调工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_16"
+      ],
+      "title": "2022补考 · 单选 12",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 12 · PDF 第 56 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_13",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "电梯工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_28"
+      ],
+      "title": "2022补考 · 单选 13",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 13 · PDF 第 56 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_14",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "消防工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_32"
+      ],
+      "title": "2022补考 · 单选 14",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 14 · PDF 第 56 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_15",
+      "course": "机电工程项目管理实务",
+      "topic": "第8章 工程招标投标与合同管理",
+      "chapter": "工程合同管理",
+      "linked_note_keys": [
+        "yj_jd_ch08_10"
+      ],
+      "title": "2022补考 · 单选 15",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 15 · PDF 第 57 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_16",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "工程设备管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_04"
+      ],
+      "title": "2022补考 · 单选 16",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 16 · PDF 第 57 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_17",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "工程材料管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_09"
+      ],
+      "title": "2022补考 · 单选 17",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 17 · PDF 第 57 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_18",
+      "course": "机电工程项目管理实务",
+      "topic": "第12章 施工安全管理",
+      "chapter": "施工安全管理规定与实施",
+      "linked_note_keys": [
+        "yj_jd_ch12_08"
+      ],
+      "title": "2022补考 · 单选 18",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 18 · PDF 第 57 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_19",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "施工协调管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_15"
+      ],
+      "title": "2022补考 · 单选 19",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 19 · PDF 第 57 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_20",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "试运行管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_08"
+      ],
+      "title": "2022补考 · 单选 20",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 单选 20 · PDF 第 57 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_21",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用材料",
+      "linked_note_keys": [
+        "yj_jd_ch01_03"
+      ],
+      "title": "2022补考 · 多选 21",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 多选 21 · PDF 第 57 页",
+      "options": [],
+      "answer": "ABD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_22",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用设备",
+      "linked_note_keys": [
+        "yj_jd_ch01_09"
+      ],
+      "title": "2022补考 · 多选 22",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 多选 22 · PDF 第 57 页",
+      "options": [],
+      "answer": "ABC",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_23",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "工程测量技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_04"
+      ],
+      "title": "2022补考 · 多选 23",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 多选 23 · PDF 第 58 页",
+      "options": [],
+      "answer": "AC",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_24",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_10"
+      ],
+      "title": "2022补考 · 多选 24",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 多选 24 · PDF 第 58 页",
+      "options": [],
+      "answer": "ABCE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_25",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "焊接技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_15"
+      ],
+      "title": "2022补考 · 多选 25",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 多选 25 · PDF 第 58 页",
+      "options": [],
+      "answer": "ACE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_26",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "通风与空调工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_14"
+      ],
+      "title": "2022补考 · 多选 26",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 多选 26 · PDF 第 58 页",
+      "options": [],
+      "answer": "BDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_27",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "计量的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_04"
+      ],
+      "title": "2022补考 · 多选 27",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 多选 27 · PDF 第 58 页",
+      "options": [],
+      "answer": "CDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_28",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "建设用电及施工的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_05"
+      ],
+      "title": "2022补考 · 多选 28",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 多选 28 · PDF 第 58 页",
+      "options": [],
+      "answer": "ABC",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_29",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "特种设备的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_09"
+      ],
+      "title": "2022补考 · 多选 29",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 多选 29 · PDF 第 59 页",
+      "options": [],
+      "answer": "ADE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_30",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_12"
+      ],
+      "title": "2022补考 · 多选 30",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 多选 30 · PDF 第 59 页",
+      "options": [],
+      "answer": "BCE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_31",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "特种设备的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_10",
+        "yj_jd_ch02_07"
+      ],
+      "title": "2022补考 · 案例 31",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 案例 31 · PDF 第 59 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_32",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_19",
+        "yj_jd_ch04_25"
+      ],
+      "title": "2022补考 · 案例 32",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 案例 32 · PDF 第 60 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_33",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "施工协调管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_14",
+        "yj_jd_ch08_07"
+      ],
+      "title": "2022补考 · 案例 33",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 案例 33 · PDF 第 61 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_34",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_11",
+        "yj_jd_ch04_19"
+      ],
+      "title": "2022补考 · 案例 34",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 案例 34 · PDF 第 61 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022b_35",
+      "course": "机电工程项目管理实务",
+      "topic": "第9章 施工进度管理",
+      "chapter": "工程费用-进度偏差分析与控制",
+      "linked_note_keys": [
+        "yj_jd_ch09_06",
+        "yj_jd_ch03_19"
+      ],
+      "title": "2022补考 · 案例 35",
+      "source_type": "past",
+      "question": "机电真题 · 2022补考 · 案例 35 · PDF 第 62 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_1",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_19"
+      ],
+      "title": "2022 · 单选 1",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 1 · PDF 第 69 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_2",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_15"
+      ],
+      "title": "2022 · 单选 2",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 2 · PDF 第 69 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_3",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "通风与空调工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_15"
+      ],
+      "title": "2022 · 单选 3",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 3 · PDF 第 69 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_4",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "电梯工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_31"
+      ],
+      "title": "2022 · 单选 4",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 4 · PDF 第 69 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_5",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "绝热工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_37"
+      ],
+      "title": "2022 · 单选 5",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 5 · PDF 第 69 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_6",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑给排水与供暖工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_06"
+      ],
+      "title": "2022 · 单选 6",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 6 · PDF 第 69 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_7",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "建筑机电工程设计与施工标准",
+      "linked_note_keys": [
+        "yj_jd_ch06_10"
+      ],
+      "title": "2022 · 单选 7",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 7 · PDF 第 69 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_8",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "焊接技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_15"
+      ],
+      "title": "2022 · 单选 8",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 8 · PDF 第 70 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_9",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "智能化系统工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_24"
+      ],
+      "title": "2022 · 单选 9",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 9 · PDF 第 70 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_10",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "防腐蚀工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_34"
+      ],
+      "title": "2022 · 单选 10",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 10 · PDF 第 70 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_11",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_55"
+      ],
+      "title": "2022 · 单选 11",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 11 · PDF 第 70 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_12",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "自动化仪表工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_30"
+      ],
+      "title": "2022 · 单选 12",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 12 · PDF 第 70 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_13",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_03"
+      ],
+      "title": "2022 · 单选 13",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 13 · PDF 第 70 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_14",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "项目资金管理",
+      "linked_note_keys": [
+        "yj_jd_ch11_11"
+      ],
+      "title": "2022 · 单选 14",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 14 · PDF 第 70 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_15",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑电气工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_13"
+      ],
+      "title": "2022 · 单选 15",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 15 · PDF 第 71 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_16",
+      "course": "机电工程项目管理实务",
+      "topic": "第8章 工程招标投标与合同管理",
+      "chapter": "工程合同管理",
+      "linked_note_keys": [
+        "yj_jd_ch08_11"
+      ],
+      "title": "2022 · 单选 16",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 16 · PDF 第 71 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_17",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "施工协调管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_14"
+      ],
+      "title": "2022 · 单选 17",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 17 · PDF 第 71 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_18",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "试运行管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_07"
+      ],
+      "title": "2022 · 单选 18",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 18 · PDF 第 71 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_19",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "工程设备管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_05"
+      ],
+      "title": "2022 · 单选 19",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 19 · PDF 第 71 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_20",
+      "course": "机电工程项目管理实务",
+      "topic": "第12章 施工安全管理",
+      "chapter": "施工安全管理规定与实施",
+      "linked_note_keys": [
+        "yj_jd_ch12_07"
+      ],
+      "title": "2022 · 单选 20",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 单选 20 · PDF 第 71 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_21",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用材料",
+      "linked_note_keys": [
+        "yj_jd_ch01_02"
+      ],
+      "title": "2022 · 多选 21",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 多选 21 · PDF 第 71 页",
+      "options": [],
+      "answer": "CD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_22",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用设备",
+      "linked_note_keys": [
+        "yj_jd_ch01_10"
+      ],
+      "title": "2022 · 多选 22",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 多选 22 · PDF 第 71 页",
+      "options": [],
+      "answer": "ABCE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_23",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "工程测量技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_04"
+      ],
+      "title": "2022 · 多选 23",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 多选 23 · PDF 第 72 页",
+      "options": [],
+      "answer": "ACE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_24",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_06"
+      ],
+      "title": "2022 · 多选 24",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 多选 24 · PDF 第 72 页",
+      "options": [],
+      "answer": "ACDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_25",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "计量的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_03"
+      ],
+      "title": "2022 · 多选 25",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 多选 25 · PDF 第 72 页",
+      "options": [],
+      "answer": "ABDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_26",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "建设用电及施工的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_07"
+      ],
+      "title": "2022 · 多选 26",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 多选 26 · PDF 第 72 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_27",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_12"
+      ],
+      "title": "2022 · 多选 27",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 多选 27 · PDF 第 72 页",
+      "options": [],
+      "answer": "ACD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_28",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "特种设备的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_10"
+      ],
+      "title": "2022 · 多选 28",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 多选 28 · PDF 第 72 页",
+      "options": [],
+      "answer": "ADE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_29",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "焊接技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_12"
+      ],
+      "title": "2022 · 多选 29",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 多选 29 · PDF 第 73 页",
+      "options": [],
+      "answer": "ACD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_30",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_09"
+      ],
+      "title": "2022 · 多选 30",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 多选 30 · PDF 第 73 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_31",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_17",
+        "yj_jd_ch05_10"
+      ],
+      "title": "2022 · 案例 31",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 案例 31 · PDF 第 73 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_32",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "通风与空调工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_19",
+        "yj_jd_ch15_09"
+      ],
+      "title": "2022 · 案例 32",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 案例 32 · PDF 第 74 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_33",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "人力资源管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_01",
+        "yj_jd_ch03_09"
+      ],
+      "title": "2022 · 案例 33",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 案例 33 · PDF 第 74 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_34",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_07",
+        "yj_jd_ch09_06"
+      ],
+      "title": "2022 · 案例 34",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 案例 34 · PDF 第 75 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2022_35",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "电梯工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_31",
+        "yj_jd_ch08_12"
+      ],
+      "title": "2022 · 案例 35",
+      "source_type": "past",
+      "question": "机电真题 · 2022 · 案例 35 · PDF 第 76 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_1",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_14"
+      ],
+      "title": "2021 · 单选 1",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 1 · PDF 第 86 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_2",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "防腐蚀工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_34"
+      ],
+      "title": "2021 · 单选 2",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 2 · PDF 第 86 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_3",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑给排水与供暖工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_01"
+      ],
+      "title": "2021 · 单选 3",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 3 · PDF 第 86 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_4",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "冶炼设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_63"
+      ],
+      "title": "2021 · 单选 4",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 4 · PDF 第 86 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_5",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "绝热工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_38"
+      ],
+      "title": "2021 · 单选 5",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 5 · PDF 第 86 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_6",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "自动化仪表工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_30"
+      ],
+      "title": "2021 · 单选 6",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 6 · PDF 第 86 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_7",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑电气工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_09"
+      ],
+      "title": "2021 · 单选 7",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 7 · PDF 第 86 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_8",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_55"
+      ],
+      "title": "2021 · 单选 8",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 8 · PDF 第 87 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_9",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "石油化工设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_46"
+      ],
+      "title": "2021 · 单选 9",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 9 · PDF 第 87 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_10",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_01"
+      ],
+      "title": "2021 · 单选 10",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 10 · PDF 第 87 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_11",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑电气工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_11"
+      ],
+      "title": "2021 · 单选 11",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 11 · PDF 第 87 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_12",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "通风与空调工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_21"
+      ],
+      "title": "2021 · 单选 12",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 12 · PDF 第 87 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_13",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "电梯工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_31"
+      ],
+      "title": "2021 · 单选 13",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 13 · PDF 第 87 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_14",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "智能化系统工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_25"
+      ],
+      "title": "2021 · 单选 14",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 14 · PDF 第 87 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_15",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "消防工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_35"
+      ],
+      "title": "2021 · 单选 15",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 15 · PDF 第 88 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_16",
+      "course": "机电工程项目管理实务",
+      "topic": "第7章 机电工程企业资质与施工组织",
+      "chapter": "施工项目管理机构",
+      "linked_note_keys": [
+        "yj_jd_ch07_05"
+      ],
+      "title": "2021 · 单选 16",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 16 · PDF 第 88 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_17",
+      "course": "机电工程项目管理实务",
+      "topic": "第8章 工程招标投标与合同管理",
+      "chapter": "工程招标投标",
+      "linked_note_keys": [
+        "yj_jd_ch08_04"
+      ],
+      "title": "2021 · 单选 17",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 17 · PDF 第 88 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_18",
+      "course": "机电工程项目管理实务",
+      "topic": "第8章 工程招标投标与合同管理",
+      "chapter": "工程合同管理",
+      "linked_note_keys": [
+        "yj_jd_ch08_08"
+      ],
+      "title": "2021 · 单选 18",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 18 · PDF 第 88 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_19",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "施工图预算",
+      "linked_note_keys": [
+        "yj_jd_ch11_02"
+      ],
+      "title": "2021 · 单选 19",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 19 · PDF 第 88 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_20",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_13"
+      ],
+      "title": "2021 · 单选 20",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 单选 20 · PDF 第 88 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_21",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用材料",
+      "linked_note_keys": [
+        "yj_jd_ch01_05"
+      ],
+      "title": "2021 · 多选 21",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 多选 21 · PDF 第 88 页",
+      "options": [],
+      "answer": "ABE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_22",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用设备",
+      "linked_note_keys": [
+        "yj_jd_ch01_09"
+      ],
+      "title": "2021 · 多选 22",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 多选 22 · PDF 第 88 页",
+      "options": [],
+      "answer": "ABCD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_23",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "工程测量技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_01"
+      ],
+      "title": "2021 · 多选 23",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 多选 23 · PDF 第 89 页",
+      "options": [],
+      "answer": "ABCE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_24",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "建设用电及施工的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_05"
+      ],
+      "title": "2021 · 多选 24",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 多选 24 · PDF 第 89 页",
+      "options": [],
+      "answer": "ABCE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_25",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "特种设备的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_11"
+      ],
+      "title": "2021 · 多选 25",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 多选 25 · PDF 第 89 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_26",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "试运行管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_07"
+      ],
+      "title": "2021 · 多选 26",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 多选 26 · PDF 第 89 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_27",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量检验",
+      "linked_note_keys": [
+        "yj_jd_ch10_09"
+      ],
+      "title": "2021 · 多选 27",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 多选 27 · PDF 第 89 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_28",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_06"
+      ],
+      "title": "2021 · 多选 28",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 多选 28 · PDF 第 89 页",
+      "options": [],
+      "answer": "ABCD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_29",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "计量的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_02"
+      ],
+      "title": "2021 · 多选 29",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 多选 29 · PDF 第 90 页",
+      "options": [],
+      "answer": "BCD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_30",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "焊接技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_15"
+      ],
+      "title": "2021 · 多选 30",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 多选 30 · PDF 第 90 页",
+      "options": [],
+      "answer": "AC",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_31",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "施工成本分析与控制",
+      "linked_note_keys": [
+        "yj_jd_ch11_09",
+        "yj_jd_ch09_02"
+      ],
+      "title": "2021 · 案例 31",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 案例 31 · PDF 第 90 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_32",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_23",
+        "yj_jd_ch07_08"
+      ],
+      "title": "2021 · 案例 32",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 案例 32 · PDF 第 91 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_33",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_05",
+        "yj_jd_ch12_09"
+      ],
+      "title": "2021 · 案例 33",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 案例 33 · PDF 第 92 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_34",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_18",
+        "yj_jd_ch08_12"
+      ],
+      "title": "2021 · 案例 34",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 案例 34 · PDF 第 93 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2021_35",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_03",
+        "yj_jd_ch04_09"
+      ],
+      "title": "2021 · 案例 35",
+      "source_type": "past",
+      "question": "机电真题 · 2021 · 案例 35 · PDF 第 94 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_1",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用材料",
+      "linked_note_keys": [
+        "yj_jd_ch01_07"
+      ],
+      "title": "2020 · 单选 1",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 1 · PDF 第 104 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_2",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_50"
+      ],
+      "title": "2020 · 单选 2",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 2 · PDF 第 104 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_3",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "工程测量技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_02"
+      ],
+      "title": "2020 · 单选 3",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 3 · PDF 第 104 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_4",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_54"
+      ],
+      "title": "2020 · 单选 4",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 4 · PDF 第 104 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_5",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "自动化仪表工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_31"
+      ],
+      "title": "2020 · 单选 5",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 5 · PDF 第 104 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_6",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "防腐蚀工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_32"
+      ],
+      "title": "2020 · 单选 6",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 6 · PDF 第 104 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_7",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "绝热工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_39"
+      ],
+      "title": "2020 · 单选 7",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 7 · PDF 第 104 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_8",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "冶炼设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_63"
+      ],
+      "title": "2020 · 单选 8",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 8 · PDF 第 105 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_9",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "电梯工程安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_28"
+      ],
+      "title": "2020 · 单选 9",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 9 · PDF 第 105 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_10",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "消防工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_33"
+      ],
+      "title": "2020 · 单选 10",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 10 · PDF 第 105 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_11",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "工程设备管理",
+      "linked_note_keys": [
+        "yj_jd_ch14_07"
+      ],
+      "title": "2020 · 单选 11",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 11 · PDF 第 105 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_12",
+      "course": "机电工程项目管理实务",
+      "topic": "第7章 机电工程企业资质与施工组织",
+      "chapter": "施工组织设计",
+      "linked_note_keys": [
+        "yj_jd_ch07_08"
+      ],
+      "title": "2020 · 单选 12",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 12 · PDF 第 105 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_13",
+      "course": "机电工程项目管理实务",
+      "topic": "第12章 施工安全管理",
+      "chapter": "施工安全管理规定与实施",
+      "linked_note_keys": [
+        "yj_jd_ch12_09"
+      ],
+      "title": "2020 · 单选 13",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 13 · PDF 第 105 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_14",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量检验",
+      "linked_note_keys": [
+        "yj_jd_ch10_08"
+      ],
+      "title": "2020 · 单选 14",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 14 · PDF 第 105 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_15",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_09"
+      ],
+      "title": "2020 · 单选 15",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 15 · PDF 第 105 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_16",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "计量的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_01"
+      ],
+      "title": "2020 · 单选 16",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 16 · PDF 第 106 页",
+      "options": [],
+      "answer": "B",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_17",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "建设用电及施工的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_08"
+      ],
+      "title": "2020 · 单选 17",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 17 · PDF 第 106 页",
+      "options": [],
+      "answer": "D",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_18",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "特种设备的规定",
+      "linked_note_keys": [
+        "yj_jd_ch05_10"
+      ],
+      "title": "2020 · 单选 18",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 18 · PDF 第 106 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_19",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_09"
+      ],
+      "title": "2020 · 单选 19",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 19 · PDF 第 106 页",
+      "options": [],
+      "answer": "C",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_20",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "linked_note_keys": [
+        "yj_jd_ch15_13"
+      ],
+      "title": "2020 · 单选 20",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 单选 20 · PDF 第 106 页",
+      "options": [],
+      "answer": "A",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_21",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_07"
+      ],
+      "title": "2020 · 多选 21",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 多选 21 · PDF 第 106 页",
+      "options": [],
+      "answer": "AB",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_22",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "焊接技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_14"
+      ],
+      "title": "2020 · 多选 22",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 多选 22 · PDF 第 106 页",
+      "options": [],
+      "answer": "BC",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_23",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_07"
+      ],
+      "title": "2020 · 多选 23",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 多选 23 · PDF 第 107 页",
+      "options": [],
+      "answer": "ABE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_24",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_22"
+      ],
+      "title": "2020 · 多选 24",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 多选 24 · PDF 第 107 页",
+      "options": [],
+      "answer": "BDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_25",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_14"
+      ],
+      "title": "2020 · 多选 25",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 多选 25 · PDF 第 107 页",
+      "options": [],
+      "answer": "AD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_26",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "石油化工设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_47"
+      ],
+      "title": "2020 · 多选 26",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 多选 26 · PDF 第 107 页",
+      "options": [],
+      "answer": "ABC",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_27",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑给排水与供暖工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_03"
+      ],
+      "title": "2020 · 多选 27",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 多选 27 · PDF 第 107 页",
+      "options": [],
+      "answer": "ABDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_28",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑电气工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_10"
+      ],
+      "title": "2020 · 多选 28",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 多选 28 · PDF 第 107 页",
+      "options": [],
+      "answer": "ABDE",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_29",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "绝热工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_38"
+      ],
+      "title": "2020 · 多选 29",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 多选 29 · PDF 第 107 页",
+      "options": [],
+      "answer": "ACD",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_30",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "智能化系统工程施工技术",
+      "linked_note_keys": [
+        "yj_jd_ch03_25"
+      ],
+      "title": "2020 · 多选 30",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 多选 30 · PDF 第 108 页",
+      "options": [],
+      "answer": "ABC",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_31",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "焊接技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_16",
+        "yj_jd_ch03_16"
+      ],
+      "title": "2020 · 案例 31",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 案例 31 · PDF 第 108 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_32",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_54",
+        "yj_jd_ch04_53"
+      ],
+      "title": "2020 · 案例 32",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 案例 32 · PDF 第 109 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_33",
+      "course": "机电工程项目管理实务",
+      "topic": "第12章 施工安全管理",
+      "chapter": "安全风险管理策划",
+      "linked_note_keys": [
+        "yj_jd_ch12_03",
+        "yj_jd_ch02_04"
+      ],
+      "title": "2020 · 案例 33",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 案例 33 · PDF 第 109 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_34",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "linked_note_keys": [
+        "yj_jd_ch04_20",
+        "yj_jd_ch09_02"
+      ],
+      "title": "2020 · 案例 34",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 案例 34 · PDF 第 110 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    },
+    {
+      "quiz_key": "jd_past_2020_35",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "linked_note_keys": [
+        "yj_jd_ch02_07",
+        "yj_jd_ch05_11"
+      ],
+      "title": "2020 · 案例 35",
+      "source_type": "past",
+      "question": "机电真题 · 2020 · 案例 35 · PDF 第 111 页",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "请在本设备打开机电个人资料包查看原文和解析。"
+    }
+  ],
+  "case_guides": {
+    "jd_past_2025_31": [
+      "长输管线",
+      "按资质、堆放、穿越、焊接拆开。危险品仓库先列各品种的实际量与临界量之比，再求和判断。"
+    ],
+    "jd_past_2025_32": [
+      "空分冷箱",
+      "将基础验收与箱体安装分成两栏。计算泄漏率前，先按同一时间段整理温度、压力和计时数据。"
+    ],
+    "jd_past_2025_33": [
+      "办公楼空调",
+      "复验按设备批次整理。风量表逐行写出实测值减设计值、再除以设计值，保留偏差正负号。"
+    ],
+    "jd_past_2025_34": [
+      "电站定子吊装",
+      "先画吊索受力图，分清钢丝绳根数、受力股数和角度基准。每股拉力与破断力必须使用同一单位。"
+    ],
+    "jd_past_2025_35": [
+      "变配电工程",
+      "分清 T11、T21，分别标注电压侧及试验项目。直流电阻先找最大、最小、平均值，再判断适用限值。"
+    ],
+    "jd_past_2024_31": [
+      "商务楼电梯",
+      "沿图把编号对应到机房、井道与轿厢。把承重梁施工前的检查和绿色施工评价的实施时点分开。"
+    ],
+    "jd_past_2024_32": [
+      "处理厂塔器",
+      "按投标接收、到货复验、就位找正三阶段作答。检查题中采用的测量基准是否一致。"
+    ],
+    "jd_past_2024_33": [
+      "山地风电",
+      "先标出履带与路基箱的长边方向，再用履带长度和单块覆盖宽度复核数量。接地问题单独列项。"
+    ],
+    "jd_past_2024_34": [
+      "轧机安装",
+      "按基准、紧固、测量面、联轴器读数、齿轮间隙五项检查。每个仪器后都写出它测什么。"
+    ],
+    "jd_past_2024_35": [
+      "生物医药洁净室",
+      "先在表格中重排清洁、安装、调试的先后关系。碳排放题按冷热源、输送和末端逐项核对边界。"
+    ],
+    "jd_past_2023_31": [
+      "综合楼给排水",
+      "把供应商调查、采购文件、管道穿缝和水泵检测分成四类。改错题要同时写出错误部位和整改动作。"
+    ],
+    "jd_past_2023_32": [
+      "干熄焦发电",
+      "分别判断专项方案和专家论证，理由里注明涉及的设备、作业和参数。把原解析中有争议的部分单列。"
+    ],
+    "jd_past_2023_33": [
+      "厂房管网与发电机",
+      "先确定高低点和测压位置，再列试验压力。发电机另按气密性试验、穿转子前检查分别回答。"
+    ],
+    "jd_past_2023_34": [
+      "压缩机安装",
+      "按图中 A 至 D 逐点对应风险。法兰几何偏差、机组位移与轴瓦配合是三组不同的检查量。"
+    ],
+    "jd_past_2023_35": [
+      "商务楼进度",
+      "逐条列出网络路径和总时长，压缩一步就重查一次关键线路。设备试验与劳动力管理分开写。"
+    ],
+    "jd_past_2022b_31": [
+      "反应器吊装",
+      "把安装许可与方案审批分开。每种绳扣分别列破断力、受力股数和实际拉力，再比较安全系数。"
+    ],
+    "jd_past_2022b_32": [
+      "热电联产",
+      "电缆按各段长度排盘，检查是否存在不允许的接头。吊芯检查与漏油处置分别从质量、环境角度回答。"
+    ],
+    "jd_past_2022b_33": [
+      "商场空调分包",
+      "先制表对应总包管理职责与现场调度职责，再在图上逐个指出支架设置与管道连接的错误。"
+    ],
+    "jd_past_2022b_34": [
+      "宾馆吊装运输",
+      "吊装口按尺寸、起重机按工况分别验算。调整日期时同时核对作业顺序、设备到场时间和既有障碍。"
+    ],
+    "jd_past_2022b_35": [
+      "集热器与污水管",
+      "把第 12 天的预算单价、实际完成量、计划完成量与已支付金额列成表，再计算费用、进度偏差和绩效指数。"
+    ],
+    "jd_past_2022_31": [
+      "蒸汽系统",
+      "依据题给设备参数判断适用范围。分别算管道试验压力与设备可承受压力，再判能否合并。"
+    ],
+    "jd_past_2022_32": [
+      "风机盘管",
+      "按安装前试验、图中连接、系统联合试运三个时点排查。把季节限制写进验收条件。"
+    ],
+    "jd_past_2022_33": [
+      "办公楼电力",
+      "区分采购文件的编制、审核和批准人。整改时对照配电柜与信号线两个对象，避免串项。"
+    ],
+    "jd_past_2022_34": [
+      "模块化安装",
+      "风险识别按预制、运输和吊装分段。月度偏差题先核对给的是累计数还是当月数。"
+    ],
+    "jd_past_2022_35": [
+      "超高层扶梯",
+      "把制造监造、进场资料、传动防护、安装精度和违约责任对应到责任人及证据。"
+    ],
+    "jd_past_2021_31": [
+      "商务楼制冷",
+      "把每个管理动作归入成本控制措施，再用工序先后约束排查进度计划，试验顺序单列。"
+    ],
+    "jd_past_2021_32": [
+      "电动机试运",
+      "先按图识别端子连接方式。干燥、试运检查和转向调整分别对应不同的作业阶段。"
+    ],
+    "jd_past_2021_33": [
+      "EPC 与仪表",
+      "取压点按管内介质和位置判断。联轴器装配按题给温度、过盈量和工艺过程解释。"
+    ],
+    "jd_past_2021_34": [
+      "工业改造索赔",
+      "列出事件、责任方、费用、依据四栏。索赔与管道清洗分开计算，卫生器具小问注意教材变更。"
+    ],
+    "jd_past_2021_35": [
+      "压缩厂房",
+      "将专项方案、计量器具、垫铁与螺栓、试运记录按先后排好。每处整改后补写检验记录。"
+    ],
+    "jd_past_2020_31": [
+      "制药厂工艺管道",
+      "把资源落实情况逐条标为满足或待改。再按图查试压边界、仪表位置与临时措施。"
+    ],
+    "jd_past_2020_32": [
+      "电厂凝汽器",
+      "按设备连接、隐蔽验收、凝汽器灌水、轴系复找四个节点整理。每个节点写明前置状态。"
+    ],
+    "jd_past_2020_33": [
+      "生物新材料",
+      "图中风险按人、设备、环境逐项排查。测量题分清标高、纵横中心线与所需仪器。"
+    ],
+    "jd_past_2020_34": [
+      "园区变电所",
+      "用紧前工作推最早完成时间，重算压缩后工期。把高低压两侧的试验设备和参数分列。"
+    ],
+    "jd_past_2020_35": [
+      "矿山冶炼",
+      "质量问题按频数降序算累计百分比。钢丝绳按用途分栏，不能共用一个安全系数。"
+    ],
+    "jd_past_2026_31": [
+      "酒店机电",
+      "把临时用电、管道试验表、喷头和应急物资分成四组。对照每一行的管径、工作压力与试验压力。"
+    ],
+    "jd_past_2026_32": [
+      "吸收塔",
+      "分段验收列几何尺寸，焊材库列环境控制，缆风绳核对数量、夹角及锚固条件，再补风险清单。"
+    ],
+    "jd_past_2026_33": [
+      "热风炉与赢得值",
+      "先按紧前关系求最长线路，再用同一时点的已完预算费用分别减实际费用和计划预算费用。分开解释符号。"
+    ],
+    "jd_past_2026_34": [
+      "装配式机房",
+      "漏风量计算先统一面积和时间单位，分别算允许总量与实测总量。设计变更程序和冷却塔运行另列。"
+    ],
+    "jd_past_2026_35": [
+      "塔器吊装",
+      "主吊与辅助机分别判断论证条件。按工况表选参数，把构件、索具、吊钩及绳重列成清单，检查有无重复计重。"
+    ]
+  }
+}

@@ -1792,6 +1792,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
           </div>
 
           <!-- 展开式无编号教材目录筛选器 -->
+          <section id="jd-panel" hidden style="margin:12px 0;padding:14px;border:1px solid #14715b44;border-radius:12px;font-size:13px;line-height:1.65"></section>
           <details class="course-index" id="quizIndex"><summary>按章节和考点筛题</summary><div id="quizTopicDeck" class="topic-deck"></div></details>
 
           <button class="btn btn-outline" id="mockRecap" hidden>仅看本次试卷 · 返回全部题目</button><div id="quizWorkArea"></div>
@@ -3213,6 +3214,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const byNote=new Map(data.notes.map(n=>[n.note_key,n]));
     const byQuiz=new Map(data.quizzes.map(q=>[q.quiz_key,q]));
     for(const p of packs) {
+      if(p.pack_id==='jd_papers_v1'){jdCatalog=p.quizzes;jdGuides=p.case_guides;if(!jd)continue;}
       if(p.pack_id==='geotech_pro_lxy_case14')caseDirectory=p.case_index||[];
       if(p.pack_id==='geotech_pro_fei27')feiIndex=p.manual_index||[];
       if(p.pack_id==='geotech_pro_manual26')manualIndex=p.manual_index||[];
@@ -3829,6 +3831,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     activeStdTab = isGeotechProExam() ? "norms" : "drive";
     $("#todayText").textContent = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long", day: "numeric", weekday: "long" }).format(new Date());
     renderAll();
+    await jdStart();
     await syncBuiltInDistilledPacks();
     $("#oldBackup").hidden=!(await idbGet("pre-upgrade"));
     if(location.hash==='#installation' && data.exams.some(e=>e.id==='exam_cost_install')){
@@ -3836,7 +3839,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       resetSearch();renderAll();switchView('home');
     }
     const startRoute=location.hash;
-    if(soilRoutes.includes(startRoute)){
+    if(startRoute==='#jd-papers'){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
       const opening=beginSoilRoute();
       await initCloud();
       if(opening && location.hash===startRoute && selectedCourse===opening &&
@@ -4138,7 +4141,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   /* 弹窗快速刷关联题目（从点到题） */
   function openQuizQuickPopup(quizId) {
     let q = (data.quizzes || []).find(x => x.id === quizId);
-    if (!q) { toast("未找到该题目"); return; }
+    q=jdView(q);if (!q) { toast("未找到该题目"); return; }
     let prof = getExamProfile();
     openModal(`${q.source_type === "ai_variant" ? "🤖 AI 变式题" : "📜 历年真题"} · ${q.title}`, `
       <div>
@@ -4146,7 +4149,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
           <span class="gene-badge ${q.source_type === "ai_variant" ? "gene-variant" : "gene-past"}">${q.source_type === "ai_variant" ? `AI 变式题${q.variant_subtype ? " · " + esc(q.variant_subtype) : ""}` : "历年真题"}</span>
           <span class="sn-badge">${esc(q.course)} · ${esc(q.chapter || "")}</span>
         </div>
-        <div class="sn-card-body" style="margin-bottom:10px">${esc(q.question || "")}</div>
+        <div class="sn-card-body" style="margin-bottom:10px">${jdRich(esc(q.question || ""))}</div>
         ${Array.isArray(q.options) && q.options.length ? `<div class="sn-card-body" style="margin-bottom:10px;color:#475569">${esc(q.options.join("\n"))}</div>` : ""}
         ${renderImagesHtml(q.images)}
         <details class="guide-collapse">
@@ -4164,6 +4167,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
 
   /* 考官视角结构化解析渲染 */
   function renderExaminerAnalysisHtml(item, prof) {
+    item=jdView(item);
     let blocks = [];
     if(item.answer)blocks.push('<div class="examiner-block"><b>参考答案</b>'+esc(item.answer)+'</div>');
     if (prof === "geotech_pro" || prof === "geotech_basic") {
@@ -4177,7 +4181,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       if (item.scoring_points) blocks.push(`<div class="examiner-block score-block"><b>✅ 标准踩分点</b>${renderClozeHtml(item.scoring_points, false)}</div>`);
     }
     if (item.ai_analysis) {
-      blocks.push(`<div class="examiner-block"><b>✨ 完整深度解析</b>${renderClozeHtml(item.ai_analysis, false)}</div>`);
+      blocks.push(`<div class="examiner-block"><b>${jd?.bank[item.quiz_key]?'机构参考解析 · PDF '+jd.bank[item.quiz_key].ap:'✨ 完整深度解析'}</b>${jdRich(renderClozeHtml(item.ai_analysis, false))}</div>`);
     }
     if (!blocks.length) return `<div class="examiner-block">暂无解析，点击「编辑」补充考官视角解析。</div>`;
     return `<div class="examiner-grid">${blocks.join("")}</div>`;
@@ -4236,7 +4240,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       let isQuizReview = cur.item_type === "quiz";
       let srcNote = !isQuizReview ? (data.notes || []).find(n => n.id === cur.ref_id) : null;
       let srcQuiz = isQuizReview ? (data.quizzes || []).find(q => q.id === cur.ref_id) : null;
-      let linkedNotesForQuiz = srcQuiz ? getNotesForQuiz(srcQuiz) : [];
+      srcQuiz=jdView(srcQuiz);let linkedNotesForQuiz = srcQuiz ? getNotesForQuiz(srcQuiz) : [];
 
       let frontBody = "";
       const openBook = prof === "geotech_pro" && !isQuizReview;
@@ -4257,7 +4261,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
           </div>`;
       } else if (srcQuiz) {
         frontBody = `
-          <div class="sn-card-body">${esc(srcQuiz.question || "")}</div>
+          <div class="sn-card-body">${jdRich(esc(srcQuiz.question || ""))}</div>
           ${Array.isArray(srcQuiz.options) && srcQuiz.options.length ? `<div class="sn-card-body" style="margin-top:8px;color:#64748b">${esc(srcQuiz.options.join("\n"))}</div>` : ""}
           ${renderImagesHtml(srcQuiz.images)}`;
       } else {
@@ -4404,6 +4408,134 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
 
   /* 2. 考官视角真题库 & AI 变式题库 & 双向锚定 */
+  let jd=null,jdYear='',jdKind='',jdPage=2,jdCatalog=[],jdDraft={},jdGuides={},jdShow=false;
+  const jdId='private-jidian-v1',jdYears=['2026','2025','2024','2023','2022补考','2022','2021','2020'];
+  const jdSections=[[2,'常用材料'],[3,'常用设备'],[5,'测量'],[9,'起重'],[18,'焊接'],[24,'建筑管道'],[29,'建筑电气'],[42,'通风空调'],[55,'智能化'],[59,'电梯'],[63,'消防'],[65,'机械安装'],[76,'工业管道'],[89,'电气装置'],[102,'自动化仪表'],[104,'防腐与绝热'],[106,'石油化工'],[116,'发电'],[119,'冶炼'],[124,'质量'],[129,'成本'],[130,'安全'],[134,'绿色建造'],[136,'资源协调'],[145,'试运行与验收'],[147,'运维与保修']];
+  function jdOpen(){
+    if(!data.exams.some(e=>e.id==='exam_constructor_1')||mockState.active)return;
+    data.active_exam_id='exam_constructor_1';
+    selectedCourse='全部';selectedPoint=selectedTopic='';resetSearch();
+    jdYear='2026';jdKind='';renderAll();switchView('quiz');
+  }
+  async function jdAccept(raw){
+    try{
+      const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+      if(Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('')!=='d77bcdfba9d713bbba01904c07508f5643a1ac5ea1af047f3f57dc899db2bdf4')throw Error();
+      const pack=JSON.parse(raw);
+      const saved=await idbPut(raw,jdId);
+      jd=pack;await syncBuiltInDistilledPacks();jdOpen();
+      toast(saved?'机电资料已保存在此浏览器':'存储不足，本次打开期间可练习');
+    }catch(e){toast('资料校验失败，请选择原始机电个人版 HTML 文件')}
+  }
+  async function jdStart(){
+    const embedded=document.getElementById('jd-private');
+    const raw=embedded?embedded.textContent:await idbGet(jdId);
+    if(raw)try{jd=JSON.parse(raw)}catch{}
+    if(embedded&&location.protocol==='file:'&&!location.hash)location.hash='jd-papers';
+  }
+  window.addEventListener('hashchange',()=>{if(location.hash==='#jd-papers')jdOpen()});
+  function jdReceive(){
+    if(location.hash!=='#jd-papers'||!window.opener||location.protocol!=='https:')return;
+    const receive=e=>{
+      if(e.source!==window.opener||e.origin!=='null'||e.data?.kind!=='jd-bank')return;
+      window.removeEventListener('message',receive);jdAccept(e.data.raw);
+    };
+    window.addEventListener('message',receive);
+    window.opener.postMessage('jd-ready','*');
+  }
+  function jdView(q){
+    const x=jd?.bank[q?.quiz_key];if(!x)return q;
+    return {...q,question:x.question,options:x.options,ai_analysis:x.ai_analysis,answer:x.answer,hint:jdGuides[q.quiz_key]?.[1]};
+  }
+  function jdRich(s){
+    return s.replace(/@@(img\d+_\d+|slide\d+)@@/g,(tag,key)=>jd?.out[key]?'<img loading="lazy" style="display:block;max-width:100%;height:auto;margin:10px auto;cursor:zoom-in" data-jd-img="'+key+'" alt="题图或原页解析" src="'+jd.out[key]+'">':'');
+  }
+  function jdSource(q){
+    const x=jd?.bank[q.quiz_key];if(!x)return '';
+    const name=x.year==='2026'?'2026一建真题解析--机电9':'233-机电-历年真题-2020-2025';
+    return '<button type="button" class="chip-btn" data-jump-anchor="《'+name+'》 P'+x.p+'">'+(x.year==='2026'?'老妖精':'233')+' · PDF '+x.p+'</button>'+(x.warn?'<span class="sn-badge err-badge">'+esc(x.warn)+' · 仅对照</span>':'');
+  }
+  function jdPanel(){
+    const root=$('#jd-panel');
+    root.hidden=data.active_exam_id!=='exam_constructor_1'||mockState.active;
+    if(root.hidden)return;
+    const group={};
+    for(const q of jdCatalog)group[q.chapter]=(group[q.chapter]||0)+1;
+    const chip=(v,t,sel,attr)=>'<button type="button" class="chip-btn '+(sel===v?'primary-chip':'')+'" data-jd-'+attr+'="'+esc(v)+'">'+esc(t)+'</button>';
+    const row=(s)=>'<div class="sn-tags" style="margin:8px 0;gap:6px">'+s+'</div>';
+    const local=document.getElementById('jd-private');
+    root.innerHTML='<b>机电历年真题 · 2020—2026</b>　8 套 · 280 题'+(local?row('<button class="btn btn-primary" id="jd-launch">在我的学习网站启用</button>'):'')+
+      (!jd?'<p>原题和默写页只保存在你的设备。首次使用请选择「机电真题与默写本-个人版.html」，或从个人版点「在我的学习网站启用」。</p><input id="jd-import" aria-label="选择机电个人版" type="file" accept=".html">':
+      row([['','全部'],...jdYears.map(y=>[y,y]),['dict','小超人默写本']].map(([v,t])=>chip(v,t,jdYear,'year')).join(''))+
+      (jdYear==='dict'?'':row(['','单选','多选','案例','待核对'].map(t=>chip(t,t||'全部题型',jdKind,'kind')).join(''))+
+      '<div class="muted">按机构回忆版核对。多选全部选对才记为答对，漏选可看练习分。'+(jdYear==='2025'?'2025 卷标注为不完整版。':'')+'缺项和标注过期的题仅供对照。</div>'))+
+      '<details style="margin-top:9px"><summary>高频考点 · 每题按首个关联考点统计，含补考与旧题</summary>'+row(Object.entries(group).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([t,c])=>jd?chip(t,t+' · '+c,null,'point'):'<span class="sn-badge">'+esc(t)+' · '+c+'</span>').join(''))+'</details>';
+    if(jdCatalog.length && jdYear!=='dict'){
+      const selected=jdYears.includes(jdYear)?jdYear:'2026';
+      const choices=jdCatalog.filter(q=>jdGuides[q.quiz_key] && (!jd||q.title.startsWith(selected)));
+      root.insertAdjacentHTML('beforeend','<details style="margin-top:8px"><summary>案例解题提示 · '+(jd?selected+' 年':'8 套卷 · 可直接查阅')+'</summary>'+choices.map(q=>{
+        const [name,tip]=jdGuides[q.quiz_key];
+        const note=examNotes().find(n=>n.note_key===q.linked_note_keys[0]);
+        return '<details style="margin:8px 0 8px 10px"><summary>'+esc(q.title+' · '+name)+'</summary><p>'+esc(tip)+'</p>'+(note?'<button class="chip-btn" data-open-linked-note="'+esc(note.id)+'">对照教材 · '+esc(note.chapter)+'</button>':'')+'</details>';
+      }).join('')+'</details>');
+    }
+    if(local)$('#jd-launch').onclick=()=>{
+      const child=window.open('https://ziheixingchen-del.github.io/study/#jd-papers','_blank');
+      if(!child){toast('请在网站选择这个 HTML 文件');return}
+      const send=e=>{
+        if(e.source!==child||e.origin!=='https://ziheixingchen-del.github.io'||e.data!=='jd-ready')return;
+        window.removeEventListener('message',send);
+        child.postMessage({kind:'jd-bank',raw:local.textContent},e.origin);
+      };
+      window.addEventListener('message',send);
+    };
+    if($('#jd-import'))$('#jd-import').onchange=async e=>{
+      const f=e.target.files[0];if(!f)return;
+      const s=await f.text(),tag='<script id="jd-private" type="application/json">',start=s.indexOf(tag);
+      if(start<0){toast('请选择机电个人版 HTML');return}
+      await jdAccept(s.slice(start+tag.length,s.indexOf('</scr'+'ipt>',start)));
+    };
+  }
+  function jdSheet(){
+    const [edge,src]=jd.sheets[jdPage-2];
+    $('#quizWorkArea').innerHTML='<article class="sn-card"><div class="sn-tags"><select id="jd-sect" aria-label="默写章节">'+jdSections.map(([p,t],i)=>'<option value="'+p+'" '+(jdPage>=p&&jdPage<(jdSections[i+1]?.[0]||150)?'selected':'')+'>'+t+' · '+p+'</option>').join('')+'</select><button class="chip-btn" data-jd-step="-1">上一页</button><input aria-label="默写书页" id="jd-num" type="number" min="2" max="149" style="width:64px" value="'+jdPage+'"> / 149 <button class="chip-btn" data-jd-step="1">下一页</button><button class="chip-btn primary-chip" data-jd-toggle>'+ (jdShow?'遮住答案':'核对答案')+'</button><button class="chip-btn" data-jump-anchor="《XCR-机电-默写本-小超人》 P'+(jdPage+1)+'">PDF '+(jdPage+1)+'</button></div>'+
+      '<div style="overflow:auto"><img alt="默写本书页 '+jdPage+'" style="width:100%;min-width:580px;display:block;clip-path:inset(0 '+(jdShow?0:100-edge)+'% 0 0)" src="'+src+'"></div><textarea style="width:100%" rows="5" id="jd-write" placeholder="写下关键词或完整答案，草稿只保存在本机"></textarea></article>';
+    const draft=$('#jd-write'),key='jd-memo-'+jdPage;
+    draft.value=localStorage.getItem(key)||'';
+    draft.oninput=()=>localStorage.setItem(key,draft.value);
+    $('#jd-sect').onchange=$('#jd-num').onchange=e=>jdGo(+e.target.value);
+  }
+  function jdGo(n){jdPage=Math.min(149,Math.max(2,Math.round(n)||2));jdShow=false;jdSheet()}
+  function jdMulti(item,user){
+    const key=item.id,chosen=user||jdDraft[key]||'',correct=item.answer;
+    const marks=chosen.split('').every(t=>correct.includes(t))?(chosen===correct?2:chosen.length*.5):0;
+    return '<div class="quiz-options">'+item.options.map(o=>{
+      const t=o[0],sel=chosen.includes(t);
+      return '<button type="button" class="quiz-opt '+(user?(correct.includes(t)?'correct':sel?'wrong':''):sel?'chosen':'')+'" aria-pressed="'+sel+'" data-jd-opt="'+key+'" data-letter="'+t+'" '+(user?'disabled':'')+'>'+(sel?'☑ ':'☐ ')+esc(o)+'</button>';
+    }).join('')+'</div>'+(user?'<p>已选 '+esc(user)+' · 练习分 '+marks+' / 2</p>'+renderExaminerAnalysisHtml(item,getExamProfile()):'<button type="button" class="chip-btn primary-chip" data-pick-opt="'+key+'" data-opt-val="'+chosen+'" '+(!chosen?'disabled':'')+'>提交多选</button>');
+  }
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-jd-year],[data-jd-kind],[data-jd-step],[data-jd-toggle],[data-jd-point],[data-jd-opt],[data-jd-img]');
+    if(!btn)return;
+    const d=btn.dataset;
+    if(d.jdImg){openModal('题图与解析','<div style="overflow:auto"><img style="max-width:none" src="'+jd.out[d.jdImg]+'"></div>');return}
+    if(d.jdOpt){
+      const k=d.jdOpt,v=d.letter,s=jdDraft[k]||'';
+      jdDraft[k]=s.includes(v)?s.replace(v,''):(s+v).split('').sort().join('');
+      const card=btn.closest('article');
+      btn.classList.toggle('chosen');btn.setAttribute('aria-pressed',String(jdDraft[k].includes(v)));
+      btn.textContent=(jdDraft[k].includes(v)?'☑ ':'☐ ')+btn.textContent.slice(2);
+      const send=card.querySelector('[data-pick-opt]');send.dataset.optVal=jdDraft[k];send.disabled=!jdDraft[k];return
+    }
+    if('jdToggle' in d){jdShow=!jdShow;jdSheet();return}
+    if(d.jdStep){jdGo(jdPage+Number(d.jdStep));return}
+    if('jdYear' in d||d.jdPoint){
+      jdYear=d.jdYear||'';jdKind='';quizTopicFilter='';quizPointFilter=d.jdPoint||'';
+      $('#quizCourseFilter').value='';$('#quizPoolFilter').value='all';$('#quizSearch').value='';$('#quizSourceFilter').value=d.jdPoint?'past':'all';
+    }else jdKind=d.jdKind;
+    mockState.recap=false;renderQuiz();
+  });
+
   function renderQuiz() {
     let prof = getExamProfile();
     let isEng = prof === "grad_english";
@@ -4442,18 +4574,28 @@ progress{width:100%;height:7px;accent-color:#16745b}
     $('#quizWorkArea').classList.toggle('exam-mode',mockState.active);
     $('#quizIndex').hidden=mockState.active;
     $('#quizMainPane .toolbar').hidden=mockState.active;
-    let list = examQuizzes();
+    jdPanel();
+    const dict=data.active_exam_id==='exam_constructor_1'&&jd&&jdYear==='dict'&&!mockState.active;
+    $('#quizIndex').hidden=mockState.active||dict;
+    $('#quizMainPane .toolbar').hidden=mockState.active||dict;
+    if(dict){$('#mockRecap').hidden=true;jdSheet();return}
+    let list = examQuizzes().filter(x=>jd||!x.quiz_key?.startsWith('jd_past_')).map(jdView);
     const recap=mockState.recap && mode==='review';
     if (mockState.active || recap) {
       list = mockState.ids.map(id => list.find(x => x.id === id)).filter(Boolean);
     } else {
       list = list.filter(item => {
+        if(jd && data.active_exam_id==='exam_constructor_1'){
+          const x=jd.bank[item.quiz_key];
+          if(jdYear&&x?.year!==jdYear)return false;
+          if(jdKind&&(!x||(jdKind==='待核对'?!x.warn:jdKind!==(x.num<=20?'单选':x.num<=30?'多选':'案例'))))return false;
+        }
         if (pool === "wrong_only" && !(item.wrong_count > 0)) return false;
         if (sourceFilter !== "all" && (item.source_type || "past") !== sourceFilter) return false;
         if (fCourse && item.course !== fCourse) return false;
         if (quizTopicFilter && item.topic && item.topic !== quizTopicFilter) return false;
         if (quizPointFilter && item.chapter !== quizPointFilter) return false;
-        if (q && ![item.title, item.question, item.ai_analysis, item.examiner_intent, item.trap, item.scoring_points, item.std_ref, item.std_chain, item.chapter, item.topic].join(" ").toLowerCase().includes(q)) return false;
+        if (q && ![item.title, item.question, ...(item.options||[]), item.ai_analysis, item.examiner_intent, item.trap, item.scoring_points, item.std_ref, item.std_chain, item.chapter, item.topic].join(" ").toLowerCase().includes(q)) return false;
         return true;
       });
     }
@@ -4473,7 +4615,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const renderSourceBadge = item => {
       let isVar = item.source_type === "ai_variant";
       let label = isVar ? `AI 变式题${item.variant_subtype ? " · " + item.variant_subtype : ""}` : "历年真题";
-      return updateButton(item) + (item.attempts ? `<span class="sn-badge">答对 ${item.correct_count||0} / ${item.attempts}</span>`:"") + `<span class="gene-badge ${isVar ? "gene-variant" : "gene-past"}">${esc(label)}</span>`;
+      return jdSource(item) + updateButton(item) + (item.attempts ? `<span class="sn-badge">答对 ${item.correct_count||0} / ${item.attempts}</span>`:"") + `<span class="gene-badge ${isVar ? "gene-variant" : "gene-past"}">${esc(label)}</span>`;
     };
 
     if (mode === "practice" || mockState.active) {
@@ -4483,7 +4625,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
             let userAns = userQuizAnswers[item.id];
             let errCnt = item.wrong_count || 0;
             let hasOpts = Array.isArray(item.options) && item.options.length > 0;
-            let optsHtml = hasOpts && /^[a-z]$/i.test(item.answer?.trim()) ? `
+            let optsHtml = !mockState.active && jd?.bank[item.quiz_key] && hasOpts && /^[A-E]{2,4}$/.test(item.answer) ? jdMulti(item,userAns) : hasOpts && /^[a-z]$/i.test(item.answer?.trim()) ? `
               <div class="quiz-options">
                 ${item.options.map(opt => {
                   let letter = opt.trim().slice(0, 1).toUpperCase();
@@ -4525,10 +4667,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
                   <div class="sn-tags">
                     ${errCnt > 0 ? `<button class="chip-btn slay-chip" data-slay-quiz="${item.id}">⚔️ 斩题</button>` : ""}
                     ${userAns ? `<button class="chip-btn" data-redo-quiz="${item.id}">重做</button>` : ""}
-                    <button class="chip-btn desktop-only-inline" data-edit-quiz="${item.id}">编辑</button>
+                    <button class="chip-btn desktop-only-inline" ${jd?.bank[item.quiz_key]?'disabled style="display:none"':''} data-edit-quiz="${item.id}">编辑</button>
                   </div>
                 </div>
-                <div class="sn-card-body">${esc(item.question || "")}</div>
+                <div class="sn-card-body">${jdRich(esc(item.question || ""))}</div>
                 ${renderImagesHtml(item.images)}
                 ${optsHtml}
                 <div class="sn-card-foot">
@@ -4566,11 +4708,11 @@ progress{width:100%;height:7px;accent-color:#16745b}
                     </div>
                     <div class="sn-tags">
                       ${errCnt > 0 ? `<button class="chip-btn slay-chip" data-slay-quiz="${item.id}">⚔️ 斩题</button>` : ""}
-                      <button class="chip-btn desktop-only-inline" data-edit-quiz="${item.id}">编辑</button>
+                      <button class="chip-btn desktop-only-inline" ${jd?.bank[item.quiz_key]?'disabled style="display:none"':''} data-edit-quiz="${item.id}">编辑</button>
                       <button class="chip-btn desktop-only-inline" data-del-quiz="${item.id}">删除</button>
                     </div>
                   </div>
-                  <div class="sn-card-body">${esc(item.question || "")}</div>
+                  <div class="sn-card-body">${jdRich(esc(item.question || ""))}</div>
                   ${Array.isArray(item.options) && item.options.length ? `<div class="sn-card-body" style="margin-top:8px;color:#646a73">${esc(item.options.join("\n"))}</div>` : ""}
                   ${renderImagesHtml(item.images)}
                   ${renderExaminerAnalysisHtml(item, prof)}
@@ -5300,7 +5442,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(ans&&ans===q.answer.trim().toUpperCase())q.correct_count=(q.correct_count||0)+1;
   }
   function startMockExamModal() {
-    const eligible=examQuizzes().filter(q=>q.options?.length>=2 && /^[A-Z]$/i.test(q.answer?.trim()) && q.options.some(o=>o.trim()[0]?.toUpperCase()===q.answer.trim().toUpperCase()));
+    const eligible=examQuizzes().map(jdView).filter(q=>q.options?.length>=2 && /^[A-Z]$/i.test(q.answer?.trim()) && q.options.some(o=>o.trim()[0]?.toUpperCase()===q.answer.trim().toUpperCase()));
     let totalAvailable = eligible.length;
     if (!totalAvailable) { toast("当前没有可自动判分的单选题"); return; }
     openModal("⏱️ 开启考前随机模拟计时测试", `
@@ -6547,7 +6689,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       let qid = pickOpt.dataset.pickOpt, val = pickOpt.dataset.optVal;
       if (mockState.active){userQuizAnswers[qid]=val;renderQuiz();return;}
       if(userQuizAnswers[qid])return;
-      userQuizAnswers[qid] = val;
+      delete jdDraft[qid];userQuizAnswers[qid] = val;
       let qObj = data.quizzes.find(x => x.id === qid);
       if(qObj)trackAnswer(qObj,val);
       recordStudyLog("reviewed_quizzes", 1);
@@ -6569,7 +6711,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if (revCase) { let el = $("#case-reveal-" + revCase); if (el) el.style.display = "block"; }
 
     let redoQ = e.target.closest("[data-redo-quiz]")?.dataset.redoQuiz;
-    if (redoQ) { delete userQuizAnswers[redoQ]; renderQuiz(); }
+    if (redoQ) { delete jdDraft[redoQ]; delete userQuizAnswers[redoQ]; renderQuiz(); }
     let slayQ = e.target.closest("[data-slay-quiz]")?.dataset.slayQuiz;
     if (slayQ) {
       let qObj = data.quizzes.find(x => x.id === slayQ);
@@ -6788,7 +6930,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   $("#examSelect").onchange = e => {
     drawer(false);
     if(phoneScreen())window.scrollTo(0,0);
-    if(location.hash==="#installation" || soilRoutes.includes(location.hash)){
+    if(location.hash==="#installation" || location.hash==="#jd-papers" || soilRoutes.includes(location.hash)){
       try{history.replaceState(null,"",location.href.split("#")[0])}catch{}
     }
     resetSearch();data.active_exam_id = e.target.value;

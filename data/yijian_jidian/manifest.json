@@ -108,6 +108,12 @@
       "exam_id": "exam_constructor_1",
       "file": "data/yijian_jidian/practice.json",
       "title": "机电专项练习"
+    },
+    {
+      "id": "jd_papers_v1",
+      "exam_id": "exam_constructor_1",
+      "title": "机电历年真题 · 2020—2026",
+      "file": "data/yijian_jidian/papers.json"
     }
   ]
 }
