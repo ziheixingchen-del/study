@@ -1,5 +1,5 @@
 {
-  "version": "geotech.soil.2",
+  "version": "geotech.knowledge.3",
   "packs": [
     {
       "id": "geotech_pro_jcgc_ch01_v1",
@@ -66,6 +66,12 @@
       "exam_id": "exam_geotech_pro",
       "file": "data/geotech_pro/huashan.json",
       "title": "华山土力学一本通（2027）"
+    },
+    {
+      "id": "geotech_pro_lxy14",
+      "exam_id": "exam_geotech_pro",
+      "file": "data/geotech_pro/lxy.json",
+      "title": "专业知识精讲（李向阳 · 2014）"
     }
   ]
 }

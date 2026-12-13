@@ -2716,10 +2716,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
       const key=normalizeFile(name);
       if(/真题|习题|模拟题|题库|试卷|练习/.test(key))return {...r,category:'真题'};
       if(isGeotechProExam()){
-        const soil=all.find(book=>/^(土力学（第三版）·|清华大学土力学-|27华山土力学一本通)/.test(book)&&pdfMatch({book},{name})===6);
+        const soil=all.find(book=>/^(土力学（第三版）·|清华大学土力学-|27华山土力学一本通|专业考试考点精讲-专业知识（李向阳）)/.test(book)&&pdfMatch({book},{name})===6);
         if(soil){
-          const hs=soil.startsWith('27华山'),lecture=hs||soil.startsWith('清华大学');
-          return {...r,category:lecture?'讲义':'教材',book:soil,course:soilBooks[hs?2:Number(lecture)]};
+          const li=soil.startsWith('专业考试考点精讲'),hs=soil.startsWith('27华山'),lecture=li||hs||soil.startsWith('清华大学');
+          return {...r,category:lecture?'讲义':'教材',book:soil,course:soilBooks[li?3:hs?2:Number(lecture)]};
         }
       }
       if(/封面|目录/.test(key))return {...r,category:'教材'};
@@ -3158,8 +3158,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
         reconcileMicros();closeModal(); saveLocal();
       });
   }
-  const soilBooks = ['土力学（第三版）','土力学 · 清华讲义（2023）','华山土力学一本通（2027）'];
-  const soilRoutes = ['#soil-book','#soil-lectures','#soil-huashan'];
+  const soilBooks = ['土力学（第三版）','土力学 · 清华讲义（2023）','华山土力学一本通（2027）','专业知识精讲（李向阳 · 2014）'];
+  const soilRoutes = ['#soil-book','#soil-lectures','#soil-huashan','#pro-lxy'];
   const soilPairs = new Map();
   function indexSoilNotes(notes) {
     for(const n of notes) {
@@ -3213,7 +3213,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const byQuiz=new Map(data.quizzes.map(q=>[q.quiz_key,q]));
     for(const p of packs) {
       if(addPackTopics(p))dirty=true;
-      if(['geotech_pro_soil_lectures','geotech_pro_huashan27'].includes(p.pack_id))indexSoilNotes(p.notes);
+      if(['geotech_pro_soil_lectures','geotech_pro_huashan27','geotech_pro_lxy14'].includes(p.pack_id))indexSoilNotes(p.notes);
       const legacy=!!data.synced_packs[p.pack_id] && !known[p.pack_id];
       const seen=new Set(known[p.pack_id]||[]);
       const range=p.title.match(/\(P(\d+)[\-–]P?(\d+)\)/);
@@ -3267,7 +3267,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
   function pdfMatch(a,f) {
     const name=f.name.replace(/\s+/g,'');
-    if(/^(土力学（第三版）·|清华大学土力学-|27华山土力学一本通)/.test(a.book)){
+    if(/^(土力学（第三版）·|清华大学土力学-|27华山土力学一本通|专业考试考点精讲-专业知识（李向阳）)/.test(a.book)){
       const stem=a.book.replace(/^土力学（第三版）·/,'').replace(/\s+/g,'');
       return name.replace(/\.pdf$/i,'')===stem?6:0;
     }
@@ -4027,7 +4027,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(related.length){
       out='<div class="sn-tags soil-related">'+related.map(x=>
         '<button type="button" class="chip-btn anchor-chip" data-open-linked-note="'+esc(x.id)+'">'+
-        (x.course===soilBooks[0]?'教材对照':x.course===soilBooks[2]?'华山对照':'讲义对照')+' · '+esc(x.title)+' ↗</button>').join('')+'</div>';
+        (x.course===soilBooks[0]?'教材对照':x.course===soilBooks[2]?'华山对照':x.course===soilBooks[3]?'精讲对照':x.course===soilBooks[1]?'讲义对照':'基础工程对照')+' · '+esc(x.title)+' ↗</button>').join('')+'</div>';
     }
     const i=soilModelKeys.indexOf(n.note_key);
     if(i<0)return out;
@@ -4090,7 +4090,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     // 正文 100% 平权展示（支持【】遮罩挖空）
     html += `<div class="sn-card-body">${renderClozeHtml(n.content || "", enableMask)}</div>`;
 
-    if(prof==='geotech_pro' && soilBooks.includes(n.course))html+=soilExtras(n);
+    if(prof==='geotech_pro' && (soilBooks.includes(n.course)||soilPairs.has(n.note_key)))html+=soilExtras(n);
 
     // 一建 / 一造：底部讲义口诀外挂折叠块（无则不占空间）
     if (prof === "jian_zao" && n.guide_note && n.guide_note.trim()) {
@@ -4614,9 +4614,18 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const soilIndex=soilBooks.indexOf(selectedCourse);
     $('#soilNav').innerHTML=prof!=='geotech_pro'?'':soilBooks.map((course,i)=>
       '<button class="chip-btn '+(soilIndex===i?'primary-chip':'')+'" data-soil="'+i+'">'+
-      ['土力学第三版','清华讲义','华山一本通'][i]+' · '+notes.filter(n=>n.course===course).length+' 张</button>'
+      ['土力学第三版','清华讲义','华山一本通','李向阳精讲'][i]+' · '+notes.filter(n=>n.course===course).length+' 张</button>'
     ).join('')+(soilIndex>=0?'<button class="chip-btn" data-soil-quiz="'+soilIndex+'">配套自测 · '+
       examQuizzes().filter(q=>q.course===selectedCourse).length+' 题</button>':'');
+    if(soilIndex===3 && prof==='geotech_pro'){
+      const link=(label,p)=>'<button class="chip-btn" data-jump-anchor="《专业考试考点精讲-专业知识（李向阳）》 P'+p+'">'+label+' · '+p+'</button>';
+      const drills=[[47,69,79],[85,89,93],[108,121,134],[161,176,187],[212,223,232],[249,261,271],[289,301,309],[347,362,373],[388,397,406],[412,416,418],[421,429,438]];
+      const byChapter='<details><summary style="cursor:pointer">原书练习 · 逐章单选、多选与总结（PDF 页码）</summary>'+drills.map((pages,i)=>'<div class="sn-tags" style="margin:8px 0">第 '+(i+1)+' 章 '+pages.map((p,j)=>link(['单选','多选','总结'][j],p)).join('')+'</div>').join('')+'</details>';
+      const papers=[[2012,442,451,460,464],[2013,470,479,490,495],[2014,500,509,520,523]];
+      $('#soilNav').insertAdjacentHTML('beforeend','<div style="flex-basis:100%;padding:12px;border-left:3px solid #b48b43;background:var(--card);font-size:13px;line-height:1.8"><b>2014 版 · 历史资料</b>　规范条文和限值请按题定版本核对。'+byChapter+'<details><summary style="cursor:pointer">原书索引 · 2012–2014 真题与注解、附表（PDF 页码）</summary>'+
+        papers.map(([year,...pages])=>'<div class="sn-tags" style="margin:8px 0">'+year+' 年 '+pages.map((p,i)=>link(["上午卷","下午卷","上午注解","下午注解"][i],p)).join('')+'</div>').join('')+
+        '<div class="sn-tags">'+link('盾构分类',310)+link('项目总投资',439)+link('建安费用',440)+'</div></details></div>');
+    }
     if(soilIndex===2 && prof==='geotech_pro') $('#soilNav').insertAdjacentHTML('beforeend','<button class="chip-btn" data-soil="2" data-errata="1">12 月 02 日勘误速查</button>');
     let geneSel = $("#geneFilterSelect");
     if (geneSel) {
