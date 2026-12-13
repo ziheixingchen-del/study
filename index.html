@@ -444,6 +444,13 @@ body {
   white-space: pre-wrap;
 }
 
+#soilNav:not(:empty){display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.soil-related{margin:14px 0 0}
+.soil-related button{white-space:normal;text-align:left;overflow-wrap:anywhere;height:auto}
+.soil-model{padding:12px 14px;background:#eef7f4;border-radius:10px;margin:12px 0;font-size:14px;line-height:1.7}
+.soil-model summary{cursor:pointer;color:#116450;font-weight:650}
+.soil-model input{display:block;min-height:32px;padding:0;width:100%;accent-color:#176856}
+.soil-model output{display:block;color:#124777;font-weight:700}
 mark.geo-key {
   color:#104e87;background:#e4f1ff;font-weight:700;
   border-radius:3px;padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone;
@@ -1814,6 +1821,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
           <button class="btn btn-primary desktop-only-inline" id="newNoteBtn">＋ 新建知识卡</button>
         </div>
 
+        <div id="soilNav" class="sn-tags"></div>
         <div id="librarySpec"></div><div class="course-pills" id="courseTree"></div>
         <!-- 扁平展开的教材完整目录（无 1.1.1 深层编号） -->
         <details class="course-index"><summary>按章节和考点筛选</summary><div id="knowledgeTopicDeck" class="topic-deck"></div></details><div id="notePagination"></div>
@@ -2707,6 +2715,13 @@ progress{width:100%;height:7px;accent-color:#16745b}
       if(!name){r.name='网盘资料 '+(i+1);return r;}
       const key=normalizeFile(name);
       if(/真题|习题|模拟题|题库|试卷|练习/.test(key))return {...r,category:'真题'};
+      if(isGeotechProExam()){
+        const soil=all.find(book=>/^(土力学（第三版）·|清华大学土力学-)/.test(book)&&pdfMatch({book},{name})===6);
+        if(soil){
+          const lecture=soil.startsWith('清华大学');
+          return {...r,category:lecture?'讲义':'教材',book:soil,course:soilBooks[Number(lecture)]};
+        }
+      }
       if(/封面|目录/.test(key))return {...r,category:'教材'};
       const ch=+key.match(/第0*(\d+)章/)?.[1];
       const hit=index.filter(x=>(!ch||ch===x.chapter)&&key.includes(normalizeFile(x.title))&&(!/20\d\d/.test(key)||key.includes(x.book.slice(0,4))));
@@ -3143,6 +3158,34 @@ progress{width:100%;height:7px;accent-color:#16745b}
         reconcileMicros();closeModal(); saveLocal();
       });
   }
+  const soilBooks = ['土力学（第三版）','土力学 · 清华讲义（2023）'];
+  const soilRoutes = ['#soil-book','#soil-lectures'];
+  const soilPairs = new Map();
+  function indexSoilNotes(notes) {
+    for(const n of notes) {
+      if(!n.textbook_key) continue;
+      for(const [a,b] of [[n.note_key,n.textbook_key],[n.textbook_key,n.note_key]]) {
+        if(!soilPairs.has(a)) soilPairs.set(a,new Set());
+        soilPairs.get(a).add(b);
+      }
+    }
+  }
+  function addPackTopics(pack) {
+    const exam=data.exams.find(e=>e.id===pack.exam_id);
+    if(!exam||!pack.topics?.length)return false;
+    let changed=false;
+    for(const topic of pack.topics) {
+      let course=exam.courses.find(c=>c.name===topic.course);
+      if(!course){course={name:topic.course,topics:[]};exam.courses.push(course);changed=true;}
+      const list=normalizeCourse(course).topics;
+      const row=list.find(t=>t.name===topic.name);
+      if(!row){list.push({name:topic.name,points:[...topic.points]});changed=true;}
+      else for(const pt of topic.points) {
+        if(!(row.points ||= []).includes(pt)){row.points.push(pt);changed=true;}
+      }
+    }
+    return changed;
+  }
   async function syncBuiltInDistilledPacks() {
     const target=data;
     const readJson=async path=>{
@@ -3169,6 +3212,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const byNote=new Map(data.notes.map(n=>[n.note_key,n]));
     const byQuiz=new Map(data.quizzes.map(q=>[q.quiz_key,q]));
     for(const p of packs) {
+      if(addPackTopics(p))dirty=true;
+      if(p.pack_id==='geotech_pro_soil_lectures')indexSoilNotes(p.notes);
       const legacy=!!data.synced_packs[p.pack_id] && !known[p.pack_id];
       const seen=new Set(known[p.pack_id]||[]);
       const range=p.title.match(/\(P(\d+)[\-–]P?(\d+)\)/);
@@ -3178,6 +3223,12 @@ progress{width:100%;height:7px;accent-color:#16745b}
         for(const raw of (quiz?p.quizzes:p.notes)||[]) {
           const key=raw[keyName]; if(!key) continue;
           let item=map.get(key);
+          // 旧版手工导入保留了卡片键，题目只有题干和关联信息。沿用原题 ID 与答题记录。
+          if(!item && quiz && soilBooks.includes(raw.course)){
+            item=data.quizzes.find(q=>!q.quiz_key && q.exam_id===p.exam_id &&
+              q.course===raw.course && q.topic===raw.topic && q.question===raw.question);
+            if(item){item.quiz_key=key;map.set(key,item);dirty=true;}
+          }
           const initial=!item;
           if(!item && (seen.has(key)||legacy||data.hidden_sources?.[key])) {seen.add(key);continue;}
           if(!item) {
@@ -3216,6 +3267,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
   function pdfMatch(a,f) {
     const name=f.name.replace(/\s+/g,'');
+    if(/^(土力学（第三版）·|清华大学土力学-)/.test(a.book)){
+      const stem=a.book.replace(/^土力学（第三版）·/,'').replace(/\s+/g,'');
+      return name.replace(/\.pdf$/i,'')===stem?6:0;
+    }
     if(a.book===standardBook)return name.includes(standardBook)&&!name.includes('2013')?6:0;
     const num=['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六'][a.chapter];
     const chapter=a.chapter && (name.includes('第'+a.chapter+'章')||name.includes('第'+num+'章'));
@@ -3776,8 +3831,25 @@ progress{width:100%;height:7px;accent-color:#16745b}
       data.active_exam_id='exam_cost_install';
       resetSearch();renderAll();switchView('home');
     }
-    initCloud();
+    const startRoute=location.hash;
+    if(soilRoutes.includes(startRoute)){
+      const opening=beginSoilRoute();
+      await initCloud();
+      if(opening && location.hash===startRoute && selectedCourse===opening &&
+          $('#view-knowledge').classList.contains('active') && !isGeotechProExam()) beginSoilRoute();
+    } else {
+      initCloud();
+    }
   }
+  function beginSoilRoute(){
+    const course=soilBooks[soilRoutes.indexOf(location.hash)];
+    if(!course || !data.exams.some(e=>e.id==='exam_geotech_pro') || mockState.active)return;
+    data.active_exam_id='exam_geotech_pro';
+    selectedCourse=course;selectedPoint=selectedTopic='';activeStdTab='norms';
+    resetSearch();renderAll();switchView('knowledge');
+    return course;
+  }
+  window.addEventListener('hashchange',beginSoilRoute);
 
   function switchView(v) {
     if (v === "mindmap") v = "knowledge";
@@ -3934,6 +4006,44 @@ progress{width:100%;height:7px;accent-color:#16745b}
     return badges.join(" ");
   }
 
+  const soilModels=[
+['两端沉降差与倾斜','两点相距 12 m，左端沉降 36 mm。','右端沉降','mm',0,60,12,1,x=>'差值 '+Math.abs(x-36)+' mm　｜　倾斜约 '+(Math.abs(x-36)/12000).toFixed(4),'把右端也调到 36 mm，观察绝对沉降与差异沉降的区别。'],
+['级配曲线的中段','讲义第 22 页 · d₁₀=0.005 mm，d₆₀=0.33 mm。','d₃₀','mm',0.015,0.1,0.063,0.001,x=>{let v=x*x/(.005*.33);return 'Cu = 66　｜　Cc = '+v.toFixed(3)+(v>=1&&v<=3?'　落入 1～3':'　超出 1～3')},'试试 0.030、0.063 和 0.081 mm，比较中间粒径变化的影响。'],
+['从等势降读孔压','上游水头 22 m，每降 0.5 m。固定位置水头 8.8 m，γw=10 kN/m³。','已经过的势降','格',0,10,1,1,x=>'总水头 '+(22-.5*x).toFixed(1)+' m　｜　孔压 '+(132-5*x)+' kPa','第 77 页 a 点对应 1 格。其他格数是固定高程的练习假设。'],
+['降水与有效应力','计算点始终在水下。重度从 20 变为 18 kN/m³，水重度 10 kN/m³。','降深','m',0,5,2,.5,x=>'Δσ = '+(-2*x)+'　｜　Δu = '+(-10*x)+'　｜　Δσ′ = '+(8*x)+' kPa','分别计算总应力和孔压的变化，最后相减。'],
+['排水路径与时间','均匀初始超孔压，cv=2 mm²/min。达到 90% 固结需 t=0.848Hd²/cv。','土层厚度','mm',10,60,20,2,x=>'单面 '+(.424*x*x).toFixed(1)+' min　｜　双面 '+(.106*x*x).toFixed(1)+' min','同时比较两种边界。试着把厚度加倍。'],
+['有效应力路径','围压不变，B=1，偏应力增量 80 kPa。采用课件半和、半差坐标。','孔压系数 A','',-.5,1,.5,.05,x=>'Δp′ = '+(40-80*x).toFixed(0)+' kPa　｜　Δq′ = 40 kPa　｜　'+(x===.5?'竖直':x>.5?'向左上':'向右上'),'第 78 页 · 从 A=0 调到 A=1，找到左右转向的分界。'],
+['朗肯主动土压力','竖直光滑墙，水平干砂，无超载，H=6 m，γ=18 kN/m³。','内摩擦角','°',0,45,30,1,x=>{let k=Math.tan((45-x/2)*Math.PI/180)**2;return 'Ka = '+k.toFixed(3)+'　｜　Ea = '+(324*k).toFixed(1)+' kN/m　｜　破裂面 '+(45+x/2)+'°'},'观察 Ka 与破裂面角的变化方向。'],
+['顺坡渗流的影响','无限砂坡，φ′=35°，饱和重度 20、水重度 10 kN/m³。','坡角','°',10,40,20,1,x=>{let f=Math.tan(35*Math.PI/180)/Math.tan(x*Math.PI/180);return '干坡 F = '+f.toFixed(2)+'　｜　平行渗流 F = '+(f/2).toFixed(2)},'平行渗流模型取水面与坡面重合。仅作模型比较。'],
+['临塑与整体极限','φ=0，旁压 q=30 kPa。对照课件第 31 页和第 43 页两个理想解。','黏聚力','kPa',0,60,25,1,x=>'pcr = '+(30+Math.PI*x).toFixed(1)+'　｜　pu = '+(30+(Math.PI+2)*x).toFixed(1)+'　｜　差值 '+2*x+' kPa','这两条式子采用不同判据，不能互相替代。'],
+    ['孔压与抗剪强度','饱和土总正应力固定为 100 kPa，c′=10 kPa，tanφ′=0.5。','孔压','kPa',20,80,40,2,x=>'有效正应力 '+(100-x)+' kPa　｜　抗剪强度 '+(10+(100-x)*0.5)+' kPa','总正应力不变，孔压增加多少，有效正应力就减少多少。']
+  ];
+  const soilModelKeys=['thu_sm23_0_00','thu_sm23_1_04','thu_sm23_2_17','thu_sm23_3_22',
+    'thu_sm23_4_35','thu_sm23_5_40','thu_sm23_6_47','thu_sm23_7_54','thu_sm23_8_64','tlm3_03_019'];
+  function soilExtras(n){
+    const links=soilPairs.get(n.note_key);
+    const related=links?examNotes().filter(x=>links.has(x.note_key)):[];
+    let out='';
+    if(related.length){
+      out='<div class="sn-tags soil-related">'+related.map(x=>
+        '<button type="button" class="chip-btn anchor-chip" data-open-linked-note="'+esc(x.id)+'">'+
+        (x.course===soilBooks[0]?'教材对照':'讲义对照')+' · '+esc(x.title)+' ↗</button>').join('')+'</div>';
+    }
+    const i=soilModelKeys.indexOf(n.note_key);
+    if(i<0)return out;
+    const [title,desc,label,unit,min,max,value,step,calc,tip]=soilModels[i];
+    return out+'<details class="soil-model"><summary>动手算 · '+title+'</summary><p>'+desc+'</p><label>'+label+
+      '　<strong>'+value+' '+unit+'</strong><input type="range" data-soil-model="'+i+'" min="'+min+'" max="'+max+
+      '" step="'+step+'" value="'+value+'"></label><output>'+calc(value)+'</output><small>'+tip+'</small></details>';
+  }
+  document.addEventListener('input',event=>{
+    const input=event.target.closest('[data-soil-model]');
+    if(!input)return;
+    const model=soilModels[Number(input.dataset.soilModel)],panel=input.closest('.soil-model');
+    panel.querySelector('strong').textContent=input.value+' '+model[3];
+    panel.querySelector('output').textContent=model[8](Number(input.value));
+  });
+
   function renderNoteBodySections(n, prof, enableMask = true, idPrefix = "note") {
     let html = "";
     const field = prof === "geotech_pro" ? text => renderClozeHtml(text, false) : esc;
@@ -3979,6 +4089,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
 
     // 正文 100% 平权展示（支持【】遮罩挖空）
     html += `<div class="sn-card-body">${renderClozeHtml(n.content || "", enableMask)}</div>`;
+
+    if(prof==='geotech_pro' && soilBooks.includes(n.course))html+=soilExtras(n);
 
     // 一建 / 一造：底部讲义口诀外挂折叠块（无则不占空间）
     if (prof === "jian_zao" && n.guide_note && n.guide_note.trim()) {
@@ -4499,6 +4611,12 @@ progress{width:100%;height:7px;accent-color:#16745b}
     let notes = examNotes();
     let q = ($("#courseSearch")?.value || "").toLowerCase();
 
+    const soilIndex=soilBooks.indexOf(selectedCourse);
+    $('#soilNav').innerHTML=prof!=='geotech_pro'?'':soilBooks.map((course,i)=>
+      '<button class="chip-btn '+(soilIndex===i?'primary-chip':'')+'" data-soil="'+i+'">'+
+      (i?'清华讲义':'土力学第三版')+' · '+notes.filter(n=>n.course===course).length+' 张</button>'
+    ).join('')+(soilIndex>=0?'<button class="chip-btn" data-soil-quiz="'+soilIndex+'">配套自测 · '+
+      examQuizzes().filter(q=>q.course===selectedCourse).length+' 题</button>':'');
     let geneSel = $("#geneFilterSelect");
     if (geneSel) {
       geneSel.style.display = prof === "jian_zao" ? "inline-block" : "none";
@@ -6102,6 +6220,15 @@ progress{width:100%;height:7px;accent-color:#16745b}
     /* 遮罩挖空点击切换显示/隐藏 */
     const action=e.target.closest('button')?.dataset;
     if(action){
+      if(action.soil!==undefined){
+        resetSearch();selectedCourse=soilBooks[+action.soil];selectedTopic=selectedPoint='';
+        if(soilRoutes.includes(location.hash))history.replaceState(null,'',soilRoutes[+action.soil]);
+        renderKnowledge();return;
+      }
+      if(action.soilQuiz!==undefined && !mockState.active){
+        const course=soilBooks[+action.soilQuiz];
+        resetSearch();renderQuiz();$('#quizCourseFilter').value=course;switchView('quiz');return;
+      }
       if(action.measure){measureTrial(action.measure);return;}
       if(learningAction(action))return;
       if(action.localAnchor){jumpToPdfAnchor(action.localAnchor,false,true);return;}
@@ -6155,6 +6282,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     /* 笔记区专题卡片与考点胶囊筛选 */
     let nPointBtn = e.target.closest("[data-note-select-point]");
     if (nPointBtn) {
+      if(soilBooks.includes(nPointBtn.dataset.noteCourse)) selectedCourse=nPointBtn.dataset.noteCourse;
       let pt = nPointBtn.dataset.noteSelectPoint;
       selectedPoint = selectedPoint === pt ? "" : pt;
       selectedTopic = selectedPoint ? nPointBtn.dataset.noteTopic : "";
@@ -6163,6 +6291,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     }
     let nTopicBtn = e.target.closest("[data-note-select-topic]");
     if (nTopicBtn) {
+      if(soilBooks.includes(nTopicBtn.dataset.noteCourse)) selectedCourse=nTopicBtn.dataset.noteCourse;
       let tp = nTopicBtn.dataset.noteSelectTopic;
       selectedTopic = selectedTopic === tp ? "" : tp;
       selectedPoint = "";
@@ -6173,6 +6302,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     /* 真题区专题卡片与考点胶囊筛选 */
     let qPointBtn = e.target.closest("[data-quiz-select-point]");
     if (qPointBtn) {
+      if(soilBooks.includes(qPointBtn.dataset.quizCourse)) $("#quizCourseFilter").value=qPointBtn.dataset.quizCourse;
       let pt = qPointBtn.dataset.quizSelectPoint;
       quizPointFilter = quizPointFilter === pt ? "" : pt;
       quizTopicFilter = quizPointFilter ? qPointBtn.dataset.quizTopic : "";
@@ -6181,6 +6311,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     }
     let qTopicBtn = e.target.closest("[data-quiz-select-topic]");
     if (qTopicBtn) {
+      if(soilBooks.includes(qTopicBtn.dataset.quizCourse)) $("#quizCourseFilter").value=qTopicBtn.dataset.quizCourse;
       let tp = qTopicBtn.dataset.quizSelectTopic;
       quizTopicFilter = quizTopicFilter === tp ? "" : tp;
       quizPointFilter = "";
@@ -6569,7 +6700,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   $("#examSelect").onchange = e => {
     drawer(false);
     if(phoneScreen())window.scrollTo(0,0);
-    if(location.hash==="#installation"){
+    if(location.hash==="#installation" || soilRoutes.includes(location.hash)){
       try{history.replaceState(null,"",location.href.split("#")[0])}catch{}
     }
     resetSearch();data.active_exam_id = e.target.value;
