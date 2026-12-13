@@ -1619,6 +1619,11 @@ progress{width:100%;height:7px;accent-color:#16745b}
 #batchForm .jr-foot{display:flex;justify-content:flex-end}
 #batchForm summary{cursor:pointer;font-size:13px;color:#536964}
 #batchForm button:disabled{opacity:.45}
+#quizMainPane.az-open > :is(#quizWorkArea,#quizIndex,.toolbar,#mockRecap){display:none!important}
+#az-panel{margin:12px 0;padding:14px;border:1px solid #14715b55;border-radius:14px;font-size:14px;line-height:1.75;scroll-margin-top:85px}
+#az-panel .sn-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+#az-panel :is(select,input,textarea){max-width:100%;min-width:0;border-radius:8px;border:1px solid #82988e70;padding:7px}
+#az-panel textarea{display:block;margin:12px 0 5px;width:100%}#az-panel small{opacity:.8}
 #quizMainPane.xf-open > :is(#jd-panel,#quizWorkArea,#quizIndex,.toolbar,#mockRecap){display:none!important} #xf-panel{border:1px solid #14715b55;padding:14px;margin:12px 0;border-radius:14px;font-size:14px;line-height:1.7;scroll-margin-top:85px} #xf-panel :is(select,input,textarea){max-width:100%;min-width:0;padding:7px;border:1px solid #82988e70;border-radius:8px} #xf-panel textarea{width:100%}
 .xf-lesson{border:1px solid #729b913d;border-left:3px solid #20836e;border-radius:10px;margin:14px 0;padding:14px;line-height:1.8;font-size:14px;white-space:normal;text-align:left;overflow-wrap:anywhere}
 .xf-lesson strong{font-size:16px}
@@ -1801,6 +1806,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
           </div>
 
           <!-- 展开式无编号教材目录筛选器 -->
+          <section id="az-panel" hidden></section>
           <section id="xf-panel" hidden></section>
           <section id="jd-panel" hidden style="margin:12px 0;padding:14px;border:1px solid #14715b44;border-radius:12px;font-size:13px;line-height:1.65"></section>
           <details class="course-index" id="quizIndex"><summary>按章节和考点筛题</summary><div id="quizTopicDeck" class="topic-deck"></div></details>
@@ -3224,6 +3230,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const byNote=new Map(data.notes.map(n=>[n.note_key,n]));
     const byQuiz=new Map(data.quizzes.map(q=>[q.quiz_key,q]));
     for(const p of packs) {
+      if(p.azStudy)azData=p.azStudy;
       if(p.pack_id==='jd_papers_v1'){xfNav=p.tiger;jdCatalog=p.quizzes;jdGuides=p.case_guides;if(!jd)continue;}
       if(p.pack_id==='geotech_pro_lxy_case14')caseDirectory=p.case_index||[];
       if(p.pack_id==='geotech_pro_fei27')feiIndex=p.manual_index||[];
@@ -3849,7 +3856,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       resetSearch();renderAll();switchView('home');
     }
     const startRoute=location.hash;
-    if(['#jd-tiger','#jd-tiger-study'].includes(startRoute)){xfFocus=startRoute==='#jd-tiger-study';xfOpen=true;jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();await xfLoad()}}else if(startRoute==='#jd-papers'){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
+    if(startRoute==='#az-past'){azStart();await initCloud();if(location.hash===startRoute)azStart()}else if(['#jd-tiger','#jd-tiger-study'].includes(startRoute)){xfFocus=startRoute==='#jd-tiger-study';xfOpen=true;jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();await xfLoad()}}else if(startRoute==='#jd-papers'){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
       const opening=beginSoilRoute();
       await initCloud();
       if(opening && location.hash===startRoute && selectedCourse===opening &&
@@ -4120,6 +4127,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
           <summary><span>${n.note_key?.startsWith("s56_") ? "作答提示与原创算例" : "💡 讲义外挂：老师口诀 / 对比表 / 大白话解释"}</span><span style="font-size:11px;color:#64748b">点击展开 ▾</span></summary>
           <div class="guide-collapse-body">${renderClozeHtml(n.guide_note, false)}</div>
         </details>`;
+    }
+    if(azData&&isCost()&&n.note_key){
+      const supplements=[...Object.entries(azData.tips).filter(([,r])=>r[0]===n.note_key).map(([no,r])=>['2026 第 '+no+' 题 · '+r[1],r[2]]),...azData.sets.filter(r=>r[3]===n.note_key&&r[0]!==4).map(r=>[r[4]+' · '+azBooks[r[0]]+' P'+r[1],r[5]])]
+      if(supplements.length)html+='<details class="guide-collapse"><summary>一造真题与案例 · 考点辨析（'+supplements.length+'）</summary>'+supplements.map(([title,body])=>'<article class="xf-lesson"><strong>'+esc(title)+'</strong><p>'+esc(body)+'</p></article>').join('')+'</details>'
     }
     if(n.note_key?.startsWith('yj_jd_')){
       const tips=xfLessons(n.note_key,false)
@@ -4424,7 +4435,138 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
 
   /* 2. 考官视角真题库 & AI 变式题库 & 双向锚定 */
-  let xfFocus=false,xfFilter=''
+  let azData,azOpen=false,azBlob,azIndex,azBusy=false,azMsg='',azUrls=[],azTerm='',azHits=[]
+const azGroups=['安装计量真题','章节必刷','核心母题','经典案例','图量价 · 安装','案例卷 · 通用','土建选读'],azBooks=['2026 安装','土建案例','21–25 安装','HQ 必刷','核心母题','HQ 案例','图量价']
+let az={group:0,year:2026,idx:0,answer:false,page:0}
+try{const last=JSON.parse(localStorage.getItem('az-nav1'));if(last)az=last}catch{}
+function azList(group=az.group,year=az.year){
+ if(group===0)return azData.papers[year].map(([n,p,y,a,z],i,rows)=>{
+  const tip=year===2026?azData.tips[n]:null
+  return {book:year===2026?0:2,n,p,y,a,z,key:tip?.[0],name:`第 ${n} 题`+(year<2025&&n>60?(n<=80?' · 管道选做':' · 电气选做'):''),title:tip?.[1],hint:tip?.[2],next:rows[i+1],id:year+'-'+n}
+ })
+ return azData.sets.map(([book,p,a,key,name,hint],i)=>({book,p,a,key,name,hint,id:'set'+i})).filter(r=>group===6?!r.key&&[1,5,6].includes(r.book):r.book===[-1,3,4,5,6,1][group]&&(r.key||r.book===3))
+}
+async function azLoad(file){
+ if(azBusy||azIndex||!azData)return
+ azBusy=true
+ try{
+ const f=file||await idbGet('az-pdf1')
+ if(!f)return
+ const [start,size,sha]=azData.meta
+ azMsg='读取本机资料中…';azRender()
+ if(f.size!==size)throw Error('文件大小不符')
+ const buf=await f.slice(4,start).arrayBuffer()
+ const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),n=>n.toString(16).padStart(2,'0')).join('')
+ if(h!==sha)throw Error('索引校验失败')
+ azBlob=file?new Blob([await file.arrayBuffer()]):f
+ azIndex=JSON.parse(new TextDecoder().decode(buf))
+ azMsg=file&&!await idbPut(azBlob,'az-pdf1')?'存储空间不足，本次关闭后需重导':''
+ }catch(e){azMsg='读取失败 · '+e.message}
+ finally{azBusy=false;azRender()}
+}
+function azGo(group,year,idx){
+ az={group,year,idx,answer:false,page:0}
+ azOpen=true;azRender();azLoad()
+ $('#az-panel').scrollIntoView({block:'start'})
+}
+function azStart(){
+ if(mockState.active||!data.exams.some(x=>x.id==='exam_cost_install'))return
+ data.active_exam_id='exam_cost_install';selectedCourse='全部';selectedPoint=selectedTopic='';resetSearch()
+ azOpen=true;renderAll();switchView('quiz');azLoad()
+}
+function azRender(){
+ const el=$('#az-panel')
+ const show=isCost()&&!!azData&&!mockState.active
+ el.hidden=!show
+ $('#quizMainPane').classList.toggle('az-open',show&&azOpen)
+ azUrls.forEach(x=>URL.revokeObjectURL(x));azUrls=[]
+ if(!show)return
+ const btn=(k,t,v=false)=>`<button type="button" class="chip-btn ${v?'primary-chip':''}" data-az="${k}">${esc(t)}</button>`
+ const sel=(id,name,opts,i)=>`<select id="az-${id}" aria-label="${name}">${opts.map((x,j)=>`<option value="${j}" ${j===i?'selected':''}>${esc(x)}</option>`).join('')}</select>`
+ const row=t=>`<div class="sn-tags">${t}</div>`
+ let html=row('<b>一造安装 · 真题与案例</b>'+btn('toggle',azOpen?'返回常规题库':'进入专项练习',true))
+ if(!azOpen){el.innerHTML=html+'2021–2026 年计量卷 · 章节训练 · 安装识图与通用案例';return}
+ const {group:g,year,idx,answer}=az,list=azList(),r=list[idx]
+ if(!r){azGo(0,2026,0);return}
+ const n=r.n,b=r.book,key='az-practice-'+r.id,flag=k=>localStorage.getItem('az-flag-'+k.id)||''
+ const book=az.page?az.other:b,page=az.page||(answer?r.a:r.p)
+ const note=examNotes().find(x=>x.note_key===r.key)
+ const focus=g===0&&!az.page
+ try{localStorage.setItem('az-nav1',JSON.stringify(az))}catch{}
+ html+=row(azGroups.map((x,j)=>btn('g'+j,x,j===g)).join(''))
+ if(g===0){
+ html+=row([2026,2025,2024,2023,2022,2021].map(x=>btn('y'+x,String(x),year===x)).join(''))
+ html+=year===2026?'<p>原卷可辨认 67 道完整题干。缺 34–37、59–62、67–70，第 71 题仅见选项和解析。第 33 题缺对应解析。</p>':'<p>按原卷编号，含原书标记的补充题。旧版清单规则与现行教材可能不同，请核对适用年份。</p>'
+ }
+ if(g===6)html+='<p>土建专属算量，供拓展阅读，不纳入安装题库。</p>'
+ if(g===1||g===2)html+='<p>按专题定位题组及解析起始页。题组内可能重新编号，请核对单选、多选和考点名称。</p>'
+ html+=row(btn('prev','上一项')+sel('item','练习目录',list.map(x=>(flag(x)==='1'?'☆ ':flag(x)==='2'?'✓ ':'')+x.name),idx)+btn('next','下一项')+`<small>${idx+1} / ${list.length}</small>`)
+ html+=row(btn('ask','看题',!answer&&!az.page)+btn('solve','看解析',answer&&!az.page)+btn('mark','☆ 需复习',flag(r)==='1')+btn('done','已掌握',flag(r)==='2')+btn('review','复习标记 · '+list.filter(x=>flag(x)==='1').length))
+ if(answer&&r.hint)html+=`<article class="xf-lesson"><strong>${esc(r.title||r.name)} · ${g===0?'考点辨析':g<3?'举一反三':'破题提示'}</strong><p>${esc(r.hint)}</p>${note?`<button class="chip-btn" data-open-linked-note="${esc(note.id)}">对照教材 · ${esc(note.title.slice(0,20))}</button>`:''}</article>`
+ if(g===0&&year===2026&&answer&&n===33)html+='<b>原卷答案不全，请核对题干，暂不判分。</b>'
+ if(azMsg)html+='<p>'+esc(azMsg)+'</p>'
+ if(!azIndex)html+='<p>如需看原页，请在本机导入「一造安装-真题与案例.zjp」。资料不上传。讲解可直接查看。</p><input type="file" aria-label="导入一造安装真题" id="az-import" accept=".zjp" '+(azBusy?'disabled':'')+'>'
+ else{
+ const img=(p,top=0,end=1770)=>{
+ const [off,len]=azIndex[1000*book+p],from=azData.meta[0]+off
+ const url=URL.createObjectURL(azBlob.slice(from,from+len,'image/webp'));azUrls.push(url)
+ const crop=top||end<1770
+ return `<a href="${url}" target="_blank" rel="noopener" title="打开整页" style="display:block;overflow:hidden;${crop?'aspect-ratio:1252/'+(end-top):''}"><img alt="${azBooks[book]} PDF ${p}" style="display:block;width:100%;${crop?'height:'+(1770/(end-top)*100)+'%;transform:translateY(-'+(top/1770*100)+'%)':''}" src="${url}"></a>`
+ }
+ html+=`<details ${azTerm?'open':''}><summary>7 份原书已就绪 · 搜索 700 页</summary><form class="sn-tags" id="az-search"><input placeholder="搜索扫描文字" value="${esc(azTerm)}"><button class="chip-btn">搜索</button>${azTerm?sel('hits','搜索结果',[azHits.length+' 页匹配',...azHits.map(i=>azBooks[Math.floor(i/1000)]+' P'+i%1000)],0):''}</form></details>`
+ html+=row(btn('back','上一页')+`${azBooks[book]} <input id="az-page" aria-label="PDF 页码" type="number" style="width:70px" value="${page}" min="1" max="${azData.sizes[book]}"> / ${azData.sizes[book]}`+btn('forward','下一页')+btn('full',az.page?'返回当前练习':'整页阅读'))
+ if(az.page)html+='<p>整页浏览中，作答区仍对应上方练习。点击“返回当前练习”恢复定位。</p>'
+ if(focus){
+ let y=(answer?r.z:r.y)-7
+ let next=answer?(r.next?[r.next[3],r.next[4]]:null):(year===2026?[r.a,r.z]:r.next?.slice(1,3))
+ if(answer&&year===2026)next=r.next?.slice(1,3)
+ if(answer&&year===2026&&n===66)next=null
+ if(answer&&year===2026&&n===33)html+='<p>下页为其他题目的解析残段，未收录本题答案。</p>'
+ else{
+ let end=next&&next[0]===page?next[1]-8:1635
+ if(!next&&answer)end=({2025:592,2024:610,2023:985,2022:1215})[year]||1635
+ if(end-y<18)end=1652
+ html+=img(page,y,end)
+ if(next&&next[0]===page+1&&next[1]>190)html+=img(page+1,103,next[1]-9)
+ }
+ html+='<small>按扫描位置截取，可能有偏移或跨页。点图放大整页，答案以原卷为准。</small>'
+ }else html+=img(page)
+ }
+ html+=`<textarea id="az-draft" rows="2" placeholder="写选项、计算式或错因 · 仅存本机">${esc(localStorage.getItem(key)||'')}</textarea><small>本页按原书自评。草稿和标记仅存在当前浏览器。</small>`
+ el.innerHTML=html
+ const bind=(id,fn)=>{const x=$('#az-'+id);if(x)x.onchange=()=>fn(+x.value,x)}
+ bind('item',i=>azGo(g,year,i))
+ bind('import',(_,x)=>azLoad(x.files[0]))
+ const jump=(p,j=book)=>{az.other=j;az.page=Math.min(azData.sizes[j],Math.max(1,Math.round(p)||1));azRender()}
+ bind('page',p=>jump(p));bind('hits',i=>{if(i){const k=azHits[i-1];jump(k%1000,Math.floor(k/1000))}})
+ $('#az-draft').oninput=e=>{try{localStorage.setItem(key,e.target.value)}catch{toast('本机空间不足，草稿保存失败')}}
+ if($('#az-search'))$('#az-search').onsubmit=e=>{
+ e.preventDefault();azTerm=e.target.querySelector('input').value.trim()
+ const k=azTerm.toLowerCase().replace(/[^一-鿿a-z0-9]/g,'')
+ azHits=k?Object.keys(azIndex).filter(i=>azIndex[i][2].includes(k)).map(Number):[];azRender()
+ }
+ el.onclick=e=>{
+ const k=e.target.closest('[data-az]')?.dataset.az
+ if(!k||k==='toggle')return
+ if(k.startsWith('g'))azGo(+k.slice(1),year,0)
+ else if(k.startsWith('y'))azGo(0,+k.slice(1),0)
+ else if(k==='prev'||k==='next')azGo(g,year,(idx+list.length+(k==='prev'?-1:1))%list.length)
+ else if(k==='ask'||k==='solve'){az.page=0;az.answer=k==='solve';azRender()}
+ else if(k==='mark'||k==='done'){const v=k==='mark'?'1':'2';localStorage.setItem('az-flag-'+r.id,flag(r)===v?'':v);azRender()}
+ else if(k==='review'){
+ const j=list.concat(list).findIndex((x,i)=>i>idx&&flag(x)==='1')
+ if(j>0)azGo(g,year,j%list.length);else toast('当前分组暂无标记')
+ }else if(k==='full'){if(az.page){az.page=0;azRender()}else jump(page)}
+ else if(k==='forward'||k==='back')jump(page+(k==='forward'?1:-1))
+ }
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-az="toggle"]')){azOpen=!azOpen;azRender();if(azOpen)azLoad()}
+})
+window.addEventListener('hashchange',()=>{if(location.hash==='#az-past')azStart()})
+
+
+let xfFocus=false,xfFilter=''
 function xfLessons(idx,reader){
  const units=xfNav?.lessons||[]
  const results=reader?units.filter(r=>xfFilter?r.join('').includes(xfFilter):r[0]===idx):units.filter(r=>r[1]===idx)
@@ -4746,7 +4888,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     $('#quizWorkArea').classList.toggle('exam-mode',mockState.active);
     $('#quizIndex').hidden=mockState.active;
     $('#quizMainPane .toolbar').hidden=mockState.active;
-    jdPanel();
+    jdPanel();azRender();
     const dict=data.active_exam_id==='exam_constructor_1'&&jd&&jdYear==='dict'&&!mockState.active;
     $('#quizIndex').hidden=mockState.active||dict;
     $('#quizMainPane .toolbar').hidden=mockState.active||dict;
@@ -7102,7 +7244,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   $("#examSelect").onchange = e => {
     drawer(false);
     if(phoneScreen())window.scrollTo(0,0);
-    if(location.hash==="#installation" || location.hash==="#jd-papers" || location.hash==="#jd-tiger" || location.hash==="#jd-tiger-study" || soilRoutes.includes(location.hash)){
+    if(location.hash==="#az-past" || location.hash==="#installation" || location.hash==="#jd-papers" || location.hash==="#jd-tiger" || location.hash==="#jd-tiger-study" || soilRoutes.includes(location.hash)){
       try{history.replaceState(null,"",location.href.split("#")[0])}catch{}
     }
     resetSearch();data.active_exam_id = e.target.value;
