@@ -1,5 +1,5 @@
 {
-  "version": "geotech.knowledge.3",
+  "version": "geotech.knowledge.4",
   "packs": [
     {
       "id": "geotech_pro_jcgc_ch01_v1",
@@ -72,6 +72,12 @@
       "exam_id": "exam_geotech_pro",
       "file": "data/geotech_pro/lxy.json",
       "title": "专业知识精讲（李向阳 · 2014）"
+    },
+    {
+      "id": "geotech_pro_jx26",
+      "exam_id": "exam_geotech_pro",
+      "file": "data/geotech_pro/jianxia.json",
+      "title": "建侠土力学全书（2026 · 上下册）"
     }
   ]
 }

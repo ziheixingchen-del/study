@@ -2716,10 +2716,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
       const key=normalizeFile(name);
       if(/真题|习题|模拟题|题库|试卷|练习/.test(key))return {...r,category:'真题'};
       if(isGeotechProExam()){
-        const soil=all.find(book=>/^(土力学（第三版）·|清华大学土力学-|27华山土力学一本通|专业考试考点精讲-专业知识（李向阳）)/.test(book)&&pdfMatch({book},{name})===6);
+        const soil=all.find(book=>/^(土力学（第三版）·|清华大学土力学-|27华山土力学一本通|专业考试考点精讲-专业知识（李向阳）|26建侠土力学全书)/.test(book)&&pdfMatch({book},{name})===6);
         if(soil){
-          const li=soil.startsWith('专业考试考点精讲'),hs=soil.startsWith('27华山'),lecture=li||hs||soil.startsWith('清华大学');
-          return {...r,category:lecture?'讲义':'教材',book:soil,course:soilBooks[li?3:hs?2:Number(lecture)]};
+          const jx=soil.startsWith('26建侠'),li=soil.startsWith('专业考试考点精讲'),hs=soil.startsWith('27华山'),lecture=jx||li||hs||soil.startsWith('清华大学');
+          return {...r,category:lecture?'讲义':'教材',book:soil,course:soilBooks[jx?4:li?3:hs?2:Number(lecture)]};
         }
       }
       if(/封面|目录/.test(key))return {...r,category:'教材'};
@@ -3158,8 +3158,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
         reconcileMicros();closeModal(); saveLocal();
       });
   }
-  const soilBooks = ['土力学（第三版）','土力学 · 清华讲义（2023）','华山土力学一本通（2027）','专业知识精讲（李向阳 · 2014）'];
-  const soilRoutes = ['#soil-book','#soil-lectures','#soil-huashan','#pro-lxy'];
+  const soilBooks = ['土力学（第三版）','土力学 · 清华讲义（2023）','华山土力学一本通（2027）','专业知识精讲（李向阳 · 2014）','建侠土力学全书（2026 · 上下册）'];
+  const soilRoutes = ['#soil-book','#soil-lectures','#soil-huashan','#pro-lxy','#soil-jianxia'];
   const soilPairs = new Map();
   function indexSoilNotes(notes) {
     for(const n of notes) {
@@ -3213,7 +3213,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const byQuiz=new Map(data.quizzes.map(q=>[q.quiz_key,q]));
     for(const p of packs) {
       if(addPackTopics(p))dirty=true;
-      if(['geotech_pro_soil_lectures','geotech_pro_huashan27','geotech_pro_lxy14'].includes(p.pack_id))indexSoilNotes(p.notes);
+      if(['geotech_pro_soil_lectures','geotech_pro_huashan27','geotech_pro_lxy14','geotech_pro_jx26'].includes(p.pack_id))indexSoilNotes(p.notes);
       const legacy=!!data.synced_packs[p.pack_id] && !known[p.pack_id];
       const seen=new Set(known[p.pack_id]||[]);
       const range=p.title.match(/\(P(\d+)[\-–]P?(\d+)\)/);
@@ -3267,7 +3267,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
   function pdfMatch(a,f) {
     const name=f.name.replace(/\s+/g,'');
-    if(/^(土力学（第三版）·|清华大学土力学-|27华山土力学一本通|专业考试考点精讲-专业知识（李向阳）)/.test(a.book)){
+    if(/^(土力学（第三版）·|清华大学土力学-|27华山土力学一本通|专业考试考点精讲-专业知识（李向阳）|26建侠土力学全书)/.test(a.book)){
       const stem=a.book.replace(/^土力学（第三版）·/,'').replace(/\s+/g,'');
       return name.replace(/\.pdf$/i,'')===stem?6:0;
     }
@@ -4018,8 +4018,12 @@ progress{width:100%;height:7px;accent-color:#16745b}
 ['临塑与整体极限','φ=0，旁压 q=30 kPa。对照课件第 31 页和第 43 页两个理想解。','黏聚力','kPa',0,60,25,1,x=>'pcr = '+(30+Math.PI*x).toFixed(1)+'　｜　pu = '+(30+(Math.PI+2)*x).toFixed(1)+'　｜　差值 '+2*x+' kPa','这两条式子采用不同判据，不能互相替代。'],
     ['孔压与抗剪强度','饱和土总正应力固定为 100 kPa，c′=10 kPa，tanφ′=0.5。','孔压','kPa',20,80,40,2,x=>'有效正应力 '+(100-x)+' kPa　｜　抗剪强度 '+(10+(100-x)*0.5)+' kPa','总正应力不变，孔压增加多少，有效正应力就减少多少。']
   ];
+  soilModels.push(['均布圆形荷载 · 圆心下方','面压 100 kPa，半径 r。改变深度 z 与半径的比值，对比点应力和从基底至该深度的平均应力。','z/r','',0,5,2,0.1,x=>{
+    const r=Math.hypot(1,x),point=1-(x/r)**3,avg=x===0?1:1-(r-1)**2/(r*x);
+    return 'α = '+point.toFixed(5)+'，点应力 '+(100*point).toFixed(1)+' kPa　｜　ᾱ = '+avg.toFixed(3)+'，平均应力 '+(100*avg).toFixed(1)+' kPa';
+  },'试算保留未取整系数。z/r = 2 时，α 解析值约 0.28446，原表列 0.285。整层压缩取平均系数 0.658。']);
   const soilModelKeys=['thu_sm23_0_00','thu_sm23_1_04','thu_sm23_2_17','thu_sm23_3_22',
-    'thu_sm23_4_35','thu_sm23_5_40','thu_sm23_6_47','thu_sm23_7_54','thu_sm23_8_64','tlm3_03_019'];
+    'thu_sm23_4_35','thu_sm23_5_40','thu_sm23_6_47','thu_sm23_7_54','thu_sm23_8_64','tlm3_03_019','jx26_085'];
   function soilExtras(n){
     const links=soilPairs.get(n.note_key);
     const related=links?examNotes().filter(x=>links.has(x.note_key)):[];
@@ -4027,7 +4031,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(related.length){
       out='<div class="sn-tags soil-related">'+related.map(x=>
         '<button type="button" class="chip-btn anchor-chip" data-open-linked-note="'+esc(x.id)+'">'+
-        (x.course===soilBooks[0]?'教材对照':x.course===soilBooks[2]?'华山对照':x.course===soilBooks[3]?'精讲对照':x.course===soilBooks[1]?'讲义对照':'基础工程对照')+' · '+esc(x.title)+' ↗</button>').join('')+'</div>';
+        (x.course===soilBooks[0]?'教材对照':x.course===soilBooks[2]?'华山对照':x.course===soilBooks[4]?'建侠对照':x.course===soilBooks[3]?'精讲对照':x.course===soilBooks[1]?'讲义对照':'基础工程对照')+' · '+esc(x.title)+' ↗</button>').join('')+'</div>';
     }
     const i=soilModelKeys.indexOf(n.note_key);
     if(i<0)return out;
@@ -4614,9 +4618,14 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const soilIndex=soilBooks.indexOf(selectedCourse);
     $('#soilNav').innerHTML=prof!=='geotech_pro'?'':soilBooks.map((course,i)=>
       '<button class="chip-btn '+(soilIndex===i?'primary-chip':'')+'" data-soil="'+i+'">'+
-      ['土力学第三版','清华讲义','华山一本通','李向阳精讲'][i]+' · '+notes.filter(n=>n.course===course).length+' 张</button>'
+      ['土力学第三版','清华讲义','华山一本通','李向阳精讲','建侠全书'][i]+' · '+notes.filter(n=>n.course===course).length+' 张</button>'
     ).join('')+(soilIndex>=0?'<button class="chip-btn" data-soil-quiz="'+soilIndex+'">配套自测 · '+
       examQuizzes().filter(q=>q.course===selectedCourse).length+' 题</button>':'');
+    if(soilIndex===4 && prof==='geotech_pro'){
+      const tableCard=notes.find(n=>n.note_key==='jx26_085');
+      const lookup=[[173,'矩形均布 α'],[175,'矩形均布 ᾱ'],[178,'矩形三角荷载'],[183,'圆形均布'],[184,'圆形三角荷载']];
+      $('#soilNav').insertAdjacentHTML('beforeend','<div class="sn-tags" style="flex-basis:100%;margin-top:4px"><b>下册 · 附录 A</b>'+lookup.map(([p,t])=>'<button class="chip-btn" data-jump-anchor="《26建侠土力学全书（下册彩）》 P'+p+'">'+t+' · '+p+'</button>').join('')+(tableCard?'<button class="chip-btn primary-chip" data-open-linked-note="'+esc(tableCard.id)+'">圆心应力试算</button>':'')+'</div>');
+    }
     if(soilIndex===3 && prof==='geotech_pro'){
       const link=(label,p)=>'<button class="chip-btn" data-jump-anchor="《专业考试考点精讲-专业知识（李向阳）》 P'+p+'">'+label+' · '+p+'</button>';
       const drills=[[47,69,79],[85,89,93],[108,121,134],[161,176,187],[212,223,232],[249,261,271],[289,301,309],[347,362,373],[388,397,406],[412,416,418],[421,429,438]];
