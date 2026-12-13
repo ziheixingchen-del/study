@@ -444,6 +444,12 @@ body {
   white-space: pre-wrap;
 }
 
+mark.geo-key {
+  color:#104e87;background:#e4f1ff;font-weight:700;
+  border-radius:3px;padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.pitfall-top-box mark.geo-key,.trap-block mark.geo-key {color:#8c300e;background:#ffe1c5}
+#btnClozeToggle[hidden]{display:none!important}
 /* 遮罩挖空背诵交互 */
 .cloze-mask {
   display: inline-block;
@@ -2344,6 +2350,9 @@ progress{width:100%;height:7px;accent-color:#16745b}
   /* 遮罩挖空渲染器：把【关键词】转换成可点击揭晓的遮罩 */
   function renderClozeHtml(rawText, enableMask = true) {
     let safe = esc(rawText || "");
+    if (getExamProfile() === "geotech_pro") {
+      return safe.replace(/【([^【】\n]+)】/g, '<mark class="geo-key">$1</mark>');
+    }
     if (!enableMask) return safe.replace(/【([^】]+)】/g, `<mark>$1</mark>`);
     return safe.replace(/【([^】]+)】/g, `<span class="cloze-mask" title="点击揭晓/重新遮住">$1</span>`);
   }
@@ -3642,7 +3651,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     return changed;
   }
   function noteTools(n){
-    const count=(n.content||'').match(/【[^【】\n]+】/g)?.length||0;
+    const count=getExamProfile()==='geotech_pro'?0:(n.content||'').match(/【[^【】\n]+】/g)?.length||0;
     return '<div class="sn-tags note-tools">'+(count?'<button class="chip-btn primary-chip" data-micro="'+esc(n.id)+'">逐空练习 · '+count+' 题</button>':'')+
       '<button class="chip-btn" data-memo="'+esc(n.id)+'">'+(n.personal_note?'修改笔记':'写笔记')+'</button>'+ '<button type="button" class="chip-btn" data-jr-card="'+esc(n.id)+'">记日记</button><button type="button" class="chip-btn" data-coach="'+esc(n.id)+'">AI 陪练</button>'+updateButton(n)+'</div>'+
       (n.personal_note?'<div class="notice sn-card-body">我的笔记 · '+esc(n.personal_note)+'</div>':'')+figure(n);
@@ -3655,6 +3664,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
   let session=null;
   function startMicro(id,mode='single'){
+    if(getExamProfile()==='geotech_pro')return;
     const notes=examNotes();
     let cards=[];
     if(mode==='single'){
@@ -3926,6 +3936,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
 
   function renderNoteBodySections(n, prof, enableMask = true, idPrefix = "note") {
     let html = "";
+    const field = prof === "geotech_pro" ? text => renderClozeHtml(text, false) : esc;
     if (prof === "grad_english" && n.card_type !== "logic_trap") {
       let sent = n.sentence || n.trigger || n.title || "";
       let backParts = [];
@@ -3952,10 +3963,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
       html += `<div class="pitfall-top-box"><b>⚠️ 高频排雷区（荷载组合 / 重度 / 折减系数 / 禁用条件）</b>${renderClozeHtml(n.pitfalls, enableMask)}</div>`;
     }
     if ((prof === "geotech_pro" || prof === "geotech_basic") && n.std_ref) {
-      html += `<div class="notice"><b>📜 规范精确条文（含附录/条文说明）：</b>${esc(n.std_ref)}</div>`;
+      html += `<div class="notice"><b>📜 规范精确条文（含附录/条文说明）：</b>${field(n.std_ref)}</div>`;
     }
     if ((prof === "geotech_pro" || prof === "geotech_basic") && n.soil_link) {
-      html += `<div class="notice"><b>🧱 土力学底层物理模型与对应关系：</b>${esc(n.soil_link)}</div>`;
+      html += `<div class="notice"><b>🧱 土力学底层物理模型与对应关系：</b>${field(n.soil_link)}</div>`;
     }
     if(n.note_key?.startsWith("s56_")){
       const pages={'C01':[2,3],'C05':[178,179],'C09':[6,181],'P01':[113],'P03':[127],'P05':[120,127],'P07':[128],'P08':[128],'P09':[124,128],'P13':[147],'P16':[147],'P17':[140,148],'P18':[146],'P19':[136],'P20':[136],'P24':[177],'P25':[139],'D02':[80],'D03':[80],'D08':[80],'D09':[79],'D10':[77,79],'D13':[66],'D14':[79],'D15':[77],'D17':[59,78],'D19':[77,78],'D20':[78],'D21':[72,80],'D22':[78],'D23':[75,81],'D24':[79],'D25':[65],'D26':[74,81],'X08':[179],'X09':[181]};
@@ -3963,7 +3974,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       html+='<p class="spec-ref">'+esc(n.std_ref)+' · 规则摘要 '+related+'</p>';
     }
     if (n.trigger) {
-      html += `<div class="notice"><b>🎯 考题触发问法 / 适用前提：</b>${esc(n.trigger)}</div>`;
+      html += `<div class="notice"><b>🎯 考题触发问法 / 适用前提：</b>${field(n.trigger)}</div>`;
     }
 
     // 正文 100% 平权展示（支持【】遮罩挖空）
@@ -4108,7 +4119,15 @@ progress{width:100%;height:7px;accent-color:#16745b}
       let linkedNotesForQuiz = srcQuiz ? getNotesForQuiz(srcQuiz) : [];
 
       let frontBody = "";
-      if(cur.item_type==='micro'){
+      const openBook = prof === "geotech_pro" && !isQuizReview;
+      if(openBook){
+        if(cur.item_type==='micro'){
+          const text = (cur.trigger || '').replace('〔 ？ 〕', () => '【'+(cur.answer || '')+'】');
+          frontBody='<div class="micro-prompt">'+renderClozeHtml(text,false)+'</div><button class="chip-btn" data-open-linked-note="'+esc(cur.parent_id)+'">查看原卡</button>';
+        } else {
+          frontBody=srcNote ? renderNoteBodySections(srcNote,prof,false,"due") : renderClozeHtml(cur.answer,false);
+        }
+      } else if(cur.item_type==='micro'){
         frontBody='<div class="micro-prompt">'+esc(cur.trigger)+'</div><button class="chip-btn" data-open-linked-note="'+esc(cur.parent_id)+'">查看原卡</button>';
       } else if (srcNote && prof === "grad_english" && srcNote.card_type !== "logic_trap") {
         frontBody = `
@@ -4148,7 +4167,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
           ${frontBody}
           <div id="homeDueReveal"></div>
           <div class="sn-card-foot">
-            <button class="chip-btn primary-chip" data-reveal-due="${cur.id}">👁️ 揭晓答案与解析</button>
+            ${openBook ? "" : `<button class="chip-btn primary-chip" data-reveal-due="${cur.id}">👁️ 揭晓答案与解析</button>`}
             <div class="sn-tags">
               <button class="chip-btn eb-btn-forgot" data-eb-grade="forgot" data-id="${cur.id}">忘了（明早重推）</button>
               <button class="chip-btn eb-btn-fuzzy" data-eb-grade="fuzzy" data-id="${cur.id}">模糊（继续巩固）</button>
@@ -4486,6 +4505,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       geneSel.value = geneFilter;
     }
 
+    $("#btnClozeToggle").hidden = prof === "geotech_pro";
     $("#btnClozeToggle").textContent = clozeEnabled ? "👁️ 挖空遮罩：开" : "👁️ 挖空遮罩：关";
     const focus=$("#focusFilter").value;
 
@@ -4510,7 +4530,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
 
     const descMap = {
       jian_zao: `教材知识卡 · 标红【案例基因】/【选择基因】· 底部折叠讲义口诀外挂（共 ${filtered.length} 张）`,
-      geotech_pro: `规范 + 土力学 + 机构 SOP 蒸馏 · ⚠️【排雷区】高亮置顶（共 ${filtered.length} 张）`,
+      geotech_pro: `开卷查阅 · 蓝色标重点，橙色标易错点（共 ${filtered.length} 张）`,
       geotech_basic: `基础教程 + 土力学底层物理模型 · ⚠️【排雷区】高亮置顶（共 ${filtered.length} 张）`,
       grad_politics: `以题代书 · 仅录入【错题排雷卡】与考前【冲刺背诵卡】，不洗教材（共 ${filtered.length} 张）`,
       grad_english: `以篇带词 · 正面仅真题英文原句（无中文），点击翻转看精准考义与主谓宾（共 ${filtered.length} 张）`,
@@ -4586,7 +4606,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       if (inUl) { html.push("</ul>"); inUl = false; }
       if (inOl) { html.push("</ol>"); inOl = false; }
     };
-    const inlineFmt = str => esc(str)
+    const inlineFmt = str => (getExamProfile()==="geotech_pro" ? renderClozeHtml(str,false) : esc(str))
       .replace(/`([^`]+)`/g, "<code>$1</code>")
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/\*([^*]+)\*/g, "<em>$1</em>");
@@ -5238,7 +5258,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
           <label>📖 原书/规范页码锚点<input name="pdf_anchor" value="${esc(n.pdf_anchor || "")}" placeholder="例如：地基规范 P26"></label>
         </div>
         <label>🧱 土力学底层物理模型与对应关系（选填）<input name="soil_link" value="${esc(n.soil_link || "")}" placeholder="例如：太沙基极限承载力公式与规范深宽修正系数对应"></label>
-        <label>适用条件（If-Then）与核心计算 SOP / 公式<textarea name="content" rows="4">${esc(n.content || "")}</textarea></label>`;
+        <label>适用条件与计算公式${prof==="geotech_pro"?"（用【】标注重点）":""}<textarea name="content" rows="4">${esc(n.content || "")}</textarea></label>`;
     } else if (prof === "grad_politics") {
       extraFields = `
         <div class="form-grid">
