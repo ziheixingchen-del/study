@@ -3230,7 +3230,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const byNote=new Map(data.notes.map(n=>[n.note_key,n]));
     const byQuiz=new Map(data.quizzes.map(q=>[q.quiz_key,q]));
     for(const p of packs) {
-      if(p.azStudy)azData=p.azStudy;
+      if(p.azStudy){azData=p.azStudy;azFull ||= await idbGet('az26-v1')}
       if(p.pack_id==='jd_papers_v1'){xfNav=p.tiger;jdCatalog=p.quizzes;jdGuides=p.case_guides;if(!jd)continue;}
       if(p.pack_id==='geotech_pro_lxy_case14')caseDirectory=p.case_index||[];
       if(p.pack_id==='geotech_pro_fei27')feiIndex=p.manual_index||[];
@@ -4439,7 +4439,21 @@ progress{width:100%;height:7px;accent-color:#16745b}
 const azGroups=['安装计量真题','章节必刷','核心母题','经典案例','图量价 · 安装','案例卷 · 通用','土建选读'],azBooks=['2026 安装','土建案例','21–25 安装','HQ 必刷','核心母题','HQ 案例','图量价']
 let az={group:0,year:2026,idx:0,answer:false,page:0}
 try{const last=JSON.parse(localStorage.getItem('az-nav1'));if(last)az={...last,year:Number(last.year),group:Number(last.group),answer:false,page:0}}catch{}
+let azFull=null
+const azRanges={1:[178,1172],2:[896,448],4:[1472,688],5:[1462,1093],7:[837,1519],9:[1017,1176],13:[235,384],14:[1266,117],18:[632,381],22:[659,736],23:[1246,567],24:[1408,748],26:[147,1278],27:[358,1558],28:[1192,1028],30:[1153,1110]}
+async function azInstall(file){
+ try{
+  if(!file||file.size>3000000)throw Error()
+  const raw=(await file.text()).split('id="az26data">')[1]?.split('<')[0]
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))),v=>v.toString(16).padStart(2,'0')).join('')
+  if(hash!=='d94a23a15e384ef9e87dfe2db803d01f8f2dfbeb28532762977ae265a8b89e07')throw Error()
+  const rows=JSON.parse(raw)
+  if(!await idbPut(rows,'az26-v1'))toast('仅本次有效，浏览器未能保存')
+  azFull=rows;azGo(0,2026,0)
+ }catch{toast('请选用 2026一造安装-80题练习.html 原文件')}
+}
 function azList(group=az.group,year=az.year){
+ if(group===0&&year===2026&&azFull)return azFull.map(t=>({n:t.n,id:'2026-'+t.n,name:'第 '+t.n+' 题 · '+(t.n<=60?'单选':'多选'),text:t}))
  if(group===0)return azData.papers[year].map(([n,p,y,a,z],i,rows)=>{
   const tip=year===2026?azData.tips[n]:null
   return {book:year===2026?0:2,n,p,y,a,z,key:tip?.[0],name:`第 ${n} 题`+(year<2025&&n>60?(n<=80?' · 管道选做':' · 电气选做'):''),title:tip?.[1],hint:tip?.[2],next:rows[i+1],id:year+'-'+n}
@@ -4465,7 +4479,7 @@ async function azLoad(file){
  finally{azBusy=false;azRender()}
 }
 function azGo(group,year,idx){
- az={group,year,idx,answer:false,page:0}
+ az={group,year,idx,answer:false,page:0,full:!!azFull}
  azOpen=true;azRender();azLoad()
  $('#az-panel').scrollIntoView({block:'start'})
 }
@@ -4507,6 +4521,9 @@ function azRender(){
  const row=t=>`<div class="sn-tags">${t}</div>`
  let html=row('<b>一造安装 · 真题与案例</b>'+btn('toggle',azOpen?'返回常规题库':'进入专项练习',true))
  if(!azOpen){el.innerHTML=html+'2021–2026 年计量卷 · 章节训练 · 安装识图与通用案例';return}
+ if(azFull&&az.group===0&&az.year===2026&&!az.full){
+  az.idx=(azData.papers[2026][az.idx]?.[0]||1)-1;az.full=true;az.answer=false;az.page=0
+ }
  const {group:g,year,idx,answer}=az,list=azList(),r=list[idx]
  if(!r){azGo(0,2026,0);return}
  const n=r.n,b=r.book,key='az-practice-'+r.id,flag=k=>localStorage.getItem('az-flag-'+k.id)||''
@@ -4517,25 +4534,34 @@ function azRender(){
  html+=row(azGroups.map((x,j)=>btn('g'+j,x,j===g)).join(''))
  if(g===0){
  html+=row([2026,2025,2024,2023,2022,2021].map(x=>btn('y'+x,String(x),year===x)).join(''))
- html+=year===2026?'<p>原卷可辨认 67 道完整题干。缺 34–37、59–62、67–70，第 71 题仅见选项和解析。第 33 题缺对应解析。</p>':'<p>按原卷编号，含原书标记的补充题。旧版清单规则与现行教材可能不同，请核对适用年份。</p>'
+ html+=year===2026?(azFull?'<p>个人整理版 · 单选 60 题，多选 20 题。答案按导入资料核对。</p>':'<p>扫描版仅有 67 题，第 33 题缺解析。导入「2026一造安装-80题练习.html」即可补齐，文件仅存本机。</p><input id="az-complete" type="file" accept=".html" aria-label="导入完整卷">'):'<p>按原卷编号，含原书标记的补充题。旧版清单规则与现行教材可能不同，请核对适用年份。</p>'
  }
  if(g===6)html+='<p>土建专属算量，供拓展阅读，不纳入安装题库。</p>'
  if(g===1||g===2)html+='<p>按专题定位题组及解析起始页。题组内可能重新编号，请核对单选、多选和考点名称。</p>'
  html+=row(btn('prev','上一项')+sel('item','练习目录',list.map(x=>(flag(x)==='1'?'☆ ':flag(x)==='2'?'✓ ':'')+x.name),idx)+btn('next','下一项')+`<small>${idx+1} / ${list.length}</small>`)
  html+=row(btn('ask','看题',!answer&&!az.page)+btn('solve','看解析',answer&&!az.page)+btn('mark','☆ 需复习',flag(r)==='1')+btn('done','已掌握',flag(r)==='2')+btn('review','复习标记 · '+list.filter(x=>flag(x)==='1').length))
  if(answer&&r.hint)html+=`<article class="xf-lesson"><strong>${esc(r.title||r.name)} · ${g===0?'考点辨析':g<3?'举一反三':'破题提示'}</strong><p>${esc(r.hint)}</p>${note?`<button class="chip-btn" data-open-linked-note="${esc(note.id)}">对照教材 · ${esc(note.title.slice(0,20))}</button>`:''}</article>`
- if(g===0&&year===2026&&answer&&n===33)html+='<b>原卷答案不全，请核对题干，暂不判分。</b>'
+ if(!r.text&&g===0&&year===2026&&answer&&n===33)html+='<b>原卷答案不全，请核对题干，暂不判分。</b>'
  if(azMsg)html+='<p>'+esc(azMsg)+'</p>'
- if(!azIndex)html+='<p>如需看原页，请在本机导入「一造安装-真题与案例.zjp」。资料不上传。讲解可直接查看。</p><input type="file" aria-label="导入一造安装真题" id="az-import" accept=".zjp" '+(azBusy?'disabled':'')+'>'
+ if(r.text){
+ const t=r.text,pick=localStorage.getItem(key+'-pick')||''
+ html+='<article class="xf-lesson"><strong>'+n+'. '+esc(t.q)+'</strong>'+t.o.map((v,i)=>{const c='ABCDE'[i];return `<label style="display:block;padding:8px;cursor:pointer"><input name="az26-choice" type="${n<=60?'radio':'checkbox'}" value="${c}" ${pick.includes(c)?'checked':''} ${answer?'disabled':''}> ${c}. ${esc(v)}</label>`}).join('')+'</article>'
+ if(answer){
+ const score=pick===t.a?(n<=60?1:2):[...pick].every(c=>t.a.includes(c))?pick.length*.5:0
+ html+='<article class="xf-lesson"><strong>参考答案 '+esc(t.a)+'　'+(pick?'已选 '+esc(pick)+' · '+score+' 分':'未作答')+'</strong><p>'+esc(t.e)+'</p>'
+ if(t.table){const [top,end,src]=t.table;html+=`<div data-az-crop="${top},${end}" data-src="data:image/webp;base64,${src}" aria-label="原卷解析表"></div>`}
+ html+='</article>'
+ }
+ }else if(!azIndex)html+='<p>如需看原页，请在本机导入「一造安装-真题与案例.zjp」。资料不上传。讲解可直接查看。</p><input type="file" aria-label="导入一造安装真题" id="az-import" accept=".zjp" '+(azBusy?'disabled':'')+'>'
  else{
  const img=(p,top=0,end=1770)=>{
  const [off,len]=azIndex[1000*book+p],from=azData.meta[0]+off
  const url=URL.createObjectURL(azBlob.slice(from,from+len,'image/webp'));azUrls.push(url)
- if(focus)return `<div data-az-crop="${top},${end}" data-src="${url}" aria-label="${answer?"解析":"题目"} · 第 ${n} 题" style="aspect-ratio:1252/${end-top}"></div>`
+ if(focus||top||end!==1770)return `<div data-az-crop="${top},${end}" data-src="${url}" aria-label="${answer?"解析":"题目"} · 第 ${n} 题" style="aspect-ratio:1252/${end-top}"></div>`
  return `<a href="${url}" target="_blank" rel="noopener" title="打开整页"><img alt="${azBooks[book]} PDF ${p}" style="display:block;width:100%" src="${url}"></a>`
  }
  html+=`<details ${azTerm?'open':''}><summary>7 份原书已就绪 · 搜索 700 页</summary><form class="sn-tags" id="az-search"><input placeholder="搜索扫描文字" value="${esc(azTerm)}"><button class="chip-btn">搜索</button>${azTerm?sel('hits','搜索结果',[azHits.length+' 页匹配',...azHits.map(i=>azBooks[Math.floor(i/1000)]+' P'+i%1000)],0):''}</form></details>`
- if(focus)html+=row(btn('full','阅读原卷（含答案）'))
+ if(focus||(!az.page&&book===5))html+=row(btn('full','阅读原卷（含答案）'))
  else html+=row(btn('back','上一页')+`${azBooks[book]} <input id="az-page" aria-label="PDF 页码" type="number" style="width:70px" value="${page}" min="1" max="${azData.sizes[book]}"> / ${azData.sizes[book]}`+btn('forward','下一页')+btn('full',az.page?'返回当前练习':'整页阅读'))
  if(az.page)html+='<p>原卷阅读中，页面可能包含答案。点击“返回当前练习”继续作答。</p>'
  if(focus){
@@ -4545,19 +4571,35 @@ function azRender(){
  if(answer&&year===2026&&n===66)next=null
  if(answer&&year===2026&&n===33)html+='<p>下页为其他题目的解析残段，未收录本题答案。</p>'
  else{
- let end=next&&next[0]===page?next[1]-8:1635
+ let end=next&&next[0]===page?next[1]-8:1652
  if(!next&&answer)end=({2025:592,2024:610,2023:985,2022:1215})[year]||1635
  if(end-y<18)end=1652
  html+=img(page,y,end)
  if(next&&next[0]===page+1&&next[1]>(year===2026?145:190))html+=img(page+1,103,next[1]-9)
  }
  html+='<small>'+(answer?'当前显示解析，点“看题”收起。':'作答后点“看解析”核对答案。')+'</small>'
+ }else if(book===5&&!az.page&&azRanges[r.p]){
+ const [start,stop]=azRanges[r.p]
+ if(answer){
+  const nextPage=Object.keys(azRanges).map(Number).find(p=>p>r.p)||33
+  for(let j=r.a;j<=Math.min(nextPage,32);j++){
+   const top=j===r.a?stop:103,end=j===nextPage?azRanges[nextPage][0]:1638
+   if(end-top>20)html+=img(j,top,end)
+  }
+ }
+ else for(let j=r.p;j<=r.a;j++){
+  const top=j===r.p?start:103,end=j===r.a?stop:1638
+  if(end-top>20)html+=img(j,top,end)
+ }
  }else html+=img(page)
  }
- if(!az.page)html+=`<textarea id="az-draft" rows="2" placeholder="写选项、计算式或错因 · 仅存本机">${esc(localStorage.getItem(key)||'')}</textarea><small>本页按原书自评。草稿和标记仅存在当前浏览器。</small>`
+ if(!az.page&&!r.text)html+=`<textarea id="az-draft" rows="2" placeholder="写选项、计算式或错因 · 仅存本机">${esc(localStorage.getItem(key)||'')}</textarea><small>本页按原书自评。草稿和标记仅存在当前浏览器。</small>`
+ if(r.text)html+='<textarea id="az-draft" rows="2" placeholder="草稿 · 仅存本机">'+esc(localStorage.getItem(key)||'')+'</textarea>'
  el.innerHTML=html
  azCrop(el)
  const bind=(id,fn)=>{const x=$('#az-'+id);if(x)x.onchange=()=>fn(+x.value,x)}
+ bind('complete',(_,x)=>azInstall(x.files[0]))
+ el.querySelectorAll('[name="az26-choice"]').forEach(x=>x.onchange=()=>{try{localStorage.setItem(key+'-pick',[...el.querySelectorAll('[name="az26-choice"]:checked')].map(v=>v.value).join(''))}catch{toast('选项保存失败')}})
  bind('item',i=>azGo(g,year,i))
  bind('import',(_,x)=>azLoad(x.files[0]))
  const jump=(p,j=book)=>{az.other=j;az.page=Math.min(azData.sizes[j],Math.max(1,Math.round(p)||1));azRender()}
