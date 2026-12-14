@@ -4438,7 +4438,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   let azData,azOpen=false,azBlob,azIndex,azBusy=false,azMsg='',azUrls=[],azTerm='',azHits=[]
 const azGroups=['安装计量真题','章节必刷','核心母题','经典案例','图量价 · 安装','案例卷 · 通用','土建选读'],azBooks=['2026 安装','土建案例','21–25 安装','HQ 必刷','核心母题','HQ 案例','图量价']
 let az={group:0,year:2026,idx:0,answer:false,page:0}
-try{const last=JSON.parse(localStorage.getItem('az-nav1'));if(last)az=last}catch{}
+try{const last=JSON.parse(localStorage.getItem('az-nav1'));if(last)az={...last,year:Number(last.year),group:Number(last.group),answer:false,page:0}}catch{}
 function azList(group=az.group,year=az.year){
  if(group===0)return azData.papers[year].map(([n,p,y,a,z],i,rows)=>{
   const tip=year===2026?azData.tips[n]:null
@@ -4469,10 +4469,31 @@ function azGo(group,year,idx){
  azOpen=true;azRender();azLoad()
  $('#az-panel').scrollIntoView({block:'start'})
 }
+function azCrop(panel){
+ for(const target of panel.querySelectorAll('[data-az-crop]')){
+  const [top,end]=target.dataset.azCrop.split(',').map(Number)
+  const source=new Image()
+  const fail=()=>{target.textContent='题图加载失败，请重新选择本题。'}
+  source.onerror=fail
+  source.onload=()=>{
+   if(!target.isConnected)return
+   try{
+    const c=document.createElement('canvas')
+    c.width=source.naturalWidth;c.height=end-top
+    c.getContext('2d').drawImage(source,0,top,c.width,c.height,0,0,c.width,c.height)
+    const img=new Image()
+    img.alt=target.getAttribute('aria-label');img.style.cssText='display:block;width:100%;height:auto'
+    img.src=c.toDataURL('image/png')
+    target.replaceChildren(img)
+   }catch{fail()}
+  }
+  source.src=target.dataset.src
+ }
+}
 function azStart(){
  if(mockState.active||!data.exams.some(x=>x.id==='exam_cost_install'))return
  data.active_exam_id='exam_cost_install';selectedCourse='全部';selectedPoint=selectedTopic='';resetSearch()
- azOpen=true;renderAll();switchView('quiz');azLoad()
+ az.answer=false;az.page=0;azOpen=true;renderAll();switchView('quiz');azLoad()
 }
 function azRender(){
  const el=$('#az-panel')
@@ -4510,12 +4531,13 @@ function azRender(){
  const img=(p,top=0,end=1770)=>{
  const [off,len]=azIndex[1000*book+p],from=azData.meta[0]+off
  const url=URL.createObjectURL(azBlob.slice(from,from+len,'image/webp'));azUrls.push(url)
- const crop=top||end<1770
- return `<a href="${url}" target="_blank" rel="noopener" title="打开整页" style="display:block;overflow:hidden;${crop?'aspect-ratio:1252/'+(end-top):''}"><img alt="${azBooks[book]} PDF ${p}" style="display:block;width:100%;${crop?'height:'+(1770/(end-top)*100)+'%;transform:translateY(-'+(top/1770*100)+'%)':''}" src="${url}"></a>`
+ if(focus)return `<div data-az-crop="${top},${end}" data-src="${url}" aria-label="${answer?"解析":"题目"} · 第 ${n} 题" style="aspect-ratio:1252/${end-top}"></div>`
+ return `<a href="${url}" target="_blank" rel="noopener" title="打开整页"><img alt="${azBooks[book]} PDF ${p}" style="display:block;width:100%" src="${url}"></a>`
  }
  html+=`<details ${azTerm?'open':''}><summary>7 份原书已就绪 · 搜索 700 页</summary><form class="sn-tags" id="az-search"><input placeholder="搜索扫描文字" value="${esc(azTerm)}"><button class="chip-btn">搜索</button>${azTerm?sel('hits','搜索结果',[azHits.length+' 页匹配',...azHits.map(i=>azBooks[Math.floor(i/1000)]+' P'+i%1000)],0):''}</form></details>`
- html+=row(btn('back','上一页')+`${azBooks[book]} <input id="az-page" aria-label="PDF 页码" type="number" style="width:70px" value="${page}" min="1" max="${azData.sizes[book]}"> / ${azData.sizes[book]}`+btn('forward','下一页')+btn('full',az.page?'返回当前练习':'整页阅读'))
- if(az.page)html+='<p>整页浏览中，作答区仍对应上方练习。点击“返回当前练习”恢复定位。</p>'
+ if(focus)html+=row(btn('full','阅读原卷（含答案）'))
+ else html+=row(btn('back','上一页')+`${azBooks[book]} <input id="az-page" aria-label="PDF 页码" type="number" style="width:70px" value="${page}" min="1" max="${azData.sizes[book]}"> / ${azData.sizes[book]}`+btn('forward','下一页')+btn('full',az.page?'返回当前练习':'整页阅读'))
+ if(az.page)html+='<p>原卷阅读中，页面可能包含答案。点击“返回当前练习”继续作答。</p>'
  if(focus){
  let y=(answer?r.z:r.y)-7
  let next=answer?(r.next?[r.next[3],r.next[4]]:null):(year===2026?[r.a,r.z]:r.next?.slice(1,3))
@@ -4527,19 +4549,20 @@ function azRender(){
  if(!next&&answer)end=({2025:592,2024:610,2023:985,2022:1215})[year]||1635
  if(end-y<18)end=1652
  html+=img(page,y,end)
- if(next&&next[0]===page+1&&next[1]>190)html+=img(page+1,103,next[1]-9)
+ if(next&&next[0]===page+1&&next[1]>(year===2026?145:190))html+=img(page+1,103,next[1]-9)
  }
- html+='<small>按扫描位置截取，可能有偏移或跨页。点图放大整页，答案以原卷为准。</small>'
+ html+='<small>'+(answer?'当前显示解析，点“看题”收起。':'作答后点“看解析”核对答案。')+'</small>'
  }else html+=img(page)
  }
- html+=`<textarea id="az-draft" rows="2" placeholder="写选项、计算式或错因 · 仅存本机">${esc(localStorage.getItem(key)||'')}</textarea><small>本页按原书自评。草稿和标记仅存在当前浏览器。</small>`
+ if(!az.page)html+=`<textarea id="az-draft" rows="2" placeholder="写选项、计算式或错因 · 仅存本机">${esc(localStorage.getItem(key)||'')}</textarea><small>本页按原书自评。草稿和标记仅存在当前浏览器。</small>`
  el.innerHTML=html
+ azCrop(el)
  const bind=(id,fn)=>{const x=$('#az-'+id);if(x)x.onchange=()=>fn(+x.value,x)}
  bind('item',i=>azGo(g,year,i))
  bind('import',(_,x)=>azLoad(x.files[0]))
  const jump=(p,j=book)=>{az.other=j;az.page=Math.min(azData.sizes[j],Math.max(1,Math.round(p)||1));azRender()}
  bind('page',p=>jump(p));bind('hits',i=>{if(i){const k=azHits[i-1];jump(k%1000,Math.floor(k/1000))}})
- $('#az-draft').oninput=e=>{try{localStorage.setItem(key,e.target.value)}catch{toast('本机空间不足，草稿保存失败')}}
+ if($('#az-draft'))$('#az-draft').oninput=e=>{try{localStorage.setItem(key,e.target.value)}catch{toast('本机空间不足，草稿保存失败')}}
  if($('#az-search'))$('#az-search').onsubmit=e=>{
  e.preventDefault();azTerm=e.target.querySelector('input').value.trim()
  const k=azTerm.toLowerCase().replace(/[^一-鿿a-z0-9]/g,'')
@@ -4556,12 +4579,12 @@ function azRender(){
  else if(k==='review'){
  const j=list.concat(list).findIndex((x,i)=>i>idx&&flag(x)==='1')
  if(j>0)azGo(g,year,j%list.length);else toast('当前分组暂无标记')
- }else if(k==='full'){if(az.page){az.page=0;azRender()}else jump(page)}
+ }else if(k==='full'){if(az.page){az.page=0;az.answer=false;azRender()}else jump(page)}
  else if(k==='forward'||k==='back')jump(page+(k==='forward'?1:-1))
  }
 }
 document.addEventListener('click',e=>{
- if(e.target.closest('[data-az="toggle"]')){azOpen=!azOpen;azRender();if(azOpen)azLoad()}
+ if(e.target.closest('[data-az="toggle"]')){azOpen=!azOpen;az.answer=false;az.page=0;azRender();if(azOpen)azLoad()}
 })
 window.addEventListener('hashchange',()=>{if(location.hash==='#az-past')azStart()})
 
