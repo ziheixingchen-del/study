@@ -3005,7 +3005,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   function mergeLearningBackup(arr){
     if(!Array.isArray(arr))return;
     for(const raw of arr){
-      if(!raw?.id||!['diary','folder','file'].includes(raw.kind))continue;
+      if(!raw?.id||!['diary','folder','file','geoq','geoDrive'].includes(raw.kind))continue;
       const r=localItems().find(v=>v.id===raw.id);
       if(!r||r.modified<raw.modified)saveItem(raw,true);
     }
@@ -3077,6 +3077,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
         if(valid()){
           const dirty=localItems().some(x=>x._dirty);
           itemStatus(dirty?'日记与网盘 · 有待同步记录':'日记与网盘 · 已同步');
+          geoPractice.refresh(true);
           if(dirty)syncItems(false);
         }
       } finally {
@@ -3089,6 +3090,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     }).catch(err=>{
       if(!valid())return;
       itemStatus('日记与网盘 · 同步失败，已保留本机修改');
+      geoPractice.refresh(false);
       $('#itemSync').textContent+=' · '+(err.code||'请检查网络后重试');
     });
     return learningQueue;
@@ -4947,7 +4949,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     mockState.recap=false;renderQuiz();
   });
 
-  // Exam pages stay in this browser. No questions, scans or Drive IDs in the public build.
+  // Private account data and page images stay out of the public build.
   const geoPractice=(()=>{
     const ID='geoPractice', key='geoq-v1', $g=id=>document.getElementById(id);
     let pack,ready,serial=0,source=[],doc,at=0,filter='',active=[],state={},dbkey,shown=false,mode='题目',mounted=false;
@@ -4962,6 +4964,8 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       el.innerHTML=`<div class="gp-line"><div><b>岩土逐题练习</b><div class="gp-meta" id="gpInfo" role="status">读取本机题库…</div></div>
       <button type="button" class="btn btn-primary" id="gpStart" hidden>开始刷题</button>
       <label class="chip-btn" style="cursor:pointer">导入本机题包<input type="file" id="gpLoad" accept=".geoq" hidden></label></div>
+      <div class="gp-line"><button id="gpCloud">连接谷歌网盘</button><button id="gpChoose" hidden>更换题包</button><small id="gpDriveInfo"></small></div>
+      <div class="gp-line"><span id="gpSync" class="gp-meta" role="status"></span><button id="gpNow">同步进度</button><button id="gpResume" hidden>回到上次位置</button></div>
       <div id="gpReader" hidden>
       <div class="gp-line"><select id="gpType" aria-label="题目类型"><option>专业知识</option><option>专业案例</option><option>配套习题</option><option>全部</option></select>
       <input id="gpFind" type="search" placeholder="筛选年份、机构或试卷名" aria-label="筛选试卷">
@@ -4971,12 +4975,12 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       <button data-do="prev">上一题</button><button data-do="next">下一题</button><button data-do="random">随机</button><button data-do="star">收藏</button></div>
       <div class="gp-meta" id="gpProgress"></div><div class="gp-line" id="gpTabs"></div>
       <div id="gpImg"></div><div class="gp-line" id="gpChoices"></div>
-      <textarea id="gpDraft" rows="2" placeholder="写下计算过程或答题依据，草稿仅存本机" aria-label="本题草稿"></textarea>
+      <textarea id="gpDraft" rows="2" placeholder="写下计算过程或答题依据，登录后同步草稿" aria-label="本题草稿"></textarea>
       <div class="gp-line"><button data-do="check">提交并核对</button><button data-do="wrong">记为错题</button><button data-do="right">已掌握</button><button data-do="reset">重做本题</button><button data-do="next">下一题 →</button></div>
       <div id="gpResult" role="status"></div>
       <details><summary>查看整页或补看相邻页（可能含答案）</summary><div class="gp-line">
       <button data-do="pagePrev">前一页</button><input type="number" id="gpPage" min="1" aria-label="PDF 页码" style="width:78px"><button data-do="page">看原页</button><button data-do="pageNext">后一页</button><span id="gpLink"></span></div><div id="gpFull"></div></details>
-      <small>含同年不同版本与独立解析，数量按条目计。参考答案取自资料，机器识别可能有误，题号和分界由程序识别，图表、共用题干或解析可能跨页。碰到疑问请查原页。题包、草稿与错题只保存在当前浏览器。</small></div>`;
+      <small>含同年不同版本与独立解析，数量按条目计。参考答案取自资料，机器识别可能有误，题号和分界由程序识别，图表、共用题干或解析可能跨页。碰到疑问请查原页。登录学习账号后同步进度、错题、收藏和草稿。新设备连接同一 Google 账号即可按页缓存。</small></div>`;
       $g('gpLoad').onchange=load;
       $g('gpStart').onclick=()=>{let a=$g('gpReader');a.hidden=!a.hidden;$g('gpStart').textContent=a.hidden?'继续刷题':'收起练习';if(!a.hidden)draw()};
       $g('gpType').onchange=$g('gpFind').oninput=()=>list();
@@ -4985,7 +4989,11 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       $g('gpNo').onchange=()=>move(+$g('gpNo').value);
       $g('gpDraft').oninput=e=>{if(doc){entry().draft=e.target.value;save()}};
       el.onclick=e=>{let b=e.target.closest('[data-do]');if(b&&doc)action(b.dataset.do,b.dataset.arg)};
-      idbGet(key).then(v=>{if(!pack&&v)initialize(v);else if(!pack)info('首次使用请导入 .geoq 文件，原题图像保留在本机。')});
+      $g('gpCloud').onclick=()=>connect(false);
+      $g('gpChoose').onclick=()=>connect(true);
+      $g('gpNow').onclick=async()=>{notice('同步中…');await syncItems(true);if(!currentUser)notice('请先登录学习账号')};
+      $g('gpResume').onclick=()=>{if(pack){$g('gpReader').hidden=false;$g('gpStart').textContent='收起练习';restore()}};
+      gis().catch(()=>{});openCache();
     }
     function info(s){$g('gpInfo').textContent=s}
     async function load(e){
@@ -5007,14 +5015,13 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
         initialize(v);
       }catch(err){info('导入未完成 · '+err.message)}finally{e.target.disabled=false;e.target.value=''}
     }
-    function initialize(v){
-      pack=v;dbkey=key+':progress:'+v.version;
-      try{state=JSON.parse(localStorage.getItem(dbkey)||'{}')}catch{state={}}
+    function initialize(v,remote=false){
+      pack=v;
+      if(!remote&&owner)localStorage.setItem(key+':owner',owner);
       const count=v.docs.reduce((a,d)=>a+d.q.length,0);
-      info(count.toLocaleString()+' 个分题与解析条目 · '+v.docs.length+' 份原书 · 本机题包');
+      info(count.toLocaleString()+' 个分题与解析条目 · '+v.docs.length+' 份原书 · '+(remote?'网盘题包':'本机缓存'));
       $g('gpStart').hidden=false;
-      let initial=v.docs[state.last?.[0]]?.group||'专业知识';
-      $g('gpType').value=initial;$g('gpFind').value='';list(state.last?.[0],state.last?.[1]);
+      configure()
     }
     function list(id,idx){
       let cat=$g('gpType').value,terms=$g('gpFind').value.toLowerCase().trim().split(/\s+/);
@@ -5030,19 +5037,222 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       move(active.includes(idx)?idx:active[0])
     }
     const current=()=>doc?.q[at],entry=()=>state[current().id]??={};
-    function save(){try{localStorage.setItem(dbkey,JSON.stringify(state))}catch{info('浏览器空间不足，进度暂未保存')}}
+    let timer,owner='',frozen=false,device,authToken='',expires=0,cloudFile='',cloudOnly=false;
+    const account=()=>currentUser&&sbClient?sbClient.supabaseUrl+'|'+currentUser.id:'';
+    const connected=()=>account()&&account()===data.learning_owner;
+    const notice=s=>{if($g('gpSync'))$g('gpSync').textContent=s};
+    const records=()=>connected()?localItems().filter(r=>r.kind==='geoq'&&r.version===pack?.version&&!r.removed):[];
+    function cache(){
+      try{localStorage.setItem(dbkey,JSON.stringify(state))}catch{notice('本机空间不足，请联网同步')}
+    }
+    function queue(ids){
+      if(!connected()||owner!==account())return;
+      const byDoc=new Map();
+      for(let id of ids){
+        if(!/^\d+-\d+$/.test(id))continue;
+        const book=id.split('-')[0];
+        if(!byDoc.has(book))byDoc.set(book,{});
+        byDoc.get(book)[id]={...state[id]};
+      }
+      if(!byDoc.size)byDoc.set('position',{});
+      for(const [book,answers] of byDoc){
+        let old=records().find(r=>r.device===device&&r.book===book&&!r.conflict);
+        saveItem({kind:'geoq',id:old?.id,device,book,version:pack.version,
+          answers:{...old?.answers,...answers},last:state.last,lastTime:state.lastTime},true);
+      }
+      persist();notice('练习进度待同步');
+      clearTimeout(timer);timer=setTimeout(()=>syncItems(true),650);
+    }
+    function save(position=false){
+      if(frozen||!pack||!current())return;
+      const now=Math.max(Date.now(),(state.lastTime||0)+1);
+      state.last=[pack.docs.indexOf(doc),at];state.lastTime=now;
+      if(!position)entry().time=now;
+      cache();queue(position?[]:[current().id]);
+      if(!connected())notice('本机暂存 · 登录后同步');
+    }
+    function merge(){
+      let changed=false;
+      for(const row of records()){
+        if(row.last&&row.lastTime>(state.lastTime||0)){
+          state.last=row.last;state.lastTime=row.lastTime;changed=true;
+        }
+        for(const [id,a] of Object.entries(row.answers||{})){
+          if(/^\d+-\d+$/.test(id)&&a.time>(state[id]?.time||0)){state[id]={...a};changed=true}
+        }
+      }
+      if(changed)cache();
+      return changed;
+    }
+    function restore(){
+      frozen=true;
+      try{
+        $g('gpType').value=pack.docs[state.last?.[0]]?.group||'专业知识';
+        $g('gpFilter').value='';$g('gpFind').value='';list(state.last?.[0],state.last?.[1]);
+      }finally{frozen=false}
+    }
+    function reconcile(success){
+      if(!mounted)return;
+      if(account()!==owner){openCache();return}
+      driveLabel();if(!connected()){notice('登录学习账号后同步进度');return}
+      const link=localItems().filter(r=>r.kind==='geoDrive'&&!r.removed).sort((a,b)=>b.modified.localeCompare(a.modified))[0];
+      cloudFile=link?.file||'';
+      driveLabel();
+      if(!pack){notice('请连接谷歌网盘加载题包');return}
+      const changed=merge();
+      if(!success){notice('同步未完成 · 进度保留在本机');return}
+      const missing=Object.keys(state).filter(id=>/^\d+-\d+$/.test(id)&&state[id].time&&!records().some(r=>r.answers?.[id]?.time>=state[id].time));
+      if(missing.length||state.lastTime&&!records().some(r=>r.lastTime>=state.lastTime))queue(missing);
+      if(changed){
+        if($g('gpReader').hidden)restore();
+        else if(document.activeElement!==$g('gpDraft'))draw();
+      }
+      $g('gpResume').hidden=!state.last;
+      notice(!success?'联网后重试同步':records().some(r=>r._dirty)||localItems().some(r=>r.kind==='geoDrive'&&r._dirty)?'等待上传':'练习进度已同步');
+    }
+    function configure(){
+      const legacy=key+':progress:'+pack.version;
+      dbkey=legacy+(owner?':'+owner:'');
+      device=localStorage.getItem(key+':device')||uid();localStorage.setItem(key+':device',device);
+      let prior=localStorage.getItem(legacy);
+      let mine=localStorage.getItem(legacy+':owner');
+      try{state=JSON.parse(localStorage.getItem(dbkey)||'{}')}catch{state={}}
+      if(owner&&prior&&(!mine||mine===owner)){
+        let prev=JSON.parse(prior);
+        for(let [id,a] of Object.entries(prev)){
+          if(/^\d+-\d+$/.test(id)&&Object.keys(a).length&&(a.time||1)>(state[id]?.time||0))state[id]={...a,time:a.time||1};
+        }
+        if(prev.last&&(prev.lastTime||1)>(state.lastTime||0)){state.last=prev.last;state.lastTime=prev.lastTime||1}
+        localStorage.setItem(legacy+':owner',owner);cache();
+      }
+      merge();restore();reconcile(true);
+    }
+    let epoch=0;
+    async function openCache(){
+      const n=++epoch;serial++;owner=account();authToken=cloudFile='';pack=doc=null;state={};
+      $g('gpReader').hidden=$g('gpStart').hidden=$g('gpResume').hidden=true;
+      $g('gpImg').replaceChildren();$g('gpFull').replaceChildren();$g('gpDraft').value='';
+      let v=owner?await idbGet(key+':index:'+owner):null;
+      const claimed=localStorage.getItem(key+':owner');
+      if(!v&&(!claimed||claimed===owner))v=await idbGet(key);
+      if(n!==epoch||pack)return;
+      if(v)initialize(v,!!v.remote);
+      else{info('连接谷歌网盘即可按页加载，或导入 .geoq 备份。');reconcile(true)}
+    }
+    mount.refresh=reconcile;
+    window.addEventListener('pagehide',()=>{if(mounted&&connected()&&records().some(r=>r._dirty))syncItems(false)});
+    const clientID='362926456303-nf04ecrs2ofkfurj6u3ab0bf7580ps4k.apps.googleusercontent.com';
+    const scope='https://www.googleapis.com/auth/drive.file';
+    let scripts={},busy=false;
+    function script(src){
+      return scripts[src]||=new Promise((resolve,reject)=>{
+        let s=document.createElement('script');s.src=src;s.onload=resolve;
+        s.onerror=()=>{delete scripts[src];reject(Error('Google 组件加载失败，请检查网络'))};document.head.append(s)
+      });
+    }
+    const gis=()=>script('https://accounts.google.com/gsi/client');
+    const online=()=>authToken&&expires>Date.now();
+    function driveLabel(){
+      $g('gpCloud').textContent=cloudFile?(online()?'重新读取网盘':'连接谷歌网盘'):'关联谷歌题包';
+      $g('gpCloud').disabled=busy;
+      $g('gpChoose').hidden=!cloudFile;
+      $g('gpChoose').disabled=busy;
+      $g('gpDriveInfo').textContent=cloudFile?(online()?'网盘已连接 · 按页读取':'已关联网盘 · 未缓存的题图需连接 Google'):'首次关联时请选择 geotech.geoq';
+    }
+    async function login(){
+      if(online())return;
+      await gis();
+      const n=epoch;
+      await new Promise((resolve,reject)=>{
+        const fail=()=>reject(Error('Google 授权未完成，请允许弹窗并重试'));
+        google.accounts.oauth2.initTokenClient({client_id:clientID,scope,include_granted_scopes:false,
+          error_callback:fail,callback:r=>{
+            if(n!==epoch||!r.access_token)return fail();
+            authToken=r.access_token;expires=Date.now()+(r.expires_in-90)*1000;resolve()
+          }}).requestAccessToken({prompt:''})
+      });
+    }
+    async function chooseFile(){
+      await script('https://apis.google.com/js/api.js');
+      await new Promise((resolve,reject)=>gapi.load('picker',{callback:resolve,onerror:reject,timeout:20000,ontimeout:reject}));
+      return new Promise((resolve,reject)=>{
+        const p=google.picker;
+        new p.PickerBuilder().setAppId(clientID.split('-')[0]).setOAuthToken(authToken)
+          .setTitle('选择岩土题包 geotech.geoq').addView(new p.DocsView(p.ViewId.DOCS).setQuery('geotech.geoq'))
+          .setCallback(r=>{
+            if(r.action==='picked')resolve(r.docs[0].id);
+            if(r.action==='cancel'||r.action==='error')reject(Error('未选定题包'))
+          }).build().setVisible(true);
+      })
+    }
+    async function range(file,start,end){
+      if(!online())throw Error('请点击“连接谷歌网盘”读取未缓存的题图');
+      if(!/^[a-zA-Z0-9_-]+$/.test(file)||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||end<=start||end-start>32000000)throw Error('题包页码无效');
+      const r=await fetch('https://www.googleapis.com/drive/v3/files/'+file+'?alt=media',{headers:{Authorization:'Bearer '+authToken,Range:'bytes='+start+'-'+(end-1)}});
+      if(r.status===401){authToken='';driveLabel();throw Error('授权已到期，请重新连接网盘')}
+      if(r.status!==206){r.body?.cancel();throw Error('网盘读取失败 '+r.status+'，请确认账号或重新选择题包')}
+      const buf=await r.arrayBuffer();if(buf.byteLength!==end-start)throw Error('网盘数据不完整');
+      return buf
+    }
+    async function connect(reselect){
+      if(!connected())return notice('请先登录学习账号，等待日记与网盘同步完成。');
+      if(busy)return;
+      const n=epoch;busy=true;driveLabel();
+      try{
+        await login();
+        const file=(!reselect&&cloudFile)||await chooseFile();
+        notice('正在读取网盘题包目录…');
+        const size=new DataView(await range(file,0,4)).getUint32(0,true);
+        const v=JSON.parse(new TextDecoder().decode(await range(file,4,4+size)));
+        if(v.kind!=='geoq1'||!v.docs?.length||!v.docs[0].q.length)throw Error('请选择完整的 geotech.geoq');
+        let offset=4+size;
+        for(const d of v.docs){d.start=offset;offset+=d.bytes}
+        v.remote=file;
+        const sample=v.docs[0];
+        const bitmap=await createImageBitmap(new Blob([await range(file,sample.start,sample.start+sample.offsets[1])]));
+        bitmap.close();
+        if(n!==epoch||owner!==account())return;
+        if(file!==cloudFile){
+          const old=localItems().find(r=>r.kind==='geoDrive'&&!r.removed);
+          saveItem({kind:'geoDrive',id:old?.id,file},true);cloudFile=file;persist();
+        }
+        await idbPut(v,key+':index:'+owner);
+        if(n!==epoch)return;
+        initialize(v,true);
+        await syncItems(true);
+        if(n===epoch&&localItems().some(r=>r.kind==='geoDrive'&&r.file===file&&!r._dirty))$g('gpDriveInfo').textContent='网盘已验证 · 已同步题包关联 · 按页缓存';
+      }catch(e){if(n===epoch)notice(e?.message||'无法打开网盘文件选择器')}
+      finally{busy=false;driveLabel()}
+    }
+    async function pageBlob(di,pg){
+      const v=pack,d=v.docs[di],a=d.offsets[pg-1],b=d.offsets[pg],n=epoch;
+      const k=key+':'+v.version+':'+di;
+      if(!v.remote||localStorage.getItem(key+':owner')===owner){
+        let book=await idbGet(k);if(book)return book.slice(a,b,'image/jpeg')
+      }
+      if(!v.remote)throw Error('本机缺页，请连接谷歌网盘');
+      const cacheKey=owner+':'+v.remote+':'+di+':'+pg;
+      let blob=await idbGet(cacheKey);
+      if(!blob&&n===epoch){
+        blob=new Blob([await range(v.remote,d.start+a,d.start+b)],{type:'image/jpeg'});
+        if(n===epoch)idbPut(blob,cacheKey)
+      }
+      return blob
+    }
     function move(i){
       at=i;mode='题目';shown=false;$g('gpNo').value=i;
-      if(current()){state.last=[pack.docs.indexOf(doc),at];save()}
+      if(current())save(true)
       draw()
     }
     async function paint(container,parts,token){
       container.replaceChildren();
       for(const [di,pg,x,y,r,b] of parts){
-        let d=pack.docs[di],blob=await idbGet(key+':'+pack.version+':'+di);
+        let d=pack.docs[di],blob;
+        container.append('正在加载题图…');
+        try{blob=await pageBlob(di,pg)}catch(e){if(token===serial)container.textContent=e.message;return}
         if(token!==serial)return;
-        if(!blob){container.textContent='未找到本机图像，请重新导入题包';return}
-        const bitmap=await createImageBitmap(blob.slice(d.offsets[pg-1],d.offsets[pg],'image/jpeg'));
+        container.lastChild?.nodeType===3&&container.lastChild.remove();
+        const bitmap=await createImageBitmap(blob);
         if(token!==serial){bitmap.close();return}
         let c=document.createElement('canvas');c.width=(r||bitmap.width)-x;c.height=(b||bitmap.height)-y;
         c.getContext('2d').drawImage(bitmap,-x,-y);bitmap.close();c.title=d.title+' · P'+pg;c.onclick=()=>c.classList.toggle('gp-wide');container.append(c);
@@ -6871,6 +7081,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     } catch (e) { setCloudStatus("连接失败：" + e.message); }
   }
   function updateUser() {
+    geoPractice.refresh(false);
     $("#userEmail").textContent = currentUser?.email || "点击登录账号同步数据";
     $("#userLabel").textContent = currentUser ? "云端已连接" : "未登录云端";
     $("#authPanel").style.display = currentUser ? "none" : "block";
