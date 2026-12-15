@@ -1806,6 +1806,20 @@ progress{width:100%;height:7px;accent-color:#16745b}
           </div>
 
           <!-- 展开式无编号教材目录筛选器 -->
+          <details id="geoPapers" class="course-index" hidden>
+            <summary id="geoSummary">岩土原卷与习题</summary>
+            <div style="padding:12px">
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <select id="geoGroup" aria-label="资料分组" style="width:auto;max-width:100%">
+                  <option value="">全部资料</option><option>专业知识</option><option>专业案例</option><option>配套习题</option>
+                </select>
+                <input type="search" id="geoQuery" aria-label="搜索原卷" placeholder="年份、上下午、机构或章节" style="flex:1;min-width:160px">
+                <button type="button" id="geoReset" class="chip-btn">清除筛选</button>
+              </div>
+              <p class="jr-sub" id="geoCount" role="status"></p>
+              <div id="geoResults" style="max-height:50vh;overflow:auto"></div>
+            </div>
+          </details>
           <section id="az-panel" hidden></section>
           <section id="xf-panel" hidden></section>
           <section id="jd-panel" hidden style="margin:12px 0;padding:14px;border:1px solid #14715b44;border-radius:12px;font-size:13px;line-height:1.65"></section>
@@ -4915,7 +4929,43 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     mockState.recap=false;renderQuiz();
   });
 
+  function renderGeoPapers() {
+    const panel=$('#geoPapers');
+    const items=isGeotechProExam()?activeFiles().filter(r=>driveUrl(r.url)&&
+      (/^【(专业案例|专业知识|题目)\s*·/.test(r.name)||r.category==='真题'||/专业考试考点精讲-专业知识/.test(r.name))):[];
+    panel.hidden=!items.length;
+    if(panel.hidden){
+      $('#geoResults').replaceChildren();
+      panel.open=false;
+      return;
+    }
+    const group=$('#geoGroup'),query=$('#geoQuery'),results=$('#geoResults');
+    $('#geoSummary').textContent='岩土原卷与习题 · '+items.length+' 份';
+    const list=items.map(r=>{
+      const parts=r.name.match(/^【(专业案例|专业知识|题目)\s*·\s*([^】]+)】(.*)$/);
+      const kind=parts?.[1]==='专业案例'||parts?.[1]==='专业知识'?parts[1]:'配套习题';
+      const title=(parts?.[3]||r.name).replace(/\.pdf$/i,'');
+      const section=parts?.[2]||'配套资料';
+      const year=Number(title.match(/20\d{2}/)?.[0]||0);
+      return {kind,section,title,year,url:driveUrl(r.url)};
+    }).sort((a,b)=>b.year-a.year||a.title.localeCompare(b.title,'zh',{numeric:true}));
+    function show(){
+      const terms=query.value.toLowerCase().trim().split(/\s+/);
+      const hits=list.filter(r=>(!group.value||group.value===r.kind)&&
+        terms.every(t=>(r.kind+r.section+r.title).toLowerCase().includes(t)));
+      $('#geoCount').textContent=hits.length+' 份匹配 · 在 Google 云盘打开原文，含解析的文件可能直接显示答案';
+      results.innerHTML=hits.map(r=>'<div class="jr-line" style="padding:9px 0;border-bottom:1px solid #899b9938">'+
+        '<div style="flex:1;min-width:130px;overflow-wrap:anywhere"><small class="jr-sub">'+esc(r.kind+' · '+r.section)+'</small><br>'+
+        esc(r.title)+'</div><a class="chip-btn" target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">打开 PDF ↗</a></div>').join('')||'未找到资料，试试只输入年份。';
+      results.scrollTop=0;
+    }
+    group.onchange=query.oninput=show;
+    $('#geoReset').onclick=()=>{query.value=group.value='';show()};
+    show();
+  }
+
   function renderQuiz() {
+    renderGeoPapers();
     let prof = getExamProfile();
     let isEng = prof === "grad_english";
     $("#englishReadingSwitchBar").style.display = isEng ? "flex" : "none";
