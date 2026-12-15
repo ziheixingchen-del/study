@@ -3265,7 +3265,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const byQuiz=new Map(data.quizzes.map(q=>[q.quiz_key,q]));
     for(const p of packs) {
       if(p.azStudy){azData=p.azStudy;azFull ||= await idbGet('az26-v1')}
-      if(p.pack_id==='jd_papers_v1'){xfNav=p.tiger;jdCatalog=p.quizzes;jdGuides=p.case_guides;jdReview=p.review||{};jdSets=p.review_sets||{};if(!jd)continue;}
+      if(p.pack_id==='jd_papers_v1'){xfNav=p.tiger;jdCatalog=p.quizzes;jdGuides=p.case_guides;jdReview=p.review||{};jdSets=p.review_sets||{};jdPractice=p.topic_practice||{};if(!jd)continue;}
       if(p.pack_id==='geotech_pro_lxy_case14')caseDirectory=p.case_index||[];
       if(p.pack_id==='geotech_pro_fei27')feiIndex=p.manual_index||[];
       if(p.pack_id==='geotech_pro_manual26')manualIndex=p.manual_index||[];
@@ -4230,6 +4230,11 @@ progress{width:100%;height:7px;accent-color:#16745b}
     let blocks = [];
     const pair=xfNav?.cross?.[item.quiz_key], review=jdReview[item.quiz_key];
     if(pair&&!mockState.active)blocks.push('<div>小肥虎第 '+pair[0]+' 题 · 按题干对照 <button class="chip-btn" data-xf-compare="'+pair[1]+'">原题</button> <button class="chip-btn" data-xf-compare="'+pair[2]+'">对照解析</button></div>');
+    const drill=jdPractice[item.quiz_key];
+    if(drill&&!mockState.active){
+      const [s,n,tip]=drill,sec=xfNav?.sections?.[s];
+      if(sec?.q[n-1])blocks.push('<div class="examiner-block"><b>题目书 · 同专题练习</b><button type="button" class="chip-btn" data-jd-book="'+s+'" data-jd-num="'+n+'">'+esc(sec.name)+' 第 '+n+' 题</button><p>'+esc(tip||'先独立作答，注意题干条件和选项可能改变。')+'</p></div>');
+    }
     if(review&&!mockState.active){
       const x=jd?.bank[item.quiz_key];
       const orig=x?.answer||x?.ai_analysis?.match(/^原资料答案 ([A-E]+)/)?.[1];
@@ -4909,7 +4914,7 @@ document.addEventListener('click',e=>{
 })
 window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].includes(location.hash)){xfFocus=location.hash==='#jd-tiger-study';xfOpen=true;jdOpen();xfLoad()}else if(location.hash==='#jd-papers'){xfOpen=false;xfRender()}})
 
-  let jd=null,jdYear='',jdKind='',jdPage=2,jdCatalog=[],jdDraft={},jdGuides={},jdReview={},jdSets={},jdShow=false;
+  let jd=null,jdYear='',jdKind='',jdPage=2,jdCatalog=[],jdDraft={},jdGuides={},jdReview={},jdSets={},jdPractice={},jdShow=false;
   const jdId='private-jidian-v1',jdYears=['2026','2025','2024','2023','2022补考','2022','2021','2020'];
   const jdSections=[[2,'常用材料'],[3,'常用设备'],[5,'测量'],[9,'起重'],[18,'焊接'],[24,'建筑管道'],[29,'建筑电气'],[42,'通风空调'],[55,'智能化'],[59,'电梯'],[63,'消防'],[65,'机械安装'],[76,'工业管道'],[89,'电气装置'],[102,'自动化仪表'],[104,'防腐与绝热'],[106,'石油化工'],[116,'发电'],[119,'冶炼'],[124,'质量'],[129,'成本'],[130,'安全'],[134,'绿色建造'],[136,'资源协调'],[145,'试运行与验收'],[147,'运维与保修']];
   function jdOpen(){
@@ -5045,7 +5050,9 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if(book){
       const s=Number(book.dataset.jdBook),sec=xfNav?.sections?.[s];
       if(!sec)return;
-      Object.assign(xf,{s,n:1,b:4,ans:false,p:sec.q[0][0]});
+      const n=Number(book.dataset.jdNum||1);
+      if(!sec.q[n-1])return;
+      Object.assign(xf,{s,n,b:4,ans:false,p:sec.q[n-1][0]});
       xfOpen=true;xfFocus=false;xfRender();xfLoad();$('#xf-panel').scrollIntoView({block:'start'});return;
     }
     const btn=e.target.closest('[data-jd-year],[data-jd-kind],[data-jd-step],[data-jd-toggle],[data-jd-point],[data-jd-opt],[data-jd-img]');
