@@ -1634,6 +1634,23 @@ progress{width:100%;height:7px;accent-color:#16745b}
 .xf-lesson details[open] summary:before{content:'－ '}
 .xf-lesson .sn-tags,#xf-query{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
  #xf-panel .sn-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}</style>
+<style>
+#geoPractice{margin:12px 0;padding:16px;border:1px solid #14715b55;border-radius:14px;background:#f4faf8;color:#153d39}
+#geoPractice .gp-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}
+#geoPractice .gp-line>div:first-child{flex:1;min-width:160px}
+#geoPractice button,#geoPractice select,#geoPractice input,#geoPractice textarea{border:1px solid #9dbbb5;border-radius:8px;padding:8px;max-width:100%;font:inherit;background:white;color:#16423c}
+#geoPractice select,#geoPractice input{width:auto;min-width:0}
+#gpDoc,#gpFind{flex:1 1 245px}#geoPractice #gpDraft{width:100%}
+#geoPractice button{cursor:pointer}#geoPractice button:hover{border-color:#176657}
+#geoPractice [aria-pressed=true],#geoPractice #gpStart,#geoPractice [data-do=check]{background:#146454;color:white}
+#geoPractice small,#geoPractice .gp-meta{font-size:13px;color:#486561;line-height:1.65}
+#gpProgress{scroll-margin-top:90px}#gpImg,#gpFull{overflow:auto;background:white}
+#geoPractice canvas{display:block;margin:auto;width:100%;max-width:960px;cursor:zoom-in}
+#geoPractice canvas.gp-wide{max-width:none;width:auto;cursor:zoom-out}
+#geoPractice #gpChoices button{min-width:48px;font-weight:700}
+#gpResult{font-weight:600;margin:8px 0}
+</style>
+
 </head>
 <body>
 <div class="app-shell">
@@ -1806,6 +1823,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
           </div>
 
           <!-- 展开式无编号教材目录筛选器 -->
+          <section id="geoPractice" hidden></section>
           <details id="geoPapers" class="course-index" hidden>
             <summary id="geoSummary">岩土原卷与习题</summary>
             <div style="padding:12px">
@@ -4929,6 +4947,160 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     mockState.recap=false;renderQuiz();
   });
 
+  // Exam pages stay in this browser. No questions, scans or Drive IDs in the public build.
+  const geoPractice=(()=>{
+    const ID='geoPractice', key='geoq-v1', $g=id=>document.getElementById(id);
+    let pack,ready,serial=0,source=[],doc,at=0,filter='',active=[],state={},dbkey,shown=false,mode='题目',mounted=false;
+    const norm=s=>s.replace(/\s/g,'').toLowerCase();
+    function mount(){
+      const el=$g(ID);
+      el.hidden=!isGeotechProExam();
+      if(el.hidden){if(mounted){$g('gpReader').hidden=true;serial++}return}
+      source=activeFiles().filter(r=>driveUrl(r.url));
+      if(mounted){if($g('gpReader').hidden&&pack)$g('gpStart').textContent='继续刷题';return}
+      mounted=true;
+      el.innerHTML=`<div class="gp-line"><div><b>岩土逐题练习</b><div class="gp-meta" id="gpInfo" role="status">读取本机题库…</div></div>
+      <button type="button" class="btn btn-primary" id="gpStart" hidden>开始刷题</button>
+      <label class="chip-btn" style="cursor:pointer">导入本机题包<input type="file" id="gpLoad" accept=".geoq" hidden></label></div>
+      <div id="gpReader" hidden>
+      <div class="gp-line"><select id="gpType" aria-label="题目类型"><option>专业知识</option><option>专业案例</option><option>配套习题</option><option>全部</option></select>
+      <input id="gpFind" type="search" placeholder="筛选年份、机构或试卷名" aria-label="筛选试卷">
+      <select id="gpDoc" aria-label="试卷"></select></div>
+      <div class="gp-line"><select id="gpFilter" aria-label="练习范围"><option value="">全部题目</option><option>未做</option><option>错题</option><option>收藏</option></select>
+      <select id="gpNo" aria-label="跳到题号"></select>
+      <button data-do="prev">上一题</button><button data-do="next">下一题</button><button data-do="random">随机</button><button data-do="star">收藏</button></div>
+      <div class="gp-meta" id="gpProgress"></div><div class="gp-line" id="gpTabs"></div>
+      <div id="gpImg"></div><div class="gp-line" id="gpChoices"></div>
+      <textarea id="gpDraft" rows="2" placeholder="写下计算过程或答题依据，草稿仅存本机" aria-label="本题草稿"></textarea>
+      <div class="gp-line"><button data-do="check">提交并核对</button><button data-do="wrong">记为错题</button><button data-do="right">已掌握</button><button data-do="reset">重做本题</button><button data-do="next">下一题 →</button></div>
+      <div id="gpResult" role="status"></div>
+      <details><summary>查看整页或补看相邻页（可能含答案）</summary><div class="gp-line">
+      <button data-do="pagePrev">前一页</button><input type="number" id="gpPage" min="1" aria-label="PDF 页码" style="width:78px"><button data-do="page">看原页</button><button data-do="pageNext">后一页</button><span id="gpLink"></span></div><div id="gpFull"></div></details>
+      <small>含同年不同版本与独立解析，数量按条目计。参考答案取自资料，机器识别可能有误，题号和分界由程序识别，图表、共用题干或解析可能跨页。碰到疑问请查原页。题包、草稿与错题只保存在当前浏览器。</small></div>`;
+      $g('gpLoad').onchange=load;
+      $g('gpStart').onclick=()=>{let a=$g('gpReader');a.hidden=!a.hidden;$g('gpStart').textContent=a.hidden?'继续刷题':'收起练习';if(!a.hidden)draw()};
+      $g('gpType').onchange=$g('gpFind').oninput=()=>list();
+      $g('gpFilter').onchange=()=>pick();
+      $g('gpDoc').onchange=()=>pick();
+      $g('gpNo').onchange=()=>move(+$g('gpNo').value);
+      $g('gpDraft').oninput=e=>{if(doc){entry().draft=e.target.value;save()}};
+      el.onclick=e=>{let b=e.target.closest('[data-do]');if(b&&doc)action(b.dataset.do,b.dataset.arg)};
+      idbGet(key).then(v=>{if(!pack&&v)initialize(v);else if(!pack)info('首次使用请导入 .geoq 文件，原题图像保留在本机。')});
+    }
+    function info(s){$g('gpInfo').textContent=s}
+    async function load(e){
+      const file=e.target.files[0];if(!file)return;
+      e.target.disabled=true;
+      try{
+        let size=new DataView(await file.slice(0,4).arrayBuffer()).getUint32(0,true);
+        if(!size||size>32000000)throw Error('题包格式不正确');
+        let v=JSON.parse(await file.slice(4,size+4).text());
+        if(v.kind!=='geoq1'||!v.docs.length||v.docs.reduce((a,d)=>a+d.bytes,size+4)!==file.size)throw Error('文件不完整');
+        let start=4+size;
+        for(let [i,d] of v.docs.entries()){
+          info('正在保存本机题包 '+(i+1)+' / '+v.docs.length);
+          if(!Number.isSafeInteger(d.bytes)||d.bytes<=0||d.offsets.at(-1)!==d.bytes)throw Error('页码索引异常');
+          if(!await idbPut(new Blob([await file.slice(start,start+d.bytes).arrayBuffer()]),key+':'+v.version+':'+i))throw Error('本机存储不足或不可用');
+          start+=d.bytes;
+        }
+        if(!await idbPut(v,key))throw Error('无法保存索引');
+        initialize(v);
+      }catch(err){info('导入未完成 · '+err.message)}finally{e.target.disabled=false;e.target.value=''}
+    }
+    function initialize(v){
+      pack=v;dbkey=key+':progress:'+v.version;
+      try{state=JSON.parse(localStorage.getItem(dbkey)||'{}')}catch{state={}}
+      const count=v.docs.reduce((a,d)=>a+d.q.length,0);
+      info(count.toLocaleString()+' 个分题与解析条目 · '+v.docs.length+' 份原书 · 本机题包');
+      $g('gpStart').hidden=false;
+      let initial=v.docs[state.last?.[0]]?.group||'专业知识';
+      $g('gpType').value=initial;$g('gpFind').value='';list(state.last?.[0],state.last?.[1]);
+    }
+    function list(id,idx){
+      let cat=$g('gpType').value,terms=$g('gpFind').value.toLowerCase().trim().split(/\s+/);
+      const options=pack.docs.map((d,i)=>({d,i})).filter(({d})=>d.q.length&&(cat==='全部'||cat===d.group)&&terms.every(t=>d.title.toLowerCase().includes(t))).sort((a,b)=>a.d.rank-b.d.rank||b.d.title.localeCompare(a.d.title,'zh',{numeric:true}));
+      $g('gpDoc').innerHTML=options.map(({d,i})=>'<option value="'+i+'">'+esc(d.title)+' · '+d.q.length+' 项</option>').join('');
+      if(options.some(o=>o.i===id))$g('gpDoc').value=id;
+      pick(idx)
+    }
+    function pick(idx){
+      let id=$g('gpDoc').value;doc=id===''?null:pack.docs[+id];filter=$g('gpFilter').value;
+      active=[];if(doc)doc.q.forEach((q,i)=>{let s=state[q.id]||{};if(!filter||(filter==='收藏'?s.star:filter==='未做'?!s.mark:s.mark==='错题'))active.push(i)});
+      $g('gpNo').innerHTML=active.map((i,j)=>'<option value="'+i+'">'+(j+1)+' / '+active.length+' · '+esc(doc.q[i].n)+'</option>').join('');
+      move(active.includes(idx)?idx:active[0])
+    }
+    const current=()=>doc?.q[at],entry=()=>state[current().id]??={};
+    function save(){try{localStorage.setItem(dbkey,JSON.stringify(state))}catch{info('浏览器空间不足，进度暂未保存')}}
+    function move(i){
+      at=i;mode='题目';shown=false;$g('gpNo').value=i;
+      if(current()){state.last=[pack.docs.indexOf(doc),at];save()}
+      draw()
+    }
+    async function paint(container,parts,token){
+      container.replaceChildren();
+      for(const [di,pg,x,y,r,b] of parts){
+        let d=pack.docs[di],blob=await idbGet(key+':'+pack.version+':'+di);
+        if(token!==serial)return;
+        if(!blob){container.textContent='未找到本机图像，请重新导入题包';return}
+        const bitmap=await createImageBitmap(blob.slice(d.offsets[pg-1],d.offsets[pg],'image/jpeg'));
+        if(token!==serial){bitmap.close();return}
+        let c=document.createElement('canvas');c.width=(r||bitmap.width)-x;c.height=(b||bitmap.height)-y;
+        c.getContext('2d').drawImage(bitmap,-x,-y);bitmap.close();c.title=d.title+' · P'+pg;c.onclick=()=>c.classList.toggle('gp-wide');container.append(c);
+      }
+    }
+    const status=()=>{let s=entry();$g('gpProgress').textContent=current().n+' · 原卷 P'+current().pic[0][1]+' · '+(s.mark||'未判定')+' · 本卷已做 '+doc.q.filter(q=>state[q.id]?.mark).length+'/'+doc.q.length;document.querySelector('#geoPractice [data-do="star"]').textContent=s.star?'★ 已收藏':'☆ 收藏'};
+    function draw(){
+      let q=current(),token=++serial;
+      const root=$g('gpReader');if(root.hidden)return;
+      for(let id of ['gpImg','gpChoices','gpTabs','gpResult','gpFull','gpLink'])$g(id).replaceChildren();
+      root.querySelector('details').open=false;
+      if(!q){$g('gpProgress').textContent='没有符合条件的题目，请调整筛选。';$g('gpDraft').value='';return}
+      $g('gpDraft').hidden=!!q.ref;$g('gpChoices').hidden=!!q.ref;
+      let s=entry(),di=pack.docs.indexOf(doc),page=q.pic[0][1];
+      status();$g('gpDraft').value=s.draft||'';$g('gpPage').value=page;
+      const link=source.find(r=>norm(r.name).endsWith(norm(doc.name))&&(!doc.variant||r.name.includes(doc.variant)));
+      if(link){const a=document.createElement('a');a.href=driveUrl(link.url);a.target='_blank';a.rel='noopener noreferrer';a.textContent='网盘原卷 ↗';$g('gpLink').append(a)}
+      const btn=(doit,text,value='',sel=false)=>'<button type="button" data-do="'+doit+'" data-arg="'+esc(value)+'" aria-pressed="'+sel+'">'+esc(text)+'</button>';
+      $g('gpTabs').innerHTML=btn('tab','题目','题目',mode==='题目')+(q.sol?.length?btn('tab','查看解析','解析',mode==='解析'):'')+'<small>点图放大 · '+(q.flag?'机器分题，建议核对原页':'可对照原卷')+'</small>';
+      if(q.ref&&mode!=='解析'){$g('gpImg').textContent='本项为解析或题解合页。点“查看解析”对照，避免提前看到答案。';$g('gpTabs').innerHTML=btn('tab','查看解析','解析')}
+      else paint($g('gpImg'),mode==='解析'&&q.sol&&!q.ref?q.sol:q.pic,token).catch(()=>{$g('gpImg').textContent='图片读取失败，请重新导入本机题包'});
+      $g('gpChoices').innerHTML='ABCD'.split('').map(c=>btn('choose',c,c,(s.pick||'').includes(c))).join('')+'<small>'+(q.multi?'可多选':'单选')+' · 计算题可直接写草稿</small>';
+      if(q.ref&&mode==='解析'&&q.sol?.length&&q.sol!==q.pic&&JSON.stringify(q.sol)!==JSON.stringify(q.pic)){paint($g('gpImg'),[...q.pic,...q.sol],++serial)}
+      if(shown||mode==='解析')$g('gpResult').textContent=(s.pick?'作答 '+s.pick+' · ':'')+(q.ans?'参考答案 '+q.ans+(s.pick?(s.pick===q.ans?' · 匹配':' · 不匹配'):''):'未提取可靠选项，请对照'+(q.sol?.length?'解析':'原卷或配套答案')+'自评。')+(q.sol?.length?' 解析见上方。':'');
+    }
+    function action(a,v){
+      let q=current();if(!q)return;
+      let s=entry(),ix=active.indexOf(at);
+      if(['next','prev','random'].includes(a)){
+        let next=a==='random'?Math.floor(Math.random()*active.length):(ix+(a==='next'?1:-1)+active.length)%active.length;
+        move(active[next]);$g('gpProgress').scrollIntoView({block:'start'});return
+      }
+      if(a.startsWith('page')){
+        const input=$g('gpPage'),i=pack.docs.indexOf(doc),n=Math.max(1,Math.min(doc.offsets.length-1,Math.trunc(+input.value)+(a==='pagePrev'?-1:a==='pageNext'?1:0)));
+        input.value=n;paint($g('gpFull'),[[i,n,0,0,0,0]],++serial);return
+      }
+      if(a==='choose'){
+        let old=s.pick||'';
+        s.pick=q.multi?(old.includes(v)?old.replace(v,''):[...old,v].sort().join('')):(old===v?'':v);
+        delete s.mark;shown=false;mode='题目';
+        save();$g('gpResult').textContent='';if($g('gpTabs').querySelector('[data-arg="解析"][aria-pressed="true"]'))draw();
+        else{for(let btn of $g('gpChoices').querySelectorAll('button'))btn.setAttribute('aria-pressed',s.pick.includes(btn.dataset.arg));status()}return
+      }
+      if(a==='star'){s.star=!s.star;save();status();return}
+      if(a==='wrong'||a==='right'){s.mark=a==='right'?'已掌握':'错题';save();status();$g('gpResult').textContent=s.mark+' · 已保存';return}
+      if(a==='reset'){delete s.mark;delete s.pick;shown=false;mode='题目'}
+      if(a==='tab'){mode=v;shown=v==='解析'}
+      if(a==='check'){
+        shown=true;if(q.ans&&s.pick)s.mark=q.ans===s.pick?'已掌握':'错题';
+        if(q.sol?.length||q.ref)mode='解析'
+      }
+      save();draw();
+      if(a==='check'&&q.sol?.length)$g('gpProgress').scrollIntoView({block:'start'})
+    }
+    return mount;
+  })();
+
+
   function renderGeoPapers() {
     const panel=$('#geoPapers');
     const items=isGeotechProExam()?activeFiles().filter(r=>driveUrl(r.url)&&
@@ -4965,6 +5137,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   }
 
   function renderQuiz() {
+    geoPractice();
     renderGeoPapers();
     let prof = getExamProfile();
     let isEng = prof === "grad_english";
