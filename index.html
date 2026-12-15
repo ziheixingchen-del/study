@@ -4469,6 +4469,75 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
 
   /* 2. 考官视角真题库 & AI 变式题库 & 双向锚定 */
+  // Private companion packs, scoped by signed-in account. The public manifests contain only guides.
+  const proPending=new Map(),proLoaded=new Set();
+  let proOwner='',proJD=false,proAZ=false;
+  function proAccount(){return currentUser&&sbClient?sbClient.supabaseUrl+'|'+currentUser.id:''}
+  async function proFile(name){
+    const owner=proAccount(),k=owner+':pro-v1:'+name;
+    if(!owner)throw Error('请先登录学习账号');
+    if(!proPending.has(k))proPending.set(k,(async()=>{
+      let blob=await idbGet(k);
+      if(!blob){
+        if(owner!==proAccount())throw Error();
+        const res=await sbClient.storage.from('geo-practice-261215').download('pro-'+name);
+        if(res.error||!res.data)throw Error('文件读取失败');
+        blob=res.data;await idbPut(blob,k)
+      }
+      if(owner!==proAccount())throw Error();
+      return blob
+    })().finally(()=>proPending.delete(k)));
+    return proPending.get(k)
+  }
+  function proReset(){
+    if(proOwner===proAccount())return;
+    proOwner=proAccount();proLoaded.clear();
+    if(proJD){jd=null;proJD=false}
+    if(proAZ){azFull=null;proAZ=false}
+    if(!xfBlob)xfIndex=null;
+    if(!azBlob)azIndex=null;
+    if($('#view-quiz').classList.contains('active'))renderQuiz()
+  }
+  async function proLoad(name){
+    const owner=proAccount();
+    if(!owner||proLoaded.has(name))return;
+    proLoaded.add(name);
+    try{
+      const raw=JSON.parse(await (await proFile(name+'.json')).text());
+      if(owner!==proAccount())return;
+      if(name==='jd'){
+        if(Object.keys(raw.bank).length!==280)throw Error();
+        jd=raw;proJD=true;await syncBuiltInDistilledPacks();
+      }else if(name==='az'){if(raw.length!==80)throw Error();azFull=raw;proAZ=true}
+      else if(name==='zjp'&&!azBlob)azIndex=raw;
+      else if(name==='xft'&&!xfBlob)xfIndex=raw;
+      if(owner===proAccount()&&$('#view-quiz').classList.contains('active')&&!mockState.active)renderQuiz()
+    }catch{
+      if(owner!==proAccount())return;
+      proLoaded.delete(name);toast('专项资料未加载，请检查学习账号及网络，重新进入题库重试。')
+    }
+  }
+  async function proPage(type,[off,len,,part]){
+    const file=await proFile(type+part+'.bin');
+    if(off+len>file.size)throw Error();
+    return URL.createObjectURL(file.slice(off,off+len,'image/webp'))
+  }
+  async function proShow(el,idx,type){
+    const owner=proAccount();
+    try{
+      const url=await proPage(type,idx);
+      if(!el.isConnected||owner!==proAccount()){URL.revokeObjectURL(url);return}
+      if(type==='xft'){
+        xfURL=url;el.src=url;$('#xf-zoom').href=url
+      }else{
+        azUrls.push(url);
+        if(el.tagName==='IMG'){el.src=url;el.parentElement.href=url}
+        else {el.dataset.src=url;azCrop(el.parentElement,el)}
+      }
+    }catch{if(el.isConnected)el.replaceWith('题图加载失败，请检查网络并重新选择本题。')}
+  }
+
+
   let azData,azOpen=false,azBlob,azIndex,azBusy=false,azMsg='',azUrls=[],azTerm='',azHits=[]
 const azGroups=['安装计量真题','章节必刷','核心母题','经典案例','图量价 · 安装','案例卷 · 通用','土建选读'],azBooks=['2026 安装','土建案例','21–25 安装','HQ 必刷','核心母题','HQ 案例','图量价']
 let az={group:0,year:2026,idx:0,answer:false,page:0}
@@ -4487,7 +4556,7 @@ async function azInstall(file){
  }catch{toast('请选用 2026一造安装-80题练习.html 原文件')}
 }
 function azList(group=az.group,year=az.year){
- if(group===0&&year===2026&&azFull)return azFull.map(t=>({n:t.n,id:'2026-'+t.n,name:'第 '+t.n+' 题 · '+(t.n<=60?'单选':'多选'),text:t}))
+ if(group===0&&year===2026&&azFull)return azFull.map(t=>({n:t.n,id:'2026-'+t.n,name:'第 '+t.n+' 题 · '+(t.n<=60?'单选':'多选'),text:t,key:azData.tips[t.n]?.[0],title:azData.tips[t.n]?.[1],hint:azData.tips[t.n]?.[2]}))
  if(group===0)return azData.papers[year].map(([n,p,y,a,z],i,rows)=>{
   const tip=year===2026?azData.tips[n]:null
   return {book:year===2026?0:2,n,p,y,a,z,key:tip?.[0],name:`第 ${n} 题`+(year<2025&&n>60?(n<=80?' · 管道选做':' · 电气选做'):''),title:tip?.[1],hint:tip?.[2],next:rows[i+1],id:year+'-'+n}
@@ -4495,6 +4564,7 @@ function azList(group=az.group,year=az.year){
  return azData.sets.map(([book,p,a,key,name,hint],i)=>({book,p,a,key,name,hint,id:'set'+i})).filter(r=>group===6?!r.key&&[1,5,6].includes(r.book):r.book===[-1,3,4,5,6,1][group]&&(r.key||r.book===3))
 }
 async function azLoad(file){
+ if(!file&&azOpen){proLoad('az');if(!azIndex)proLoad('zjp')}
  if(azBusy||azIndex||!azData)return
  azBusy=true
  try{
@@ -4517,8 +4587,8 @@ function azGo(group,year,idx){
  azOpen=true;azRender();azLoad()
  $('#az-panel').scrollIntoView({block:'start'})
 }
-function azCrop(panel){
- for(const target of panel.querySelectorAll('[data-az-crop]')){
+function azCrop(panel,only){
+ for(const target of only?[only]:panel.querySelectorAll('[data-az-crop][data-src]')){
   const [top,end]=target.dataset.azCrop.split(',').map(Number)
   const source=new Image()
   const fail=()=>{target.textContent='题图加载失败，请重新选择本题。'}
@@ -4568,7 +4638,7 @@ function azRender(){
  html+=row(azGroups.map((x,j)=>btn('g'+j,x,j===g)).join(''))
  if(g===0){
  html+=row([2026,2025,2024,2023,2022,2021].map(x=>btn('y'+x,String(x),year===x)).join(''))
- html+=year===2026?(azFull?'<p>个人整理版 · 单选 60 题，多选 20 题。答案按导入资料核对。</p>':'<p>扫描版仅有 67 题，第 33 题缺解析。导入「2026一造安装-80题练习.html」即可补齐，文件仅存本机。</p><input id="az-complete" type="file" accept=".html" aria-label="导入完整卷">'):'<p>按原卷编号，含原书标记的补充题。旧版清单规则与现行教材可能不同，请核对适用年份。</p>'
+ html+=year===2026?(azFull?'<p>个人整理版 · 单选 60 题，多选 20 题。答案按导入资料核对。</p>':'<p>原扫描仅 67 题，登录后自动加载 80 题版。离线可导入「2026一造安装-80题练习.html」即可补齐，文件仅存本机。</p><input id="az-complete" type="file" accept=".html" aria-label="导入完整卷">'):'<p>按原卷编号，含原书标记的补充题。旧版清单规则与现行教材可能不同，请核对适用年份。</p>'
  }
  if(g===6)html+='<p>土建专属算量，供拓展阅读，不纳入安装题库。</p>'
  if(g===1||g===2)html+='<p>按专题定位题组及解析起始页。题组内可能重新编号，请核对单选、多选和考点名称。</p>'
@@ -4586,10 +4656,15 @@ function azRender(){
  if(t.table){const [top,end,src]=t.table;html+=`<div data-az-crop="${top},${end}" data-src="data:image/webp;base64,${src}" aria-label="原卷解析表"></div>`}
  html+='</article>'
  }
- }else if(!azIndex)html+='<p>如需看原页，请在本机导入「一造安装-真题与案例.zjp」。资料不上传。讲解可直接查看。</p><input type="file" aria-label="导入一造安装真题" id="az-import" accept=".zjp" '+(azBusy?'disabled':'')+'>'
+ }else if(!azIndex)html+='<p>登录后自动加载原页。离线可导入「一造安装-真题与案例.zjp」。资料不上传。讲解可直接查看。</p><input type="file" aria-label="导入一造安装真题" id="az-import" accept=".zjp" '+(azBusy?'disabled':'')+'>'
  else{
  const img=(p,top=0,end=1770)=>{
  const [off,len]=azIndex[1000*book+p],from=azData.meta[0]+off
+ if(!azBlob){
+   const id=book*1000+p
+   if(focus||top||end!==1770)return '<div data-pro-page="'+id+'" data-az-crop="'+top+','+end+'" aria-label="原卷第 '+p+' 页">正在读取原页…</div>'
+   return '<a target="_blank" rel="noopener"><img data-pro-page="'+id+'" alt="原卷第 '+p+' 页" style="width:100%"></a>'
+ }
  const url=URL.createObjectURL(azBlob.slice(from,from+len,'image/webp'));azUrls.push(url)
  if(focus||top||end!==1770)return `<div data-az-crop="${top},${end}" data-src="${url}" aria-label="${answer?"解析":"题目"} · 第 ${n} 题" style="aspect-ratio:1252/${end-top}"></div>`
  return `<a href="${url}" target="_blank" rel="noopener" title="打开整页"><img alt="${azBooks[book]} PDF ${p}" style="display:block;width:100%" src="${url}"></a>`
@@ -4630,7 +4705,7 @@ function azRender(){
  if(!az.page&&!r.text)html+=`<textarea id="az-draft" rows="2" placeholder="写选项、计算式或错因 · 仅存本机">${esc(localStorage.getItem(key)||'')}</textarea><small>本页按原书自评。草稿和标记仅存在当前浏览器。</small>`
  if(r.text)html+='<textarea id="az-draft" rows="2" placeholder="草稿 · 仅存本机">'+esc(localStorage.getItem(key)||'')+'</textarea>'
  el.innerHTML=html
- azCrop(el)
+ azCrop(el);for(const img of el.querySelectorAll("[data-pro-page]"))proShow(img,azIndex[img.dataset.proPage],"zjp")
  const bind=(id,fn)=>{const x=$('#az-'+id);if(x)x.onchange=()=>fn(+x.value,x)}
  bind('complete',(_,x)=>azInstall(x.files[0]))
  el.querySelectorAll('[name="az26-choice"]').forEach(x=>x.onchange=()=>{try{localStorage.setItem(key+'-pick',[...el.querySelectorAll('[name="az26-choice"]:checked')].map(v=>v.value).join(''))}catch{toast('选项保存失败')}})
@@ -4706,6 +4781,7 @@ const xfBooks=['一本通','历年真题解析','口袋书','案例百题斩','�
 let xf={b:0,p:1,s:0,n:1,c:0,ans:false}
 try{Object.assign(xf,JSON.parse(localStorage.getItem('xf-position1')))}catch{}
 async function xfLoad(file){
+ if(!file&&xfOpen&&!xfIndex&&!xfFocus)proLoad('xft')
  if(xfBusy||xfIndex||xfFocus)return
  xfBusy=true
  try{
@@ -4757,14 +4833,15 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
  }
  if(key)html+=`<textarea id="xf-draft" rows="2" placeholder="先写下你的答案或疑问，仅保留在本机">${esc(localStorage.getItem(draft)||'')}</textarea>`+row(sel('mark','掌握情况',['未标记','需复习','已掌握'],Number(localStorage.getItem('xf-mark-'+key)))+btn('review','下一道需复习')+'<span id="xf-info"></span>')
  if(xfMsg)html+='<p>'+esc(xfMsg)+'</p>'
- if(!xfIndex)html+=`<p>原页仅存本机。首次使用请选择「一建机电-小肥虎五件套.xft」，换设备或清理站点数据后需重新导入。</p><input id="xf-import" aria-label="导入小肥虎五件套" type="file" accept=".xft" ${xfBusy?'disabled':''}>`
+ if(!xfIndex)html+=`<p>登录后自动读取私有云原页。离线可导入「一建机电-小肥虎五件套.xft」。</p><input id="xf-import" aria-label="导入小肥虎五件套" type="file" accept=".xft" ${xfBusy?'disabled':''}>`
  else{
  const [off,len]=xfIndex[b*1000+p]
- xfURL=URL.createObjectURL(xfBlob.slice(2220799+off,2220799+off+len,'image/webp'))
+ if(xfBlob)xfURL=URL.createObjectURL(xfBlob.slice(2220799+off,2220799+off+len,'image/webp'))
  html+=`<details ${xfTerm?'open':''}><summary>五本已就绪 · 搜索 1171 页扫描文字</summary>`+row(`<input id="xf-search" placeholder="关键词，如 焊接" value="${esc(xfTerm)}">`+btn('find','搜索')+(xfTerm?sel('hits','命中页',[`${xfHits.length} 页匹配`,...xfHits.map(i=>xfBooks[Math.floor(i/1000)]+' P'+i%1000)],0):''))+'</details>'
- html+=row(btn('back','上一页')+`PDF <input type="number" id="xf-page" min="1" max="${xfLen[b]}" style="width:75px" value="${p}"> / ${xfLen[b]}`+btn('forward','下一页')+`<a href="${xfURL}" target="_blank" rel="noopener">放大原页 ↗</a>`)+`<div style="position:relative"><img id="xf-image" alt="${xfBooks[b]} 第 ${p} 页" style="width:100%;display:block" src="${xfURL}">${pos&&p===pos[0]&&pos[1]?`<b style="position:absolute;left:0;color:#c54114;top:${pos[1]}%;line-height:1">▶</b>`:''}</div>`
+ html+=row(btn('back','上一页')+`PDF <input type="number" id="xf-page" min="1" max="${xfLen[b]}" style="width:75px" value="${p}"> / ${xfLen[b]}`+btn('forward','下一页')+`<a id="xf-zoom" href="${xfURL||'#'}" target="_blank" rel="noopener">放大原页 ↗</a>`)+`<div style="position:relative"><img id="xf-image" alt="${xfBooks[b]} 第 ${p} 页" style="width:100%;display:block" ${xfURL?'src="'+xfURL+'"':''}>${pos&&p===pos[0]&&pos[1]?`<b style="position:absolute;left:0;color:#c54114;top:${pos[1]}%;line-height:1">▶</b>`:''}</div>`
  }
  el.innerHTML=html
+ if(!xfBlob&&xfIndex&&$('#xf-image'))proShow($('#xf-image'),xfIndex[b*1000+p],'xft')
  const bind=(id,fn)=>{const x=$('#xf-'+id);if(x)x.onchange=()=>fn(Number(x.value),x)}
  function go(book,page){
  xf.b=book;xf.p=Math.min(xfLen[book],Math.max(1,Math.round(page)||1))
@@ -4878,7 +4955,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     const row=(s)=>'<div class="sn-tags" style="margin:8px 0;gap:6px">'+s+'</div>';
     const local=document.getElementById('jd-private');
     root.innerHTML='<b>机电历年真题 · 2020—2026</b>　8 套 · 280 题'+(local?row('<button class="btn btn-primary" id="jd-launch">在我的学习网站启用</button>'):'')+
-      (jd&&!jd.checkedTiger&&!local?'<label>导入小肥虎核对版更新本机题库 <input id="jd-import" type="file" accept=".html"></label>':'')+(!jd?'<p>原题和默写页只保存在你的设备。首次使用请选择「机电真题与默写本-个人版.html」，或从个人版点「在我的学习网站启用」。</p><input id="jd-import" aria-label="选择机电个人版" type="file" accept=".html">':
+      (jd&&!jd.checkedTiger&&!local?'<label>导入小肥虎核对版更新本机题库 <input id="jd-import" type="file" accept=".html"></label>':'')+(!jd?'<p>登录后自动加载核对版（约 33 MB）。离线可选择「机电真题与默写本-个人版.html」，或从个人版点「在我的学习网站启用」。</p><input id="jd-import" aria-label="选择机电个人版" type="file" accept=".html">':
       row([['','全部'],...jdYears.map(y=>[y,y]),['dict','小超人默写本']].map(([v,t])=>chip(v,t,jdYear,'year')).join(''))+
       (jdYear==='dict'?'':row(['','单选','多选','案例','待核对'].map(t=>chip(t,t||'全部题型',jdKind,'kind')).join(''))+
       '<div class="muted">按机构回忆版核对。多选全部选对才记为答对，漏选可看练习分。'+(jdYear==='2025'?(jd.checkedTiger?'第 12、14 题已按小肥虎补齐。':'2025 卷标注为不完整版。'):'')+'缺项和标注过期的题仅供对照。</div>'))+
@@ -5431,6 +5508,10 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     $('#quizWorkArea').classList.toggle('exam-mode',mockState.active);
     $('#quizIndex').hidden=mockState.active;
     $('#quizMainPane .toolbar').hidden=mockState.active;
+    if(data.active_exam_id==='exam_constructor_1'&&!mockState.active){
+      proLoad('jd');if(xfOpen&&!xfIndex)proLoad('xft')
+    }
+    if(isCost()&&azOpen&&!mockState.active){proLoad('az');if(!azIndex)proLoad('zjp')}
     jdPanel();azRender();
     const dict=data.active_exam_id==='exam_constructor_1'&&jd&&jdYear==='dict'&&!mockState.active;
     $('#quizIndex').hidden=mockState.active||dict;
@@ -7126,7 +7207,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     } catch (e) { setCloudStatus("连接失败：" + e.message); }
   }
   function updateUser() {
-    geoPractice.refresh(false);
+    proReset();geoPractice.refresh(false);
     $("#userEmail").textContent = currentUser?.email || "点击登录账号同步数据";
     $("#userLabel").textContent = currentUser ? "云端已连接" : "未登录云端";
     $("#authPanel").style.display = currentUser ? "none" : "block";
