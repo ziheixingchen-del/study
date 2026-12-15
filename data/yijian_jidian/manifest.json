@@ -114,6 +114,12 @@
       "exam_id": "exam_constructor_1",
       "title": "机电历年真题 · 2020—2026",
       "file": "data/yijian_jidian/papers.json"
+    },
+    {
+      "id": "yijian_jidian_review_prompts_v1",
+      "exam_id": "exam_constructor_1",
+      "file": "data/yijian_jidian/review_prompts.json",
+      "title": "教材查缺 · 补充自测"
     }
   ]
 }

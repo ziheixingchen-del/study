@@ -90,6 +90,12 @@
       "exam_id": "exam_cost_install",
       "file": "data/yizao_anzhuang/practice.json",
       "title": "安装与案例专项练习"
+    },
+    {
+      "id": "yizao_anzhuang_review_prompts_v1",
+      "exam_id": "exam_cost_install",
+      "file": "data/yizao_anzhuang/review_prompts.json",
+      "title": "教材查缺 · 补充自测"
     }
   ]
 }
