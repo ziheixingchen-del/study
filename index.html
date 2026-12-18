@@ -4567,6 +4567,19 @@ async function azInstall(file){
 }
 // Reverse index uses the printed number, never the offset within a partial scan.
 let azIndexed,azByCard
+function azReasoning(v,compact=false){
+ if(!v?.solve)return ''
+ const [answer,choices]=v.solve
+ const lead=v.conditional?'按题意推定':v.alt?'复核建议':v.hold?'按教材原题':'选项分析'
+ const title=lead+' · '+answer
+ const list=choices.map((why,i)=>{
+  const c='ABCDE'[i],on=answer.includes(c)
+  const label=v.conditional&&on?'待核':on?'选入':'排除'
+  return '<div style="display:grid;grid-template-columns:4.2em 1fr;gap:8px;padding:7px 0;border-top:1px solid #82988e40"><'+(on?'b':'span')+'>'+c+' '+label+'</'+(on?'b':'span')+'><span style="overflow-wrap:anywhere">'+esc(why)+'</span></div>'
+ }).join('')
+ if(compact)return '<details><summary>逐项辨析 · '+choices.length+' 个选项</summary><p><b>'+esc(title)+'</b></p>'+list+'</details>'
+ return '<section data-az-solution style="margin:12px 0"><p><b>'+esc(title)+'</b>'+(v.attention?' <span class="sn-badge">'+esc(v.tag)+'</span>':'')+'</p>'+list+'</section>'
+}
 function azCardLinks(key){
  if(azIndexed!==azData){
   azIndexed=azData;azByCard=new Map()
@@ -4590,6 +4603,7 @@ function azCardLinks(key){
  if(!entries)return ''
  return '<details class="guide-collapse"><summary>一造真题与案例 · 考点辨析（'+entries.length+'）</summary>'+
   entries.map(([title,body,id])=>'<article class="xf-lesson"><strong>'+esc(title)+'</strong><p>'+esc(body)+'</p>'+
+    (id&&azData.review?.[id]?.solve?((azData.review[id].note?'<p>'+esc(azData.review[id].note)+'</p>':'')+azReasoning(azData.review[id],true)):'')+
     (id?'<button type="button" class="chip-btn" data-az-paper="'+esc(id)+'">'+(id.startsWith('set')?'回到案例':('回到真题 · '+esc(id)))+'</button>':'')+'</article>').join('')+'</details>'
 }
 function azOpenPaper(id){
@@ -4691,9 +4705,11 @@ function azRender(){
  html+=row(azGroups.map((x,j)=>btn('g'+j,x,j===g)).join(''))
  if(g===0){
  html+=row([2026,2025,2024,2023,2022,2021].map(x=>btn('y'+x,String(x),year===x)).join(''))
- html+=year===2026?(azFull?'<p>个人整理版 · 单选 60 题，多选 20 题。答案按导入资料核对。</p>':'<p>原扫描仅 67 题，登录后自动加载 80 题版。离线可导入「2026一造安装-80题练习.html」即可补齐，文件仅存本机。</p><input id="az-complete" type="file" accept=".html" aria-label="导入完整卷">'):'<p>按原卷编号，含原书标记的补充题。旧版清单规则与现行教材可能不同，请核对适用年份。</p>'
+ html+=year===2026?(azFull?'<p>个人整理版 · 单选 60 题，多选 20 题。按导入资料判分，争议题只作辨析。</p>':'<p>原扫描仅 67 题，登录后自动加载 80 题版。离线可导入「2026一造安装-80题练习.html」即可补齐，文件仅存本机。</p><input id="az-complete" type="file" accept=".html" aria-label="导入完整卷">'):'<p>按原卷编号，含原书标记的补充题。旧版清单规则与现行教材可能不同，请核对适用年份。</p>'
  }
  if(g===0&&azData.review){
+  const flagged=Object.entries(azData.review).filter(([,v])=>v.attention).sort(([a],[b])=>a.localeCompare(b,'zh',{numeric:true}))
+  if(flagged.length)html+=row(sel('attention','跨年疑点',['跨年疑点 · '+flagged.length+' 道',...flagged.map(([id,v])=>id+' · '+v.tag)],0))
   const focusList=list.map((x,j)=>[j,x,azData.review[x.id]]).filter(t=>t[2]?.tag)
   if(focusList.length)html+=row(sel('focus','版本与易错题',['版本与易错题 · '+focusList.length+' 道',...focusList.map(([,x,v])=>'第 '+x.n+' 题 · '+v.tag)],0))
  }
@@ -4717,7 +4733,7 @@ function azRender(){
   if(g===0&&azData.review){
    const refs=[rv.span||(rv.book?'2025 教材 P'+rv.book:''),rv.std?'GB/T 50856—2024 P'+(rv.std-12):''].filter(Boolean)
    const more=[[0,'精讲',rv.guide],[3,'章节必刷',rv.drill],[4,'核心母题',rv.core]].filter(v=>v[2])
-   html+='<article class="xf-lesson">'+(rv.note?'<strong>'+esc(rv.tag)+'</strong><p>'+esc(rv.note)+'</p>':'')+
+   html+='<article class="xf-lesson">'+(rv.note?'<strong>'+esc(rv.tag)+'</strong><p>'+esc(rv.note)+'</p>':'')+azReasoning(rv)+
     (rv.also?row('<small>同专题对练</small>'+rv.also.filter(id=>{const [y,i]=id.split('-').map(Number);return y!==2026||azFull||azData.papers[y].some(v=>v[0]===i)}).map(id=>'<button type="button" class="chip-btn" data-az-paper="'+esc(id)+'">'+esc(id)+'</button>').join('')):'')+
     '<b>'+esc(refs.join(' · '))+'</b>'+(more.length?'<p><small>同考点候选页 · 按原文相似度检索，PDF 页码</small></p>'+row(more.map(([j,label,p])=>azIndex&&j?btn('ref'+j+'-'+p,label+' P'+p):'<span class="sn-badge">'+label+' P'+p+'</span>').join('')):'')+'</article>'
   }
@@ -4789,6 +4805,7 @@ function azRender(){
  bind('complete',(_,x)=>azInstall(x.files[0]))
  el.querySelectorAll('[name="az26-choice"]').forEach(x=>x.onchange=()=>{try{localStorage.setItem(key+'-pick',[...el.querySelectorAll('[name="az26-choice"]:checked')].map(v=>v.value).join(''))}catch{toast('选项保存失败')}})
  bind('item',i=>azGo(g,year,i))
+ bind('attention',(i,x)=>{if(i){const id=x.options[i].textContent.split(' ')[0];x.value='0';azOpenPaper(id)}})
  bind('focus',i=>{if(i)azGo(g,year,list.indexOf(list.filter(x=>azData.review[x.id]?.tag)[i-1]))})
  bind('import',(_,x)=>azLoad(x.files[0]))
  const jump=(p,j=book)=>{az.other=j;az.page=Math.min(azData.sizes[j],Math.max(1,Math.round(p)||1));azRender()}
