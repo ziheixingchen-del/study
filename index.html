@@ -4163,8 +4163,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
         </details>`;
     }
     if(azData&&isCost()&&n.note_key){
-      const supplements=[...Object.entries(azData.tips).filter(([,r])=>r[0]===n.note_key).map(([no,r])=>['2026 第 '+no+' 题 · '+r[1],r[2]]),...azData.sets.filter(r=>r[3]===n.note_key&&r[0]!==4).map(r=>[r[4]+' · '+azBooks[r[0]]+' P'+r[1],r[5]])]
-      if(supplements.length)html+='<details class="guide-collapse"><summary>一造真题与案例 · 考点辨析（'+supplements.length+'）</summary>'+supplements.map(([title,body])=>'<article class="xf-lesson"><strong>'+esc(title)+'</strong><p>'+esc(body)+'</p></article>').join('')+'</details>'
+      html+=azCardLinks(n.note_key)
     }
     if(n.note_key?.startsWith('yj_jd_')){
       const tips=xfLessons(n.note_key,false)
@@ -4566,11 +4565,46 @@ async function azInstall(file){
   azFull=rows;azGo(0,2026,0)
  }catch{toast('请选用 2026一造安装-80题练习.html 原文件')}
 }
+// Reverse index uses the printed number, never the offset within a partial scan.
+let azIndexed,azByCard
+function azCardLinks(key){
+ if(azIndexed!==azData){
+  azIndexed=azData;azByCard=new Map()
+  const add=(k,entry)=>{
+   if(!azByCard.has(k))azByCard.set(k,[])
+   azByCard.get(k).push(entry)
+  }
+  const papers={...azData.pastTips,2026:azData.tips}
+  for(const year of Object.keys(papers).sort().reverse()){
+   for(const [no,[main,title,body,extra=[],label]] of Object.entries(papers[year])){
+    const text=year+' 第 '+no+' 题 · '+title+(label?' · '+label:'')
+    for(const k of [main,...extra])add(k,[text,body,year+'-'+no])
+   }
+  }
+  for(const [book,p,,k,title,hint] of azData.sets){
+   if(k&&book!==4)add(k,[title+' · '+azBooks[book]+' P'+p,hint])
+  }
+ }
+ const entries=azByCard.get(key)
+ if(!entries)return ''
+ return '<details class="guide-collapse"><summary>一造真题与案例 · 考点辨析（'+entries.length+'）</summary>'+
+  entries.map(([title,body,id])=>'<article class="xf-lesson"><strong>'+esc(title)+'</strong><p>'+esc(body)+'</p>'+
+    (id?'<button type="button" class="chip-btn" data-az-paper="'+esc(id)+'">回到真题 · '+esc(id)+'</button>':'')+'</article>').join('')+'</details>'
+}
+function azOpenPaper(id){
+ if(mockState.active){toast('请先结束模拟考');return}
+ if(!isCost()||!azData)return
+ const [year,n]=id.split('-').map(Number)
+ if(!azData.papers[year])return
+ const i=azList(0,year).findIndex(r=>r.n===n)
+ if(i<0){toast('原扫描缺此题，请登录加载或导入 2026 完整卷');return}
+ closeModal();azOpen=true;switchView('quiz');azGo(0,year,i)
+}
 function azList(group=az.group,year=az.year){
  if(group===0&&year===2026&&azFull)return azFull.map(t=>({n:t.n,id:'2026-'+t.n,name:'第 '+t.n+' 题 · '+(t.n<=60?'单选':'多选'),text:t,key:azData.tips[t.n]?.[0],title:azData.tips[t.n]?.[1],hint:azData.tips[t.n]?.[2]}))
  if(group===0)return azData.papers[year].map(([n,p,y,a,z],i,rows)=>{
-  const tip=year===2026?azData.tips[n]:null
-  return {book:year===2026?0:2,n,p,y,a,z,key:tip?.[0],name:`第 ${n} 题`+(year<2025&&n>60?(n<=80?' · 管道选做':' · 电气选做'):''),title:tip?.[1],hint:tip?.[2],next:rows[i+1],id:year+'-'+n}
+  const tip=year===2026?azData.tips[n]:azData.pastTips?.[year]?.[n]
+  return {book:year===2026?0:2,n,p,y,a,z,key:tip?.[0],name:`第 ${n} 题`+(year<2025&&n>60?(n<=80?' · 管道选做':' · 电气选做'):''),title:tip?.[1],hint:tip?.[2],extra:tip?.[3],label:tip?.[4],next:rows[i+1],id:year+'-'+n}
  })
  return azData.sets.map(([book,p,a,key,name,hint],i)=>({book,p,a,key,name,hint,id:'set'+i})).filter(r=>group===6?!r.key&&[1,5,6].includes(r.book):r.book===[-1,3,4,5,6,1][group]&&(r.key||r.book===3))
 }
@@ -4643,7 +4677,7 @@ function azRender(){
  if(!r){azGo(0,2026,0);return}
  const n=r.n,b=r.book,key='az-practice-'+r.id,flag=k=>localStorage.getItem('az-flag-'+k.id)||''
  const book=az.page?az.other:b,page=az.page||(answer?r.a:r.p)
- const note=examNotes().find(x=>x.note_key===r.key)
+ const linked=answer?[r.key,...(r.extra||[])].filter(Boolean).map(k=>examNotes().find(x=>x.note_key===k)).filter(Boolean):[]
  const focus=g===0&&!az.page
  try{localStorage.setItem('az-nav1',JSON.stringify(az))}catch{}
  html+=row(azGroups.map((x,j)=>btn('g'+j,x,j===g)).join(''))
@@ -4655,7 +4689,12 @@ function azRender(){
  if(g===1||g===2)html+='<p>按专题定位题组及解析起始页。题组内可能重新编号，请核对单选、多选和考点名称。</p>'
  html+=row(btn('prev','上一项')+sel('item','练习目录',list.map(x=>(flag(x)==='1'?'☆ ':flag(x)==='2'?'✓ ':'')+x.name),idx)+btn('next','下一项')+`<small>${idx+1} / ${list.length}</small>`)
  html+=row(btn('ask','看题',!answer&&!az.page)+btn('solve','看解析',answer&&!az.page)+btn('mark','☆ 需复习',flag(r)==='1')+btn('done','已掌握',flag(r)==='2')+btn('review','复习标记 · '+list.filter(x=>flag(x)==='1').length))
- if(answer&&r.hint)html+=`<article class="xf-lesson"><strong>${esc(r.title||r.name)} · ${g===0?'考点辨析':g<3?'举一反三':'破题提示'}</strong><p>${esc(r.hint)}</p>${note?`<button class="chip-btn" data-open-linked-note="${esc(note.id)}">对照教材 · ${esc(note.title.slice(0,20))}</button>`:''}</article>`
+ if(answer&&r.hint){
+  const links=linked.map(note=>'<button type="button" class="chip-btn" data-open-linked-note="'+esc(note.id)+'">'+
+    esc((note.note_key.startsWith('s56_')?'对照标准':'对照教材')+' · '+note.title.slice(0,20))+'</button>').join('')
+  html+='<article class="xf-lesson"><strong>'+esc(r.title||r.name)+' · '+(g===0?'考点辨析':g<3?'举一反三':'破题提示')+
+    '</strong>'+(r.label?' <span class="sn-badge">'+esc(r.label)+'</span>':'')+'<p>'+esc(r.hint)+'</p><div class="sn-tags">'+links+'</div></article>'
+ }
  if(!r.text&&g===0&&year===2026&&answer&&n===33)html+='<b>原卷答案不全，请核对题干，暂不判分。</b>'
  if(azMsg)html+='<p>'+esc(azMsg)+'</p>'
  if(r.text){
@@ -7651,6 +7690,8 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     }
 
     /* 题-点双向锚定弹窗 */
+    const paperId=e.target.closest('[data-az-paper]')?.dataset.azPaper;
+    if(paperId){azOpenPaper(paperId);return;}
     let openNoteId = e.target.closest("[data-open-linked-note]")?.dataset.openLinkedNote;
     if (openNoteId) { openLinkedNotePopup(openNoteId); return; }
     let openQuizId = e.target.closest("[data-open-linked-quiz]")?.dataset.openLinkedQuiz;
