@@ -4828,6 +4828,9 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
  const pos=b===4?(ans?sec.a:sec.q)[n-1]:null
  const row=t=>'<div class="sn-tags" style="margin:9px 0">'+t+'</div>'
  html+=row(xfBooks.map((v,i)=>btn('b'+i,v,b===i)).join(''))
+ if(xfNav.audit&&!xfFocus&&b!==4){
+   html+=row('<button type="button" class="chip-btn primary-chip" data-jd-book="3" data-jd-num="33">教材纠错 · 起重 33</button><button type="button" class="chip-btn" data-jd-book="34" data-jd-num="9">教材纠错 · 运维 9</button><button type="button" class="chip-btn" data-jd-book="1" data-jd-num="7">表述分歧 · 设备 7</button><button type="button" class="chip-btn" data-jd-book="30" data-jd-num="30">推算 · 安全 30</button>');
+ }
  if(xfFocus&&xfNav.lessons){
   el.innerHTML=html+xfStudy()
   el.onclick=e=>{const v=e.target.closest('[data-xf]')?.dataset.xf;if(/^b[0-4]$/.test(v)){xfFocus=false;book(+v[1]);xfLoad()}}
@@ -5020,7 +5023,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if(jdYear!=='dict'&&xfNav?.audit){
       const jump=(k,t)=>'<button type="button" data-jd-kind="'+k+'" data-jd-all class="chip-btn '+(jdKind===k?'primary-chip':'')+'">'+t+'</button>';
       const focus=jdCatalog.filter(q=>jdReview[q.quiz_key]?.status);
-      const links=(jd?jump('本轮复核','本轮复核 · 全部 '+focus.length)+jump('待核对','全部年份待核对题 · '+focus.filter(q=>jdMatch(q.quiz_key,'待核对')).length):'')+jump('教材补漏','教材补漏 · 114');
+      const links=(!jd&&jdKind?jump('','返回全部练习'):'')+(jd?jump('本轮复核','本轮复核 · 全部 '+focus.length)+jump('待核对','全部年份待核对题 · '+focus.filter(q=>jdMatch(q.quiz_key,'待核对')).length):'')+jump('教材补漏','教材补漏 · 114');
       root.insertAdjacentHTML('beforeend',row(links)+'<details '+(jdKind==='本轮复核'?'open':'')+'><summary>查看 39 题复核依据与结论（含答案）</summary><p class="muted">按教材练习，旧题解析和部分条文转载仅供追溯。标明版本或适用条件有分歧的题不自动判分。</p>'+focus.map(q=>{
         const r=jdReview[q.quiz_key];
         return '<details style="margin:8px"><summary>'+esc(q.title+' · '+r.tag)+'</summary><p>'+esc((r.grade?'练习选 '+r.grade+'。':'')+r.text)+'</p>'+jdEvidence(r)+'</details>'
