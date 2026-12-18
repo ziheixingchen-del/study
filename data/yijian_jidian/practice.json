@@ -151,6 +151,1830 @@
       "linked_note_keys": [
         "yj_jd_ch11_02"
       ]
+    },
+    {
+      "quiz_key": "jd_gap_01_04",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用材料",
+      "title": "教材自测 · 01-04 · 高分子材料：塑料、橡胶、纤维、涂料油漆与粘结剂",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "热塑性塑料受热后的变化，怎样解释它可以多次成型？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "链状或线状结构受热软化，冷却后定型，可以再次加热成型。（2026机电教材 P6–P7）",
+      "linked_note_keys": [
+        "yj_jd_ch01_04"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_01_06",
+      "course": "机电工程技术",
+      "topic": "第1章 机电工程常用材料与设备",
+      "chapter": "机电工程常用材料",
+      "title": "教材自测 · 01-06 · 电气材料（一）：裸导线与绝缘导线",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "铜、铝圆单线可以制成哪两种导电材料？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "绞线和电缆线芯。裸导线没有绝缘层。（2026机电教材 P8–P9）",
+      "linked_note_keys": [
+        "yj_jd_ch01_06"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_02_09",
+      "course": "机电工程技术",
+      "topic": "第2章 机电工程专业技术",
+      "chapter": "起重技术",
+      "title": "教材自测 · 02-09 · 常用吊装方法、利用构筑物吊装与设备/钢结构吊装要求",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "厂房内已有行车，另一个工点用坡道提升。分别属于什么吊装方法？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "前者是桥式起重机吊装，后者是坡道法提升。（2026机电教材 P38–P40）",
+      "linked_note_keys": [
+        "yj_jd_ch02_09"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_03_05",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑给排水与供暖工程施工技术",
+      "title": "教材自测 · 03-05 · 建筑给排水与供暖设备安装技术",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "设备开箱后、就位前，各应留下或复核什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "开箱检查要形成书面记录。就位前复核基础尺寸、位置、标高、平整度和预留孔洞。（2026机电教材 P64–P65）",
+      "linked_note_keys": [
+        "yj_jd_ch03_05"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_03_07",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "建筑电气工程施工技术",
+      "title": "教材自测 · 03-07 · 建筑电气分部分项工程及施工程序",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "箱式变电所安装和室外导管敷设归入建筑电气哪个子分部？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "室外电气。题目在考子分部与具体工序的层级。（2026机电教材 P68–P69）",
+      "linked_note_keys": [
+        "yj_jd_ch03_07"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_03_22",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "智能化系统工程施工技术",
+      "title": "教材自测 · 03-22 · 建筑智能化分部分项工程、施工程序及系统组成",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "计算机网络与网络安全软硬件的安装、调试归入哪个智能化子分部？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "信息网络系统。（2026机电教材 P103–P104）",
+      "linked_note_keys": [
+        "yj_jd_ch03_22"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_03_23",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "智能化系统工程施工技术",
+      "title": "教材自测 · 03-23 · 智能化主要子系统组成与建筑设备监控(BAS)输入输出设备",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "火灾自动报警系统中，负责探测、报警和联动的主要设备分别是什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "火灾探测器、报警控制器和联动控制器。还应辨认输入模块和控制模块。（2026机电教材 P105–P106）",
+      "linked_note_keys": [
+        "yj_jd_ch03_23"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_03_29",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "电梯工程安装技术",
+      "title": "教材自测 · 03-29 · 曳引式电梯轿厢、安全部件、门系统与电气安装技术",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "按轿厢安装卡，轿顶边缘至井道壁的水平自由距离超过 0.3 m 时，图上应重点找哪两项？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "防护栏和警示标志。先辨认题图所示的测量方向。（2026机电教材 P117–P118）",
+      "linked_note_keys": [
+        "yj_jd_ch03_29"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_03_30",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "电梯工程安装技术",
+      "title": "教材自测 · 03-30 · 曳引式电梯整机验收与液压电梯安装调试要求",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "电梯动力电路除短路外还要看哪类保护？三相电源另看哪两项？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "动力电路看过载保护，三相电源看断相和错相保护。（2026机电教材 P118–P119）",
+      "linked_note_keys": [
+        "yj_jd_ch03_30"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_03_37",
+      "course": "机电工程技术",
+      "topic": "第3章 建筑机电工程施工技术",
+      "chapter": "消防工程施工技术",
+      "title": "教材自测 · 03-37 · 消防工程验收规定、特殊建设工程11类界定、程序与备案抽查",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "消防设计审查、消防验收及备案抽查由哪个部门实施？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "县级以上地方人民政府住房和城乡建设主管部门。（2026机电教材 P131–P133）",
+      "linked_note_keys": [
+        "yj_jd_ch03_37"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_06",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "title": "教材自测 · 04-06 · 基准线与基准点、垫铁设置、无垫铁安装及二次灌浆",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "设备平面安装基准线核对的是哪些实际轴线或边缘线？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "基础实际轴线，或厂房墙、柱的实际轴线与边缘线。标高基准点另查。（2026机电教材 P142–P143）",
+      "linked_note_keys": [
+        "yj_jd_ch04_06"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_08",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "title": "教材自测 · 04-08 · 机械设备试运行步骤、前提条件、单机通用要求及结束后工作",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "润滑、液压和冷却系统分别模拟动作，属于机械设备试运行的哪个环节？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "设备调试。单个系统分别模拟，不能据此认定整机已试运。（2026机电教材 P146–P148）",
+      "linked_note_keys": [
+        "yj_jd_ch04_08"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_11",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "机械设备安装技术",
+      "title": "教材自测 · 04-11 · 输送设备与桥式起重机试运行要求（空载/静载/动载）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "输送线从局部到整体试运，部件之后依次是哪三级？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "组件、单机、全输送线。（2026机电教材 P151–P153）",
+      "linked_note_keys": [
+        "yj_jd_ch04_11"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_13",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "title": "教材自测 · 04-13 · 工业管道安装前检验（管材管件、螺栓与阀门试验）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "工业管材到场，最先核对的两份制造厂质量文件是什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "产品合格证和质量证明书。涉及监督检验时另核相应文件。（2026机电教材 P155–P156）",
+      "linked_note_keys": [
+        "yj_jd_ch04_13"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_16",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "工业管道施工技术",
+      "title": "教材自测 · 04-16 · 管道工厂化预制技术（条件、流程、深化设计与抽样）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "管道预制厂有车间和机具就够了吗？还要从管理和检验方面看什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "还要看质量管理体系、制度、制作工艺和试验检测能力。（2026机电教材 P160–P161）",
+      "linked_note_keys": [
+        "yj_jd_ch04_16"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_24",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "title": "教材自测 · 04-24 · 架空电力线路施工程序、基础杆塔、放线连接与线路试验验收",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "架空线路基础完成后，放线之前还有哪个主要工序？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "杆塔组立。导线连接、线路试验排在放线和架线之后。（2026机电教材 P179–P181）",
+      "linked_note_keys": [
+        "yj_jd_ch04_24"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_26",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "电气装置安装技术",
+      "title": "教材自测 · 04-26 · 输配电与厂站防雷、接地装置、爆炸危险区接地及防静电施工",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "教材把降低杆塔接地电阻与防止哪种闪络联系起来？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "反击闪络。与架设接闪线的识别点分开记。（2026机电教材 P183–P185）",
+      "linked_note_keys": [
+        "yj_jd_ch04_26"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_29",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "自动化仪表工程安装技术",
+      "title": "教材自测 · 04-29 · 自动化仪表线路敷设、线缆光缆、配线及爆炸危险环境本安安装",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "仪表线路敷设前后的检查有什么不同？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "敷设前查外观、导通和绝缘，敷设后复测绝缘、校线标号并核对终端标志。（2026机电教材 P190–P192）",
+      "linked_note_keys": [
+        "yj_jd_ch04_29"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_33",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "防腐蚀工程施工技术",
+      "title": "教材自测 · 04-33 · 防腐蚀措施、钢材锈蚀等级与表面除锈处理技术",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "喷涂聚脲衬里和氯丁胶乳水泥砂浆衬里同属哪类防腐措施？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "覆盖层保护，利用覆盖层隔开基体和腐蚀介质。（2026机电教材 P198–P199）",
+      "linked_note_keys": [
+        "yj_jd_ch04_33"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_35",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "防腐蚀工程施工技术",
+      "title": "教材自测 · 04-35 · 地上设备及管道涂层施工技术与质量检查",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "涂装环境检查中，判断基体是否容易结露要比较哪两个温度？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "基体表面温度与露点温度。不能只看环境气温。（2026机电教材 P201–P203）",
+      "linked_note_keys": [
+        "yj_jd_ch04_35"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_43",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "石油化工设备安装技术",
+      "title": "教材自测 · 04-43 · 金属拱顶储油罐倒装法预制、组装、焊接、检验与充水试验",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "罐壁板预制前，除锈蚀深度外再列四种需要排查的钢板缺陷。",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "可列重皮、裂纹、夹渣、分层、气孔或折痕。（2026机电教材 P219–P222）",
+      "linked_note_keys": [
+        "yj_jd_ch04_43"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_45",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "石油化工设备安装技术",
+      "title": "教材自测 · 04-45 · 金属球罐焊后整体热处理及水压、泄漏性试验",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "球罐焊后整体热处理与压力试验的先后关系是什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "按本卡所述需要热处理的球罐，先完成焊后整体热处理，再进行压力试验。（2026机电教材 P223–P225）",
+      "linked_note_keys": [
+        "yj_jd_ch04_45"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_49",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "石油化工设备安装技术",
+      "title": "教材自测 · 04-49 · 长输管道返修补口、开挖回填、试压干燥与三桩埋设",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "长输管道焊口返修题中，哪三种统计量容易混淆？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "同一部位修补与返修次数、返修焊缝总长占周长的比例、根焊道返修总长占周长的比例。（2026机电教材 P230–P231）",
+      "linked_note_keys": [
+        "yj_jd_ch04_49"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_52",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "发电设备安装技术",
+      "title": "教材自测 · 04-52 · 锅炉热态调试与试运行（化学清洗、吹管、安全阀与168h试运）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "锅炉整套启动前，除了分部试运行，还要核对哪些工作？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "烘炉、化学清洗、吹管，以及热工测量控制和保护系统调整试验。（2026机电教材 P234–P235）",
+      "linked_note_keys": [
+        "yj_jd_ch04_52"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_57",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "冶炼设备安装技术",
+      "title": "教材自测 · 04-57 · 高炉冷却设备、风口装置、无料钟炉顶与热风炉安装",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "高炉冷却壁位于哪两层之间？按表面形式如何分类？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "炉壳和炉衬之间。分光面冷却壁和镶砖冷却壁。（2026机电教材 P243–P245）",
+      "linked_note_keys": [
+        "yj_jd_ch04_57"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_58",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "冶炼设备安装技术",
+      "title": "教材自测 · 04-58 · 炼钢设备组成、吊装方法与转炉本体安装试车",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "托圈、倾动装置与氧枪分别属于转炉生产的什么系统？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "前两者属于吹炼精炼与出钢设备，氧枪属供氧系统。（2026机电教材 P245–P247）",
+      "linked_note_keys": [
+        "yj_jd_ch04_58"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_04_59",
+      "course": "机电工程技术",
+      "topic": "第4章 工业机电工程安装技术",
+      "chapter": "冶炼设备安装技术",
+      "title": "教材自测 · 04-59 · 连铸机基准线、钢包回转台与连续铸钢设备安装试运行",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "连铸机三条纵向基准线如何列全？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "纵向中心线、铸流中心线、辅助纵向中心线。（2026机电教材 P247–P249）",
+      "linked_note_keys": [
+        "yj_jd_ch04_59"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_05_13",
+      "course": "机电工程相关法规与标准",
+      "topic": "第5章 相关法规",
+      "chapter": "特种设备的规定",
+      "title": "教材自测 · 05-13 · 特种设备监督检验要求与起重机械首检、定检及报检资料",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "哪三类设备或元件在制造过程中属于教材列举的监督检验对象？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "锅炉、压力容器、压力管道元件。制造和安装环节分列。（2026机电教材 P279–P281）",
+      "linked_note_keys": [
+        "yj_jd_ch05_13"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_06_01",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "建筑机电工程设计与施工标准",
+      "title": "教材自测 · 06-01 · 建筑电气与智能化通用规范及民用供配电设计标准",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "画建筑电气与智能化设备用房剖面时，为什么要同时标出上一层的卫生间？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "需要核对上下层位置和积水渗漏风险，避免把设备用房设在经常积水场所的正下方。（2026机电教材 P282–P283）",
+      "linked_note_keys": [
+        "yj_jd_ch06_01"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_06_03",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "建筑机电工程设计与施工标准",
+      "title": "教材自测 · 06-03 · 入侵报警、智能建筑设计及电气/智能化施工验收标准",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "周界入侵探测器已装在各转角，怎样看设防是否完整？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "沿周界检查警戒线或警戒面有无中断，再核每个独立防区的长度。（2026机电教材 P284–P285）",
+      "linked_note_keys": [
+        "yj_jd_ch06_03"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_06_04",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "建筑机电工程设计与施工标准",
+      "title": "教材自测 · 06-04 · 建筑给水排水与供暖设计标准（GB 55020 / GB 50015）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "决定生活给水系统是否需要增压，先核哪个外部条件？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "室外给水管网可用压力。优先考虑能直接供水的范围。（2026机电教材 P285–P287）",
+      "linked_note_keys": [
+        "yj_jd_ch06_04"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_06_05",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "建筑机电工程设计与施工标准",
+      "title": "教材自测 · 06-05 · 给水排水采暖施工验收及绿色/装配式建筑评价标准",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "饮用水箱上方出现排水管，审图意见应指向哪种风险？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "排水泄漏污染饮用水。排水管道不得布置在生活饮用水池或水箱上方。（2026机电教材 P287）",
+      "linked_note_keys": [
+        "yj_jd_ch06_05"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_06_06",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "建筑机电工程设计与施工标准",
+      "title": "教材自测 · 06-06 · 通风空调、锅炉房及洁净厂房设计标准",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "空调区多、层高低、各区要求独立控温，教材建议先考虑哪种系统？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "风机盘管加新风系统。判断时把分区控制与层高条件合起来看。（2026机电教材 P288–P289）",
+      "linked_note_keys": [
+        "yj_jd_ch06_06"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_06_08",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "建筑机电工程设计与施工标准",
+      "title": "教材自测 · 06-08 · 建筑防火通用规范核心设防要求（GB 55037—2022）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "消防电梯数量是按整栋楼求和，还是按防火分区核查？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "对要求设置消防电梯的建筑，按防火分区核查，每个相关防火分区至少一部。（2026机电教材 P290–P292）",
+      "linked_note_keys": [
+        "yj_jd_ch06_08"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_06_09",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "建筑机电工程设计与施工标准",
+      "title": "教材自测 · 06-09 · 消防设施通用规范及水灭火/火灾报警系统设计标准",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "高位消防水箱和消防水泵属于本章哪一部通用规范的复习范围？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "《消防设施通用规范》GB 55036—2022。与建筑防火通用规范分开检索。（2026机电教材 P292–P294）",
+      "linked_note_keys": [
+        "yj_jd_ch06_09"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_06_12",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "工业机电工程设计与施工标准",
+      "title": "教材自测 · 06-12 · 石化钢结构、管道、静设备安装及大型设备吊装施工标准",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "钢板、型材和管材进场抽检，列出卡中的四个指标。",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "屈服强度、抗拉强度、伸长率和厚度偏差。（2026机电教材 P299–P301）",
+      "linked_note_keys": [
+        "yj_jd_ch06_12"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_06_13",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "工业机电工程设计与施工标准",
+      "title": "教材自测 · 06-13 · 电力工程（火电/风电/光伏/光热）设计与施工标准",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "大中型火力发电厂总体布置以什么为中心？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "主厂房。先确立中心，再分析辅助系统的相对位置。（2026机电教材 P301–P303）",
+      "linked_note_keys": [
+        "yj_jd_ch06_13"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_06_15",
+      "course": "机电工程相关法规与标准",
+      "topic": "第6章 相关标准",
+      "chapter": "工业机电工程设计与施工标准",
+      "title": "教材自测 · 06-15 · 冶炼与空分制氧工程施工验收标准",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "通氧管路和普通管路验收对比时，最容易漏掉哪项清洁要求？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "核查是否沾染油脂及相应脱脂记录，检查范围包括通氧零部件和管路。（2026机电教材 P305–P306）",
+      "linked_note_keys": [
+        "yj_jd_ch06_15"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_07_01",
+      "course": "机电工程项目管理实务",
+      "topic": "第7章 机电工程企业资质与施工组织",
+      "chapter": "机电工程企业资质",
+      "title": "教材自测 · 07-01 · 工程设计企业资质类型、等级标准与业务范围",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "工程设计综合资质和行业资质的覆盖范围有何不同？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "综合资质覆盖多个行业，行业资质围绕某一行业的设计类型。题目限定为教材中的设计资质分类。（2026机电教材 P307–P308）",
+      "linked_note_keys": [
+        "yj_jd_ch07_01"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_07_02",
+      "course": "机电工程项目管理实务",
+      "topic": "第7章 机电工程企业资质与施工组织",
+      "chapter": "机电工程企业资质",
+      "title": "教材自测 · 07-02 · 施工总承包一级与特级资质标准及承包范围",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "教材比较施工总承包企业资质时，主要检查哪三类指标？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "企业净资产、主要人员配置和企业工程业绩。（2026机电教材 P308–P310）",
+      "linked_note_keys": [
+        "yj_jd_ch07_02"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_07_03",
+      "course": "机电工程项目管理实务",
+      "topic": "第7章 机电工程企业资质与施工组织",
+      "chapter": "机电工程企业资质",
+      "title": "教材自测 · 07-03 · 施工企业资质三大序列与专业承包一级标准（建筑机电/输变电）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "按教材，施工企业资质的三个序列是什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "施工总承包、专业承包、施工劳务。序列和资质等级分开作答。（2026机电教材 P308、P310–P311）",
+      "linked_note_keys": [
+        "yj_jd_ch07_03"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_07_04",
+      "course": "机电工程项目管理实务",
+      "topic": "第7章 机电工程企业资质与施工组织",
+      "chapter": "施工项目管理机构",
+      "title": "教材自测 · 07-04 · 机电工程项目类型划分与基本建设五阶段程序",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "按建设内容，机电安装工程可分为哪三类项目？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "工业建设、民用建筑建设和公用建设项目。（2026机电教材 P311–P312）",
+      "linked_note_keys": [
+        "yj_jd_ch07_04"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_07_06",
+      "course": "机电工程项目管理实务",
+      "topic": "第7章 机电工程企业资质与施工组织",
+      "chapter": "施工项目管理机构",
+      "title": "教材自测 · 07-06 · 机电工程项目的八大施工特点",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "同时出现多个子系统、多个专业交叉作业，各体现何种项目特点？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "前者体现系统性，后者体现专业范围广，均要求做好协调。（2026机电教材 P314–P315）",
+      "linked_note_keys": [
+        "yj_jd_ch07_06"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_07_07",
+      "course": "机电工程项目管理实务",
+      "topic": "第7章 机电工程企业资质与施工组织",
+      "chapter": "施工项目管理机构",
+      "title": "教材自测 · 07-07 · 项目组织结构模式与六大承包模式",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "职能部门经理掌握主要资源，项目经理权限较弱，属于哪种组织模式？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "职能型。判断依据是资源和管理权限的分配。（2026机电教材 P315–P317）",
+      "linked_note_keys": [
+        "yj_jd_ch07_07"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_07_11",
+      "course": "机电工程项目管理实务",
+      "topic": "第7章 机电工程企业资质与施工组织",
+      "chapter": "施工组织设计",
+      "title": "教材自测 · 07-11 · 安全专项方案审批、专家论证、技术经济比较与双层交底",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "施工实行总承包，专业工程又分包时，哪些单位能组织编制相应专项方案？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "总承包单位负责组织，专业工程实行分包时，可由相关专业分包单位组织编制。编制与审批分开。（2026机电教材 P322–P323）",
+      "linked_note_keys": [
+        "yj_jd_ch07_11"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_07_16",
+      "course": "机电工程项目管理实务",
+      "topic": "第7章 机电工程企业资质与施工组织",
+      "chapter": "施工组织设计",
+      "title": "教材自测 · 07-16 · 第7章教材三大综合案例高频实操考点精萃",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "风电吊装案例判断论证范围，先辨认什么工程类别？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "先识别是否属于电力建设工程，再按对应导则核风机吊装和其他起重作业。（2026机电教材 P330–P334）",
+      "linked_note_keys": [
+        "yj_jd_ch07_16"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_08_01",
+      "course": "机电工程项目管理实务",
+      "topic": "第8章 工程招标投标与合同管理",
+      "chapter": "工程招标投标",
+      "title": "教材自测 · 08-01 · 招标方式与招标规定：公开/邀请/两阶段、标底、资格审查与不平等/无效投标",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "依法必须招标且国有资金控股，题目未给例外时，先考虑什么招标方式？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "公开招标。改用邀请招标还要有相应依据。（2026机电教材 P335–P336）",
+      "linked_note_keys": [
+        "yj_jd_ch08_01"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_08_02",
+      "course": "机电工程项目管理实务",
+      "topic": "第8章 工程招标投标与合同管理",
+      "chapter": "工程招标投标",
+      "title": "教材自测 · 08-02 · 开标程序与评标委员会组成及评标要求",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "招标人安排次日开标，如何用投标截止时间核对？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "开标应公开进行，时间与提交投标文件的截止时间一致。（2026机电教材 P336–P337）",
+      "linked_note_keys": [
+        "yj_jd_ch08_02"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_08_03",
+      "course": "机电工程项目管理实务",
+      "topic": "第8章 工程招标投标与合同管理",
+      "chapter": "工程招标投标",
+      "title": "教材自测 · 08-03 · 工程招标条件、招标文件内容、招标程序与废标情形",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "项目资金仅有口头承诺，能否视为满足教材所列资金条件？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "不能。资金应落实，并在招标文件中如实载明。（2026机电教材 P337–P338）",
+      "linked_note_keys": [
+        "yj_jd_ch08_03"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_08_09",
+      "course": "机电工程项目管理实务",
+      "topic": "第8章 工程招标投标与合同管理",
+      "chapter": "工程合同管理",
+      "title": "教材自测 · 08-09 · 合同计价方式选择（单价/总价/成本加酬金）与签订考虑因素",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "选择工程合同计价方式，先列出三类常用合同。",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "单价合同、总价合同、成本加酬金合同。再结合设计深度和风险判断。（2026机电教材 P346–P347）",
+      "linked_note_keys": [
+        "yj_jd_ch08_09"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_08_13",
+      "course": "机电工程项目管理实务",
+      "topic": "第8章 工程招标投标与合同管理",
+      "chapter": "工程合同管理",
+      "title": "教材自测 · 08-13 · 教材官方综合案例精析：招投标纠错、EPC索赔计算与擅自使用/技术联动",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "案例以民营企业身份为由取消投标资格，问题出在哪里？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "以所有制形式排斥投标人，构成不合理限制，不能替代对履约能力的审查。（2026机电教材 P352–P355）",
+      "linked_note_keys": [
+        "yj_jd_ch08_13"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_09_03",
+      "course": "机电工程项目管理实务",
+      "topic": "第9章 施工进度管理",
+      "chapter": "施工进度控制",
+      "title": "教材自测 · 09-03 · 影响机电工程施工进度的参与方与各类因素",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "施工进度受哪些直接参与方影响？列出五类。",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "建设、设计、监理、供货厂家和施工单位。（2026机电教材 P360–P361）",
+      "linked_note_keys": [
+        "yj_jd_ch09_03"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_09_05",
+      "course": "机电工程项目管理实务",
+      "topic": "第9章 施工进度管理",
+      "chapter": "施工进度控制",
+      "title": "教材自测 · 09-05 · 施工进度偏差原因、分析判断与计划调整",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "发现进度偏差后，现场调查应先追查哪几方的原因？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "从建设、设计、监理、施工和供应商五方取证，再判定偏差原因。（2026机电教材 P362–P364）",
+      "linked_note_keys": [
+        "yj_jd_ch09_05"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_09_07",
+      "course": "机电工程项目管理实务",
+      "topic": "第9章 施工进度管理",
+      "chapter": "工程费用-进度偏差分析与控制",
+      "title": "教材自测 · 09-07 · 赢得值S曲线分析、实战计算与费用-进度综合控制步骤",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "赢得值 S 曲线的两个坐标轴和三条累计曲线分别表示什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "横轴为时间，纵轴为费用。三条曲线表示计划预算、已完预算和已完实际费用。（2026机电教材 P366–P368）",
+      "linked_note_keys": [
+        "yj_jd_ch09_07"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_09_08",
+      "course": "机电工程项目管理实务",
+      "topic": "第9章 施工进度管理",
+      "chapter": "工程费用-进度偏差分析与控制",
+      "title": "教材自测 · 09-08 · 费用-进度综合控制状态与六种赢得值参数组合应对措施",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "三条赢得值累计曲线靠得很近且平稳上升，表示什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "进度和费用整体接近计划目标。还可按检查时点计算两项偏差确认。（2026机电教材 P368–P369）",
+      "linked_note_keys": [
+        "yj_jd_ch09_08"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_09_11",
+      "course": "机电工程项目管理实务",
+      "topic": "第9章 施工进度管理",
+      "chapter": "工程费用-进度偏差分析与控制",
+      "title": "教材自测 · 09-11 · 【案例9.3-3】建筑智能化横道图纠错、深化设计、接地搭接与系统检测考点",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "智能化工程横道图案例遗漏了哪项合同工作？另一个错误属于哪一类？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "漏列防雷与接地。另一处是系统试运行调试和系统检测的先后次序不当。（2026机电教材 P372–P374）",
+      "linked_note_keys": [
+        "yj_jd_ch09_11"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_09_12",
+      "course": "机电工程项目管理实务",
+      "topic": "第9章 施工进度管理",
+      "chapter": "工程费用-进度偏差分析与控制",
+      "title": "教材自测 · 09-12 · 【案例9.3-4】管道横道图与劳动力调整、阀门抽检试验及水泵安装整改",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "教材管道横道图调整后，3 月排水 20 人，4 月起生活给水 40 人，4 月两队重叠时需要多少人？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "60 人。按同一月份叠加两队人数，不能只取较大值。（2026机电教材 P374–P375）",
+      "linked_note_keys": [
+        "yj_jd_ch09_12"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_10_01",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量控制策划",
+      "title": "教材自测 · 10-01 · 施工质量控制策划要求、项目质量计划与企项职责分工",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "施工质量控制策划文件在企业内部审批后，下一步报谁批准？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "报建设单位或监理方批准后实施。（2026机电教材 P376–P377）",
+      "linked_note_keys": [
+        "yj_jd_ch10_01"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_10_03",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量控制策划",
+      "title": "教材自测 · 10-03 · 施工质量控制策划实施：交底、资源配置、开工告知与过程控制",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "策划书交底除交底内容外，还需明确哪些组织要素？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "层次、阶段、对象和方式，并保存交底记录。（2026机电教材 P377–P379）",
+      "linked_note_keys": [
+        "yj_jd_ch10_03"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_10_04",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量预控",
+      "title": "教材自测 · 10-04 · 施工质量预控方法与施工单位质量行为控制",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "质量预控按实施时机分成哪两类？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "施工前预控质量影响因素，施工中根据质量发展趋势预控。（2026机电教材 P379–P380）",
+      "linked_note_keys": [
+        "yj_jd_ch10_04"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_10_05",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量预控",
+      "title": "教材自测 · 10-05 · 施工质量影响因素（人机料法环测）与施工过程质量预控",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "在人、机、料、法、环之外，质量预控卡还单列了哪个因素？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "测，即测量与检测。要核对器具和方法能否提供可靠数据。（2026机电教材 P380–P382）",
+      "linked_note_keys": [
+        "yj_jd_ch10_05"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_10_06",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量预控",
+      "title": "教材自测 · 10-06 · 质量预控方案组成、三种表达形式与管道焊接质量预控",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "为焊缝裂纹编制预控方案，表头至少包含哪三项？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "工序或过程名称、可能出现的质量问题、拟采取的预控措施。（2026机电教材 P382–P383）",
+      "linked_note_keys": [
+        "yj_jd_ch10_06"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_10_09",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量检验",
+      "title": "教材自测 · 10-09 · 质量监督检验与施工质量验收（分层/隐蔽/专项/分包验收）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "质量监督抽查实体时，通常优先关注哪两类质量？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "涉及主体结构安全和主要使用功能的工程实体质量。（2026机电教材 P386–P387）",
+      "linked_note_keys": [
+        "yj_jd_ch10_09"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_10_10",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量统计与分析",
+      "title": "教材自测 · 10-10 · 质量数据分类及全数检验与抽样检验（两类错误）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "直径实测值和不合格件数分别属于哪类质量数据？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "直径属于计量数据，件数属于计数数据。与一次或多次抽样的分类不同。（2026机电教材 P388）",
+      "linked_note_keys": [
+        "yj_jd_ch10_10"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_10_11",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量统计与分析",
+      "title": "教材自测 · 10-11 · 质量数据统计分析：统计调查表法与分层法（组合分层）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "不合格项目、数据分布和因素交叉关系，分别可用哪种调查表？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "不合格品项目调查表、质量数据分布调查表、矩阵调查表。（2026机电教材 P388–P391）",
+      "linked_note_keys": [
+        "yj_jd_ch10_11"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_10_12",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量统计与分析",
+      "title": "教材自测 · 10-12 · 质量数据统计分析：排列图法（ABC法）与因果分析图法",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "排列图把缺陷频数按降序排列，主要为了做什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "识别少数主要质量问题，优先安排纠正资源。（2026机电教材 P391–P393）",
+      "linked_note_keys": [
+        "yj_jd_ch10_12"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_10_13",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量问题和质量事故处理",
+      "title": "教材自测 · 10-13 · 施工质量问题调查、原因分析与处置审批程序",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "施工过程中发现工程质量问题，由谁承担返修责任？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "施工单位负责返修。组织验收与实施返修是不同职责。（2026机电教材 P393–P395）",
+      "linked_note_keys": [
+        "yj_jd_ch10_13"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_10_14",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量问题和质量事故处理",
+      "title": "教材自测 · 10-14 · 工程质量事故与特种设备事故等级、报告、调查与处罚",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "工程质量事故的认定除了缺陷本身，还需关注哪两类后果？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "人员伤亡、重大经济损失。还要结合结构安全或重要使用功能缺陷判断。（2026机电教材 P395–P396）",
+      "linked_note_keys": [
+        "yj_jd_ch10_14"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_10_15",
+      "course": "机电工程项目管理实务",
+      "topic": "第10章 施工质量管理",
+      "chapter": "施工质量问题和质量事故处理",
+      "title": "教材自测 · 10-15 · 教材综合案例精析（料仓焊接、洁净室空调、水泵及材料代用）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "不锈钢料仓安装案例，保温材料进场应重点核哪些质量证明？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "出厂合格证，或相应的化验、物性试验记录等质量证明文件。（2026机电教材 P396–P401）",
+      "linked_note_keys": [
+        "yj_jd_ch10_15"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_11_01",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "施工图预算",
+      "title": "教材自测 · 11-01 · 预算定额、施工图预算与施工预算的区别及编制",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "安装工程预算定额以什么为计量基础，规定哪三类消耗量？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "以规定计量单位的分项工程为基础，列人工、材料和机械台班消耗量。（2026机电教材 P402–P403）",
+      "linked_note_keys": [
+        "yj_jd_ch11_01"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_11_03",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "施工图预算",
+      "title": "教材自测 · 11-03 · 施工图预算综合单价法、三类计价方式与变更调价",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "施工图预算从单位工程逐级汇总，经过哪三级？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "单位工程预算、单项工程综合预算、总预算。（2026机电教材 P405–P406）",
+      "linked_note_keys": [
+        "yj_jd_ch11_03"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_11_04",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "施工图预算",
+      "title": "教材自测 · 11-04 · 工程量超15%变化、物价变化与措施项目费调整公式",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "按教材无特别约定的例题，原工程量 1000，增加至 1150，是否超过 15%？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "增幅恰为 15%，未超过。先看合同约定及适用计价标准。（2026机电教材 P406–P408）",
+      "linked_note_keys": [
+        "yj_jd_ch11_04"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_11_06",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "施工成本分析与控制",
+      "title": "教材自测 · 11-06 · 施工成本计划的编制依据、四项原则与七步程序",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "列举两项编制施工成本计划时应核对的文件。",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "工程承包合同、项目管理实施规划。合同配套的招标投标和设计文件也要核对。（2026机电教材 P409–P410）",
+      "linked_note_keys": [
+        "yj_jd_ch11_06"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_11_07",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "施工成本分析与控制",
+      "title": "教材自测 · 11-07 · 施工成本计划组成、四张表(含消耗率)与三种编法",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "直接成本计划中，成本计划指标可用哪两种方法编制？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "对比法和因素分析法。（2026机电教材 P410–P413）",
+      "linked_note_keys": [
+        "yj_jd_ch11_07"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_11_10",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "施工成本分析与控制",
+      "title": "教材自测 · 11-10 · 施工成本控制三大方法：过程、工期优化与偏差控制",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "人工费控制采用量价分离时，劳务分包合同主要约束哪一项？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "约束单价，耗用工日数量另行控制。（2026机电教材 P418–P419）",
+      "linked_note_keys": [
+        "yj_jd_ch11_10"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_11_12",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "项目资金管理",
+      "title": "教材自测 · 11-12 · 工程预付款、安全生产措施费与进度款支付全规定",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "开工前的预付款，除采购材料外还可用于哪些准备工作？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "租赁或采购机具、搭设临时设施、组织人员进场等。（2026机电教材 P422–P423）",
+      "linked_note_keys": [
+        "yj_jd_ch11_12"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_11_13",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "项目资金管理",
+      "title": "教材自测 · 11-13 · 【教材案例11.3-1】电气分包清单报价计算与槽盒跨接",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "商场案例中，电气预留预埋 150 万元与另列的 30 万元应分别归入哪一类？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "前者为暂估价，后者为暂列金额。不能把两项合成一种费用。（2026机电教材 P423–P425）",
+      "linked_note_keys": [
+        "yj_jd_ch11_13"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_11_14",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "项目资金管理",
+      "title": "教材自测 · 11-14 · 【教材案例11.3-2】清标超15%调价与计划成本降低率",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "地下车库案例中管理费和利润都按人材机合计取费。若合计 100 万元，费率各为 5%、10%，两项合计多少？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "合计 15 万元。两项按同一基数分别计算。（2026机电教材 P426–P429）",
+      "linked_note_keys": [
+        "yj_jd_ch11_14"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_11_15",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "项目资金管理",
+      "title": "教材自测 · 11-15 · 【教材案例11.3-3】双关键线路赶工成本与电气技术",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "两条等长关键线路并行，只压缩其中一条的独有工序一天，总工期会缩短吗？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "不会。另一条关键线路仍控制工期，须同时核算受影响的线路。（2026机电教材 P430–P431）",
+      "linked_note_keys": [
+        "yj_jd_ch11_15"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_11_16",
+      "course": "机电工程项目管理实务",
+      "topic": "第11章 施工成本管理",
+      "chapter": "项目资金管理",
+      "title": "教材自测 · 11-16 · 【教材案例11.3-4】预付款逾期停工、排烟风管与未验先用结算",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "教材预付款案例中，合同约定逾期超过 7 天后可以先发什么通知？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "先发催告通知。后续期限按该案例的合同约定判断。（2026机电教材 P432–P433）",
+      "linked_note_keys": [
+        "yj_jd_ch11_16"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_12_01",
+      "course": "机电工程项目管理实务",
+      "topic": "第12章 施工安全管理",
+      "chapter": "安全风险管理策划",
+      "title": "教材自测 · 12-01 · 安全风险评估要求、范围与对象",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "项目部风险管理由谁负责？风险评估覆盖哪三个方面？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "项目经理负责，覆盖职业健康、安全和环境。（2026机电教材 P434）",
+      "linked_note_keys": [
+        "yj_jd_ch12_01"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_12_02",
+      "course": "机电工程项目管理实务",
+      "topic": "第12章 施工安全管理",
+      "chapter": "安全风险管理策划",
+      "title": "教材自测 · 12-02 · 安全风险评价方法、分级与控制实施及监督检查",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "风险识别后，分析工作可采取哪两类方法？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "定性分析和定量分析，为评价和应对提供依据。（2026机电教材 P434–P436）",
+      "linked_note_keys": [
+        "yj_jd_ch12_02"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_12_05",
+      "course": "机电工程项目管理实务",
+      "topic": "第12章 施工安全管理",
+      "chapter": "施工安全管理规定与实施",
+      "title": "教材自测 · 12-05 · 施工从业人员资格、安全生产责任制与专职安全员配备标准",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "安全生产知识和管理能力考核所说的三类人员是谁？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "企业主要负责人、项目负责人和专职安全生产管理人员。（2026机电教材 P439–P440）",
+      "linked_note_keys": [
+        "yj_jd_ch12_05"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_12_06",
+      "course": "机电工程项目管理实务",
+      "topic": "第12章 施工安全管理",
+      "chapter": "施工安全管理规定与实施",
+      "title": "教材自测 · 12-06 · 项目部各类人员、总分包安全职责与现场安全检查",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "项目经理落实安全责任时，应与哪两类对象签责任书？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "项目管理人员和分包单位。（2026机电教材 P440–P442）",
+      "linked_note_keys": [
+        "yj_jd_ch12_06"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_12_10",
+      "course": "机电工程项目管理实务",
+      "topic": "第12章 施工安全管理",
+      "chapter": "施工安全事故处理与职业健康",
+      "title": "教材自测 · 12-10 · 生产安全事故等级、报告、调查处理与“四不放过”原则",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "按严重程度由低到高列出四级生产安全事故。",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "一般、较大、重大、特别重大。判断时关注人员伤亡及直接经济损失。（2026机电教材 P446–P447）",
+      "linked_note_keys": [
+        "yj_jd_ch12_10"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_12_11",
+      "course": "机电工程项目管理实务",
+      "topic": "第12章 施工安全管理",
+      "chapter": "施工安全事故处理与职业健康",
+      "title": "教材自测 · 12-11 · 施工现场职业病危害因素、典型工种防护与职业健康管理要点",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "噪声和有机溶剂蒸气各属于哪类职业病危害因素？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "噪声为物理因素，有机溶剂蒸气为化学因素。（2026机电教材 P447–P449）",
+      "linked_note_keys": [
+        "yj_jd_ch12_11"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_13_01",
+      "course": "机电工程项目管理实务",
+      "topic": "第13章 绿色建造及施工现场环境管理",
+      "chapter": "绿色施工",
+      "title": "教材自测 · 13-01 · 绿色施工要点、实施组织与策划管理要求",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "绿色施工的节约措施必须同时满足哪两项基本前提？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "工程质量和施工安全。（2026机电教材 P453–P454）",
+      "linked_note_keys": [
+        "yj_jd_ch13_01"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_13_02",
+      "course": "机电工程项目管理实务",
+      "topic": "第13章 绿色建造及施工现场环境管理",
+      "chapter": "绿色施工",
+      "title": "教材自测 · 13-02 · 资源节约技术要点：节材、节水与节能",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "在材料进场与现场领用两个环节，分别用什么办法减少浪费？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "按计划进场，建立限额领料制度。（2026机电教材 P454）",
+      "linked_note_keys": [
+        "yj_jd_ch13_02"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_13_03",
+      "course": "机电工程项目管理实务",
+      "topic": "第13章 绿色建造及施工现场环境管理",
+      "chapter": "绿色施工",
+      "title": "教材自测 · 13-03 · 节地、临时设施节约与人力资源节约保护",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "临时设施如何通过分区和道路安排节约用地？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "生活、生产、办公等功能区各自相对集中，条件允许时共享临时道路。（2026机电教材 P455）",
+      "linked_note_keys": [
+        "yj_jd_ch13_03"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_13_05",
+      "course": "机电工程项目管理实务",
+      "topic": "第13章 绿色建造及施工现场环境管理",
+      "chapter": "绿色施工",
+      "title": "教材自测 · 13-05 · 机电工程“四新”技术及建筑机电绿色施工新技术",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "把机电工程中的“四新”补全。",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "新技术、新设备、新材料、新工艺。（2026机电教材 P457–P458）",
+      "linked_note_keys": [
+        "yj_jd_ch13_05"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_13_06",
+      "course": "机电工程项目管理实务",
+      "topic": "第13章 绿色建造及施工现场环境管理",
+      "chapter": "绿色施工",
+      "title": "教材自测 · 13-06 · 工业机电“四新”技术应用（工厂/石化/电力/冶炼）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "超低温管道案例中，洁净加工区与逐根检查内表面共同控制哪个问题？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "控制管内污染和残留物，保障预制安装过程的清洁度。（2026机电教材 P458–P460）",
+      "linked_note_keys": [
+        "yj_jd_ch13_06"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_13_07",
+      "course": "机电工程项目管理实务",
+      "topic": "第13章 绿色建造及施工现场环境管理",
+      "chapter": "施工现场环境管理",
+      "title": "教材自测 · 13-07 · 施工现场环境保护：扬尘、噪声、光与水污染控制",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "运送易飞扬物料的车辆和现场出口，分别检查什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "检查运输是否封闭严密，出口是否设置洗车设施并保持出场车辆清洁。（2026机电教材 P460）",
+      "linked_note_keys": [
+        "yj_jd_ch13_07"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_13_08",
+      "course": "机电工程项目管理实务",
+      "topic": "第13章 绿色建造及施工现场环境管理",
+      "chapter": "施工现场环境管理",
+      "title": "教材自测 · 13-08 · 土壤保护、建筑垃圾、地下文物及现场专项环保",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "裸土和施工污水设施分别有哪些土壤污染或流失风险？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "裸土需防侵蚀流失，污水设施需防堵塞、渗漏和溢出。（2026机电教材 P460–P461）",
+      "linked_note_keys": [
+        "yj_jd_ch13_08"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_13_09",
+      "course": "机电工程项目管理实务",
+      "topic": "第13章 绿色建造及施工现场环境管理",
+      "chapter": "施工现场环境管理",
+      "title": "教材自测 · 13-09 · 现场文明施工目标、制度与全阶段管理要求",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "文明施工检查除场容整洁外，还应观察哪两方面？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "生产组织是否有序，对周边居民和环境的影响是否得到控制。（2026机电教材 P461–P463）",
+      "linked_note_keys": [
+        "yj_jd_ch13_09"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_14_02",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "人力资源管理",
+      "title": "教材自测 · 14-02 · 特种作业、特种设备作业与无损检测人员资格管理",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "电工和焊接热切割人员，进场核查时仅有普通岗前培训记录足够吗？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "不够。应按具体作业类别核查相应资格和有效范围。（2026机电教材 P466–P467）",
+      "linked_note_keys": [
+        "yj_jd_ch14_02"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_14_03",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "人力资源管理",
+      "title": "教材自测 · 14-03 · 员工培训激励与劳动力优化配置、动态管理及劳动保护",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "岗位培训除了技术和安全，还应覆盖哪两类内容？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "取证培训及企业制度与文化培训。（2026机电教材 P467–P468）",
+      "linked_note_keys": [
+        "yj_jd_ch14_03"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_14_08",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "工程设备管理",
+      "title": "教材自测 · 14-08 · 设备运输路径、大件运输要求、卸车搬运与三方入库保管",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "对比大件公路运输方案时，哪些容易遗漏的准备费用会影响经济性？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "运输准备费用，以及道路、桥梁加固等费用。（2026机电教材 P473–P475、P487–P488）",
+      "linked_note_keys": [
+        "yj_jd_ch14_08"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_14_10",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "工程材料管理",
+      "title": "教材自测 · 14-10 · 材料进场验收、库房保管（三区十防）与领发使用回收搬运",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "材料到场仅有送货单，还要补核哪些资料？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "进料计划、质量保证书或产品合格证。需复检的材料另核取样送检证明。（2026机电教材 P476–P477）",
+      "linked_note_keys": [
+        "yj_jd_ch14_10"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_14_11",
+      "course": "机电工程项目管理实务",
+      "topic": "第14章 机电工程项目资源与协调管理",
+      "chapter": "工程材料管理",
+      "title": "教材自测 · 14-11 · 危险物资全流程管理与材料管理三大方法",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "采购危险物资时，哪项供应商资料能支持后续储运安全交底？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "安全数据表。交底时还要匹配本次采购的物资。（2026机电教材 P477–P478）",
+      "linked_note_keys": [
+        "yj_jd_ch14_11"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_15_01",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "试运行管理",
+      "title": "教材自测 · 15-01 · 单机、联动与负荷试运行前必须具备的条件（含“三查四定”）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "单机试运行前，职责分工要明确到哪些参建方？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "建设、设计、总承包及施工单位。相关分项工程验收情况另行核对。（2026机电教材 P490–P491）",
+      "linked_note_keys": [
+        "yj_jd_ch15_01"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_15_02",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "试运行管理",
+      "title": "教材自测 · 15-02 · 试运行组织分工、准备工作与方案编制实施",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "谁应成立专门机构负责试运行及生产运行准备？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "建设单位。具体阶段由谁组织实施还要分别判断。（2026机电教材 P491–P492）",
+      "linked_note_keys": [
+        "yj_jd_ch15_02"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_15_03",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "试运行管理",
+      "title": "教材自测 · 15-03 · 建筑给水排水工程试运行要求",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "给水系统试运行前，水池、水泵和阀门分别核查什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "水池或水箱按设计储水，水泵单机试运行正常，各阀门启闭灵活，另核供电条件。（2026机电教材 P492–P493）",
+      "linked_note_keys": [
+        "yj_jd_ch15_03"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_15_04",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "试运行管理",
+      "title": "教材自测 · 15-04 · 建筑电气工程试运行（变配电、双电源、柴油机、照明、动力）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "变配电系统试运行组织应明确哪三个岗位？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "指挥者、操作者、监护人。（2026机电教材 P493–P494）",
+      "linked_note_keys": [
+        "yj_jd_ch15_04"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_15_05",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "试运行管理",
+      "title": "教材自测 · 15-05 · 通风与空调及建筑智能化系统工程试运行",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "空调系统进入非设计满负荷联合试运行前，要先完成哪一层级的试运行？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "先完成并通过制冷、通风与空调设备的单机试运行。（2026机电教材 P494–P496）",
+      "linked_note_keys": [
+        "yj_jd_ch15_05"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_15_06",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "试运行管理",
+      "title": "教材自测 · 15-06 · 建筑消防工程各子系统试运行技术要求与参数",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "消防给水试运行复核中，水池储水除容量、标高外还要检查什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "核查确保消防用水不作他用的技术措施。（2026机电教材 P496–P497）",
+      "linked_note_keys": [
+        "yj_jd_ch15_06"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_15_16",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "title": "教材自测 · 15-16 · 试运行与竣工验收高频案例考点（案例15.2-1至15.2-4）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "写字楼空调工程调试包含哪两个层级？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "单机试运行及调试，系统无负荷联合试运行及调试。（2026机电教材 P512–P516）",
+      "linked_note_keys": [
+        "yj_jd_ch15_16"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_15_17",
+      "course": "机电工程项目管理实务",
+      "topic": "第15章 机电工程试运行及竣工验收管理",
+      "chapter": "竣工验收管理",
+      "title": "教材自测 · 15-17 · 工业机电工程量清单报价计算与架空蒸汽热力管道安装要点（案例15.2-5）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "蒸汽热力管道案例中，综合单价除人、材、机外还包括哪两项费用？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "管理费和利润。本例两项取费基数按题设的人工费。（2026机电教材 P516–P517）",
+      "linked_note_keys": [
+        "yj_jd_ch15_17"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_16_01",
+      "course": "机电工程项目管理实务",
+      "topic": "第16章 机电工程运维与保修管理",
+      "chapter": "运维管理",
+      "title": "教材自测 · 16-01 · 工程运行的人员、合同与制度管理",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "运行系统规模和复杂程度会影响哪两类专职人员的配置？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "专业对口的管理人员和安全管理人员。（2026机电教材 P518）",
+      "linked_note_keys": [
+        "yj_jd_ch16_01"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_16_02",
+      "course": "机电工程项目管理实务",
+      "topic": "第16章 机电工程运维与保修管理",
+      "chapter": "运维管理",
+      "title": "教材自测 · 16-02 · 工程运行的资料管理与 BIM 智慧运维",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "运行前核对设备档案，除设备明细表外还应查哪些来源和质量资料？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "采购资料，以及主要材料和设备的出厂合格证明等。（2026机电教材 P519）",
+      "linked_note_keys": [
+        "yj_jd_ch16_02"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_16_03",
+      "course": "机电工程项目管理实务",
+      "topic": "第16章 机电工程运维与保修管理",
+      "chapter": "运维管理",
+      "title": "教材自测 · 16-03 · 项目的安全、应急与低碳运行管理",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "项目安全运行的四类管理内容是什么？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "人员安全、职业健康、环境安全和信息安全。（2026机电教材 P519–P520）",
+      "linked_note_keys": [
+        "yj_jd_ch16_03"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_16_05",
+      "course": "机电工程项目管理实务",
+      "topic": "第16章 机电工程运维与保修管理",
+      "chapter": "保修与回访管理",
+      "title": "教材自测 · 16-05 · 工程保修职责、责任范围与费用承担划分",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "判断是否属于工程保修范围，先查哪两个时间条件？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "是否已办理竣工验收手续，问题是否发生在规定保修期限内。（2026机电教材 P520–P521）",
+      "linked_note_keys": [
+        "yj_jd_ch16_05"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_16_06",
+      "course": "机电工程项目管理实务",
+      "topic": "第16章 机电工程运维与保修管理",
+      "chapter": "保修与回访管理",
+      "title": "教材自测 · 16-06 · 工程保修期限、五方终身责任、保修书与保修程序",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "教材所列安装工程最低保修期限从哪一天起算？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "从工程竣工验收合格之日起算。不能直接使用开工或设备到货日期。（2026机电教材 P521–P522）",
+      "linked_note_keys": [
+        "yj_jd_ch16_06"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_16_07",
+      "course": "机电工程项目管理实务",
+      "topic": "第16章 机电工程运维与保修管理",
+      "chapter": "保修与回访管理",
+      "title": "教材自测 · 16-07 · 工程回访计划、人员时间、6种回访方式与投诉处理",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "工程交付后，主动开展工程回访的主体及对象分别是谁？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "施工单位主动回访建设单位或用户。（2026机电教材 P522–P523）",
+      "linked_note_keys": [
+        "yj_jd_ch16_07"
+      ]
+    },
+    {
+      "quiz_key": "jd_gap_16_08",
+      "course": "机电工程项目管理实务",
+      "topic": "第16章 机电工程运维与保修管理",
+      "chapter": "保修与回访管理",
+      "title": "教材自测 · 16-08 · 教材综合案例精析（运维资料、方案评价、管道风管改错与保修回访）",
+      "source_type": "ai_variant",
+      "variant_subtype": "教材补漏 · 自评",
+      "question": "超高层空调案例比较逐段安装与装配式安装，如何从各指标得出综合分？",
+      "options": [],
+      "answer": "",
+      "ai_analysis": "每个指标的满足度乘对应权重，再对所有指标求和，两方案使用同一套权重。（2026机电教材 P523–P527）",
+      "linked_note_keys": [
+        "yj_jd_ch16_08"
+      ]
     }
   ]
 }

@@ -3890,7 +3890,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       resetSearch();renderAll();switchView('home');
     }
     const startRoute=location.hash;
-    if(startRoute==='#az-past'){azStart();await initCloud();if(location.hash===startRoute)azStart()}else if(['#jd-tiger','#jd-tiger-study'].includes(startRoute)){xfFocus=startRoute==='#jd-tiger-study';xfOpen=true;jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();await xfLoad()}}else if(startRoute==='#jd-papers'){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
+    if(startRoute==='#az-past'){azStart();await initCloud();if(location.hash===startRoute)azStart()}else if(['#jd-tiger','#jd-tiger-study'].includes(startRoute)){xfFocus=startRoute==='#jd-tiger-study';xfOpen=true;jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();await xfLoad()}}else if(['#jd-audit','#jd-gaps','#jd-papers'].includes(startRoute)){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
       const opening=beginSoilRoute();
       await initCloud();
       if(opening && location.hash===startRoute && selectedCourse===opening &&
@@ -4238,8 +4238,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(review&&!mockState.active){
       const x=jd?.bank[item.quiz_key];
       const orig=x?.answer||x?.ai_analysis?.match(/^原资料答案 ([A-E]+)/)?.[1];
-      const refs=orig&&(review.compare||!item.answer)?'<div>本站原资料 '+esc(orig)+(review.compare?'　·　小肥虎 '+esc(review.compare):'')+'</div>':'';
-      blocks.push('<div class="examiner-block trap-block"><b>交叉复核 · '+esc(review.tag)+'</b>'+refs+esc(review.text)+'</div>');
+      const refs=orig&&(review.compare||!item.answer||review.status)?'<div>本站原资料 '+esc(orig)+(review.compare?'　·　小肥虎 '+esc(review.compare):'')+'</div>':'';
+      blocks.push('<div class="examiner-block trap-block"><b>交叉复核 · '+esc(review.tag)+'</b>'+refs+esc(review.text)+jdEvidence(review)+'</div>');
     }
     if(item.answer)blocks.push('<div class="examiner-block"><b>参考答案</b>'+esc(item.answer)+'</div>');
     if (prof === "geotech_pro" || prof === "geotech_basic") {
@@ -4253,7 +4253,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       if (item.scoring_points) blocks.push(`<div class="examiner-block score-block"><b>✅ 标准踩分点</b>${renderClozeHtml(item.scoring_points, false)}</div>`);
     }
     if (item.ai_analysis) {
-      blocks.push(`<div class="examiner-block"><b>${jd?.bank[item.quiz_key]?'机构参考解析 · PDF '+jd.bank[item.quiz_key].ap:'✨ 完整深度解析'}</b>${jdRich(renderClozeHtml(item.ai_analysis, false))}</div>`);
+      blocks.push(`<div class="examiner-block"><b>${jd?.bank[item.quiz_key]?(review?.status?'机构原解析（保留对照）':'机构参考解析')+' · PDF '+jd.bank[item.quiz_key].ap:'✨ 完整深度解析'}</b>${jdRich(renderClozeHtml(item.ai_analysis, false))}</div>`);
     }
     if (!blocks.length) return `<div class="examiner-block">暂无解析，点击「编辑」补充考官视角解析。</div>`;
     return `<div class="examiner-grid">${blocks.join("")}</div>`;
@@ -4820,7 +4820,7 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
  const sel=(id,label,arr,i)=>`<select aria-label="${label}" id="xf-${id}">${arr.map((v,j)=>`<option value="${j}" ${i===j?'selected':''}>${esc(v)}</option>`).join('')}</select>`
  let html=`<div class="sn-tags"><b>小肥虎五件套 · 2026 机电</b>${btn('toggle',xfOpen?'返回原题库':'打开五件套',true)}</div>`
  if(xfNav.lessons)html+='<button type="button" class="chip-btn primary-chip" data-xf-read="'+xf.s+',-1,0">一本通蒸馏 · 120 条</button>'
- if(!xfOpen){el.innerHTML=html+'35 个专题 · 2548 道题 · 100 道案例 · 10 套历年卷';return}
+ if(!xfOpen){el.innerHTML=html+'35 个专题 · 2548 道题附教材定位 · 100 道案例 · 10 套历年卷';return}
  const {sections:S,guides:G,years:Y,ys,ya}=xfNav
  const {b,p,s,n,c,ans}=xf,g=G[c],sec=S[s],count=sec.q.length
  const year=Math.max(0,Y.findLastIndex((_,i)=>p>=ys[i]))
@@ -4846,6 +4846,14 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
    }
  }
  if(b===4)html+=row(btn('prev','上一题')+sel('question','题号',sec.q.map((_,i)=>`第 ${i+1} / ${count} 题`),n-1)+btn('next','下一题')+btn('questionStart','看题干',!ans)+btn('answer','看解析',ans))+(pos&&!pos[1]?'<b>本项仅定位到 PDF 第 '+pos[0]+' 页，请在页内找第 '+n+' 题。</b>':'扫描定位可能偏移，请以原页题号为准，可翻相邻页。')+(s===22&&n===42?'<b> 第 42 题在 PDF 312 页误印为第二个 40，按风险管控机制辨认。</b>':s===6&&n===22?'<b> 第 22 题在 PDF 211 页误印为第一个 26，按变压器铭牌辨认。</b>':'')
+ }
+ if(b===4&&xfNav.audit?.[s]?.[n-1]){
+   const [pg,card,level,letter,tip]=xfNav.audit[s][n-1];
+   const cn=card&&examNotes().find(x=>x.note_key==='yj_jd_ch'+card);
+   const label=['教材纠错','表述分歧','推算'].includes(level)?'需留意原解析':level;
+   html+='<div class="notice">第 '+n+' 题 · 教材 P'+esc(String(pg))+' · '+esc(ans?level:label)+(cn?' <button class="chip-btn" data-open-linked-note="'+esc(cn.id)+'">对照知识卡 · '+esc(cn.title)+'</button>':'');
+   if(ans)html+='<p><b>'+esc(level==='教材纠错'?'教材改判':level==='推算'?'按解析推算':'题书参考')+' '+esc(letter)+'</b>　'+esc(tip)+'</p>';
+   html+='<details><summary>复核标记与重点题</summary>选项吻合指选项文字匹配。题解同页指题面与解析都在该页找到相关片段，单侧匹配只找到其中一侧。这些标记帮助查书，不能证明答案无误。'+row([[3,33],[34,9],[1,7],[30,30]].map(([i,m])=>'<button class="chip-btn" data-jd-book="'+i+'" data-jd-num="'+m+'">'+esc(S[i].name)+' 第 '+m+' 题</button>').join(''))+'</details></div>';
  }
  if(key)html+=`<textarea id="xf-draft" rows="2" placeholder="先写下你的答案或疑问，仅保留在本机">${esc(localStorage.getItem(draft)||'')}</textarea>`+row(sel('mark','掌握情况',['未标记','需复习','已掌握'],Number(localStorage.getItem('xf-mark-'+key)))+btn('review','下一道需复习')+'<span id="xf-info"></span>')
  if(xfMsg)html+='<p>'+esc(xfMsg)+'</p>'
@@ -4921,7 +4929,13 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if(!data.exams.some(e=>e.id==='exam_constructor_1')||mockState.active)return;
     data.active_exam_id='exam_constructor_1';
     selectedCourse='全部';selectedPoint=selectedTopic='';resetSearch();
-    jdYear='2026';jdKind='';renderAll();switchView('quiz');
+    const route=location.hash;
+    const gaps=route==='#jd-gaps',audit=route==='#jd-audit';
+    jdYear=gaps||audit?'':'2026';jdKind=gaps?'教材补漏':audit?'本轮复核':'';
+    quizTopicFilter=quizPointFilter='';
+    $('#quizSourceFilter').value=gaps?'ai_variant':'all';
+    $('#quizSearch').value=$('#quizCourseFilter').value='';$('#quizPoolFilter').value='all';
+    renderAll();switchView('quiz');
   }
   async function jdAccept(raw){
     try{
@@ -4939,7 +4953,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if(raw)try{jd=JSON.parse(raw)}catch{}
     if(embedded&&location.protocol==='file:'&&!location.hash)location.hash='jd-papers';
   }
-  window.addEventListener('hashchange',()=>{if(location.hash==='#jd-papers')jdOpen()});
+  window.addEventListener('hashchange',()=>{if(['#jd-papers','#jd-audit','#jd-gaps'].includes(location.hash)){xfOpen=false;jdOpen()}});
   function jdReceive(){
     if(location.hash!=='#jd-papers'||!window.opener||location.protocol!=='https:')return;
     const receive=e=>{
@@ -4949,18 +4963,28 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     window.addEventListener('message',receive);
     window.opener.postMessage('jd-ready','*');
   }
+  function jdEvidence(r){
+    if(!r.pages)return '';
+    const links=(r.sources||[]).map(k=>xfNav?.sources?.[k]).filter(v=>v&&/^https:\/\//.test(v[1])).map(([t,url])=>'<a class="chip-btn" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(t)+' ↗</a>');
+    return '<div style="margin-top:8px">2026 教材相关页 P'+esc(r.pages)+(links.length?' · 资料对照':' · 仅据教材')+'</div><div class="sn-tags">'+links.join(' ')+'</div>';
+  }
   function jdView(q){
     const x=jd?.bank[q?.quiz_key];if(!x)return q;
     const r=jdReview[q.quiz_key];
     const analysis=x.ai_analysis.replace(/(([一-鿿])\2){3,}/gu,run=>run.replace(/([一-鿿])\1/gu,'$1'));
-    return {...q,question:r?.prompt||x.question,options:x.options,ai_analysis:analysis,answer:r?.hold||x.warn?'':x.answer,hint:jdGuides[q.quiz_key]?.[1]};
+    return {...q,question:r?.prompt||x.question,options:x.options,ai_analysis:analysis,answer:r?.status?r.grade||'':r?.hold||x.warn?'':x.answer,hint:jdGuides[q.quiz_key]?.[1]};
   }
   const jdTopicBooks={'赢得值与工期':[27,29],'吊装与地锚':[3],'空调与复验':[7],'变压器与交接':[13],'许可与验收':[22,33],'焊接与防变形':[4]};
   function jdMatch(k,kind){
     const x=jd?.bank[k],r=jdReview[k];
     if(!kind)return true;
+    if(kind==='教材补漏')return !!k?.startsWith('jd_gap_');
+    if(kind==='本轮复核')return !!r?.status;
+    if(kind==='旧题对照')return r?.status==='旧题';
+    if(kind==='恢复判分')return !!r?.grade;
+    if(kind==='案例复核')return r?.status==='案例';
     if(!x)return false;
-    if(kind==='待核对')return !!(x.warn||r?.hold);
+    if(kind==='待核对')return r?.status?r.status==='分歧':!!(x.warn||r?.hold);
     if(kind==='答案字母不同')return !!r?.compare;
     if(kind==='复核批注')return !!r;
     if(Array.isArray(jdSets[kind]))return jdSets[kind].includes(k);
@@ -4972,7 +4996,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   function jdSource(q){
     const x=jd?.bank[q.quiz_key];if(!x)return '';
     const flag=jdReview[q.quiz_key];
-    const warn=[x.warn,flag?.hold?flag.tag:''].filter(Boolean).join(' · ');
+    const warn=[flag?.status?'':x.warn,flag?.hold?flag.tag:''].filter(Boolean).join(' · ');
     const name=x.year==='2026'?'2026一建真题解析--机电9':'233-机电-历年真题-2020-2025';
     return '<button type="button" class="chip-btn" data-jump-anchor="《'+name+'》 P'+x.p+'">'+(x.year==='2026'?'老妖精':'233')+' · PDF '+x.p+'</button>'+(warn?'<span class="sn-badge err-badge">'+esc(warn)+' · 仅对照</span>':flag?'<span class="sn-badge">附复核批注</span>':'');
   }
@@ -4989,17 +5013,26 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     root.innerHTML='<b>机电历年真题 · 2020—2026</b>　8 套 · 280 题'+(local?row('<button class="btn btn-primary" id="jd-launch">在我的学习网站启用</button>'):'')+
       (jd&&!jd.checkedTiger&&!local?'<label>导入小肥虎核对版更新本机题库 <input id="jd-import" type="file" accept=".html"></label>':'')+(!jd?'<p>登录后自动加载核对版（约 33 MB）。离线可选择「机电真题与默写本-个人版.html」，或从个人版点「在我的学习网站启用」。</p><input id="jd-import" aria-label="选择机电个人版" type="file" accept=".html">':
       row([['','全部'],...jdYears.map(y=>[y,y]),['dict','小超人默写本']].map(([v,t])=>chip(v,t,jdYear,'year')).join(''))+
-      (jdYear==='dict'?'':row(['','单选','多选','案例'].map(t=>chip(t,t||'全部题型',jdKind,'kind')).join('')+['待核对','答案字母不同','复核批注'].map(reviewChip).join(''))+
+      (jdYear==='dict'?'':row(['','单选','多选','案例'].map(t=>chip(t,t||'全部题型',jdKind,'kind')).join('')+['待核对','旧题对照','恢复判分','案例复核','答案字母不同','复核批注'].map(reviewChip).join(''))+
       (Object.keys(jdSets).length?'<details '+(Array.isArray(jdSets[jdKind])?'open':'')+'><summary>跨年专题串练 · 选择专题后查看全部年份</summary>'+row(Object.entries(jdSets).map(([name,ids])=>chip(name,name+' · '+ids.length,jdKind,'kind')).join(''))+'</details>':'')+
-      '<div class="muted">按机构回忆版核对。多选全部选对才记为答对，漏选可看练习分。'+(jdYear==='2025'?(jd.checkedTiger?'第 12、14 题已补录，第 13 题已补全题干。':'2025 卷标注为不完整版。'):'')+'待核对题仅供自评。解析中可查看复核批注。</div>'))+
+      '<div class="muted">按机构回忆版核对。多选全部选对才记为答对，漏选可看练习分。'+(jdYear==='2025'?(jd.checkedTiger?'第 12、14 题已补录，第 13 题已补全题干。':'2025 卷标注为不完整版。'):'')+'旧题、分歧题与案例只自评。复核按 2026 教材，机构原解析保留对照。</div>'))+
       '<details style="margin-top:9px"><summary>高频考点 · 每题按首个关联考点统计，含补考与旧题</summary>'+row(Object.entries(group).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([t,c])=>jd?chip(t,t+' · '+c,null,'point'):'<span class="sn-badge">'+esc(t)+' · '+c+'</span>').join(''))+'</details>';
+    if(jdYear!=='dict'&&xfNav?.audit){
+      const jump=(k,t)=>'<button type="button" data-jd-kind="'+k+'" data-jd-all class="chip-btn '+(jdKind===k?'primary-chip':'')+'">'+t+'</button>';
+      const focus=jdCatalog.filter(q=>jdReview[q.quiz_key]?.status);
+      const links=(jd?jump('本轮复核','本轮复核 · 全部 '+focus.length)+jump('待核对','全部年份待核对题 · '+focus.filter(q=>jdMatch(q.quiz_key,'待核对')).length):'')+jump('教材补漏','教材补漏 · 114');
+      root.insertAdjacentHTML('beforeend',row(links)+'<details '+(jdKind==='本轮复核'?'open':'')+'><summary>查看 39 题复核依据与结论（含答案）</summary><p class="muted">按教材练习，旧题解析和部分条文转载仅供追溯。标明版本或适用条件有分歧的题不自动判分。</p>'+focus.map(q=>{
+        const r=jdReview[q.quiz_key];
+        return '<details style="margin:8px"><summary>'+esc(q.title+' · '+r.tag)+'</summary><p>'+esc((r.grade?'练习选 '+r.grade+'。':'')+r.text)+'</p>'+jdEvidence(r)+'</details>'
+      }).join('')+'</details>');
+    }
     if(jd&&jdYear!=='dict'&&jdCatalog.length){
-      const more=jdYear?'<button type="button" class="chip-btn" data-jd-kind="待核对" data-jd-all>查看全部年份待核对题</button>':'';
+
       const links=(jdTopicBooks[jdKind]||[]).map(i=>{
         const sec=xfNav?.sections?.[i];
         return sec?'<button type="button" class="chip-btn" data-jd-book="'+i+'">题目书 · '+esc(sec.name)+' · '+sec.q.length+' 题</button>':'';
       }).join('');
-      if(more||links)root.insertAdjacentHTML('beforeend',row(more+links));
+      if(links)root.insertAdjacentHTML('beforeend',row(links));
     }
     if(jdCatalog.length && jdYear!=='dict'){
       const selected=jdYears.includes(jdYear)?jdYear:'2026';
@@ -5073,13 +5106,14 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       jdYear=d.jdYear||'';jdKind='';quizTopicFilter='';quizPointFilter=d.jdPoint||'';
       $('#quizCourseFilter').value='';$('#quizPoolFilter').value='all';$('#quizSearch').value='';$('#quizSourceFilter').value=d.jdPoint?'past':'all';
     }else {
+      if(jdKind==='教材补漏'&&d.jdKind!=='教材补漏')$('#quizSourceFilter').value='all';
       jdKind=d.jdKind;
       if('jdBack' in d){xfOpen=false;xfFocus=false;}
       if('jdAll' in d||Array.isArray(jdSets[jdKind]))jdYear='';
       if(jdKind&&!['单选','多选','案例'].includes(jdKind)){
         quizTopicFilter=quizPointFilter='';
         $('#quizCourseFilter').value=$('#quizSearch').value='';
-        $('#quizPoolFilter').value='all';$('#quizSourceFilter').value='past';
+        $('#quizPoolFilter').value='all';$('#quizSourceFilter').value=jdKind==='教材补漏'?'ai_variant':'past';
       }
     }
     mockState.recap=false;renderQuiz();
@@ -5583,8 +5617,8 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       list = mockState.ids.map(id => list.find(x => x.id === id)).filter(Boolean);
     } else {
       list = list.filter(item => {
-        if(jd && data.active_exam_id==='exam_constructor_1'){
-          const x=jd.bank[item.quiz_key];
+        if((jd||jdKind==='教材补漏'||jdKind==='本轮复核') && data.active_exam_id==='exam_constructor_1'){
+          const x=jd?.bank[item.quiz_key];
           if(jdYear&&x?.year!==jdYear)return false;
           if(!jdMatch(item.quiz_key,jdKind))return false;
         }
@@ -6437,7 +6471,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   /* 全真模拟考控制 */
   function trackAnswer(q,ans){
     q.attempts=(q.attempts||0)+1;
-    if(ans&&ans===q.answer.trim().toUpperCase())q.correct_count=(q.correct_count||0)+1;
+    if(ans&&ans===(jdView(q).answer||'').trim().toUpperCase())q.correct_count=(q.correct_count||0)+1;
   }
   function startMockExamModal() {
     const eligible=examQuizzes().map(jdView).filter(q=>q.options?.length>=2 && /^[A-Z]$/i.test(q.answer?.trim()) && q.options.some(o=>o.trim()[0]?.toUpperCase()===q.answer.trim().toUpperCase()));
@@ -6488,7 +6522,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       if (!qObj) return;
       let ans = userQuizAnswers[id];
       trackAnswer(qObj,ans);recordStudyLog("reviewed_quizzes",1);
-      if (ans && ans === (qObj.answer || "").trim().toUpperCase()) {
+      if (ans && ans === (jdView(qObj).answer || "").trim().toUpperCase()) {
         right++;
       } else {
         qObj.wrong_count = (qObj.wrong_count || 0) + 1;
@@ -7687,14 +7721,14 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if (pickOpt) {
       let qid = pickOpt.dataset.pickOpt, val = pickOpt.dataset.optVal;
       const picked=data.quizzes.find(x=>x.id===qid),sourceKey=picked?.quiz_key;
-      if(jdReview[sourceKey]?.hold||jd?.bank[sourceKey]?.warn)return;
+      if(jd?.bank[sourceKey]&&!jdView(picked).answer)return;
       if (mockState.active){userQuizAnswers[qid]=val;renderQuiz();return;}
       if(userQuizAnswers[qid])return;
       delete jdDraft[qid];userQuizAnswers[qid] = val;
       let qObj = picked;
       if(qObj)trackAnswer(qObj,val);
       recordStudyLog("reviewed_quizzes", 1);
-      if (qObj && qObj.answer && val !== qObj.answer.trim().toUpperCase()) {
+      if (qObj && jdView(qObj).answer && val !== jdView(qObj).answer.trim().toUpperCase()) {
         qObj.wrong_count = (qObj.wrong_count || 0) + 1;
         recordStudyLog("wrong", 1);
         enqueueEbbinghaus(qObj, "quiz", "forgot");
@@ -7931,7 +7965,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   $("#examSelect").onchange = e => {
     drawer(false);
     if(phoneScreen())window.scrollTo(0,0);
-    if(location.hash==="#az-past" || location.hash==="#installation" || location.hash==="#jd-papers" || location.hash==="#jd-tiger" || location.hash==="#jd-tiger-study" || soilRoutes.includes(location.hash)){
+    if(location.hash==="#az-past" || location.hash==="#installation" || ["#jd-papers","#jd-gaps","#jd-audit"].includes(location.hash) || location.hash==="#jd-tiger" || location.hash==="#jd-tiger-study" || soilRoutes.includes(location.hash)){
       try{history.replaceState(null,"",location.href.split("#")[0])}catch{}
     }
     resetSearch();data.active_exam_id = e.target.value;
