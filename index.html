@@ -3890,7 +3890,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       resetSearch();renderAll();switchView('home');
     }
     const startRoute=location.hash;
-    if(startRoute==='#az-past'){azStart();await initCloud();if(location.hash===startRoute)azStart()}else if(['#jd-tiger','#jd-tiger-study'].includes(startRoute)){xfFocus=startRoute==='#jd-tiger-study';xfOpen=true;jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();await xfLoad()}}else if(['#jd-audit','#jd-gaps','#jd-papers'].includes(startRoute)){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
+    if(startRoute==='#az-past'||/^#az-case-(3|5)-\d+$/.test(startRoute)){azStart();await initCloud();if(location.hash===startRoute)azStart()}else if(['#jd-tiger','#jd-tiger-study'].includes(startRoute)){xfFocus=startRoute==='#jd-tiger-study';xfOpen=true;jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();await xfLoad()}}else if(['#jd-audit','#jd-gaps','#jd-papers'].includes(startRoute)){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
       const opening=beginSoilRoute();
       await initCloud();
       if(opening && location.hash===startRoute && selectedCourse===opening &&
@@ -4677,6 +4677,7 @@ function azCrop(panel,only){
 function azStart(){
  if(mockState.active||!data.exams.some(x=>x.id==='exam_cost_install'))return
  data.active_exam_id='exam_cost_install';selectedCourse='全部';selectedPoint=selectedTopic='';resetSearch()
+ const m=location.hash.match(/^#az-case-(3|5)-(\d+)$/);if(m){az.group=+m[1];az.idx=+m[2];az.full=false}
  az.answer=false;az.page=0;azOpen=true;renderAll();switchView('quiz');azLoad()
 }
 function azRender(){
@@ -4714,7 +4715,7 @@ function azRender(){
   if(focusList.length)html+=row(sel('focus','版本与易错题',['版本与易错题 · '+focusList.length+' 道',...focusList.map(([,x,v])=>'第 '+x.n+' 题 · '+v.tag)],0))
  }
  if(g===6)html+='<p>土建专属算量，供拓展阅读，不纳入安装题库。</p>'
- if(g===5&&azData.review)html+='<p>2022–2025 · 每年四道通用题。点击“看解析”查看分步复算与教材卡。</p>'
+ if((g===5||g===3)&&azData.review)html+='<p><a class="chip-btn" href="case-review.html" target="_blank" rel="noopener">公共案例 · 37 项考点与补练 ↗</a> <a class="chip-btn" href="case-review.html#q261" target="_blank" rel="noopener">2026 回忆版复算 ↗</a></p>'+(g===5?'<p>2022–2025 · 16 道公共案例，83 个小问。点击“看解析”查看分步复算与教材卡。</p>':'')
  if(g===1||g===2)html+='<p>按专题定位题组及解析起始页。题组内可能重新编号，请核对单选、多选和考点名称。</p>'
  html+=row(btn('prev','上一项')+sel('item','练习目录',list.map(x=>(flag(x)==='1'?'☆ ':flag(x)==='2'?'✓ ':'')+x.name),idx)+btn('next','下一项')+`<small>${idx+1} / ${list.length}</small>`)
  html+=row(btn('ask','看题',!answer&&!az.page)+btn('solve','看解析',answer&&!az.page)+btn('mark','☆ 需复习',flag(r)==='1')+btn('done','已掌握',flag(r)==='2')+btn('review','复习标记 · '+list.filter(x=>flag(x)==='1').length))
@@ -4724,7 +4725,7 @@ function azRender(){
   if(rv.steps){
    const pair=rv.pair?btn('pair','对比练习 · '+azData.sets[Number(rv.pair.slice(3))][4]):''
    html+='<article class="xf-lesson"><strong>'+esc(rv.title)+' · 分步复算与辨析</strong><p>'+esc(rv.note)+'</p><small>金额默认单位为万元，另有标注按题设。保留题给费率及分步精度。</small>'+
-    rv.steps.map(([title,body],i)=>'<p><b>'+(i+1)+' · '+esc(title)+'</b><br>'+esc(body)+'</p>').join('')+row(links+pair)+'</article>'
+    rv.steps.map(([title,body],i)=>'<p><b>'+(i+1+(rv.offset||0))+' · '+esc(title)+'</b><br>'+esc(body).replace(/\n/g,'<br>')+'</p>').join('')+row(links+pair)+'</article>'
    if(rv.exercise)html+='<article class="xf-lesson"><b>自编变式 · 先算后看</b><p>'+esc(rv.exercise[0])+'</p><details><summary>核对步骤</summary><p>'+esc(rv.exercise[1])+'</p></details></article>'
   }else{
   html+='<article class="xf-lesson"><strong>'+esc(r.title||r.name)+' · '+(g===0?'考点辨析':g<3?'举一反三':'破题提示')+
@@ -4836,7 +4837,7 @@ function azRender(){
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-az="toggle"]')){azOpen=!azOpen;az.answer=false;az.page=0;azRender();if(azOpen)azLoad()}
 })
-window.addEventListener('hashchange',()=>{if(location.hash==='#az-past')azStart()})
+window.addEventListener('hashchange',()=>{if(location.hash==='#az-past'||/^#az-case-(3|5)-\d+$/.test(location.hash))azStart()})
 
 
 let xfFocus=false,xfFilter=''
@@ -8058,7 +8059,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   $("#examSelect").onchange = e => {
     drawer(false);
     if(phoneScreen())window.scrollTo(0,0);
-    if(location.hash==="#az-past" || location.hash==="#installation" || ["#jd-papers","#jd-gaps","#jd-audit"].includes(location.hash) || location.hash==="#jd-tiger" || location.hash==="#jd-tiger-study" || soilRoutes.includes(location.hash)){
+    if(location.hash==="#az-past" || /^#az-case-(3|5)-\d+$/.test(location.hash) || location.hash==="#installation" || ["#jd-papers","#jd-gaps","#jd-audit"].includes(location.hash) || location.hash==="#jd-tiger" || location.hash==="#jd-tiger-study" || soilRoutes.includes(location.hash)){
       try{history.replaceState(null,"",location.href.split("#")[0])}catch{}
     }
     resetSearch();data.active_exam_id = e.target.value;
