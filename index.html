@@ -1990,6 +1990,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
 
 <script src="jd-tiger-check.js"></script>
 <script src="jd-second.js"></script>
+<script src="jd-book-checks.js"></script>
 <script src="case-source.js"></script>
 <script>
 (() => {
@@ -4184,6 +4185,11 @@ progress{width:100%;height:7px;accent-color:#16745b}
       html+=azCardLinks(n.note_key)
     }
     if(n.note_key?.startsWith('yj_jd_')){
+      const quickTest=window.mechanicalBookChecks?.[n.note_key]
+      if(quickTest){
+        const [page,question,answer]=quickTest
+        html+='<details class="guide-collapse xf-notes"><summary>教材自测 · P'+page+'　'+esc(question)+'</summary><p>'+esc(answer)+'</p><small>补充练习，按本版教材作答。</small></details>'
+      }
       const tips=xfLessons(n.note_key,false)
       if(tips)html+='<details class="guide-collapse xf-notes"><summary>小肥虎 · 一本通蒸馏与自测 ▾</summary>'+tips+'</details>'
     }
