@@ -29,7 +29,7 @@ const CaseSource = (() => {
   }
   function links(p,cls='btn',file=undefined){
     if(!Number.isInteger(p)||p<1||p>342)return '';
-    const local=a('case-reader.html#p'+p,'原书 P'+p+' · 精确翻页',cls);
+    const local=a('case-reader.html?view=2#p'+p,'原书 P'+p+' · 精确翻页',cls);
     if(file!==undefined)return local+' '+cloud(p,cls,file);
     return local+' <span data-case-cloud="'+p+'" data-case-class="'+cls+'">'+cloud(p,cls,source)+'</span>';
   }
