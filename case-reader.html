@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; frame-src blob:; object-src blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教材原页 · 一造案例</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173d33;background:#f3f6f2;font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh}header{padding:10px 2%;background:white;border-bottom:1px solid #dbe2dd}
+header,nav,form,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}
+a,button,input{font:inherit;border:1px solid #c8d9ce;border-radius:8px;background:#fff;color:#13634e;padding:5px 10px;text-decoration:none}
+a,button{cursor:pointer}input{width:5em}button:disabled{opacity:.4;cursor:default}
+a:hover,button:enabled:hover{background:#e5efe9}.main,.main:hover{background:#14634f;color:white}small,p{color:#52695f}
+small{display:block}h1{font-size:1.3em;margin:0}section{background:white;margin:5vh auto;padding:clamp(18px,4vw,40px);max-width:620px;border-radius:16px;border:1px solid #dde5e0}input[type=file]{width:100%;padding:14px;background:#f4f8f6;margin:10px 0;cursor:pointer}iframe{border:0;width:100%;flex:1;min-height:55vh}footer{padding:6px 2%;font-size:14px}footer button{margin-left:12px}[hidden]{display:none!important}
+@media(max-width:700px){header{font-size:14px}a,button,input{padding:5px 7px}section{margin:16px}}
+</style>
+</head>
+<body>
+<header>
+<div><small>2025 一造 · 建设工程造价案例分析</small><h1 id="page"></h1></div>
+<form id="jump">
+<button type="button" id="prev">上一页</button>
+<label>书上 P <input type="number" min="1" max="342" id="number" required></label>
+<button>跳转</button><button type="button" id="next">下一页</button>
+</form>
+<nav><a id="cloud" target="_blank" rel="noopener noreferrer" hidden>网盘原书 ↗</a>
+<a id="full" target="_blank" rel="noopener noreferrer" hidden>单独打开 PDF ↗</a>
+<a href="case-textbook.html#all">例题目录</a></nav>
+</header>
+<section id="setup">
+<h1>定位到教材原页</h1>
+<p id="message" role="status">正在读取个人资料库…</p>
+<a class="main" id="sync" href="./?build=case25#az-case-source" hidden>进入一造资料库</a>
+<div id="pick" hidden>
+<p>网盘预览可能会从首页打开，请在预览器中输入上方的 PDF 页码。需要自动翻页时，在这里选择同一份可搜索版教材。</p>
+<label>选择本机的《2025一造案例教材（可搜索版）.pdf》
+<input type="file" id="pdf" accept="application/pdf,.pdf"></label>
+<small>文件只保存在此设备的当前浏览器中，不会上传。更换浏览器或清理网站数据后需重新选择。</small>
+</div>
+</section>
+<iframe hidden title="教材原页" id="viewer"></iframe>
+<footer hidden id="bar"><span id="status"></span>　若浏览器未定位，请按上方 PDF 页码翻页。<button id="remove">移除本机缓存</button></footer>
+<script src="case-source.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let src=null,local='',p=1;
+function show(){
+  const n=Number(location.hash.match(/^#p(\d{1,3})$/)?.[1]);
+  p=n>=1&&n<=342?n:1;
+  const page=p+(local?1:src?.offset??1);
+  document.title=$('page').textContent='书上 P'+p+' · PDF 第 '+page+' 页';
+  $('number').value=p;
+  $('prev').disabled=p===1;$('next').disabled=p===342;
+  if(local){
+    const url=local+'#page='+page+'&view=FitH';
+    $('full').href=url;
+    const frame=$('viewer'),replacement=frame.cloneNode(false);
+    replacement.src=url;frame.replaceWith(replacement);
+  }
+}
+$('jump').onsubmit=e=>{e.preventDefault();location.hash='p'+Number($('number').value)};
+$('prev').onclick=()=>location.hash='p'+(p-1);
+$('next').onclick=()=>location.hash='p'+(p+1);
+window.addEventListener('hashchange',show);
+function cache(action,blob){
+  return new Promise((resolve,reject)=>{
+    const open=indexedDB.open('case25-device-v1',1);
+    open.onupgradeneeded=()=>open.result.createObjectStore('books');
+    open.onerror=open.onblocked=()=>reject(Error('cache'));
+    open.onsuccess=()=>{
+      const db=open.result;
+      try{
+        const tx=db.transaction('books',action==='get'?'readonly':'readwrite');
+        const store=tx.objectStore('books');
+        const req=action==='put'?store.put(blob,src.id):store[action](src.id);
+        tx.oncomplete=()=>resolve(req.result);
+        tx.onabort=()=>reject(tx.error);
+      }catch(e){reject(e)}finally{db.close()}
+    };
+  });
+}
+function display(blob,saved){
+  local=URL.createObjectURL(blob);
+  $('setup').hidden=true;
+  $('bar').hidden=$('viewer').hidden=$('full').hidden=false;
+  $('status').textContent=saved?'正在使用本机教材':'本机存储不可用，当前页面临时阅读';
+  $('remove').textContent=saved?'移除本机缓存':'关闭临时阅读';
+  $('remove').onclick=async()=>{
+    try{if(saved)await cache('delete');URL.revokeObjectURL(local);location.reload()}
+    catch{$('status').textContent='未能移除缓存，请重试'}
+  };
+  show();
+}
+$('pdf').onchange=async e=>{
+  const input=e.target,f=input.files[0];if(!f)return;
+  input.disabled=true;
+  try{
+    $('message').textContent='正在核对教材版本…';
+    if(f.size!==37072548)throw Error('version');
+    const bytes=await f.arrayBuffer();
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+    if(hash!=='468cd4bb23020da0304a099e6df9491db95cc8c4bb8550686ec8ca0db15ee068')throw Error('version');
+    const blob=new Blob([bytes],{type:'application/pdf'});
+    let saved=true;
+    try{await cache('put',blob)}catch{saved=false}
+    display(blob,saved);
+  }catch(err){$('message').textContent=err.message==='version'?'版本不匹配。请选择网盘中同一份 343 页可搜索版 PDF。':'文件读取失败，请重新选择。'}
+  finally{input.value='';input.disabled=false}
+};
+async function init(){
+  show();src=await CaseSource.refresh();show();
+  if(!src?.id){
+    $('message').textContent='请先在学习工作台同步个人资料库，确认一造安装下已关联 2025 一造案例教材，再返回这里。';
+    $('sync').hidden=false;return;
+  }
+  $('cloud').href=src.url;$('cloud').hidden=false;
+  let blob;try{blob=await cache('get')}catch{}
+  if(blob){display(blob,true);return}
+  $('message').textContent='已关联个人网盘教材。';$('pick').hidden=false;
+}
+init();
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+</script>
+</body>
+</html>
