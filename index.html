@@ -3901,7 +3901,14 @@ progress{width:100%;height:7px;accent-color:#16745b}
       data.active_exam_id='exam_cost_install';activeStdTab='drive';
       resetSearch();renderAll();switchView('standards');
     }
-    if(startRoute==='#az-past'||/^#az-case-(3|5)-\d+$/.test(startRoute)){azStart();await initCloud();if(location.hash===startRoute)azStart()}else if(['#jd-tiger','#jd-tiger-study'].includes(startRoute)){xfFocus=startRoute==='#jd-tiger-study';xfOpen=true;jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();await xfLoad()}}else if(['#jd-audit','#jd-gaps','#jd-papers'].includes(startRoute)){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
+    if(startRoute==='#az-past'||/^#az-case-(3|5)-\d+$/.test(startRoute)){azStart();await initCloud();if(location.hash===startRoute)azStart()}else if(['#jd-tiger','#jd-tiger-study'].includes(startRoute)){xfFocus=startRoute==='#jd-tiger-study';xfOpen=true;
+      function openReviewNumber(){
+        const id=new URLSearchParams(location.search).get('check');
+        if(!id||!/^\d{2}-\d{3}$/.test(id)||xfFocus)return;
+        const [u,n]=id.split('-').map(Number),pos=xfNav?.sections?.[u-1]?.q?.[n-1];
+        if(pos)Object.assign(xf,{b:4,s:u-1,n,p:pos[0],ans:false});
+      }
+      openReviewNumber();jdOpen();await initCloud();if(location.hash===startRoute){openReviewNumber();jdOpen();await xfLoad()}}else if(['#jd-audit','#jd-gaps','#jd-papers'].includes(startRoute)){jdOpen();await initCloud();if(location.hash===startRoute){jdOpen();jdReceive()}}else if(soilRoutes.includes(startRoute)){
       const opening=beginSoilRoute();
       await initCloud();
       if(opening && location.hash===startRoute && selectedCourse===opening &&
@@ -4936,6 +4943,7 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
  const sel=(id,label,arr,i)=>`<select aria-label="${label}" id="xf-${id}">${arr.map((v,j)=>`<option value="${j}" ${i===j?'selected':''}>${esc(v)}</option>`).join('')}</select>`
  let html=`<div class="sn-tags"><b>小肥虎五件套 · 2026 机电</b>${btn('toggle',xfOpen?'返回原题库':'打开五件套',true)}</div>`
  if(xfNav.lessons)html+='<button type="button" class="chip-btn primary-chip" data-xf-read="'+xf.s+',-1,0">一本通蒸馏 · 120 条</button>'
+ if(window.JDTiger)html+='<a class="chip-btn" target="_blank" rel="noopener" href="jd-pages.html">教材原页核读 · 311 题 ↗</a>'
  if(!xfOpen){el.innerHTML=html+'35 个专题 · 2548 题＋补录 2 题 · 100 道案例 · 10 套历年卷';return}
  const {sections:S,guides:G,years:Y,ys,ya}=xfNav
  const {b,p,s,n,c,ans}=xf,g=G[c],sec=S[s],count=sec.q.length
@@ -4973,9 +4981,10 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
    const info=window.JDTiger?.[s]?.[n-1];
    const cn=card&&examNotes().find(x=>x.note_key==='yj_jd_ch'+card);
    const label=['教材纠错','表述分歧','跨书分歧','推算','索引更正'].includes(level)?'需留意原解析':level;
-   html+='<div class="notice">第 '+n+' 题 · 教材 P'+esc(String(pg))+' · '+esc(ans?level:label)+(cn?' <button class="chip-btn" data-open-linked-note="'+esc(cn.id)+'">对照知识卡 · '+esc(cn.title)+'</button>':'');
-   if(ans)html+='<p><b>'+esc(level==='教材纠错'?'教材改判':level==='推算'?'按教材推算':level==='索引更正'?'修正索引':'题书参考')+' '+esc(letter)+'</b>　'+esc(tip)+'</p>';
+   html+='<div class="notice">第 '+n+' 题 · '+(level==='规范补证'?'另查规范':'教材 P'+esc(String(pg)))+' · '+esc(ans?level:label)+(cn?' <button class="chip-btn" data-open-linked-note="'+esc(cn.id)+'">对照知识卡 · '+esc(cn.title)+'</button>':'');
+   if(ans)html+='<p><b>'+esc(level==='教材纠错'?'教材改判':level==='表述分歧'?'仅辨析 · 题书':level==='推算'?'按教材推算':level==='索引更正'?'修正索引':'题书参考')+' '+esc(letter)+'</b>　'+esc(tip)+'</p>';
    if(info&&ans){
+     if(['原页核读','规范补证'].includes(level)||info[0]==='保留分歧')html+='<p><a class="chip-btn" target="_blank" rel="noopener" href="jd-pages.html#'+String(s+1).padStart(2,'0')+'-'+String(n).padStart(3,'0')+'">查看本题复核记录与来源 ↗</a></p>';
      const [source,book,solution,reverse,flag,ref]=info;
      html+='<p>'+esc(source)+(reverse?' · 注意题干否定词':'')+(flag?' · '+esc(flag):'')+'</p><small>教材同文项 '+esc(book||'—')+'　解析同文项 '+esc(solution||'—')+'。按识别文字比对，出现相同字词不代表选项正确。</small>';
      if(ref)html+='<p><a class="chip-btn" target="_blank" rel="noopener" href="jd-review.html#'+esc(ref)+'">对照真题 '+esc(ref.replace('b','补考').replace('_',' 年第 '))+' 题 ↗</a></p>';
