@@ -4580,7 +4580,10 @@ function azReasoning(v,compact=false){
  if(compact)return '<details><summary>逐项辨析 · '+choices.length+' 个选项</summary><p><b>'+esc(title)+'</b></p>'+list+'</details>'
  return '<section data-az-solution style="margin:12px 0"><p><b>'+esc(title)+'</b>'+(v.attention?' <span class="sn-badge">'+esc(v.tag)+'</span>':'')+'</p>'+list+'</section>'
 }
+const azBook2025={"yz_case_ch01_01":[1,"产能指数、三年涨价与引进设备"],"yz_case_ch01_02":[1,"产能指数、三年涨价与引进设备"],"yz_case_ch01_03":[6,"厂房修正、月复利与流动资金"],"yz_case_ch01_04":[1,"产能指数、三年涨价与引进设备"],"yz_case_ch01_05":[32,"最大还款能力与两种备付率"],"yz_case_ch01_06":[24,"临时借款、利润分配与动态回收"],"yz_case_ch01_07":[45,"财务计划、资产负债与偿债能力"],"yz_case_ch01_08":[14,"融资前后两套现金流与内部收益率"],"yz_case_ch01_09":[24,"临时借款、利润分配与动态回收"],"yz_case_ch01_10":[32,"最大还款能力与两种备付率"],"yz_case_ch01_11":[45,"财务计划、资产负债与偿债能力"],"yz_case_ch01_12":[14,"融资前后两套现金流与内部收益率"],"yz_case_ch01_13":[55,"盈亏平衡与降价保利"],"yz_case_ch01_14":[57,"敏感性曲线、排序与价格临界点"],"yz_case_ch01_15":[32,"最大还款能力与两种备付率"],"yz_case_ch01_16":[41,"改建项目有无对比与含税口径"],"yz_case_ch02_01":[69,"三种方法评价同一组设计"],"yz_case_ch02_02":[78,"年末投入与承包商期望利润"],"yz_case_ch02_03":[78,"年末投入与承包商期望利润"],"yz_case_ch02_04":[110,"工期压缩与错月收款"],"yz_case_ch02_05":[69,"三种方法评价同一组设计"],"yz_case_ch02_06":[72,"模板 0～1 评分与临界工程量"],"yz_case_ch02_07":[61,"限额设计、目标成本和实际利润"],"yz_case_ch02_08":[86,"外部效益与噪声损失"],"yz_case_ch02_09":[89,"联合概率与投资决策树"],"yz_case_ch02_10":[96,"双代号时差与机械共用"],"yz_case_ch02_11":[96,"双代号时差与机械共用"],"yz_case_ch02_12":[103,"多条关键线路共同压缩"],"yz_case_ch02_13":[65,"桥梁 0～4 评分与最低收费"],"yz_case_ch02_14":[80,"自行打分与采购方案反转"],"yz_case_ch02_15":[92,"仓库或车间的两阶段决策"],"yz_case_ch02_16":[82,"挖装运输与设备约束"],"yz_case_ch04_01":[192,"全过程咨询招标时间线"],"yz_case_ch04_02":[212,"双层评分、候选排序与退保"],"yz_case_ch04_03":[198,"设备采购与七个联合体资格"],"yz_case_ch04_04":[194,"电子递交、解密与限价复核"],"yz_case_ch04_05":[203,"修正报价后重算评标基准价"],"yz_case_ch04_06":[203,"修正报价后重算评标基准价"],"yz_case_ch04_07":[187,"EPC 后审、报价与概算边界"],"yz_case_ch04_08":[192,"全过程咨询招标时间线"],"yz_case_ch04_09":[212,"双层评分、候选排序与退保"],"yz_case_ch04_10":[198,"设备采购与七个联合体资格"],"yz_case_ch04_11":[210,"不平衡报价的资金时间价值"],"yz_case_ch04_12":[230,"国际采购公告与双信封"],"yz_case_ch04_13":[216,"两阶段招标与总承包文件"],"yz_case_ch04_14":[194,"电子递交、解密与限价复核"],"yz_case_ch04_15":[210,"不平衡报价的资金时间价值"],"yz_case_ch04_16":[207,"压缩工期降低评标价"],"yz_case_ch04_17":[220,"评审价、收款现值和高低标决策"],"yz_case_ch05_01":[251,"独立发包降水、停电及新增 K"],"yz_case_ch05_02":[273,"灾损、地勘、变更估价与流水"],"yz_case_ch05_03":[220,"评审价、收款现值和高低标决策"],"yz_case_ch05_04":[288,"动态调值、供料与保修"],"yz_case_ch05_05":[242,"异常地质、洪水与索赔报告"],"yz_case_ch05_06":[249,"多因延误、窝工计价与时段去重"],"yz_case_ch05_07":[257,"分离实际工期与可补偿工期"],"yz_case_ch05_08":[254,"前锋线、剩余工期与变更"],"yz_case_ch05_09":[269,"三段流水、时差释放与重复延误"],"yz_case_ch05_10":[245,"突发停工、赶工抵减与特殊高温"],"yz_case_ch05_11":[251,"独立发包降水、停电及新增 K"],"yz_case_ch05_12":[260,"共用机械、错峰和窝工"],"yz_case_ch05_13":[263,"总分包索赔、重合停工与奖励"],"yz_case_ch05_14":[273,"灾损、地勘、变更估价与流水"],"yz_case_ch06_01":[295,"两种混凝土超量减量、模板与尾款"],"yz_case_ch06_02":[283,"结算分类、验收前提与理论起扣点"],"yz_case_ch06_03":[305,"争议评审、年度申请与跨年结清"],"yz_case_ch06_04":[295,"两种混凝土超量减量、模板与尾款"],"yz_case_ch06_05":[285,"最低支付额、超量与扣回"],"yz_case_ch06_06":[283,"结算分类、验收前提与理论起扣点"],"yz_case_ch06_07":[324,"材料除税、新增 E 与保函结清"],"yz_case_ch06_08":[320,"分项偏差与实付分表"],"yz_case_ch06_09":[313,"时标网络前锋线与累计投资"],"yz_case_ch06_10":[328,"取消、改造、新增与争议调解"],"yz_case_ch06_11":[299,"前锋线、变更、材料和人工调差"],"yz_case_ch06_12":[324,"材料除税、新增 E 与保函结清"],"yz_case_ch06_13":[288,"动态调值、供料与保修"],"yz_case_ch06_14":[295,"两种混凝土超量减量、模板与尾款"],"yz_case_ch06_15":[305,"争议评审、年度申请与跨年结清"],"yz_case_ch06_16":[305,"争议评审、年度申请与跨年结清"],"yz_case_ch06_17":[254,"前锋线、剩余工期与变更"],"yz_case_ch06_18":[315,"调价系数与分月资金表"],"yz_case_ch06_19":[320,"分项偏差与实付分表"]}
 function azCardLinks(key){
+ const ref25=azBook2025[key]
+ const add25=ref25?'<p><a class="chip-btn" target="_blank" rel="noopener" href="case-textbook.html#p'+ref25[0]+'">2025 教材 · P'+ref25[0]+' '+esc(ref25[1])+' ↗</a></p>':''
  if(azIndexed!==azData){
   azIndexed=azData;azByCard=new Map()
   const add=(k,entry)=>{
@@ -4600,8 +4603,8 @@ function azCardLinks(key){
   }
  }
  const entries=azByCard.get(key)
- if(!entries)return ''
- return '<details class="guide-collapse"><summary>一造真题与案例 · 考点辨析（'+entries.length+'）</summary>'+
+ if(!entries)return add25
+ return add25+'<details class="guide-collapse"><summary>一造真题与案例 · 考点辨析（'+entries.length+'）</summary>'+
   entries.map(([title,body,id])=>'<article class="xf-lesson"><strong>'+esc(title)+'</strong><p>'+esc(body)+'</p>'+
     (id&&azData.review?.[id]?.solve?((azData.review[id].note?'<p>'+esc(azData.review[id].note)+'</p>':'')+azReasoning(azData.review[id],true)):'')+
     (id?'<button type="button" class="chip-btn" data-az-paper="'+esc(id)+'">'+(id.startsWith('set')?'回到案例':('回到真题 · '+esc(id)))+'</button>':'')+'</article>').join('')+'</details>'
@@ -4715,7 +4718,7 @@ function azRender(){
   if(focusList.length)html+=row(sel('focus','版本与易错题',['版本与易错题 · '+focusList.length+' 道',...focusList.map(([,x,v])=>'第 '+x.n+' 题 · '+v.tag)],0))
  }
  if(g===6)html+='<p>土建专属算量，供拓展阅读，不纳入安装题库。</p>'
- if((g===5||g===3)&&azData.review)html+='<p><a class="chip-btn" href="case-review.html" target="_blank" rel="noopener">公共案例 · 37 项考点与补练 ↗</a> <a class="chip-btn" href="case-review.html#q261" target="_blank" rel="noopener">2026 回忆版复算 ↗</a></p>'+(g===5?'<p>2022–2025 · 16 道公共案例，83 个小问。点击“看解析”查看分步复算与教材卡。</p>':'')
+ if((g===5||g===3)&&azData.review)html+='<p><a class="chip-btn" href="case-textbook.html" target="_blank" rel="noopener">2025 教材 · 69 道案例复算 ↗</a> <a class="chip-btn" href="case-review.html" target="_blank" rel="noopener">公共案例 · 37 项考点与补练 ↗</a> <a class="chip-btn" href="case-review.html#q261" target="_blank" rel="noopener">2026 回忆版复算 ↗</a></p>'+(g===5?'<p>2022–2025 · 16 道公共案例，83 个小问。点击“看解析”查看分步复算与教材卡。</p>':'')
  if(g===1||g===2)html+='<p>按专题定位题组及解析起始页。题组内可能重新编号，请核对单选、多选和考点名称。</p>'
  html+=row(btn('prev','上一项')+sel('item','练习目录',list.map(x=>(flag(x)==='1'?'☆ ':flag(x)==='2'?'✓ ':'')+x.name),idx)+btn('next','下一项')+`<small>${idx+1} / ${list.length}</small>`)
  html+=row(btn('ask','看题',!answer&&!az.page)+btn('solve','看解析',answer&&!az.page)+btn('mark','☆ 需复习',flag(r)==='1')+btn('done','已掌握',flag(r)==='2')+btn('review','复习标记 · '+list.filter(x=>flag(x)==='1').length))
