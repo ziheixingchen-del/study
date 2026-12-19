@@ -4184,12 +4184,14 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(azData&&isCost()&&n.note_key){
       html+=azCardLinks(n.note_key)
     }
-    if(n.note_key?.startsWith('yj_jd_')){
+    if(n.note_key?.startsWith('yj_jd_') || n.note_key?.startsWith('yz_az_')){
       const quickTest=window.mechanicalBookChecks?.[n.note_key]
       if(quickTest){
         const [page,question,answer]=quickTest
         html+='<details class="guide-collapse xf-notes"><summary>教材自测 · P'+page+'　'+esc(question)+'</summary><p>'+esc(answer)+'</p><small>补充练习，按本版教材作答。</small></details>'
       }
+    }
+    if(n.note_key?.startsWith('yj_jd_')){
       const tips=xfLessons(n.note_key,false)
       if(tips)html+='<details class="guide-collapse xf-notes"><summary>小肥虎 · 一本通蒸馏与自测 ▾</summary>'+tips+'</details>'
     }
