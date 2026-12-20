@@ -4207,11 +4207,21 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if(azData&&isCost()&&n.note_key){
       html+=azCardLinks(n.note_key)
     }
-    if(n.note_key?.startsWith('yj_jd_') || n.note_key?.startsWith('yz_az_')){
-      const quickTest=window.mechanicalBookChecks?.[n.note_key]
-      if(quickTest){
-        const [page,question,answer]=quickTest
-        html+='<details class="guide-collapse xf-notes"><summary>教材自测 · P'+page+'　'+esc(question)+'</summary><p>'+esc(answer)+'</p><small>补充练习，按本版教材作答。</small></details>'
+    if(n.note_key){
+      const key=n.note_key
+      const check=window.mechanicalBookChecks?.[key]
+      const compare=window.studyBookCompare?.[key]
+      const examples=window.studyBookExamples?.[key]
+      if(Array.isArray(check)){
+        const [page,question,answer]=check
+        const label=key==='yz_case_ch06_07'?'案例教材 P335～337':key.startsWith('yz_case_')?'案例讲义 P'+page:'教材 P'+page
+        html+='<details class="guide-collapse xf-notes"><summary>自测 · '+label+'　'+esc(question)+'</summary><div class="guide-collapse-body"><p>'+esc(answer)+'</p><small>复核练习，先核对题设和资料版本。</small></div></details>'
+      }
+      if(Array.isArray(compare)){
+        html+='<div class="notice"><b>讲义与教材对照 · 案例起页 P'+compare[0]+'</b><p>'+esc(compare[1])+'</p></div>'
+      }
+      if(Array.isArray(examples)){
+        html+='<details class="guide-collapse"><summary>同专题其他教材例题（'+examples.length+'）</summary><div class="guide-collapse-body">'+examples.map(([p,title])=>'<p><a class="chip-btn" href="case-textbook.html#p'+p+'" target="_blank" rel="noopener">P'+p+' · '+esc(title)+' ↗</a></p>').join('')+'</div></details>'
       }
     }
     if(n.note_key?.startsWith('yj_jd_')){
