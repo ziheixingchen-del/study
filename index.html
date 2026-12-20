@@ -3898,6 +3898,17 @@ progress{width:100%;height:7px;accent-color:#16745b}
       resetSearch();renderAll();switchView('home');
     }
     const startRoute=location.hash;
+    const openNoteHash=()=>{
+      const m=location.hash.match(/^#note=([A-Za-z0-9_-]+)$/);
+      if(!m||mockState.active)return false;
+      const n=(data.notes||[]).find(x=>x.note_key===m[1]);
+      if(!n)return false;
+      if(data.exams.some(e=>e.id===n.exam_id)) data.active_exam_id=n.exam_id;
+      selectedCourse=n.course||'全部';selectedTopic=selectedPoint='';
+      resetSearch();renderAll();switchView('knowledge');openLinkedNotePopup(n.id);
+      return true;
+    };
+    if(openNoteHash()) { initCloud(); return; }
     if(startRoute==='#az-case-source' && data.exams.some(e=>e.id==='exam_cost_install') && !mockState.active){
       data.active_exam_id='exam_cost_install';activeStdTab='drive';
       resetSearch();renderAll();switchView('standards');
@@ -3926,7 +3937,19 @@ progress{width:100%;height:7px;accent-color:#16745b}
     resetSearch();renderAll();switchView('knowledge');
     return course;
   }
-  window.addEventListener('hashchange',beginSoilRoute);
+  window.addEventListener('hashchange',()=>{
+    const m=location.hash.match(/^#note=([A-Za-z0-9_-]+)$/);
+    if(m&&!mockState.active){
+      const n=(data.notes||[]).find(x=>x.note_key===m[1]);
+      if(n){
+        if(data.exams.some(e=>e.id===n.exam_id)) data.active_exam_id=n.exam_id;
+        selectedCourse=n.course||'全部';selectedTopic=selectedPoint='';
+        resetSearch();renderAll();switchView('knowledge');openLinkedNotePopup(n.id);
+        return;
+      }
+    }
+    beginSoilRoute();
+  });
 
   function switchView(v) {
     if (v === "mindmap") v = "knowledge";
@@ -4732,7 +4755,7 @@ function azRender(){
  const btn=(k,t,v=false)=>`<button type="button" class="chip-btn ${v?'primary-chip':''}" data-az="${k}">${esc(t)}</button>`
  const sel=(id,name,opts,i)=>`<select id="az-${id}" aria-label="${name}">${opts.map((x,j)=>`<option value="${j}" ${j===i?'selected':''}>${esc(x)}</option>`).join('')}</select>`
  const row=t=>`<div class="sn-tags">${t}</div>`
- let html=row('<b>一造安装 · 真题与案例</b>'+btn('toggle',azOpen?'返回常规题库':'进入专项练习',true))
+ let html=row('<b>一造安装 · 真题与案例</b>'+btn('toggle',azOpen?'返回常规题库':'进入专项练习',true)+'<a class="chip-btn" target="_blank" rel="noopener" href="cross-fusion.html">一建↔一造交叉融合 · 48 项 ↗</a>')
  if(!azOpen){el.innerHTML=html+'2021–2026 年计量卷 · 章节训练 · 安装识图与通用案例';return}
  if(azFull&&az.group===0&&az.year===2026&&!az.full){
   az.idx=(azData.papers[2026][az.idx]?.[0]||1)-1;az.full=true;az.answer=false;az.page=0
@@ -4952,6 +4975,7 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
  let html=`<div class="sn-tags"><b>小肥虎五件套 · 2026 机电</b>${btn('toggle',xfOpen?'返回原题库':'打开五件套',true)}</div>`
  if(xfNav.lessons)html+='<button type="button" class="chip-btn primary-chip" data-xf-read="'+xf.s+',-1,0">一本通蒸馏 · 120 条</button>'
  if(window.JDTiger)html+='<a class="chip-btn" target="_blank" rel="noopener" href="jd-pages.html">教材原页核读 · 311 题 ↗</a>'
+ html+='<a class="chip-btn" target="_blank" rel="noopener" href="cross-fusion.html">一建↔一造交叉融合 · 48 项 ↗</a>'
  if(!xfOpen){el.innerHTML=html+'35 个专题 · 2548 题＋补录 2 题 · 100 道案例 · 10 套历年卷';return}
  const {sections:S,guides:G,years:Y,ys,ya}=xfNav
  const {b,p,s,n,c,ans}=xf,g=G[c],sec=S[s],count=sec.q.length
