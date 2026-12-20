@@ -1500,7 +1500,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
  .phone-filter .filter-btn{min-width:76px}
  .phone-filter select:not([hidden]){grid-column:1/-1}
  .phone-filter #geneFilterSelect{grid-column:1}
- .phone-filter:not(.expanded) :is(select,#btnClozeToggle),#view-knowledge:not(.expanded) :is(#librarySpec,#courseTree,.course-index),#quizMainPane:not(.expanded) #quizIndex{display:none!important}
+ .phone-filter:not(.expanded) :is(select,#btnClozeToggle,#btnSplitToggle),#view-knowledge:not(.expanded) :is(#librarySpec,#courseTree,.course-index),#quizMainPane:not(.expanded) #quizIndex{display:none!important}
  #librarySpec:not(:empty){margin-bottom:10px}
  .note-nav{margin:9px 0 12px;gap:6px;justify-content:space-between}
  .note-nav span:first-child{width:100%}.note-nav .chip-btn{padding:6px 9px}
@@ -1863,6 +1863,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
             <option value="choice">🔵 仅看【选择基因】</option>
           </select>
           <button class="btn btn-outline" id="btnClozeToggle">👁️ 挖空遮罩：开</button>
+          <button class="btn btn-outline" id="btnSplitToggle">📄 分条换行：开</button>
           <select id="focusFilter" aria-label="专项筛选"><option value="">全部考点</option></select>
           <button class="btn btn-outline desktop-only-inline" id="manageCoursesBtn">管理目录</button>
           <button class="btn btn-outline desktop-only-inline" id="btnImportKnowledgePack">📥 导入蒸馏包</button>
@@ -2302,7 +2303,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
 
   let data = defaultData(), selectedCourse = "全部", selectedTopic = "", selectedPoint = "";
   let quizTopicFilter = "", quizPointFilter = "";
-  let pageIndex = 0, lastFilter = "", clozeEnabled = true, geneFilter = "all";
+  let pageIndex = 0, lastFilter = "", clozeEnabled = true, splitLinesEnabled = localStorage.getItem("geotech_split_lines_v1") !== "0", geneFilter = "all";
   let sbClient = null, currentUser = null, hadLocalData = false;
   let calDate = new Date(), tempImages = [], autoSyncTimer = null;
   let localPdfFiles = [];
@@ -2409,8 +2410,44 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
 
   /* 遮罩挖空渲染器：把【关键词】转换成可点击揭晓的遮罩 */
+  /* 模式A展示层自动分条换行：不动原数据，仅在渲染时于括号外分号后及①②③/(1)(2)前断行 */
+  function formatReadableLines(rawText) {
+    const src = String(rawText || "");
+    if (!splitLinesEnabled || !src) return src;
+    let out = "", depth = 0, lineHasText = false;
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (ch === "\n" || ch === "\r") { out += ch; depth = 0; lineHasText = false; continue; }
+      if (depth === 0) {
+        if (ch >= "\u2460" && ch <= "\u2473" && lineHasText) {
+          out = out.replace(/[ \t\u3000]+$/, "") + "\n";
+          lineHasText = false;
+        } else if ((ch === "(" || ch === "（") && /^\d+[)）]/.test(src.slice(i + 1, i + 5)) && lineHasText) {
+          const prev = out.replace(/[ \t\u3000]+$/, "").slice(-1);
+          if ("：:。；;！!".includes(prev)) {
+            out = out.replace(/[ \t\u3000]+$/, "") + "\n";
+            lineHasText = false;
+          }
+        }
+      }
+      if ("(（【[".includes(ch)) depth++;
+      else if (")）】]".includes(ch) && depth > 0) depth--;
+      out += ch;
+      if (ch !== " " && ch !== "\t" && ch !== "\u3000" && ch !== "•" && ch !== "·" && ch !== "-") lineHasText = true;
+      if (depth === 0 && (ch === "；" || ch === ";")) {
+        let j = i + 1;
+        while (j < src.length && (src[j] === " " || src[j] === "\t" || src[j] === "\u3000")) j++;
+        if (j < src.length && src[j] !== "\n" && src[j] !== "\r" && !")）】]”’」』".includes(src[j])) {
+          out += "\n";
+          lineHasText = false;
+          i = j - 1;
+        }
+      }
+    }
+    return out;
+  }
   function renderClozeHtml(rawText, enableMask = true) {
-    let safe = esc(rawText || "");
+    let safe = esc(formatReadableLines(rawText || ""));
     if (getExamProfile() === "geotech_pro") {
       return safe.replace(/【([^【】\n]+)】/g, '<mark class="geo-key">$1</mark>');
     }
@@ -6075,6 +6112,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
 
     $("#btnClozeToggle").hidden = prof === "geotech_pro";
     $("#btnClozeToggle").textContent = clozeEnabled ? "👁️ 挖空遮罩：开" : "👁️ 挖空遮罩：关";
+    if ($("#btnSplitToggle")) $("#btnSplitToggle").textContent = splitLinesEnabled ? "📄 分条换行：开" : "📄 分条换行：关";
     const focus=$("#focusFilter").value;
 
     $("#courseTree").innerHTML = `<button class="course-pill ${selectedCourse === "全部" ? "active" : ""}" data-course="全部">全部 (${notes.length})</button>` +
@@ -8182,6 +8220,11 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   $("#btnDailyLog").onclick = () => noteForm();
   $("#newNoteBtn").onclick = () => noteForm();
   $("#btnClozeToggle").onclick = () => { clozeEnabled = !clozeEnabled; renderKnowledge(); };
+  $("#btnSplitToggle").onclick = () => {
+    splitLinesEnabled = !splitLinesEnabled;
+    try { localStorage.setItem("geotech_split_lines_v1", splitLinesEnabled ? "1" : "0"); } catch {}
+    renderAll();
+  };
   for(const label of Object.keys(focusRules))$('#focusFilter').add(new Option(label,label));
   $('#focusFilter').onchange=renderKnowledge;
   $("#geneFilterSelect").onchange = e => { geneFilter = e.target.value; renderKnowledge(); };
