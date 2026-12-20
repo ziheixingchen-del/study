@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一建机电 ↔ 一造安装/案例 · 六大专题交叉融合与口径排雷</title>
+<style>
+:root{
+  --teal:#124b43;--teal-mid:#196b5c;--teal-soft:#e6f3ee;
+  --ink:#172e2c;--muted:#526966;--line:#d5e1dc;--bg:#f3f5ef;--card:#fff;
+  --trap:#a53927;--trap-bg:#fff0ec;
+  --comp:#935714;--comp-bg:#fff5e3;
+  --share:#146848;--share-bg:#e5f5ec;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1140px;margin:auto;padding:22px 18px 48px}
+header{background:linear-gradient(135deg,#0f3d37,#185d51);color:#fff;padding:24px 26px;border-radius:18px;box-shadow:0 8px 24px #0e38321c}
+.eyebrow{font-size:12.5px;letter-spacing:.12em;color:#a8dfd1;font-weight:600}
+h1{margin:6px 0 8px;font-size:clamp(21px,3.6vw,30px);line-height:1.3}
+header p{margin:0;color:#d6ede6;font-size:14.5px}
+.top-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.top-links a{color:#e6fff7;background:#ffffff1a;border:1px solid #ffffff38;padding:5px 11px;border-radius:8px;text-decoration:none;font-size:13.5px}
+.top-links a:hover{background:#ffffff2e}
+.stats-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin:14px 0}
+.meter{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#e4ece8;margin:10px 0 8px}
+.meter-fill{background:linear-gradient(90deg,#15765c,#27a47d);transition:width .25s ease}
+.stats-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.topic-btn{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;transition:.15s}
+.topic-btn:hover{border-color:var(--teal-mid);background:#f7fbf9}
+.topic-btn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.topic-btn strong{display:block;font-size:15px;margin-bottom:2px}
+.topic-btn small{display:block;font-size:12.5px;color:var(--muted)}
+.topic-btn.on small{color:#c9ebe1}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0;position:sticky;top:8px;z-index:10;box-shadow:0 4px 14px #10393212}
+.toolbar select,.toolbar input,.toolbar button{font:inherit;font-size:14px;padding:7px 11px;border-radius:8px;border:1px solid #c3d5ce;background:#fff;color:var(--ink)}
+.toolbar input{flex:1 1 200px;min-width:160px}
+.toolbar button{cursor:pointer;color:var(--teal);font-weight:600}
+.toolbar button:hover{background:var(--teal-soft);border-color:var(--teal-mid)}
+.topic-banner{background:#edf6f2;border-left:4px solid var(--teal-mid);padding:12px 15px;border-radius:10px;margin:14px 0;font-size:14.5px}
+.item-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px 20px;margin:14px 0;transition:.15s}
+.item-card.mastered{border-color:#9bd2bc;background:#fbfefc}
+.item-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #e7efeb;padding-bottom:10px;margin-bottom:12px}
+.item-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.item-id{font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px;background:var(--teal-soft);color:var(--teal)}
+.badge{font-size:12.5px;font-weight:650;padding:2px 9px;border-radius:6px}
+.b-trap{color:var(--trap);background:var(--trap-bg)}
+.b-complement{color:var(--comp);background:var(--comp-bg)}
+.b-shared{color:var(--share);background:var(--share-bg)}
+.item-head h2{margin:0;font-size:18px;line-height:1.4}
+.check-btn{font:inherit;font-size:13.5px;padding:5px 11px;border-radius:8px;border:1px solid #bdd3ca;background:#fff;color:var(--teal);cursor:pointer;white-space:nowrap}
+.check-btn.done{background:var(--share);color:#fff;border-color:var(--share)}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.pane{background:#f8faf8;border:1px solid #e2ece7;border-radius:11px;padding:12px 14px}
+.pane h3{margin:0 0 6px;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--teal)}
+.pane h3 small{font-weight:500;color:var(--muted);font-size:12.5px}
+.pane p{margin:0 0 8px;font-size:14.5px}
+.trap-box{border-left:4px solid var(--trap);background:#fff6f3;border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.5px}
+.trap-box.comp{border-left-color:var(--comp);background:#fff9ee}
+.trap-box.share{border-left-color:var(--share);background:#effaf3}
+.trap-box strong{display:block;font-size:13.5px;margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-block;font-size:12.5px;padding:3px 9px;border-radius:7px;background:#fff;border:1px solid #c5d8d0;color:var(--teal);text-decoration:none}
+.chip:hover{background:var(--teal-soft);border-color:var(--teal-mid)}
+.chip.exam-yj{background:#eef4ff;border-color:#c2d4f4;color:#1b4d8f}
+.chip.exam-yz{background:#fff5ea;border-color:#ecd1b0;color:#8c4a0d}
+.chip.exam-case{background:#f3eefc;border-color:#d5c6f0;color:#4f2d8c}
+details.quiz{margin-top:11px;background:#f4f8f6;border:1px solid #d9e7e1;border-radius:10px;padding:10px 14px}
+details.quiz summary{cursor:pointer;font-weight:650;color:var(--teal);font-size:14.5px}
+details.quiz p{margin:8px 0 0;font-size:14.5px;padding-top:8px;border-top:1px dashed #c8dcd4}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+footer{margin-top:24px;color:var(--muted);font-size:13.5px;text-align:center}
+@media(max-width:860px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.dual{grid-template-columns:1fr}}
+@media(max-width:560px){main{padding:12px 10px 36px}header{padding:18px 16px}.topics{grid-template-columns:1fr}.toolbar{position:static}.item-card{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">一级建造师《机电》 ↔ 一级造价师《安装计量 / 公共案例》</div>
+    <h1>六大专题 · 跨科交叉融合与口径排雷</h1>
+    <p id="subtitle">基于全量教材原页精校后的 292 张一建机电卡 + 391 张一造安装/案例卡逐条对照构建</p>
+    <nav class="top-links">
+      <a href="./">← 返回学习工作台</a>
+      <a href="jd-review.html" target="_blank" rel="noopener">一建八套真题复核 ↗</a>
+      <a href="jd-pages.html" target="_blank" rel="noopener">一建教材原页 311 题 ↗</a>
+      <a href="case-review.html" target="_blank" rel="noopener">一造公共案例复算 ↗</a>
+      <a href="case-textbook.html" target="_blank" rel="noopener">2025 一造案例教材 69 例 ↗</a>
+    </nav>
+  </header>
+
+  <section class="stats-card">
+    <div class="stats-row">
+      <span id="summaryStats">加载中…</span>
+      <span id="progressText"></span>
+    </div>
+    <div class="meter"><div class="meter-fill" id="meterFill" style="width:0%"></div></div>
+    <div class="stats-row">
+      <span>🔴 同点异口径排雷（防串记） · 🟠 施工×计量互补（双向打通） · 🟢 双科同源通杀（背一次拿两科）</span>
+      <span>掌握状态仅保存于当前浏览器</span>
+    </div>
+  </section>
+
+  <section class="topics" id="topicGrid"></section>
+
+  <section class="toolbar">
+    <select id="levelFilter" aria-label="按融合类型筛选">
+      <option value="">全部融合类型</option>
+      <option value="trap">🔴 同点异口径排雷</option>
+      <option value="complement">🟠 施工×计量互补</option>
+      <option value="shared">🟢 双科同源通杀</option>
+    </select>
+    <select id="statusFilter" aria-label="按掌握进度筛选">
+      <option value="">全部进度</option>
+      <option value="todo">仅看待攻克</option>
+      <option value="done">仅看已掌握</option>
+    </select>
+    <input type="search" id="searchBox" placeholder="搜关键词、数值、规范号、真题号（如 24h、50856、0.03、下浮率）" aria-label="搜索融合知识点">
+    <button type="button" id="resetBtn">重置</button>
+  </section>
+
+  <div id="topicBanner"></div>
+  <div id="list"></div>
+
+  <footer>
+    交叉融合对照以 2026 一建机电教材（P1–P528）、2025 一造安装计量教材（P1–P514）、GB/T 50856—2024 及 GB/T 50500—2024 为准。点击任意卡片胶囊可直达主站打开对应已核校知识卡。
+  </footer>
+</main>
+
+<script>
+const STORAGE_KEY = 'cross_fusion_mastered_v1';
+const esc = s => String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const levelMeta = {
+  trap: { cls: 'b-trap', box: '', label: '🔴 同点异口径排雷', heading: '⚠️ 同点异口径 · 防混排雷' },
+  complement: { cls: 'b-complement', box: 'comp', label: '🟠 施工×计量互补', heading: '🔗 施工技术 × 计量算量互补' },
+  shared: { cls: 'b-shared', box: 'share', label: '🟢 双科同源通杀', heading: '✅ 双科同源 · 通杀要点' }
+};
+
+let db = null;
+let activeTopic = '';
+let mastered = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  if (Array.isArray(saved)) mastered = new Set(saved);
+} catch {}
+
+function saveMastered() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...mastered])); } catch {}
+}
+
+function allItems() {
+  if (!db) return [];
+  return db.topics.flatMap(t => t.items.map(it => ({ ...it, _topic: t })));
+}
+
+function renderStats() {
+  const items = allItems();
+  const traps = items.filter(x => x.diff_level === 'trap').length;
+  const comps = items.filter(x => x.diff_level === 'complement').length;
+  const shares = items.filter(x => x.diff_level === 'shared').length;
+  const done = items.filter(x => mastered.has(x.id)).length;
+  const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+  document.getElementById('summaryStats').innerHTML =
+    `<b>${db.topics.length} 大专题 · ${items.length} 个核心交叉点</b>（排雷 ${traps} · 互补 ${comps} · 通杀 ${shares}）`;
+  document.getElementById('progressText').textContent = `已掌握 ${done} / ${items.length}（${pct}%）`;
+  document.getElementById('meterFill').style.width = pct + '%';
+}
+
+function renderTopics() {
+  const grid = document.getElementById('topicGrid');
+  const items = allItems();
+  const cards = [
+    `<button type="button" class="topic-btn ${activeTopic===''?'on':''}" data-topic="">
+      <strong>全部六大专题（${items.length} 项）</strong>
+      <small>全局检索、按排雷/互补/通杀筛选</small>
+    </button>`,
+    ...db.topics.map(t => {
+      const done = t.items.filter(x => mastered.has(x.id)).length;
+      return `<button type="button" class="topic-btn ${activeTopic===t.id?'on':''}" data-topic="${esc(t.id)}">
+        <strong>${esc(t.title)}</strong>
+        <small>${esc(t.subtitle)} · ${done}/${t.items.length} 已掌握</small>
+      </button>`;
+    })
+  ];
+  grid.innerHTML = cards.join('');
+}
+
+function renderList() {
+  const lv = document.getElementById('levelFilter').value;
+  const st = document.getElementById('statusFilter').value;
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+
+  const banner = document.getElementById('topicBanner');
+  const currentT = db.topics.find(t => t.id === activeTopic);
+  banner.innerHTML = currentT
+    ? `<div class="topic-banner"><b>${esc(currentT.title)}</b>（${esc(currentT.subtitle)}）<br>${esc(currentT.summary)}</div>`
+    : '';
+
+  const filtered = allItems().filter(it => {
+    if (activeTopic && it._topic.id !== activeTopic) return false;
+    if (lv && it.diff_level !== lv) return false;
+    const isDone = mastered.has(it.id);
+    if (st === 'done' && !isDone) return false;
+    if (st === 'todo' && isDone) return false;
+    if (q) {
+      const hay = [it.id, it.title, it.tag, it.yj_pages, it.yz_pages, it.yj_focus, it.yz_focus, it.compare_trap, it.quiz?.q, it.quiz?.a, ...(it.yj_keys||[]), ...(it.yz_keys||[]), ...(it.exams?.yj||[]), ...(it.exams?.yz||[]), ...(it.exams?.case||[])].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const listEl = document.getElementById('list');
+  if (!filtered.length) {
+    listEl.innerHTML = '<div class="empty">当前筛选条件下没有匹配的交叉融合点，请点击「重置」查看全部。</div>';
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(it => {
+    const meta = levelMeta[it.diff_level] || levelMeta.shared;
+    const isDone = mastered.has(it.id);
+    const yjChips = (it.yj_keys || []).map(k =>
+      `<a class="chip" href="./#note=${encodeURIComponent(k)}" target="_blank" rel="noopener">一建卡 ${esc(k.replace('yj_jd_',''))} ↗</a>`
+    ).join('');
+    const yzChips = (it.yz_keys || []).map(k =>
+      `<a class="chip" href="./#note=${encodeURIComponent(k)}" target="_blank" rel="noopener">一造卡 ${esc(k.replace('yz_az_','').replace('yz_',''))} ↗</a>`
+    ).join('');
+
+    const examChips = [
+      ...(it.exams?.yj || []).map(id =>
+        `<a class="chip exam-yj" href="jd-review.html#${encodeURIComponent(id)}" target="_blank" rel="noopener">一建真题 ${esc(id.replace('b','补考').replace('_','-'))} ↗</a>`),
+      ...(it.exams?.yz || []).map(id =>
+        `<a class="chip exam-yz" href="./#az-past" target="_blank" rel="noopener">一造安装 ${esc(id)} ↗</a>`),
+      ...(it.exams?.case || []).map(id =>
+        `<a class="chip exam-case" href="case-review.html#papers" target="_blank" rel="noopener">一造案例 ${esc(id)} ↗</a>`)
+    ].join('');
+
+    return `<article class="item-card ${isDone?'mastered':''}" id="${esc(it.id)}">
+      <div class="item-head">
+        <div class="item-title">
+          <span class="item-id">${esc(it.id)}</span>
+          <span class="badge ${meta.cls}">${meta.label} · ${esc(it.tag)}</span>
+          <h2>${esc(it.title)}</h2>
+        </div>
+        <button type="button" class="check-btn ${isDone?'done':''}" data-toggle="${esc(it.id)}">${isDone?'✓ 已掌握':'标记已掌握'}</button>
+      </div>
+      <div class="dual">
+        <div class="pane">
+          <h3><span>一建机电怎么考</span><small>${esc(it.yj_pages)}</small></h3>
+          <p>${esc(it.yj_focus)}</p>
+          <div class="chips">${yjChips}</div>
+        </div>
+        <div class="pane">
+          <h3><span>一造安装 / 案例怎么考</span><small>${esc(it.yz_pages)}</small></h3>
+          <p>${esc(it.yz_focus)}</p>
+          <div class="chips">${yzChips}</div>
+        </div>
+      </div>
+      <div class="trap-box ${meta.box}">
+        <strong>${meta.heading}</strong>
+        ${esc(it.compare_trap)}
+      </div>
+      ${examChips ? `<div class="chips">${examChips}</div>` : ''}
+      ${it.quiz ? `<details class="quiz"><summary>⚡ 跨科易混快测：${esc(it.quiz.q)}</summary><p><b>参考结论：</b>${esc(it.quiz.a)}</p></details>` : ''}
+    </article>`;
+  }).join('');
+}
+
+document.getElementById('topicGrid').onclick = e => {
+  const btn = e.target.closest('[data-topic]');
+  if (!btn) return;
+  activeTopic = btn.dataset.topic;
+  location.hash = activeTopic || '';
+  renderTopics();
+  renderList();
+};
+document.getElementById('list').onclick = e => {
+  const btn = e.target.closest('[data-toggle]');
+  if (!btn) return;
+  const id = btn.dataset.toggle;
+  if (mastered.has(id)) mastered.delete(id); else mastered.add(id);
+  saveMastered();
+  renderStats();
+  renderTopics();
+  renderList();
+};
+for (const id of ['levelFilter','statusFilter','searchBox']) {
+  document.getElementById(id).oninput = renderList;
+}
+document.getElementById('resetBtn').onclick = () => {
+  activeTopic = '';
+  document.getElementById('levelFilter').value = '';
+  document.getElementById('statusFilter').value = '';
+  document.getElementById('searchBox').value = '';
+  renderTopics();
+  renderList();
+};
+
+fetch('data/cross_fusion.json')
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(data => {
+    db = data;
+    document.getElementById('subtitle').textContent = data.summary;
+    const h = location.hash.slice(1);
+    if (/^T[1-6]$/.test(h)) activeTopic = h;
+    renderStats();
+    renderTopics();
+    renderList();
+    if (/^T[1-6]-\d{2}$/.test(h)) {
+      const el = document.getElementById(h);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+  })
+  .catch(err => {
+    document.getElementById('list').innerHTML = `<div class="empty">加载交叉融合数据失败（${esc(err.message)}）。请通过 GitHub Pages 或本地 HTTP 服务访问。</div>`;
+  });
+</script>
+</body>
+</html>
