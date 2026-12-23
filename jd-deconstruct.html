@@ -160,6 +160,7 @@ let doneSet = new Set();
 try { const a = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(a)) doneSet = new Set(a); } catch {}
 const saveDone = () => { try { localStorage.setItem(KEY, JSON.stringify([...doneSet])); } catch {} };
 
+const fmtYear = y => String(y || '').replace('b', '补考');
 const allCases = () => db ? db.years.flatMap(y => y.cases.map(c => ({ ...c, _year: y.year }))) : [];
 const themeById = id => db.themes.find(t => t.id === id);
 
@@ -169,7 +170,7 @@ function renderStats() {
   const done = cs.filter(c => doneSet.has(c.id)).length;
   const pct = cs.length ? Math.round((done / cs.length) * 100) : 0;
   document.getElementById('statText').innerHTML =
-    `已解构 <b>${db.years.length} 套真题</b>（${db.years.map(y=>y.year).join(' / ')}）· <b>${cs.length} 道案例</b> · <b>${qCnt} 个小问</b> · 覆盖 <b>${db.themes.length} 大母题</b>`;
+    `已解构 <b>${db.years.length} 套真题</b>（${db.years.map(y=>fmtYear(y.year)).join(' / ')}）· <b>${cs.length} 道案例</b> · <b>${qCnt} 个小问</b> · 覆盖 <b>${db.themes.length} 大母题</b>`;
   document.getElementById('progText').textContent = `已吃透 ${done} / ${cs.length} 道案例（${pct}%）`;
   document.getElementById('meterFill').style.width = pct + '%';
 }
@@ -178,7 +179,7 @@ function renderSubNav() {
   const el = document.getElementById('subNav');
   if (mode === 'year') {
     el.innerHTML = db.years.map(y =>
-      `<button type="button" class="pill ${activeYear===y.year?'on':''}" data-year="${esc(y.year)}">${esc(y.year)} 年真题（${y.cases.length} 案例）</button>`
+      `<button type="button" class="pill ${activeYear===y.year?'on':''}" data-year="${esc(y.year)}">${esc(fmtYear(y.year))} 年真题（${y.cases.length} 案例）</button>`
     ).join('') + `<button type="button" class="pill ${activeYear===''?'on':''}" data-year="">全部年份</button>`;
   } else {
     const cs = allCases();
@@ -223,7 +224,7 @@ function renderCaseCard(c) {
     <div class="case-head">
       <div>
         <div class="case-tags">
-          <span class="tag t-yr">${esc(c._year)} 年</span>
+          <span class="tag t-yr">${esc(fmtYear(c._year))} 年</span>
           <span class="tag t-theme">${esc(th ? th.name : c.theme)}</span>
           <span class="tag t-score">${esc(c.score)} 分 · ${(c.questions||[]).length} 问</span>
         </div>
@@ -267,7 +268,7 @@ function renderContent() {
       html += `<div class="banner"><h2>${esc(y.title)}（${esc(y.badge)}）</h2><p>${esc(y.overview)}</p></div>`;
       if (matchedChoices.length) {
         html += `<details class="choice-box" ${term?'open':''}>
-          <summary>📌 ${esc(y.year)} 年选择题（30 题 / 40 分）· 四类高频设坑速览（点击展开）</summary>
+          <summary>📌 ${esc(fmtYear(y.year))} 年选择题（30 题 / 40 分）· 四类高频设坑速览（点击展开）</summary>
           <div class="pattern-grid">${matchedChoices.map(p =>
             `<div class="pattern-card"><h3>${esc(p.pattern)}</h3><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`
           ).join('')}</div>
@@ -329,11 +330,11 @@ fetch('data/yijian_jidian/deconstruct.json')
     db = data;
     const h = location.hash.slice(1);
     if (/^M[1-5]$/.test(h)) { mode = 'theme'; activeTheme = h; document.getElementById('tabTheme').classList.add('on'); document.getElementById('tabYear').classList.remove('on'); }
-    else if (/^20\d{2}$/.test(h)) activeYear = h;
+    else if (/^20\d{2}b?$/.test(h)) activeYear = h;
     renderStats(); renderSubNav(); renderContent();
     if (window.StudyFormat) window.StudyFormat._onKatex = () => { if (db) renderContent(); };
     if (!window.katex) window.addEventListener('load', () => { if (window.katex) renderContent(); }, { once: true });
-    if (/^20\d{2}_\d+$/.test(h)) {
+    if (/^20\d{2}b?_\d+$/.test(h)) {
       activeYear = h.split('_')[0]; renderSubNav(); renderContent();
       document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' });
     }
