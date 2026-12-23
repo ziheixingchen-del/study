@@ -1990,6 +1990,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
 <div class="toast" id="toast"></div>
 
 <script src="jd-tiger-check.js"></script>
+<script src="study-format.js"></script>
 <script src="jd-second.js"></script>
 <script src="jd-book-checks.js"></script>
 <script src="case-source.js"></script>
@@ -2447,12 +2448,16 @@ progress{width:100%;height:7px;accent-color:#16745b}
     return out;
   }
   function renderClozeHtml(rawText, enableMask = true) {
-    let safe = esc(formatReadableLines(rawText || ""));
+    const pre = splitLinesEnabled && window.StudyFormat ? window.StudyFormat.splitLines(rawText || "", { splitEquations: true }) : formatReadableLines(rawText || "");
+    let safe = esc(pre);
     if (getExamProfile() === "geotech_pro") {
-      return safe.replace(/【([^【】\n]+)】/g, '<mark class="geo-key">$1</mark>');
+      safe = safe.replace(/【([^【】\n]+)】/g, '<mark class="geo-key">$1</mark>');
+    } else if (!enableMask) {
+      safe = safe.replace(/【([^】]+)】/g, `<mark>$1</mark>`);
+    } else {
+      safe = safe.replace(/【([^】]+)】/g, `<span class="cloze-mask" title="点击揭晓/重新遮住">$1</span>`);
     }
-    if (!enableMask) return safe.replace(/【([^】]+)】/g, `<mark>$1</mark>`);
-    return safe.replace(/【([^】]+)】/g, `<span class="cloze-mask" title="点击揭晓/重新遮住">$1</span>`);
+    return window.StudyFormat ? window.StudyFormat.upgradeMathInText(safe) : safe;
   }
 
   function currentExam() {

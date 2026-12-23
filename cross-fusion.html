@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>一建机电 ↔ 一造安装/案例 · 六大专题交叉融合与口径排雷</title>
+<script src="study-format.js"></script>
 <style>
 :root{
   --teal:#124b43;--teal-mid:#196b5c;--teal-soft:#e6f3ee;
@@ -247,21 +248,21 @@ function renderList() {
       <div class="dual">
         <div class="pane">
           <h3><span>一建机电怎么考</span><small>${esc(it.yj_pages)}</small></h3>
-          <p>${esc(it.yj_focus)}</p>
+          ${window.StudyFormat ? StudyFormat.renderExamHtml(it.yj_focus) : '<p>'+esc(it.yj_focus)+'</p>'}
           <div class="chips">${yjChips}</div>
         </div>
         <div class="pane">
           <h3><span>一造安装 / 案例怎么考</span><small>${esc(it.yz_pages)}</small></h3>
-          <p>${esc(it.yz_focus)}</p>
+          ${window.StudyFormat ? StudyFormat.renderExamHtml(it.yz_focus) : '<p>'+esc(it.yz_focus)+'</p>'}
           <div class="chips">${yzChips}</div>
         </div>
       </div>
       <div class="trap-box ${meta.box}">
         <strong>${meta.heading}</strong>
-        ${esc(it.compare_trap)}
+        ${window.StudyFormat ? StudyFormat.renderExamHtml(it.compare_trap) : esc(it.compare_trap)}
       </div>
       ${examChips ? `<div class="chips">${examChips}</div>` : ''}
-      ${it.quiz ? `<details class="quiz"><summary>⚡ 跨科易混快测：${esc(it.quiz.q)}</summary><p><b>参考结论：</b>${esc(it.quiz.a)}</p></details>` : ''}
+      ${it.quiz ? `<details class="quiz"><summary>⚡ 跨科易混快测：${esc(it.quiz.q)}</summary><div><b>参考结论：</b>${window.StudyFormat ? StudyFormat.renderExamHtml(it.quiz.a) : esc(it.quiz.a)}</div></details>` : ''}
     </article>`;
   }).join('');
 }

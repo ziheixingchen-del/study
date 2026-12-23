@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>一建机电真题 · 深度解构与五大母题整合</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script src="study-format.js"></script>
 <style>
 :root{
   --teal:#114640;--teal2:#196a5d;--soft:#e8f4ef;--bg:#f3f5f0;--card:#fff;
@@ -70,8 +69,8 @@ details.q-item{border:1px solid #dde7e2;border-radius:11px;padding:10px 14px;mar
 details.q-item[open]{background:#fff;border-color:#b8d1c7}
 details.q-item summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:15px}
 .q-body{margin-top:9px;padding-top:9px;border-top:1px dashed #d3e1db;font-size:14.5px}
-.q-row{margin:6px 0}
-.q-label{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 7px;border-radius:5px;margin-right:6px}
+.q-row{margin:10px 0}
+.q-label{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:6px;margin-bottom:5px}
 .l-intent{background:var(--blue-bg);color:var(--blue)}
 .l-score{background:var(--green-bg);color:var(--green)}
 .l-trap{background:var(--red-bg);color:var(--red)}
@@ -154,77 +153,8 @@ footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13.5px}
 <script>
 const KEY = 'jd_deconstruct_done_v1';
 const esc = s => String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-function readGroup(s, i) {
-  if (s[i] !== '{') {
-    if (s[i] === '\\') { const m = s.slice(i).match(/^\\[a-zA-Z]+/); if (m) return [m[0], i + m[0].length]; }
-    return [s[i] || '', i + 1];
-  }
-  let d = 0, j = i;
-  while (j < s.length) {
-    if (s[j] === '{') d++;
-    else if (s[j] === '}') { d--; if (d === 0) return [s.slice(i + 1, j), j + 1]; }
-    j++;
-  }
-  return [s.slice(i + 1), s.length];
-}
-function fallbackMath(tex) {
-  const conv = s => {
-    let out = '', i = 0;
-    while (i < s.length) {
-      if (s.startsWith('\\frac', i)) {
-        const [a, n1] = readGroup(s, i + 5), [b, n2] = readGroup(s, n1);
-        out += `<span class="m-frac"><span class="m-num">${conv(a)}</span><span class="m-den">${conv(b)}</span></span>`;
-        i = n2; continue;
-      }
-      if (s.startsWith('\\sqrt', i)) {
-        const [a, n1] = readGroup(s, i + 5);
-        out += `<span class="m-sqrt"><span class="m-rad">√</span><span class="m-radbody">${conv(a)}</span></span>`;
-        i = n1; continue;
-      }
-      if (s.startsWith('\\text', i)) {
-        const [a, n1] = readGroup(s, i + 5);
-        out += `<span>${esc(a)}</span>`; i = n1; continue;
-      }
-      if (s.startsWith('\\bar', i)) {
-        const [a, n1] = readGroup(s, i + 4);
-        out += `<span style="text-decoration:overline">${conv(a)}</span>`; i = n1; continue;
-      }
-      if (s.startsWith('\\underbrace', i)) {
-        const [a, n1] = readGroup(s, i + 11);
-        let label = '', n2 = n1;
-        if (s[n1] === '_') { const g = readGroup(s, n1 + 1); label = g[0]; n2 = g[1]; }
-        out += `(${conv(a)})` + (label ? `<sub>[${conv(label)}]</sub>` : '');
-        i = n2; continue;
-      }
-      if (s.startsWith('\\xrightarrow', i)) {
-        const [a, n1] = readGroup(s, i + 12);
-        out += ` →<sup>${conv(a)}</sup> `; i = n1; continue;
-      }
-      if (s[i] === '^' || s[i] === '_') {
-        const tag = s[i] === '^' ? 'sup' : 'sub';
-        const [a, n1] = readGroup(s, i + 1);
-        out += `<${tag}>${conv(a)}</${tag}>`; i = n1; continue;
-      }
-      if (s[i] === '\\') {
-        const m = s.slice(i).match(/^\\([a-zA-Z]+|[%,; ]|\{|\})/);
-        if (m) {
-          const sym = { times:'×', cdot:'·', div:'÷', pm:'±', le:'≤', ge:'≥', approx:'≈', ne:'≠', in:'∈', notin:'∉', sim:'~', quad:'　', qquad:'　　', alpha:'α', delta:'δ', eta:'η', theta:'θ', circ:'°', sin:'sin', left:'', right:'', '%':'%', ',':' ', ';':' ', ' ':' ' };
-          out += (m[1] in sym) ? sym[m[1]] : esc(m[1]);
-          i += m[0].length; continue;
-        }
-      }
-      out += esc(s[i]); i++;
-    }
-    return out;
-  };
-  return conv(String(tex || ''));
-}
-function renderTex(tex) {
-  if (window.katex) {
-    try { return window.katex.renderToString(tex, { displayMode: true, throwOnError: false }); } catch {}
-  }
-  return fallbackMath(tex);
-}
+const fmt = s => window.StudyFormat ? window.StudyFormat.renderExamHtml(s) : esc(s);
+const renderTex = tex => window.StudyFormat ? window.StudyFormat.renderTex(tex, true) : esc(tex);
 let db = null, mode = 'year', activeYear = '2025', activeTheme = '', openAll = true;
 let doneSet = new Set();
 try { const a = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(a)) doneSet = new Set(a); } catch {}
@@ -279,10 +209,10 @@ function renderCaseCard(c) {
     <details class="q-item" ${openAll?'open':''}>
       <summary>${esc(q.q)}</summary>
       <div class="q-body">
-        <div class="q-row"><span class="q-label l-intent">命题切入</span>${esc(q.intent)}</div>
-        <div class="q-row"><span class="q-label l-score">踩分链条</span>${esc(q.scoring)}</div>
+        <div class="q-row"><span class="q-label l-intent">命题切入</span>${fmt(q.intent)}</div>
+        <div class="q-row"><span class="q-label l-score">踩分链条（考场分条写）</span>${fmt(q.scoring)}</div>
         ${calcHtml}
-        <div class="q-row"><span class="q-label l-trap">防丢分坑</span>${esc(q.trap)}</div>
+        <div class="q-row"><span class="q-label l-trap">防丢分坑</span>${fmt(q.trap)}</div>
       </div>
     </details>`;
   }).join('');
@@ -303,15 +233,15 @@ function renderCaseCard(c) {
     </div>
     <div class="why-box">
       <b>🎯 命题人为什么出这题（组卷骨架）</b><br>
-      <span style="color:var(--muted)">工程外壳：${esc(c.shell)}</span><br>
-      ${esc(c.why_asked)}
+      <span style="color:var(--muted)">工程外壳：${esc(c.shell)}</span>
+      ${fmt(c.why_asked)}
     </div>
     <div class="clues-box">
       <b>🔍 题干伏笔与题眼拆解（读题时怎么一眼抓雷）</b>
-      <ul>${(c.clues||[]).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <ul>${(c.clues||[]).map(x => `<li>${fmt(x)}</li>`).join('')}</ul>
     </div>
     ${qHtml}
-    <div class="variant-box"><b>🔄 换壳变形预警：</b>${esc(c.variant)}</div>
+    <div class="variant-box"><b>🔄 换壳变形预警</b>${fmt(c.variant)}</div>
     <div class="chips">
       <a class="chip review" href="jd-review.html#${encodeURIComponent(c.id)}" target="_blank" rel="noopener">查看原卷复核详情 ↗</a>
       ${noteChips}
@@ -401,6 +331,7 @@ fetch('data/yijian_jidian/deconstruct.json')
     if (/^M[1-5]$/.test(h)) { mode = 'theme'; activeTheme = h; document.getElementById('tabTheme').classList.add('on'); document.getElementById('tabYear').classList.remove('on'); }
     else if (/^20\d{2}$/.test(h)) activeYear = h;
     renderStats(); renderSubNav(); renderContent();
+    if (window.StudyFormat) window.StudyFormat._onKatex = () => { if (db) renderContent(); };
     if (!window.katex) window.addEventListener('load', () => { if (window.katex) renderContent(); }, { once: true });
     if (/^20\d{2}_\d+$/.test(h)) {
       activeYear = h.split('_')[0]; renderSubNav(); renderContent();
