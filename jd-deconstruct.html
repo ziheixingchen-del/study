@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>一建机电真题 · 深度解构与五大母题整合</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <style>
 :root{
   --teal:#114640;--teal2:#196a5d;--soft:#e8f4ef;--bg:#f3f5f0;--card:#fff;
@@ -73,6 +75,22 @@ details.q-item summary{cursor:pointer;font-weight:700;color:var(--teal);font-siz
 .l-intent{background:var(--blue-bg);color:var(--blue)}
 .l-score{background:var(--green-bg);color:var(--green)}
 .l-trap{background:var(--red-bg);color:var(--red)}
+.calc-wrap{margin:11px 0 6px;padding:12px 14px;background:#f4f8fc;border:1px solid #d1e0f0;border-radius:12px}
+.calc-head{font-size:13.5px;font-weight:700;color:var(--blue);margin-bottom:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.calc-step{background:#fff;border:1px solid #dce7f2;border-radius:10px;padding:10px 13px;margin:8px 0}
+.calc-step-title{font-size:13.5px;font-weight:700;color:var(--teal);margin-bottom:6px}
+.calc-math{padding:8px 10px;background:#fafcff;border-radius:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:16px;line-height:1.8;text-align:center}
+.calc-math .katex-display{margin:2px 0}
+.calc-note{margin-top:6px;font-size:13px;color:var(--muted)}
+.calc-verdict{margin-top:9px;padding:8px 12px;border-radius:8px;font-size:13.8px;font-weight:700}
+.calc-verdict.ok{background:var(--green-bg);color:var(--green);border-left:4px solid var(--green)}
+.calc-verdict.ng{background:var(--red-bg);color:var(--red);border-left:4px solid var(--red)}
+.m-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.25}
+.m-num{border-bottom:1.5px solid #1e3a38;padding:0 5px 2px}
+.m-den{padding:2px 5px 0}
+.m-sqrt{display:inline-flex;align-items:baseline;margin:0 2px}
+.m-rad{font-size:1.15em;line-height:1}
+.m-radbody{border-top:1.5px solid #1e3a38;padding:1px 4px 0}
 .variant-box{background:#f6f3fc;border-left:4px solid #6a4ba8;border-radius:9px;padding:10px 14px;margin:11px 0;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chip{display:inline-block;font-size:12.5px;padding:3px 9px;border-radius:7px;background:#fff;border:1px solid #c5d8d0;color:var(--teal);text-decoration:none}
@@ -136,6 +154,74 @@ footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13.5px}
 <script>
 const KEY = 'jd_deconstruct_done_v1';
 const esc = s => String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function readGroup(s, i) {
+  if (s[i] !== '{') return [s[i] || '', i + 1];
+  let d = 0, j = i;
+  while (j < s.length) {
+    if (s[j] === '{') d++;
+    else if (s[j] === '}') { d--; if (d === 0) return [s.slice(i + 1, j), j + 1]; }
+    j++;
+  }
+  return [s.slice(i + 1), s.length];
+}
+function fallbackMath(tex) {
+  const conv = s => {
+    let out = '', i = 0;
+    while (i < s.length) {
+      if (s.startsWith('\\frac', i)) {
+        const [a, n1] = readGroup(s, i + 5), [b, n2] = readGroup(s, n1);
+        out += `<span class="m-frac"><span class="m-num">${conv(a)}</span><span class="m-den">${conv(b)}</span></span>`;
+        i = n2; continue;
+      }
+      if (s.startsWith('\\sqrt', i)) {
+        const [a, n1] = readGroup(s, i + 5);
+        out += `<span class="m-sqrt"><span class="m-rad">√</span><span class="m-radbody">${conv(a)}</span></span>`;
+        i = n1; continue;
+      }
+      if (s.startsWith('\\text', i)) {
+        const [a, n1] = readGroup(s, i + 5);
+        out += `<span>${esc(a)}</span>`; i = n1; continue;
+      }
+      if (s.startsWith('\\bar', i)) {
+        const [a, n1] = readGroup(s, i + 4);
+        out += `<span style="text-decoration:overline">${conv(a)}</span>`; i = n1; continue;
+      }
+      if (s.startsWith('\\underbrace', i)) {
+        const [a, n1] = readGroup(s, i + 11);
+        let label = '', n2 = n1;
+        if (s[n1] === '_') { const g = readGroup(s, n1 + 1); label = g[0]; n2 = g[1]; }
+        out += `(${conv(a)})` + (label ? `<sub>[${conv(label)}]</sub>` : '');
+        i = n2; continue;
+      }
+      if (s.startsWith('\\xrightarrow', i)) {
+        const [a, n1] = readGroup(s, i + 12);
+        out += ` →<sup>${conv(a)}</sup> `; i = n1; continue;
+      }
+      if (s[i] === '^' || s[i] === '_') {
+        const tag = s[i] === '^' ? 'sup' : 'sub';
+        const [a, n1] = readGroup(s, i + 1);
+        out += `<${tag}>${conv(a)}</${tag}>`; i = n1; continue;
+      }
+      if (s[i] === '\\') {
+        const m = s.slice(i).match(/^\\([a-zA-Z]+|[%,; ]|\{|\})/);
+        if (m) {
+          const sym = { times:'×', cdot:'·', div:'÷', pm:'±', le:'≤', ge:'≥', approx:'≈', ne:'≠', in:'∈', notin:'∉', sim:'~', quad:'　', qquad:'　　', alpha:'α', delta:'δ', eta:'η', theta:'θ', circ:'°', sin:'sin', left:'', right:'', '%':'%', ',':' ', ';':' ', ' ':' ' };
+          out += (m[1] in sym) ? sym[m[1]] : esc(m[1]);
+          i += m[0].length; continue;
+        }
+      }
+      out += esc(s[i]); i++;
+    }
+    return out;
+  };
+  return conv(String(tex || ''));
+}
+function renderTex(tex) {
+  if (window.katex) {
+    try { return window.katex.renderToString(tex, { displayMode: true, throwOnError: false }); } catch {}
+  }
+  return fallbackMath(tex);
+}
 let db = null, mode = 'year', activeYear = '2025', activeTheme = '', openAll = true;
 let doneSet = new Set();
 try { const a = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(a)) doneSet = new Set(a); } catch {}
@@ -174,15 +260,29 @@ function renderSubNav() {
 function renderCaseCard(c) {
   const th = themeById(c.theme);
   const isDone = doneSet.has(c.id);
-  const qHtml = (c.questions || []).map(q => `
+  const qHtml = (c.questions || []).map(q => {
+    const calcHtml = (q.calc_steps && q.calc_steps.length) ? `
+      <div class="calc-wrap">
+        <div class="calc-head"><span>🧮 分步计算过程（一目了然）</span><span>共 ${q.calc_steps.length} 步</span></div>
+        ${q.calc_steps.map(st => `
+          <div class="calc-step">
+            <div class="calc-step-title">${esc(st.step)}</div>
+            <div class="calc-math">${renderTex(st.tex)}</div>
+            ${st.note ? `<div class="calc-note">${esc(st.note)}</div>` : ''}
+          </div>`).join('')}
+        ${q.calc_verdict ? `<div class="calc-verdict ${q.calc_verdict.ok?'ok':'ng'}">${q.calc_verdict.ok?'🟢':'🔴'} ${esc(q.calc_verdict.text)}</div>` : ''}
+      </div>` : '';
+    return `
     <details class="q-item" ${openAll?'open':''}>
       <summary>${esc(q.q)}</summary>
       <div class="q-body">
         <div class="q-row"><span class="q-label l-intent">命题切入</span>${esc(q.intent)}</div>
         <div class="q-row"><span class="q-label l-score">踩分链条</span>${esc(q.scoring)}</div>
+        ${calcHtml}
         <div class="q-row"><span class="q-label l-trap">防丢分坑</span>${esc(q.trap)}</div>
       </div>
-    </details>`).join('');
+    </details>`;
+  }).join('');
   const noteChips = (c.note_keys || []).map(k =>
     `<a class="chip" href="./#note=${encodeURIComponent(k)}" target="_blank" rel="noopener">知识卡 ${esc(k.replace('yj_jd_',''))} ↗</a>`
   ).join('');
@@ -298,6 +398,7 @@ fetch('data/yijian_jidian/deconstruct.json')
     if (/^M[1-5]$/.test(h)) { mode = 'theme'; activeTheme = h; document.getElementById('tabTheme').classList.add('on'); document.getElementById('tabYear').classList.remove('on'); }
     else if (/^20\d{2}$/.test(h)) activeYear = h;
     renderStats(); renderSubNav(); renderContent();
+    if (!window.katex) window.addEventListener('load', () => { if (window.katex) renderContent(); }, { once: true });
     if (/^20\d{2}_\d+$/.test(h)) {
       activeYear = h.split('_')[0]; renderSubNav(); renderContent();
       document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' });
