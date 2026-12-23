@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一建机电真题 · 深度解构与五大母题整合</title>
+<style>
+:root{
+  --teal:#114640;--teal2:#196a5d;--soft:#e8f4ef;--bg:#f3f5f0;--card:#fff;
+  --ink:#172d2b;--muted:#536b68;--line:#d5e1dc;
+  --amber:#965312;--amber-bg:#fff5e4;--red:#a63826;--red-bg:#fff0ec;
+  --blue:#1c4e89;--blue-bg:#eef4ff;--green:#156947;--green-bg:#e7f6ee;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.72 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1100px;margin:auto;padding:20px 16px 48px}
+header{background:linear-gradient(135deg,#0f3b37,#185e53);color:#fff;padding:24px 26px;border-radius:18px;box-shadow:0 8px 24px #0e38321c}
+.eyebrow{font-size:12.5px;letter-spacing:.12em;color:#a9e2d4;font-weight:600}
+h1{margin:6px 0 8px;font-size:clamp(21px,3.5vw,29px);line-height:1.3}
+header p{margin:0;color:#d6ede6;font-size:14.5px}
+.top-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.top-links a{color:#e7fff8;background:#ffffff1a;border:1px solid #ffffff38;padding:5px 11px;border-radius:8px;text-decoration:none;font-size:13.5px}
+.top-links a:hover{background:#ffffff2e}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.mode-btn{background:var(--card);border:2px solid var(--line);border-radius:13px;padding:13px 16px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:.15s}
+.mode-btn:hover{border-color:var(--teal2);background:#f7fbf9}
+.mode-btn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.mode-btn strong{display:block;font-size:16px}
+.mode-btn small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.mode-btn.on small{color:#cbeee3}
+.sub-nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer;font:inherit;font-size:14px;color:var(--teal);font-weight:600}
+.pill:hover{background:var(--soft);border-color:var(--teal2)}
+.pill.on{background:var(--teal2);color:#fff;border-color:var(--teal2)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0;position:sticky;top:8px;z-index:10;box-shadow:0 4px 14px #10393210}
+.bar input{flex:1 1 200px;min-width:150px;padding:7px 11px;border-radius:8px;border:1px solid #c3d5ce;font:inherit;font-size:14px}
+.bar button{padding:7px 11px;border-radius:8px;border:1px solid #c3d5ce;background:#fff;color:var(--teal);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.bar button:hover{background:var(--soft)}
+.meter-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:14px;color:var(--muted)}
+.meter{height:9px;background:#e3ece8;border-radius:6px;overflow:hidden;margin-top:8px}
+.meter-fill{height:100%;background:linear-gradient(90deg,#15765c,#27a47d);transition:width .25s}
+.banner{background:#edf6f2;border-left:4px solid var(--teal2);border-radius:10px;padding:13px 16px;margin:12px 0;font-size:14.5px}
+.banner h2{margin:0 0 4px;font-size:18px;color:var(--teal)}
+.banner p{margin:4px 0 0}
+.choice-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin:12px 0}
+.choice-box summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--teal)}
+.pattern-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pattern-card{background:#f8faf8;border:1px solid #e1ebe6;border-radius:10px;padding:11px 13px}
+.pattern-card h3{margin:0 0 6px;font-size:14.5px;color:var(--teal)}
+.pattern-card ul{margin:0;padding-left:18px;font-size:13.8px}
+.pattern-card li{margin:4px 0}
+.case-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.case-card.done{border-color:#98d1ba;background:#fbfefc}
+.case-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #e5eeea;padding-bottom:10px;margin-bottom:12px}
+.case-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+.tag{font-size:12.5px;font-weight:650;padding:2px 8px;border-radius:6px}
+.t-yr{background:var(--soft);color:var(--teal)}
+.t-theme{background:var(--blue-bg);color:var(--blue)}
+.t-score{background:var(--amber-bg);color:var(--amber)}
+.case-head h2{margin:0;font-size:19px;line-height:1.38}
+.done-btn{padding:6px 12px;border-radius:8px;border:1px solid #bdd3ca;background:#fff;color:var(--teal);font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.done-btn.on{background:var(--green);color:#fff;border-color:var(--green)}
+.why-box{background:#f2f8f5;border-left:4px solid var(--teal2);border-radius:9px;padding:12px 14px;margin:10px 0;font-size:14.5px}
+.clues-box{background:var(--amber-bg);border-left:4px solid var(--amber);border-radius:9px;padding:11px 14px;margin:10px 0;font-size:14.2px}
+.clues-box ul{margin:5px 0 0;padding-left:18px}
+.clues-box li{margin:4px 0}
+details.q-item{border:1px solid #dde7e2;border-radius:11px;padding:10px 14px;margin:9px 0;background:#fcfdfc}
+details.q-item[open]{background:#fff;border-color:#b8d1c7}
+details.q-item summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:15px}
+.q-body{margin-top:9px;padding-top:9px;border-top:1px dashed #d3e1db;font-size:14.5px}
+.q-row{margin:6px 0}
+.q-label{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 7px;border-radius:5px;margin-right:6px}
+.l-intent{background:var(--blue-bg);color:var(--blue)}
+.l-score{background:var(--green-bg);color:var(--green)}
+.l-trap{background:var(--red-bg);color:var(--red)}
+.variant-box{background:#f6f3fc;border-left:4px solid #6a4ba8;border-radius:9px;padding:10px 14px;margin:11px 0;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-block;font-size:12.5px;padding:3px 9px;border-radius:7px;background:#fff;border:1px solid #c5d8d0;color:var(--teal);text-decoration:none}
+.chip:hover{background:var(--soft)}
+.chip.review{background:var(--blue-bg);border-color:#bfd2f3;color:var(--blue)}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13.5px}
+@media(max-width:780px){.mode-tabs,.pattern-grid{grid-template-columns:1fr}}
+@media(max-width:560px){main{padding:12px 10px 36px}header{padding:18px 16px}.bar{position:static}.case-card{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">一级建造师《机电工程管理与实务》 · 真题解析板块</div>
+    <h1>历年真题 · 深度解构与五大母题横向整合</h1>
+    <p>选择题直接抓高频设坑规律，案例题逐问拆解「命题人为什么出这题 → 题干伏笔 → 阅卷采分点 → 换壳变形」</p>
+    <nav class="top-links">
+      <a href="./">← 返回学习工作台</a>
+      <a href="jd-review.html" target="_blank" rel="noopener">八套真题逐题复核 ↗</a>
+      <a href="jd-pages.html" target="_blank" rel="noopener">小肥虎原页 311 题 ↗</a>
+      <a href="cross-fusion.html" target="_blank" rel="noopener">一建↔一造交叉融合 ↗</a>
+    </nav>
+  </header>
+
+  <section class="mode-tabs">
+    <button type="button" class="mode-btn on" id="tabYear">
+      <strong>📅 视图一：按年份逐套拆解</strong>
+      <small>先看整卷选择题 4 类设坑规律，再逐道拆解 5 道案例大题</small>
+    </button>
+    <button type="button" class="mode-btn" id="tabTheme">
+      <strong>🧩 视图二：按五大案例母题横向整合</strong>
+      <small>跨年份合并同类大题，看清命题演变与固定得分骨架</small>
+    </button>
+  </section>
+
+  <div class="sub-nav" id="subNav"></div>
+
+  <div class="meter-box">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span id="statText">加载中…</span>
+      <span id="progText"></span>
+    </div>
+    <div class="meter"><div class="meter-fill" id="meterFill" style="width:0%"></div></div>
+  </div>
+
+  <section class="bar">
+    <input type="search" id="searchBox" placeholder="搜关键词、题号、公式、规范（如 GA1、泄漏率、80%、漏风量、倍率、直阻）" aria-label="搜索真题解构">
+    <button type="button" id="expandAllBtn">展开全部小问</button>
+    <button type="button" id="collapseAllBtn">折叠全部小问</button>
+    <button type="button" id="resetBtn">重置</button>
+  </section>
+
+  <div id="content"></div>
+
+  <footer>
+    已上线 2025、2026 两套全卷深度解构（2024–2020 将按套持续增量接入，横向母题视图自动汇总）。掌握记录保存在本机浏览器。
+  </footer>
+</main>
+
+<script>
+const KEY = 'jd_deconstruct_done_v1';
+const esc = s => String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let db = null, mode = 'year', activeYear = '2025', activeTheme = '', openAll = true;
+let doneSet = new Set();
+try { const a = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(a)) doneSet = new Set(a); } catch {}
+const saveDone = () => { try { localStorage.setItem(KEY, JSON.stringify([...doneSet])); } catch {} };
+
+const allCases = () => db ? db.years.flatMap(y => y.cases.map(c => ({ ...c, _year: y.year }))) : [];
+const themeById = id => db.themes.find(t => t.id === id);
+
+function renderStats() {
+  const cs = allCases();
+  const qCnt = cs.reduce((n, c) => n + (c.questions?.length || 0), 0);
+  const done = cs.filter(c => doneSet.has(c.id)).length;
+  const pct = cs.length ? Math.round((done / cs.length) * 100) : 0;
+  document.getElementById('statText').innerHTML =
+    `已解构 <b>${db.years.length} 套真题</b>（${db.years.map(y=>y.year).join(' / ')}）· <b>${cs.length} 道案例</b> · <b>${qCnt} 个小问</b> · 覆盖 <b>${db.themes.length} 大母题</b>`;
+  document.getElementById('progText').textContent = `已吃透 ${done} / ${cs.length} 道案例（${pct}%）`;
+  document.getElementById('meterFill').style.width = pct + '%';
+}
+
+function renderSubNav() {
+  const el = document.getElementById('subNav');
+  if (mode === 'year') {
+    el.innerHTML = db.years.map(y =>
+      `<button type="button" class="pill ${activeYear===y.year?'on':''}" data-year="${esc(y.year)}">${esc(y.year)} 年真题（${y.cases.length} 案例）</button>`
+    ).join('') + `<button type="button" class="pill ${activeYear===''?'on':''}" data-year="">全部年份</button>`;
+  } else {
+    const cs = allCases();
+    el.innerHTML = `<button type="button" class="pill ${activeTheme===''?'on':''}" data-theme="">全部五大母题（${cs.length} 题）</button>` +
+      db.themes.map(t => {
+        const cnt = cs.filter(c => c.theme === t.id).length;
+        return `<button type="button" class="pill ${activeTheme===t.id?'on':''}" data-theme="${esc(t.id)}">${esc(t.name)}（${cnt}）</button>`;
+      }).join('');
+  }
+}
+
+function renderCaseCard(c) {
+  const th = themeById(c.theme);
+  const isDone = doneSet.has(c.id);
+  const qHtml = (c.questions || []).map(q => `
+    <details class="q-item" ${openAll?'open':''}>
+      <summary>${esc(q.q)}</summary>
+      <div class="q-body">
+        <div class="q-row"><span class="q-label l-intent">命题切入</span>${esc(q.intent)}</div>
+        <div class="q-row"><span class="q-label l-score">踩分链条</span>${esc(q.scoring)}</div>
+        <div class="q-row"><span class="q-label l-trap">防丢分坑</span>${esc(q.trap)}</div>
+      </div>
+    </details>`).join('');
+  const noteChips = (c.note_keys || []).map(k =>
+    `<a class="chip" href="./#note=${encodeURIComponent(k)}" target="_blank" rel="noopener">知识卡 ${esc(k.replace('yj_jd_',''))} ↗</a>`
+  ).join('');
+  return `<article class="case-card ${isDone?'done':''}" id="${esc(c.id)}">
+    <div class="case-head">
+      <div>
+        <div class="case-tags">
+          <span class="tag t-yr">${esc(c._year)} 年</span>
+          <span class="tag t-theme">${esc(th ? th.name : c.theme)}</span>
+          <span class="tag t-score">${esc(c.score)} 分 · ${(c.questions||[]).length} 问</span>
+        </div>
+        <h2>${esc(c.title)}</h2>
+      </div>
+      <button type="button" class="done-btn ${isDone?'on':''}" data-done="${esc(c.id)}">${isDone?'✓ 已吃透':'标记已吃透'}</button>
+    </div>
+    <div class="why-box">
+      <b>🎯 命题人为什么出这题（组卷骨架）</b><br>
+      <span style="color:var(--muted)">工程外壳：${esc(c.shell)}</span><br>
+      ${esc(c.why_asked)}
+    </div>
+    <div class="clues-box">
+      <b>🔍 题干伏笔与题眼拆解（读题时怎么一眼抓雷）</b>
+      <ul>${(c.clues||[]).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    </div>
+    ${qHtml}
+    <div class="variant-box"><b>🔄 换壳变形预警：</b>${esc(c.variant)}</div>
+    <div class="chips">
+      <a class="chip review" href="jd-review.html#${encodeURIComponent(c.id)}" target="_blank" rel="noopener">查看原卷复核详情 ↗</a>
+      ${noteChips}
+    </div>
+  </article>`;
+}
+
+function matchSearch(obj, term) {
+  return !term || JSON.stringify(obj).toLowerCase().includes(term);
+}
+
+function renderContent() {
+  const term = document.getElementById('searchBox').value.trim().toLowerCase();
+  const root = document.getElementById('content');
+  let html = '';
+
+  if (mode === 'year') {
+    const yrs = db.years.filter(y => !activeYear || y.year === activeYear);
+    for (const y of yrs) {
+      const matchedCases = y.cases.filter(c => matchSearch(c, term));
+      const matchedChoices = y.choice_patterns.filter(p => matchSearch(p, term));
+      if (term && !matchedCases.length && !matchedChoices.length) continue;
+      html += `<div class="banner"><h2>${esc(y.title)}（${esc(y.badge)}）</h2><p>${esc(y.overview)}</p></div>`;
+      if (matchedChoices.length) {
+        html += `<details class="choice-box" ${term?'open':''}>
+          <summary>📌 ${esc(y.year)} 年选择题（30 题 / 40 分）· 四类高频设坑速览（点击展开）</summary>
+          <div class="pattern-grid">${matchedChoices.map(p =>
+            `<div class="pattern-card"><h3>${esc(p.pattern)}</h3><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`
+          ).join('')}</div>
+        </details>`;
+      }
+      html += matchedCases.map(c => renderCaseCard({ ...c, _year: y.year })).join('');
+    }
+  } else {
+    const ths = db.themes.filter(t => !activeTheme || t.id === activeTheme);
+    const cs = allCases();
+    for (const t of ths) {
+      const list = cs.filter(c => c.theme === t.id && matchSearch(c, term));
+      if (term && !list.length) continue;
+      html += `<div class="banner"><h2>${esc(t.name)}（已入库 ${list.length} 道真题）</h2>
+        <p><b>固定骨架：</b>${esc(t.desc)}</p>
+        <p><b>命题演变：</b>${esc(t.evolution)}</p></div>`;
+      html += list.length ? list.map(renderCaseCard).join('') : '<div class="empty">该母题暂未检索到匹配案例。</div>';
+    }
+  }
+  root.innerHTML = html || '<div class="empty">没有匹配的真题解构内容，请点击「重置」查看全部。</div>';
+}
+
+document.getElementById('tabYear').onclick = () => {
+  mode = 'year';
+  document.getElementById('tabYear').classList.add('on');
+  document.getElementById('tabTheme').classList.remove('on');
+  renderSubNav(); renderContent();
+};
+document.getElementById('tabTheme').onclick = () => {
+  mode = 'theme';
+  document.getElementById('tabTheme').classList.add('on');
+  document.getElementById('tabYear').classList.remove('on');
+  renderSubNav(); renderContent();
+};
+document.getElementById('subNav').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (mode === 'year') activeYear = b.dataset.year ?? '';
+  else activeTheme = b.dataset.theme ?? '';
+  renderSubNav(); renderContent();
+};
+document.getElementById('content').onclick = e => {
+  const b = e.target.closest('[data-done]'); if (!b) return;
+  const id = b.dataset.done;
+  if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
+  saveDone(); renderStats(); renderContent();
+};
+document.getElementById('searchBox').oninput = renderContent;
+document.getElementById('expandAllBtn').onclick = () => { openAll = true; document.querySelectorAll('details.q-item').forEach(d => d.open = true); };
+document.getElementById('collapseAllBtn').onclick = () => { openAll = false; document.querySelectorAll('details.q-item').forEach(d => d.open = false); };
+document.getElementById('resetBtn').onclick = () => {
+  document.getElementById('searchBox').value = '';
+  if (mode === 'year') activeYear = '2025'; else activeTheme = '';
+  renderSubNav(); renderContent();
+};
+
+fetch('data/yijian_jidian/deconstruct.json')
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(data => {
+    db = data;
+    const h = location.hash.slice(1);
+    if (/^M[1-5]$/.test(h)) { mode = 'theme'; activeTheme = h; document.getElementById('tabTheme').classList.add('on'); document.getElementById('tabYear').classList.remove('on'); }
+    else if (/^20\d{2}$/.test(h)) activeYear = h;
+    renderStats(); renderSubNav(); renderContent();
+    if (/^20\d{2}_\d+$/.test(h)) {
+      activeYear = h.split('_')[0]; renderSubNav(); renderContent();
+      document.getElementById(h)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  })
+  .catch(err => {
+    document.getElementById('content').innerHTML = `<div class="empty">加载失败：${esc(err.message)}</div>`;
+  });
+</script>
+</body>
+</html>

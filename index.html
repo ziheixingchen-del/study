@@ -5022,6 +5022,7 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
  let html=`<div class="sn-tags"><b>小肥虎五件套 · 2026 机电</b>${btn('toggle',xfOpen?'返回原题库':'打开五件套',true)}</div>`
  if(xfNav.lessons)html+='<button type="button" class="chip-btn primary-chip" data-xf-read="'+xf.s+',-1,0">一本通蒸馏 · 120 条</button>'
  if(window.JDTiger)html+='<a class="chip-btn" target="_blank" rel="noopener" href="jd-pages.html">教材原页核读 · 311 题 ↗</a>'
+ html+='<a class="chip-btn" target="_blank" rel="noopener" href="jd-deconstruct.html">真题深度解构 · 母题整合 ↗</a>'
  html+='<a class="chip-btn" target="_blank" rel="noopener" href="cross-fusion.html">一建↔一造交叉融合 · 48 项 ↗</a>'
  if(!xfOpen){el.innerHTML=html+'35 个专题 · 2548 题＋补录 2 题 · 100 道案例 · 10 套历年卷';return}
  const {sections:S,guides:G,years:Y,ys,ya}=xfNav
@@ -5236,7 +5237,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     const row=(s)=>'<div class="sn-tags" style="margin:8px 0;gap:6px">'+s+'</div>';
     const reviewChip=t=>chip(t,t+' · '+jdCatalog.filter(q=>(!jdYear||jd?.bank[q.quiz_key]?.year===jdYear)&&jdMatch(q.quiz_key,t)).length,jdKind,'kind');
     const local=document.getElementById('jd-private');
-    root.innerHTML='<b>机电历年真题 · 2020—2026</b>　8 套 · 280 题'+(window.JDSecond?'<p><a class="chip-btn" target="_blank" rel="noopener" href="jd-review.html">选择题 240 道 · 案例 176 问 ↗</a></p>':'')+(local?row('<button class="btn btn-primary" id="jd-launch">在我的学习网站启用</button>'):'')+
+    root.innerHTML='<b>机电历年真题 · 2020—2026</b>　8 套 · 280 题'+(window.JDSecond?'<p><a class="chip-btn" target="_blank" rel="noopener" href="jd-review.html">选择题 240 道 · 案例 176 问 ↗</a> <a class="chip-btn primary-chip" target="_blank" rel="noopener" href="jd-deconstruct.html">真题深度解构 · 为什么出这题 ↗</a></p>':'')+(local?row('<button class="btn btn-primary" id="jd-launch">在我的学习网站启用</button>'):'')+
       (jd&&!jd.checkedTiger&&!local?'<label>导入小肥虎核对版更新本机题库 <input id="jd-import" type="file" accept=".html"></label>':'')+(!jd?'<p>登录后自动加载核对版（约 33 MB）。离线可选择「机电真题与默写本-个人版.html」，或从个人版点「在我的学习网站启用」。</p><input id="jd-import" aria-label="选择机电个人版" type="file" accept=".html">':
       row([['','全部'],...jdYears.map(y=>[y,y]),['dict','小超人默写本']].map(([v,t])=>chip(v,t,jdYear,'year')).join(''))+
       (jdYear==='dict'?'':row(['','单选','多选','案例'].map(t=>chip(t,t||'全部题型',jdKind,'kind')).join('')+[...(window.JDSecond?['逐问复算','初答差异','资料分歧']:[]),'待核对','旧题对照','恢复判分','案例复核','答案字母不同','复核批注'].map(reviewChip).join(''))+
