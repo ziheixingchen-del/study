@@ -1633,6 +1633,24 @@ progress{width:100%;height:7px;accent-color:#16745b}
 .xf-lesson details summary:before{content:'＋ '}
 .xf-lesson details[open] summary:before{content:'－ '}
 .xf-lesson .sn-tags,#xf-query{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.crop-card{background:#fff;border:1px solid #c9dcd3;border-radius:12px;padding:8px;margin:10px 0;box-shadow:0 2px 10px #0f38300e;overflow:hidden}
+.crop-card-cap{font-size:12.5px;font-weight:700;color:#1b6a58;margin:0 0 6px 2px;display:flex;justify-content:space-between;align-items:center}
+.crop-card img{display:block;width:100%;height:auto;border-radius:6px}
+.opt-pad{background:var(--card,#fff);border:1.5px solid #c5dbd1;border-radius:12px;padding:12px 14px;margin:10px 0}
+.opt-pad-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:9px;font-size:13.5px;color:#355952;font-weight:650}
+.opt-pad-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt-btn{min-width:48px;min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid #b9d2c7;background:#fff;color:#15443c;font-size:16px;font-weight:700;cursor:pointer;transition:.12s}
+.opt-btn:hover:not(:disabled){border-color:#1c7561;background:#ebf7f2}
+.opt-btn.sel{background:#156957;color:#fff;border-color:#156957}
+.opt-btn.ok{background:#167a4d;color:#fff;border-color:#167a4d}
+.opt-btn.ng{background:#c23c2a;color:#fff;border-color:#c23c2a}
+.opt-btn.miss{background:#fff5e0;color:#9a5708;border:2px dashed #d48216}
+.opt-act{margin-left:auto;display:flex;flex-wrap:wrap;gap:7px}
+.opt-res{margin-top:10px;padding:9px 12px;border-radius:9px;font-size:14px;font-weight:650;line-height:1.55}
+.opt-res.ok{background:#e7f6ee;color:#146442;border-left:4px solid #167a4d}
+.opt-res.part{background:#fff6e2;color:#8e500a;border-left:4px solid #d48216}
+.opt-res.ng{background:#ffefec;color:#a53322;border-left:4px solid #c23c2a}
+.opt-res.hold{background:#eef3f7;color:#355069;border-left:4px solid #4d7598}
  #xf-panel .sn-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}</style>
 <style>
 #geoPractice{margin:12px 0;padding:16px;border:1px solid #14715b55;border-radius:14px;background:#f4faf8;color:#153d39}
@@ -4652,13 +4670,46 @@ progress{width:100%;height:7px;accent-color:#16745b}
       const url=await proPage(type,idx);
       if(!el.isConnected||owner!==proAccount()){URL.revokeObjectURL(url);return}
       if(type==='xft'){
-        xfURL=url;el.src=url;$('#xf-zoom').href=url
+        if(el.tagName==='IMG'){xfURL=url;el.src=url;if($('#xf-zoom'))$('#xf-zoom').href=url}
+        else{xfUrls.push(url);el.dataset.src=url;azCrop(el.parentElement,el)}
       }else{
         azUrls.push(url);
         if(el.tagName==='IMG'){el.src=url;el.parentElement.href=url}
         else {el.dataset.src=url;azCrop(el.parentElement,el)}
       }
     }catch{if(el.isConnected)el.replaceWith('题图加载失败，请检查网络并重新选择本题。')}
+  }
+  function renderChoicePad(cfg){
+    const {id,answer,multi,pick='',revealed=false,hold=false,optCount}=cfg;
+    const ans=(answer||'').toUpperCase().replace(/[^A-E]/g,'');
+    if(!ans)return '';
+    const isMulti=typeof multi==='boolean'?multi:ans.length>1;
+    const letters=(optCount===5||isMulti||ans.includes('E'))?['A','B','C','D','E']:['A','B','C','D'];
+    const p=(pick||'').toUpperCase().replace(/[^A-E]/g,'');
+    const btns=letters.map(c=>{
+      let cls='opt-btn';
+      if(revealed){
+        if(p.includes(c)&&ans.includes(c))cls+=' ok';
+        else if(p.includes(c)&&!ans.includes(c))cls+=' ng';
+        else if(!p.includes(c)&&ans.includes(c))cls+=' miss';
+      }else if(p.includes(c))cls+=' sel';
+      return `<button type="button" class="${cls}" data-opt-id="${esc(id)}" data-opt-ch="${c}" ${revealed?'disabled':''}>${c}</button>`;
+    }).join('');
+    let res='';
+    if(revealed){
+      const score=p===ans?(isMulti?2:1):([ ...p ].every(c=>ans.includes(c))&&p.length?p.length*0.5:0);
+      if(hold)res=`<div class="opt-res hold">⚠️ 本题原书存在分歧（参考 ${esc(ans)}，暂不扣分）｜你的选择：${p?esc(p):'未作答'}，请对照下方复核辨析。</div>`;
+      else if(!p)res=`<div class="opt-res hold">未选择作答 ｜ 标准答案：${esc(ans)}</div>`;
+      else if(p===ans)res=`<div class="opt-res ok">✅ 回答正确！你的选择：${esc(p)} ｜ 标准答案：${esc(ans)}（得 ${score} 分）</div>`;
+      else if(score>0)res=`<div class="opt-res part">🟡 少选得分！你的选择：${esc(p)} ｜ 标准答案：${esc(ans)}（得 ${score} 分，已自动标为「需复习」）</div>`;
+      else res=`<div class="opt-res ng">❌ 回答错误！你的选择：${esc(p)} ｜ 标准答案：${esc(ans)}（0 分，已自动标为「需复习」）</div>`;
+    }
+    const acts=revealed
+      ?`<button type="button" class="chip-btn" data-opt-act="redo" data-opt-id="${esc(id)}">重做本题</button><button type="button" class="chip-btn primary-chip" data-opt-act="next" data-opt-id="${esc(id)}">下一题 →</button>`
+      :`<button type="button" class="chip-btn primary-chip" data-opt-act="submit" data-opt-id="${esc(id)}">${p?'核对答案（已选 '+esc(p)+'）':'直接看答案'}</button>`;
+    return `<div class="opt-pad" data-pad="${esc(id)}" data-multi="${isMulti?1:0}">
+      <div class="opt-pad-head"><span>${isMulti?'多选题（2 分 · 少选每个 0.5 分，错选 0 分）':'单选题（1 分）'}</span><span>${revealed?'绿=选对 · 红=选错 · 黄框=漏选':'点击下方字母作答'}</span></div>
+      <div class="opt-pad-btns">${btns}<div class="opt-act">${acts}</div></div>${res}</div>`;
   }
 
 
@@ -4772,16 +4823,26 @@ function azGo(group,year,idx){
 }
 function azCrop(panel,only){
  for(const target of only?[only]:panel.querySelectorAll('[data-az-crop][data-src]')){
-  const [top,end]=target.dataset.azCrop.split(',').map(Number)
+  const raw=target.dataset.azCrop,isPct=raw.startsWith('p:');
+  const parts=(isPct?raw.slice(2):raw).split(',').map(Number);
   const source=new Image()
   const fail=()=>{target.textContent='题图加载失败，请重新选择本题。'}
   source.onerror=fail
   source.onload=()=>{
    if(!target.isConnected)return
    try{
+    let [top,end,left=0,right=0]=parts
+    if(isPct){
+     top=Math.round(source.naturalHeight*top/100);end=Math.round(source.naturalHeight*end/100)
+     if(left)left=Math.round(source.naturalWidth*left/100)
+     if(right)right=Math.round(source.naturalWidth*right/100)
+    }
+    top=Math.max(0,Math.min(source.naturalHeight-12,top))
+    end=Math.max(top+12,Math.min(source.naturalHeight,end))
+    const sx=Math.max(0,left||0),sw=(right&&right>sx?Math.min(source.naturalWidth,right):source.naturalWidth)-sx
     const c=document.createElement('canvas')
-    c.width=source.naturalWidth;c.height=end-top
-    c.getContext('2d').drawImage(source,0,top,c.width,c.height,0,0,c.width,c.height)
+    c.width=sw;c.height=end-top
+    c.getContext('2d').drawImage(source,sx,top,sw,end-top,0,0,sw,end-top)
     const img=new Image()
     img.alt=target.getAttribute('aria-label');img.style.cssText='display:block;width:100%;height:auto'
     img.src=c.toDataURL('image/png')
@@ -4887,19 +4948,27 @@ function azRender(){
  else html+=row(btn('back','上一页')+`${azBooks[book]} <input id="az-page" aria-label="PDF 页码" type="number" style="width:70px" value="${page}" min="1" max="${azData.sizes[book]}"> / ${azData.sizes[book]}`+btn('forward','下一页')+btn('full',az.page?'返回当前练习':'整页阅读'))
  if(az.page)html+='<p>原卷阅读中，页面可能包含答案。点击“返回当前练习”继续作答。</p>'
  if(focus){
- let y=(answer?r.z:r.y)-7
- let next=answer?(r.next?[r.next[3],r.next[4]]:null):(year===2026?[r.a,r.z]:r.next?.slice(1,3))
- if(answer&&year===2026)next=r.next?.slice(1,3)
- if(answer&&year===2026&&n===66)next=null
- if(answer&&year===2026&&n===33)html+='<p>下页为其他题目的解析残段，未收录本题答案。</p>'
- else{
- let end=next&&next[0]===page?next[1]-8:1652
- if(!next&&answer)end=({2025:592,2024:610,2023:985,2022:1215})[year]||1635
- if(end-y<18)end=1652
- html+=img(page,y,end)
- if(next&&next[0]===page+1&&next[1]>(year===2026?145:190))html+=img(page+1,103,next[1]-9)
- }
- html+='<small>'+(answer?'当前显示解析，点“看题”收起。':'作答后点“看解析”核对答案。')+'</small>'
+  const qNext=year===2026?[r.a,r.z]:r.next?.slice(1,3)
+  const qEnd=qNext&&qNext[0]===r.p&&qNext[1]-8>r.y+10?qNext[1]-8:1652
+  html+='<div class="crop-card"><div class="crop-card-cap"><span>✂️ '+year+' 年安装计量 · 第 '+n+' 题</span><span>P'+r.p+'</span></div>'+img(r.p,r.y-7,qEnd)
+  if(qNext&&qNext[0]===r.p+1&&qNext[1]>(year===2026?145:190))html+=img(r.p+1,103,qNext[1]-9)
+  html+='</div>'
+  if(rv?.solve?.[0]){
+   html+=renderChoicePad({id:'az:'+r.id,answer:rv.solve[0],optCount:rv.solve[1]?.length,pick:localStorage.getItem(key+'-pick')||'',revealed:answer,hold:!!rv.hold})
+  }
+  if(answer){
+   if(year===2026&&n===33)html+='<p>下页为其他题目的解析残段，未收录本题答案。</p>'
+   else{
+    let aNext=year===2026?r.next?.slice(1,3):(r.next?[r.next[3],r.next[4]]:null)
+    if(year===2026&&n===66)aNext=null
+    let aEnd=aNext&&aNext[0]===r.a?aNext[1]-8:1652
+    if(!aNext)aEnd=({2025:592,2024:610,2023:985,2022:1215})[year]||1635
+    if(aEnd-(r.z-7)<18)aEnd=1652
+    html+='<div class="crop-card"><div class="crop-card-cap"><span>📘 第 '+n+' 题 · 原卷解析</span><span>P'+r.a+'</span></div>'+img(r.a,r.z-7,aEnd)
+    if(aNext&&aNext[0]===r.a+1&&aNext[1]>(year===2026?145:190))html+=img(r.a+1,103,aNext[1]-9)
+    html+='</div>'
+   }
+  }
  }else if(book===5&&!az.page&&azRanges[r.p]){
  const [start,stop]=azRanges[r.p]
  if(answer){
@@ -4935,6 +5004,26 @@ function azRender(){
  azHits=k?Object.keys(azIndex).filter(i=>azIndex[i][2].includes(k)).map(Number):[];azRender()
  }
  el.onclick=e=>{
+ const optB=e.target.closest('[data-opt-ch]')
+ if(optB&&!optB.disabled){
+  const pad=optB.closest('[data-pad]'),multi=pad?.dataset.multi==='1',ch=optB.dataset.optCh
+  let cur=(localStorage.getItem(key+'-pick')||'').toUpperCase().replace(/[^A-E]/g,'')
+  if(multi)cur=cur.includes(ch)?cur.replace(ch,''):[...(cur+ch)].sort().join('')
+  else cur=cur===ch?'':ch
+  try{localStorage.setItem(key+'-pick',cur)}catch{}
+  azRender();return
+ }
+ const optA=e.target.closest('[data-opt-act]')
+ if(optA){
+  const act=optA.dataset.optAct
+  if(act==='submit'){
+   const cur=(localStorage.getItem(key+'-pick')||'').toUpperCase(),ansL=(rv?.solve?.[0]||'').toUpperCase()
+   if(cur&&ansL&&!rv?.hold&&cur!==ansL&&flag(r)!=='2')try{localStorage.setItem('az-flag-'+r.id,'1')}catch{}
+   az.page=0;az.answer=true;azRender();return
+  }
+  if(act==='redo'){try{localStorage.removeItem(key+'-pick')}catch{};az.page=0;az.answer=false;azRender();return}
+  if(act==='next'){azGo(g,year,(idx+1)%list.length);return}
+ }
  const k=e.target.closest('[data-az]')?.dataset.az
  if(!k||k==='toggle')return
  if(k==='pair'&&rv.pair){azOpenPaper(rv.pair);return}
@@ -4993,7 +5082,7 @@ document.addEventListener('click',e=>{
  $('#xf-panel').scrollIntoView({block:'start'})
 })
 
-let xfNav,xfOpen=false,xfBlob,xfIndex,xfURL,xfBusy=false,xfMsg='',xfHits=[],xfTerm=''
+let xfNav,xfOpen=false,xfBlob,xfIndex,xfURL,xfUrls=[],xfCropMode=true,xfBusy=false,xfMsg='',xfHits=[],xfTerm=''
 const xfBooks=['一本通','历年真题解析','口袋书','案例百题斩','题目书'],xfLen=[397,165,118,133,358]
 let xf={b:0,p:1,s:0,n:1,c:0,ans:false}
 try{Object.assign(xf,JSON.parse(localStorage.getItem('xf-position1')))}catch{}
@@ -5021,6 +5110,7 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
  el.hidden=!show
  $('#quizMainPane').classList.toggle('xf-open',show&&xfOpen)
  if(xfURL){URL.revokeObjectURL(xfURL);xfURL=null}
+ xfUrls.forEach(x=>URL.revokeObjectURL(x));xfUrls=[]
  if(!show)return
  const btn=(k,t,on=false)=>`<button type="button" class="chip-btn ${on?'primary-chip':''}" data-xf="${k}">${esc(t)}</button>`
  const sel=(id,label,arr,i)=>`<select aria-label="${label}" id="xf-${id}">${arr.map((v,j)=>`<option value="${j}" ${i===j?'selected':''}>${esc(v)}</option>`).join('')}</select>`
@@ -5059,7 +5149,7 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
      if(ids.includes(s)&&Array.isArray(jdSets[kind]))html+=row('<button type="button" class="chip-btn" data-jd-kind="'+esc(kind)+'" data-jd-back>跨年真题 · '+esc(kind)+'</button>');
    }
  }
- if(b===4)html+=row(btn('prev','上一题')+sel('question','题号',sec.q.map((_,i)=>`第 ${i+1} / ${count} 题`),n-1)+btn('next','下一题')+btn('questionStart','看题干',!ans)+btn('answer','看解析',ans))+(pos&&!pos[1]?'<b>本项仅定位到 PDF 第 '+pos[0]+' 页，请在页内找第 '+n+' 题。</b>':'扫描定位可能偏移，请以原页题号为准，可翻相邻页。')+(s===22&&n===42?'<b> 第 42 题在 PDF 312 页误印为第二个 40，按风险管控机制辨认。</b>':s===6&&n===22?'<b> 第 22 题在 PDF 211 页误印为第一个 26，按变压器铭牌辨认。</b>':'')
+ if(b===4)html+=row(btn('prev','上一题')+sel('question','题号',sec.q.map((_,i)=>`第 ${i+1} / ${count} 题`),n-1)+btn('next','下一题')+btn('questionStart','看题干',!ans)+btn('answer','看解析',ans)+btn('crop',xfCropMode?'📄 展开整页':'✂️ 单题裁切',!xfCropMode))+(pos&&!pos[1]?'<b>本项仅定位到 PDF 第 '+pos[0]+' 页，请在页内找第 '+n+' 题。</b>':'')+(s===22&&n===42?'<b> 第 42 题在 PDF 312 页误印为第二个 40，按风险管控机制辨认。</b>':s===6&&n===22?'<b> 第 22 题在 PDF 211 页误印为第一个 26，按变压器铭牌辨认。</b>':'')
  }
  if(b===4&&xfNav.audit?.[s]?.[n-1]){
    const [pg,card,level,letter,tip]=xfNav.audit[s][n-1];
@@ -5080,13 +5170,43 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
  if(xfMsg)html+='<p>'+esc(xfMsg)+'</p>'
  if(!xfIndex)html+=`<p>登录后自动读取私有云原页。离线可导入「一建机电-小肥虎五件套.xft」。</p><input id="xf-import" aria-label="导入小肥虎五件套" type="file" accept=".xft" ${xfBusy?'disabled':''}>`
  else{
- const [off,len]=xfIndex[b*1000+p]
- if(xfBlob)xfURL=URL.createObjectURL(xfBlob.slice(2220799+off,2220799+off+len,'image/webp'))
  html+=`<details ${xfTerm?'open':''}><summary>五本已就绪 · 搜索 1171 页扫描文字</summary>`+row(`<input id="xf-search" placeholder="关键词，如 焊接" value="${esc(xfTerm)}">`+btn('find','搜索')+(xfTerm?sel('hits','命中页',[`${xfHits.length} 页匹配`,...xfHits.map(i=>xfBooks[Math.floor(i/1000)]+' P'+i%1000)],0):''))+'</details>'
- html+=row(btn('back','上一页')+`PDF <input type="number" id="xf-page" min="1" max="${xfLen[b]}" style="width:75px" value="${p}"> / ${xfLen[b]}`+btn('forward','下一页')+`<a id="xf-zoom" href="${xfURL||'#'}" target="_blank" rel="noopener">放大原页 ↗</a>`)+`<div style="position:relative"><img id="xf-image" alt="${xfBooks[b]} 第 ${p} 页" style="width:100%;display:block" ${xfURL?'src="'+xfURL+'"':''}>${pos&&p===pos[0]&&pos[1]?`<b style="position:absolute;left:0;color:#c54114;top:${pos[1]}%;line-height:1">▶</b>`:''}</div>`
+ const qPos=b===4?sec.q[n-1]:null,aPos=b===4?sec.a[n-1]:null
+ const xfSlice=(pg,topP,endP,label)=>{
+  const id=4000+pg,rec=xfIndex[id]
+  if(!rec)return ''
+  if(!xfBlob)return `<div data-xft-page="${id}" data-az-crop="p:${topP},${endP}" aria-label="${esc(label)}">正在裁切单题…</div>`
+  const u=URL.createObjectURL(xfBlob.slice(2220799+rec[0],2220799+rec[0]+rec[1],'image/webp'));xfUrls.push(u)
+  return `<div data-az-crop="p:${topP},${endP}" data-src="${u}" aria-label="${esc(label)}"></div>`
+ }
+ const buildXfBlock=(isAns)=>{
+  const arr=isAns?sec.a:sec.q,cur=arr[n-1]
+  if(!cur||!cur[1])return ''
+  const nxt=arr[n]||(S[s+1]?S[s+1][isAns?'a':'q'][0]:null)
+  const pg=cur[0],topP=Math.max(0,cur[1]-1.2)
+  let endP=94.8,extra=''
+  if(nxt&&nxt[0]===pg&&nxt[1]>cur[1])endP=Math.max(topP+3.5,nxt[1]-0.6)
+  else if(nxt&&nxt[0]===pg+1&&nxt[1]>9.5)extra=xfSlice(pg+1,6.0,Math.max(9.5,nxt[1]-0.6),(isAns?'解析续页':'题干续页')+' P'+(pg+1))
+  const cap=isAns?`📘 第 ${n} 题 · 参考答案与解析`:`✂️ ${sec.name} · 第 ${n} / ${count} 题`
+  return `<div class="crop-card"><div class="crop-card-cap"><span>${esc(cap)}</span><span>题目书 P${pg}</span></div>${xfSlice(pg,topP,endP,cap)}${extra}</div>`
+ }
+ if(b===4&&xfCropMode&&qPos&&qPos[1]>0){
+  const aud=xfNav.audit?.[s]?.[n-1],ansL=aud?.[3]||'',isHold=['表述分歧','跨书分歧'].includes(aud?.[2])||window.JDTiger?.[s]?.[n-1]?.[0]==='保留分歧'
+  html+=buildXfBlock(false)
+  if(ansL)html+=renderChoicePad({id:'xf:'+key,answer:ansL,pick:localStorage.getItem('xf-pick-'+key)||'',revealed:ans,hold:isHold})
+  if(ans)html+=buildXfBlock(true)
+ }else{
+  const [off,len]=xfIndex[b*1000+p]
+  if(xfBlob)xfURL=URL.createObjectURL(xfBlob.slice(2220799+off,2220799+off+len,'image/webp'))
+  html+=row(btn('back','上一页')+`PDF <input type="number" id="xf-page" min="1" max="${xfLen[b]}" style="width:75px" value="${p}"> / ${xfLen[b]}`+btn('forward','下一页')+`<a id="xf-zoom" href="${xfURL||'#'}" target="_blank" rel="noopener">放大原页 ↗</a>`)+`<div style="position:relative"><img id="xf-image" alt="${xfBooks[b]} 第 ${p} 页" style="width:100%;display:block" ${xfURL?'src="'+xfURL+'"':''}>${pos&&p===pos[0]&&pos[1]?`<b style="position:absolute;left:0;color:#c54114;top:${pos[1]}%;line-height:1">▶</b>`:''}</div>`
+ }
  }
  el.innerHTML=html
- if(!xfBlob&&xfIndex&&$('#xf-image'))proShow($('#xf-image'),xfIndex[b*1000+p],'xft')
+ azCrop(el)
+ if(!xfBlob&&xfIndex){
+  if($('#xf-image'))proShow($('#xf-image'),xfIndex[b*1000+p],'xft')
+  for(const d of el.querySelectorAll('[data-xft-page]'))proShow(d,xfIndex[d.dataset.xftPage],'xft')
+ }
  const bind=(id,fn)=>{const x=$('#xf-'+id);if(x)x.onchange=()=>fn(Number(x.value),x)}
  function go(book,page){
  xf.b=book;xf.p=Math.min(xfLen[book],Math.max(1,Math.round(page)||1))
@@ -5105,18 +5225,40 @@ function xfRender(show=data.active_exam_id==='exam_constructor_1'&&!mockState.ac
  go(i,page)
  }
  bind('section',i=>{xf.s=i;xf.n=1;book(b)})
- bind('case',example);bind('year',i=>go(1,ys[i]));bind('question',i=>question(i+1))
- bind('page',i=>jump(b,i));bind('hits',i=>{if(i){let v=xfHits[i-1];jump(Math.floor(v/1000),v%1000)}})
+ bind('case',example);bind('year',i=>go(1,ys[i]));bind('question',i=>{xfCropMode=true;question(i+1)})
+ bind('page',i=>{xfCropMode=false;jump(b,i)});bind('hits',i=>{if(i){xfCropMode=false;let v=xfHits[i-1];jump(Math.floor(v/1000),v%1000)}})
  bind('import',(_,x)=>xfLoad(x.files[0]))
  bind('mark',i=>localStorage.setItem('xf-mark-'+key,i))
  if(key)$('#xf-draft').oninput=e=>{try{localStorage.setItem(draft,e.target.value)}catch{$('#xf-info').textContent='本机保存失败'}}
  el.onclick=e=>{
+ const optB=e.target.closest('[data-opt-ch]')
+ if(optB&&!optB.disabled&&key){
+  const pad=optB.closest('[data-pad]'),multi=pad?.dataset.multi==='1',ch=optB.dataset.optCh
+  let cur=(localStorage.getItem('xf-pick-'+key)||'').toUpperCase().replace(/[^A-E]/g,'')
+  if(multi)cur=cur.includes(ch)?cur.replace(ch,''):[...(cur+ch)].sort().join('')
+  else cur=cur===ch?'':ch
+  try{localStorage.setItem('xf-pick-'+key,cur)}catch{}
+  xfRender();return
+ }
+ const optA=e.target.closest('[data-opt-act]')
+ if(optA&&key){
+  const act=optA.dataset.optAct
+  if(act==='submit'){
+   const aud=xfNav.audit?.[s]?.[n-1],ansL=(aud?.[3]||'').toUpperCase(),cur=(localStorage.getItem('xf-pick-'+key)||'').toUpperCase()
+   const isHold=['表述分歧','跨书分歧'].includes(aud?.[2])||window.JDTiger?.[s]?.[n-1]?.[0]==='保留分歧'
+   if(cur&&ansL&&!isHold&&cur!==ansL&&localStorage.getItem('xf-mark-'+key)!=='2')try{localStorage.setItem('xf-mark-'+key,'1')}catch{}
+   question(n,true);return
+  }
+  if(act==='redo'){try{localStorage.removeItem('xf-pick-'+key)}catch{};question(n,false);return}
+  if(act==='next'){if(n<count)question(n+1,false);else{xf.s=(s+1)%S.length;question(1,false)};return}
+ }
  const k=e.target.closest('[data-xf]')?.dataset.xf
  if(!k||k==='toggle')return
- if(/^b\d$/.test(k))book(+k[1])
- if(k==='next'||k==='prev'){let d=k==='next'?1:-1;b===3?example(c+d):question(n+d)}
+ if(k==='crop'){xfCropMode=!xfCropMode;xfRender();return}
+ if(/^b\d$/.test(k)){if(+k[1]===4)xfCropMode=true;book(+k[1])}
+ if(k==='next'||k==='prev'){let d=k==='next'?1:-1;if(b===4)xfCropMode=true;b===3?example(c+d):question(n+d)}
  if(k==='answer'||k==='questionStart')question(n,k==='answer')
- if(k==='back'||k==='forward'){let v=p+(k==='back'?-1:1);b===3?jump(b,v):go(b,v)}
+ if(k==='back'||k==='forward'){xfCropMode=false;let v=p+(k==='back'?-1:1);b===3?jump(b,v):go(b,v)}
  if(k==='solution'||k==='paper')go(1,(k==='solution'?ya:ys)[year])
  if(k==='find'){
  xfTerm=$('#xf-search').value.trim()
