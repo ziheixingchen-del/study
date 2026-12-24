@@ -209,7 +209,7 @@ function renderCaseCard(c, crossNote) {
           <div class="calc-step">
             <div class="calc-step-title">${esc(st.step)}</div>
             <div class="calc-math">${renderTex(st.tex)}</div>
-            ${st.note ? `<div class="calc-note">${esc(st.note)}</div>` : ''}
+            ${st.note ? `<div class="calc-note">${fmt(st.note)}</div>` : ''}
           </div>`).join('')}
         ${q.calc_verdict ? `<div class="calc-verdict ${q.calc_verdict.ok?'ok':'ng'}">${q.calc_verdict.ok?'🟢':'🔴'} ${esc(q.calc_verdict.text)}</div>` : ''}
       </div>` : '';
@@ -242,7 +242,7 @@ function renderCaseCard(c, crossNote) {
     </div>
     <div class="why-box">
       <b>🎯 命题人为什么出这题（组卷骨架）</b><br>
-      <span style="color:var(--muted)">题型外壳：${esc(c.shell)}</span>
+      <div style="color:var(--muted);margin:6px 0"><b>题型外壳：</b>${fmt(c.shell)}</div>
       ${fmt(c.why_asked)}
     </div>
     <div class="clues-box">
@@ -315,7 +315,7 @@ function renderContent() {
     for (const y of yrs) {
       const matched = y.cases.filter(c => matchSearch(c, term));
       if (term && !matched.length) continue;
-      html += `<div class="banner"><h2>${esc(y.title)}（${esc(y.badge)}）</h2><p>${esc(y.overview)}</p></div>`;
+      html += `<div class="banner"><h2>${esc(y.title)}（${esc(y.badge)}）</h2><div class="banner-sec">${fmt(y.overview)}</div></div>`;
       html += matched.map(c => renderCaseCard({ ...c, _year: y.year })).join('');
     }
   } else if (mode === 'theme') {
@@ -325,8 +325,8 @@ function renderContent() {
       const list = cs.filter(c => (c.theme === t.id || c.secondary_theme === t.id) && matchSearch(c, term));
       if (term && !list.length) continue;
       html += `<div class="banner"><h2>${esc(t.name)}（共 ${list.length} 道真题）</h2>
-        <p><b>固定骨架：</b>${esc(t.desc)}</p>
-        <p><b>5 年演变：</b>${esc(t.evolution)}</p></div>`;
+        <div class="banner-sec"><b>固定骨架：</b>${fmt(t.desc)}</div>
+        <div class="banner-sec"><b>5 年演变：</b>${fmt(t.evolution)}</div></div>`;
       html += list.length ? list.map(c => renderCaseCard(c, c.theme === t.id ? '' : '跨母题融合收录')).join('') : '<div class="empty">该母题暂未检索到匹配案例。</div>';
     }
   } else {

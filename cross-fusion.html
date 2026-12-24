@@ -197,7 +197,7 @@ function renderList() {
   const banner = document.getElementById('topicBanner');
   const currentT = db.topics.find(t => t.id === activeTopic);
   banner.innerHTML = currentT
-    ? `<div class="topic-banner"><b>${esc(currentT.title)}</b>（${esc(currentT.subtitle)}）<br>${esc(currentT.summary)}</div>`
+    ? `<div class="topic-banner"><b>${esc(currentT.title)}</b>（${esc(currentT.subtitle)}）${window.StudyFormat ? StudyFormat.renderExamHtml(currentT.summary) : '<br>' + esc(currentT.summary)}</div>`
     : '';
 
   const filtered = allItems().filter(it => {
