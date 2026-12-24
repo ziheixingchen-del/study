@@ -40,6 +40,14 @@
       "formulas": 87,
       "mandatory": 4,
       "updated": "2026-12-25"
+    },
+    "27": {
+      "file": "norm_27.json",
+      "chapters": 8,
+      "tables": 26,
+      "formulas": 117,
+      "mandatory": 5,
+      "updated": "2026-12-25"
     }
   }
 }
