@@ -1,0 +1,13 @@
+{
+  "version": "2026.12.24",
+  "norms": {
+    "1": {
+      "file": "norm_01.json",
+      "chapters": 11,
+      "tables": 87,
+      "formulas": 78,
+      "mandatory": 16,
+      "updated": "2026-12-24"
+    }
+  }
+}

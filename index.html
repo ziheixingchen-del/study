@@ -1108,25 +1108,51 @@ label input, label textarea, label select { margin-top: 5px; }
   background: #fcfcfd;
 }
 .norm-md-preview {
-  background: #fcfcfd;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px 18px;
-  font-size: 13.5px;
-  line-height: 1.8;
-  color: #2c313a;
+  background: #fcfefd;
+  border: 1.5px solid #d4e3dd;
+  border-radius: 14px;
+  padding: 20px 22px;
+  font-size: 1rem;
+  line-height: 1.92;
+  color: #1c2c29;
 }
 .norm-md-preview h1, .norm-md-preview h2, .norm-md-preview h3, .norm-md-preview h4 {
-  margin: 14px 0 6px;
-  color: var(--text-main);
-  line-height: 1.4;
+  margin: 20px 0 10px;
+  color: #103a32;
+  line-height: 1.48;
 }
-.norm-md-preview h1 { font-size: 17px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
-.norm-md-preview h2 { font-size: 15px; }
-.norm-md-preview h3 { font-size: 14px; }
-.norm-md-preview p { margin: 6px 0; }
-.norm-md-preview ul, .norm-md-preview ol { margin: 6px 0; padding-left: 20px; }
-.norm-md-preview li { margin: 3px 0; }
+.norm-md-preview h1 { font-size: 1.24rem; border-bottom: 2px solid #cbe0d8; padding-bottom: 8px; }
+.norm-md-preview h2 { font-size: 1.12rem; border-left: 4px solid #146c5b; padding-left: 10px; background: #f2faf7; padding-top: 5px; padding-bottom: 5px; border-radius: 0 8px 8px 0; }
+.norm-md-preview h3 { font-size: 1.04rem; color: #16483e; }
+.norm-md-preview h4 { font-size: .98rem; color: #2a544c; }
+.norm-md-preview p { margin: 10px 0; overflow-wrap: anywhere; }
+.norm-md-preview ul, .norm-md-preview ol { margin: 10px 0; padding-left: 22px; }
+.norm-md-preview li { margin: 8px 0; line-height: 1.9; overflow-wrap: anywhere; }
+.norm-md-preview .norm-tbl-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid #c9dcd4; background: #fff; }
+.norm-md-preview table.norm-tbl { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.7; min-width: 420px; }
+.norm-md-preview table.norm-tbl th { background: #eaf5f0; color: #123e36; font-weight: 700; text-align: left; padding: 9px 12px; border: 1px solid #cde0d8; }
+.norm-md-preview table.norm-tbl td { padding: 8px 12px; border: 1px solid #dce9e3; vertical-align: top; }
+.norm-md-preview table.norm-tbl tbody tr:nth-child(even) { background: #f8fcfa; }
+.norm-md-preview .norm-eq { background: #f3f8fc; border: 1px solid #d3e2f0; border-left: 4px solid #2b679e; border-radius: 10px; padding: 11px 15px; margin: 12px 0; overflow-x: auto; }
+.norm-md-preview .norm-tag-red { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #ffeae6; color: #b52618; border: 1px solid #f2b4aa; font-weight: 750; font-size: .86em; margin: 0 3px; }
+.norm-md-preview .norm-tag-rev { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #eaf2ff; color: #26489a; border: 1px solid #bfd2f7; font-weight: 700; font-size: .86em; margin: 0 3px; }
+.norm-md-preview .norm-callout-note { background: #fffaf0; border: 1px solid #f0d7a3; border-left: 4px solid #d98218; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+.norm-md-preview .norm-callout-exp { background: #f2faf7; border: 1px solid #cbe3da; border-left: 4px solid #167a64; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+.norm-md-preview .norm-callout-warn { background: #fff4f2; border: 1px solid #f2c4bc; border-left: 4px solid #cc3b28; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+.norm-pack-box { margin: 14px 0 18px; }
+.norm-pack-hero { background: linear-gradient(135deg,#eef9f4 0%,#eef4fb 100%); border: 1.5px solid #c9dfd6; border-radius: 14px; padding: 14px 18px; margin-bottom: 12px; }
+.norm-pack-hero-title { font-size: 1.05rem; font-weight: 750; color: #123e36; margin: 0 0 6px; }
+.norm-pack-hero-sub { font-size: .9rem; color: #46635d; line-height: 1.75; margin: 0; }
+.norm-pack-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.norm-pack-stat { background: #fff; border: 1px solid #cfe1da; border-radius: 999px; padding: 4px 12px; font-size: .84rem; font-weight: 650; color: #145a4c; }
+.norm-pack-stat.red { background: #fff0ec; border-color: #f0b8ae; color: #b22b1b; }
+.norm-pack-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.norm-pack-search { flex: 1 1 220px; min-width: 170px; border: 1.5px solid #c8dbd4; border-radius: 10px; padding: 8px 12px; font-size: .94rem; font-family: inherit; background: #fff; color: #143630; }
+.norm-pack-search:focus { outline: none; border-color: #146b5a; }
+.norm-pack-ch-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.norm-ch-pill { border: 1px solid #c6dad3; background: #fff; color: #204a42; border-radius: 10px; padding: 6px 12px; font-size: .86rem; font-weight: 600; cursor: pointer; line-height: 1.4; font-family: inherit; transition: .12s; }
+.norm-ch-pill:hover { border-color: #146b5a; background: #edf8f4; }
+.norm-ch-pill.active { background: #146858; border-color: #146858; color: #fff; }
 .norm-md-preview blockquote {
   margin: 8px 0;
   padding: 8px 12px;
@@ -2361,7 +2387,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
   const NORM_TIERS = ["核心★★★★★", "重要★★★★", "次重要★★★", "次要★"];
   const INITIAL_GEOTECH_NORMS = [
     /* 1. 核心规范（★★★★★） 7本 */
-    { norm_index: 1, tier: "核心★★★★★", code: "GB 50021-2001(2009年版)", name: "岩土工程勘察规范", exam_modules: ["岩土工程勘察"], exam_comment: "勘察模块总计8题，直接考查1-2题，国标纲领性规范，对其他规范学习至关重要。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 1, tier: "核心★★★★★", code: "GB 50021-2001(2009年版)", name: "岩土工程勘察规范", exam_modules: ["岩土工程勘察"], exam_comment: "勘察模块总计8题，直接考查1-2题，国标纲领性规范，对其他规范学习至关重要。", skill_status: "已成丹", skill_content: "", drive_url: "" },
     { norm_index: 14, tier: "核心★★★★★", code: "GB 50007-2011", name: "建筑地基基础设计规范", exam_modules: ["浅基础"], exam_comment: "浅基础模块总计8题，本规范直接考查一般6-7题，重中之重。", skill_status: "待提纯", skill_content: "", drive_url: "" },
     { norm_index: 18, tier: "核心★★★★★", code: "JGJ 94-2008", name: "建筑桩基技术规范", exam_modules: ["深基础"], exam_comment: "深基础模块总计5题，本规范直接考查一般4题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
     { norm_index: 19, tier: "核心★★★★★", code: "JGJ 79-2012", name: "建筑地基处理技术规范", exam_modules: ["地基处理"], exam_comment: "地基处理模块总计6题，本规范直接考查一般4-5题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
@@ -6548,31 +6574,114 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     }).join("") : `<div class="empty">当前目录下暂无蒸馏卡片。电脑端可点击「📥 导入蒸馏包」或「📥 导入 .md」一键写入，导入后默认不塞爆艾宾浩斯队列。</div>`;
   }
 
-  /* 轻量安全 Markdown 渲染器（用于 Skill 规则预览） */
+  /* 增强版安全 Markdown + 表格 + KaTeX 公式渲染器（用于规范精蒸与 Skill 规则预览） */
+  function renderKatexSafe(tex, displayMode) {
+    const clean = String(tex || "").trim();
+    if (!clean) return "";
+    if (window.katex && typeof window.katex.renderToString === "function") {
+      try {
+        return window.katex.renderToString(clean, { displayMode: !!displayMode, throwOnError: false, strict: false });
+      } catch (e) {}
+    }
+    return displayMode ? `<code>${esc(clean)}</code>` : `<code>${esc(clean)}</code>`;
+  }
   function renderSimpleMarkdown(md) {
     if (!md || !md.trim()) return `<div class="empty">暂无蒸馏 Skill 规则，点击上方「✎ 编辑 Markdown」粘贴 Trigger / SOP / 排雷反例。</div>`;
     let lines = String(md).replace(/\r\n/g, "\n").split("\n");
-    let html = [], inCode = false, codeBuf = [], inUl = false, inOl = false;
+    let html = [], inCode = false, codeBuf = [], inMath = false, mathBuf = [], inUl = false, inOl = false;
     const closeLists = () => {
       if (inUl) { html.push("</ul>"); inUl = false; }
       if (inOl) { html.push("</ol>"); inOl = false; }
     };
-    const inlineFmt = str => (getExamProfile()==="geotech_pro" ? renderClozeHtml(str,false) : esc(str))
-      .replace(/`([^`]+)`/g, "<code>$1</code>")
-      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    const inlineFmt = str => {
+      const tokens = [];
+      const hold = val => { const k = "\x00T" + tokens.length + "\x00"; tokens.push(val); return k; };
+      let s = String(str || "");
+      // 保护 inline code
+      s = s.replace(/`([^`]+)`/g, (_, c) => hold(`<code>${esc(c)}</code>`));
+      // 保护行内 $$...$$ 与 $...$ 公式
+      s = s.replace(/\$\$([^$]+?)\$\$/g, (_, m) => hold(renderKatexSafe(m, false)));
+      s = s.replace(/(?<!\\)\$([^$\n]+?)(?<!\\)\$/g, (_, m) => hold(renderKatexSafe(m, false)));
+      s = (getExamProfile() === "geotech_pro" ? renderClozeHtml(s, false) : esc(s));
+      s = s
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+        .replace(/🔴【强条】/g, '<span class="norm-tag-red">🔴 强条</span>')
+        .replace(/📝【09局部修订】/g, '<span class="norm-tag-rev">📝 09局部修订</span>')
+        .replace(/📝【09修订】/g, '<span class="norm-tag-rev">📝 09修订</span>');
+      return s.replace(/\x00T(\d+)\x00/g, (_, idx) => tokens[Number(idx)] || "");
+    };
+    const splitTblRow = row => {
+      let r = row.trim();
+      if (r.startsWith("|")) r = r.slice(1);
+      if (r.endsWith("|")) r = r.slice(0, -1);
+      // 避免把公式内 \| 拆断
+      const cells = [];
+      let cur = "", inDol = false;
+      for (let i = 0; i < r.length; i++) {
+        const ch = r[i];
+        if (ch === "$" && r[i - 1] !== "\\") inDol = !inDol;
+        if (ch === "|" && !inDol && r[i - 1] !== "\\") { cells.push(cur.trim()); cur = ""; }
+        else cur += ch;
+      }
+      cells.push(cur.trim());
+      return cells;
+    };
+    const isTblSep = line => /^\s*\|?(?:\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?\s*$/.test(line);
 
-    for (let line of lines) {
-      if (line.trim().startsWith("```")) {
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const t = line.trim();
+      if (t.startsWith("```")) {
         closeLists();
         if (!inCode) { inCode = true; codeBuf = []; }
         else { html.push(`<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`); inCode = false; }
         continue;
       }
       if (inCode) { codeBuf.push(line); continue; }
-      let t = line.trim();
+
+      // 独立行块级公式 $$ ... $$
+      if (inMath) {
+        if (t === "$$" || t.endsWith("$$")) {
+          if (t !== "$$") mathBuf.push(t.slice(0, -2));
+          html.push(`<div class="norm-eq">${renderKatexSafe(mathBuf.join("\n"), true)}</div>`);
+          inMath = false; mathBuf = [];
+        } else {
+          mathBuf.push(line);
+        }
+        continue;
+      }
+      if (t === "$$") { closeLists(); inMath = true; mathBuf = []; continue; }
+      if (t.startsWith("$$") && t.endsWith("$$") && t.length > 4) {
+        closeLists();
+        html.push(`<div class="norm-eq">${renderKatexSafe(t.slice(2, -2), true)}</div>`);
+        continue;
+      }
+
       if (!t) { closeLists(); continue; }
       if (/^---+$/.test(t)) { closeLists(); html.push("<hr>"); continue; }
+
+      // Markdown 表格块
+      if (t.includes("|") && i + 1 < lines.length && isTblSep(lines[i + 1])) {
+        closeLists();
+        const headers = splitTblRow(line);
+        i += 2;
+        const bodyRows = [];
+        while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+          bodyRows.push(splitTblRow(lines[i]));
+          i++;
+        }
+        i--;
+        html.push(
+          '<div class="norm-tbl-wrap"><table class="norm-tbl"><thead><tr>' +
+          headers.map(c => `<th>${inlineFmt(c)}</th>`).join("") +
+          "</tr></thead><tbody>" +
+          bodyRows.map(r => "<tr>" + r.map(c => `<td>${inlineFmt(c)}</td>`).join("") + "</tr>").join("") +
+          "</tbody></table></div>"
+        );
+        continue;
+      }
+
       let h = t.match(/^(#{1,4})\s+(.*)$/);
       if (h) { closeLists(); let lvl = h[1].length; html.push(`<h${lvl}>${inlineFmt(h[2])}</h${lvl}>`); continue; }
       if (t.startsWith("> ")) { closeLists(); html.push(`<blockquote>${inlineFmt(t.slice(2))}</blockquote>`); continue; }
@@ -6591,12 +6700,137 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
         continue;
       }
       closeLists();
-      html.push(`<p>${inlineFmt(t)}</p>`);
+      let pCls = "";
+      if (/^⚠️\s*\*\*表下小注/.test(t) || t.startsWith("⚠️ 表下小注")) pCls = ' class="norm-callout-note"';
+      else if (t.startsWith("📖") || /^\*\*📖/.test(t)) pCls = ' class="norm-callout-exp"';
+      else if (t.startsWith("⚡") || /^\*\*⚡/.test(t)) pCls = ' class="norm-callout-warn"';
+      html.push(`<p${pCls}>${inlineFmt(t)}</p>`);
     }
     if (inCode) html.push(`<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`);
+    if (inMath && mathBuf.length) html.push(`<div class="norm-eq">${renderKatexSafe(mathBuf.join("\n"), true)}</div>`);
     closeLists();
     return html.join("");
   }
+
+  /* 内置分章规范精蒸包加载器（data/geotech_pro/norms/manifest.json + norm_XX.json） */
+  const normPackState = {
+    manifest: null,
+    manifestLoading: false,
+    cache: new Map(),
+    loading: new Set(),
+    activeCh: new Map(), // norm_index -> chapter id or '__all__'
+    q: "",
+    onlyMandatory: false
+  };
+  function ensureNormManifest() {
+    if (normPackState.manifest || normPackState.manifestLoading) return;
+    normPackState.manifestLoading = true;
+    fetch("data/geotech_pro/norms/manifest.json")
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        normPackState.manifest = d?.norms || {};
+        normPackState.manifestLoading = false;
+        if ($("#view-standards")?.classList.contains("active")) renderGeotechNorms();
+      })
+      .catch(() => { normPackState.manifest = {}; normPackState.manifestLoading = false; });
+  }
+  function normPackMeta(idx) {
+    return normPackState.manifest?.[String(idx)] || null;
+  }
+  function ensureNormPack(idx) {
+    const key = String(idx);
+    const meta = normPackMeta(idx);
+    if (!meta || normPackState.cache.has(key) || normPackState.loading.has(key)) return;
+    normPackState.loading.add(key);
+    fetch("data/geotech_pro/norms/" + meta.file)
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        normPackState.loading.delete(key);
+        if (d) {
+          normPackState.cache.set(key, d);
+          if (selectedNormIndex === Number(idx) && $("#view-standards")?.classList.contains("active")) renderGeotechNorms();
+        }
+      })
+      .catch(() => { normPackState.loading.delete(key); });
+  }
+  function filterNormMdSections(md, q, onlyMandatory) {
+    if (!q && !onlyMandatory) return md;
+    const ql = q.toLowerCase();
+    // 按二级/三级标题拆块过滤，保留命中的条款整块（含附表和条文说明）
+    const blocks = String(md || "").split(/(?=\n#{2,3}\s)/);
+    const kept = blocks.filter(b => {
+      if (onlyMandatory && !b.includes("🔴【强条】")) return false;
+      if (ql && !b.toLowerCase().includes(ql)) return false;
+      return true;
+    });
+    return kept.join("\n\n");
+  }
+  function renderBuiltInNormPack(idx) {
+    const meta = normPackMeta(idx);
+    if (!meta) return "";
+    const pack = normPackState.cache.get(String(idx));
+    if (!pack) {
+      ensureNormPack(idx);
+      return '<div class="norm-pack-box"><div class="norm-pack-hero"><div class="norm-pack-hero-title">⏳ 正在加载分章精蒸规范正文…</div><p class="norm-pack-hero-sub">首次打开按需拉取本地精蒸包（含全部原表、小注、公式与条文说明）。</p></div></div>';
+    }
+    const chs = pack.chapters || [];
+    let activeId = normPackState.activeCh.get(String(idx)) || (chs[0]?.id || "__all__");
+    const q = normPackState.q.trim();
+    const onlyM = normPackState.onlyMandatory;
+    const searchAll = !!q || onlyM;
+
+    let bodyHtml = "";
+    if (searchAll) {
+      const hits = [];
+      for (const c of chs) {
+        const part = filterNormMdSections(c.md, q, onlyM);
+        if (part.trim()) hits.push(`# ${c.label}\n\n${part}`);
+      }
+      bodyHtml = hits.length
+        ? renderSimpleMarkdown(hits.join("\n\n---\n\n"))
+        : '<div class="empty" style="padding:24px">全书未找到匹配条款，试试换个条文号或关键词（如 4.1.18、腐蚀、1.704）。</div>';
+    } else if (activeId === "__all__") {
+      bodyHtml = renderSimpleMarkdown(chs.map(c => c.md).join("\n\n---\n\n"));
+    } else {
+      const curCh = chs.find(c => c.id === activeId) || chs[0];
+      bodyHtml = curCh ? renderSimpleMarkdown(curCh.md) : "";
+    }
+
+    return `
+      <div class="norm-pack-box">
+        <div class="norm-pack-hero">
+          <div class="norm-pack-hero-title">📘 内置分章精蒸正文（正文 + 原表小注 + 条文说明 + 强条联动）</div>
+          <p class="norm-pack-hero-sub">${esc(pack.summary || "")}</p>
+          <div class="norm-pack-stats">
+            <span class="norm-pack-stat">📑 ${pack.stats?.chapters || chs.length} 个分章</span>
+            <span class="norm-pack-stat">📊 ${pack.stats?.tables || 0} 张规范原表</span>
+            <span class="norm-pack-stat">∑ ${pack.stats?.formulas || 0} 个公式</span>
+            <span class="norm-pack-stat red">🔴 ${pack.stats?.mandatory || 0} 条原强条</span>
+          </div>
+        </div>
+        <div class="norm-pack-bar">
+          <input id="normPackSearchInput" class="norm-pack-search" type="search" value="${esc(normPackState.q)}" placeholder="全书秒查条文号或关键词（如 4.1.18、腐蚀、1.704、RQD）…">
+          <button type="button" class="norm-ch-pill${onlyM ? " active" : ""}" data-norm-only-m="1">🔴 仅看原强条</button>
+          ${(q || onlyM) ? '<button type="button" class="norm-ch-pill" data-norm-clear-q="1">清除筛选</button>' : ""}
+        </div>
+        ${!searchAll ? `
+          <div class="norm-pack-ch-pills">
+            ${chs.map(c => `<button type="button" class="norm-ch-pill${activeId === c.id ? " active" : ""}" data-norm-ch="${esc(c.id)}">${esc(c.label)}${c.mandatory ? " 🔴" : ""}</button>`).join("")}
+            <button type="button" class="norm-ch-pill${activeId === "__all__" ? " active" : ""}" data-norm-ch="__all__">📚 全书连读</button>
+          </div>` : `<div style="font-size:.86rem;color:#3d6159;margin-bottom:10px">🔎 正在全书 ${chs.length} 章中检索：${onlyM ? "<b>仅看原强条</b> " : ""}${q ? `关键词「<b>${esc(q)}</b>」` : ""}</div>`}
+        <div class="norm-md-preview">${bodyHtml}</div>
+      </div>`;
+  }
+  // KaTeX 加载完毕后自动刷新当前打开的规范精蒸公式
+  (function hookNormKatex() {
+    const prev = window.StudyFormat?._onKatex;
+    if (window.StudyFormat) {
+      window.StudyFormat._onKatex = () => {
+        if (typeof prev === "function") prev();
+        if ($("#view-standards")?.classList.contains("active") && selectedNormIndex !== null) renderGeotechNorms();
+      };
+    }
+  })();
 
   function normTierClass(tier) {
     if (tier === "核心★★★★★") return "tier-core";
@@ -6654,6 +6888,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   const archiveCode = n => "ABCD"[archiveGroup(n)] + String(n.norm_index).padStart(2,"0");
   function renderGeotechNorms() {
     ensureGeotechNorms();
+    ensureNormManifest();
     let allNorms = [...(data.geotech_norms || [])];
     $("#archivePills").innerHTML = ["全部目录",...archiveNames].map((label,i) =>
       '<button type="button" class="norm-tier-pill '+(archiveFilter===i-1?"active":"")+'" data-archive-group="'+(i-1)+'">'+label+' · '+(i?allNorms.filter(n=>archiveGroup(n)===i-1).length:allNorms.length)+'</button>').join("");
@@ -6699,7 +6934,8 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
 
     $("#normListCol").innerHTML = filtered.length ? filtered.map(n => {
       let isSel = selectedNormIndex === n.norm_index;
-      let isDone = (n.skill_status || "待提纯") === "已成丹";
+      let packMeta = normPackMeta(n.norm_index);
+      let isDone = (n.skill_status || "待提纯") === "已成丹" || !!packMeta;
       let idxLabel = Number(n.norm_index) === 0 ? "手册" : `序号 ${n.norm_index}`;
       let modTags = normModuleLabels(n);
       return `
@@ -6717,6 +6953,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
           <div class="norm-meta-row">
             <span class="norm-mod-tag">${esc(archiveCode(n))} · ${archiveNames[archiveGroup(n)].slice(2)}</span> <span class="norm-tier-tag ${normTierClass(n.tier)}">${esc(n.tier)}</span>
             ${modTags.map(m => `<span class="norm-mod-tag">${esc(m)}</span>`).join("")}
+            ${packMeta ? `<span class="norm-mod-tag" style="color:#0e6246;border-color:#a7dcc6;background:#e6f7ef">📘 分章精蒸 · ${packMeta.chapters}章</span>` : ""}
             ${n.drive_url ? `<span class="norm-mod-tag" style="color:#1d4ed8;border-color:#bfdbfe;background:#eff6ff">📄 已绑 PDF</span>` : ""}
           </div>
         </article>`;
@@ -6734,7 +6971,8 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     }
 
     wb.className = "norm-workbench " + (normLayoutMode === "focus" ? "focus-mode" : "dual-mode");
-    let isDone = (cur.skill_status || "待提纯") === "已成丹";
+    let curPackMeta = normPackMeta(cur.norm_index);
+    let isDone = (cur.skill_status || "待提纯") === "已成丹" || !!curPackMeta;
     let idxLabel = Number(cur.norm_index) === 0 ? "手册" : `序号 ${cur.norm_index}`;
     let linkedQuizzes = getNormLinkedQuizzes(cur, normQuestionTypeFilter);
 
@@ -6777,8 +7015,10 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
             <button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12px" data-save-norm-drive="${cur.norm_index}">保存链接</button>
           </div>` : ""}
 
+        ${curPackMeta ? renderBuiltInNormPack(cur.norm_index) : ""}
+
         <div class="norm-skill-head">
-          <h3>⚗️ 蒸馏 Skill 规则库（Trigger / SOP / 排雷反例）</h3>
+          <h3>⚗️ ${curPackMeta ? "个人补充笔记 / 自定义 Skill 规则" : "蒸馏 Skill 规则库（Trigger / SOP / 排雷反例）"}</h3>
           <div class="sn-tags">
             <label class="chip-btn anchor-chip" style="cursor:pointer" title="选择本地 .md / .txt 蒸馏文件导入到当前规范">📥 导入 .md<input type="file" id="singleNormMdInput" data-import-single-norm="${cur.norm_index}" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden></label>
             <button type="button" class="chip-btn ${normEditorMode === "preview" ? "primary-chip" : ""}" data-norm-editor-mode="preview">👁️ 渲染预览</button>
@@ -6828,6 +7068,16 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
             </div>`}
         </div>
       </div>`;
+    const npInp = $("#normPackSearchInput");
+    if (npInp) {
+      npInp.oninput = e => {
+        const pos = e.target.selectionStart;
+        normPackState.q = e.target.value;
+        renderGeotechNorms();
+        const nextInp = $("#normPackSearchInput");
+        if (nextInp) { nextInp.focus(); try { nextInp.setSelectionRange(pos, pos); } catch {} }
+      };
+    }
     updateContentWidth();
   }
 
@@ -8361,7 +8611,8 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       selectedNormIndex = idx;
       normShowDriveEdit = false;
       let n = (data.geotech_norms || []).find(x => Number(x.norm_index) === idx);
-      normEditorMode = (n && n.skill_content && n.skill_content.trim()) ? "preview" : "edit";
+      normPackState.q = ""; normPackState.onlyMandatory = false;
+      normEditorMode = ((n && n.skill_content && n.skill_content.trim()) || normPackMeta(idx)) ? "preview" : "edit";
       renderGeotechNorms();
       if (window.innerWidth <= 900) $("#normDetailCol")?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
@@ -9295,6 +9546,10 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if (fBtn) { mmState.filter = fBtn.dataset.mmFilter; renderMindmap(); return; }
     const mBtn = e.target.closest("[data-mm-mode]");
     if (mBtn) { mmState.mode = mBtn.dataset.mmMode; renderMindmap(); return; }
+    const nCh = e.target.closest("[data-norm-ch]");
+    if (nCh && selectedNormIndex !== null) { normPackState.activeCh.set(String(selectedNormIndex), nCh.dataset.normCh); renderGeotechNorms(); return; }
+    if (e.target.closest("[data-norm-only-m]")) { normPackState.onlyMandatory = !normPackState.onlyMandatory; renderGeotechNorms(); return; }
+    if (e.target.closest("[data-norm-clear-q]")) { normPackState.q = ""; normPackState.onlyMandatory = false; renderGeotechNorms(); return; }
   });
 
   load();
