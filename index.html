@@ -1668,6 +1668,113 @@ progress{width:100%;height:7px;accent-color:#16745b}
 #geoPractice #gpChoices button{min-width:48px;font-weight:700}
 #gpResult{font-weight:600;margin:8px 0}
 </style>
+<style id="mindmap-css">
+/* 知识导图与历年考情总览（宽松护眼，完全跟随 study-format.js --sf-scale 缩放） */
+#view-mindmap .mm-hero{background:linear-gradient(135deg,#f3faf7 0%,#eef5fb 100%);border:1.5px solid #cfe2db;border-radius:16px;padding:18px 22px;margin-bottom:16px}
+#view-mindmap .mm-hero-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#view-mindmap .mm-hero h2{margin:0;font-size:1.2rem;line-height:1.45;color:#123e36}
+#view-mindmap .mm-hero-sub{margin:6px 0 0;font-size:.94rem;color:#486660;line-height:1.75}
+#view-mindmap .mm-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#view-mindmap .mm-stat{background:#fff;border:1px solid #d4e4dd;border-radius:12px;padding:10px 15px;min-width:126px;flex:1 1 130px}
+#view-mindmap .mm-stat b{display:block;font-size:1.25rem;line-height:1.3;color:#0e5e4f;font-variant-numeric:tabular-nums}
+#view-mindmap .mm-stat.hot b{color:#b53422}
+#view-mindmap .mm-stat.gold b{color:#a15c07}
+#view-mindmap .mm-stat span{display:block;font-size:.84rem;color:#56706b;margin-top:3px}
+
+#view-mindmap .mm-courses{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#view-mindmap .mm-course-btn{border:1.5px solid #c9dcd5;background:#fff;color:#1e4a42;border-radius:999px;padding:7px 15px;font-size:.92rem;font-weight:600;cursor:pointer;transition:.14s;line-height:1.4;font-family:inherit}
+#view-mindmap .mm-course-btn:hover{border-color:#15705e;background:#eff9f5}
+#view-mindmap .mm-course-btn.active{background:#146858;border-color:#146858;color:#fff}
+
+#view-mindmap .mm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px;background:#fff;border:1px solid #d9e5e0;border-radius:14px;padding:12px 15px}
+#view-mindmap .mm-search{flex:1 1 240px;min-width:180px;border:1.5px solid #c9dcd5;border-radius:10px;padding:9px 13px;font-size:.96rem;line-height:1.5;color:#163832;background:#fbfefd;font-family:inherit}
+#view-mindmap .mm-search:focus{outline:none;border-color:#15705e;background:#fff}
+#view-mindmap .mm-filters{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#view-mindmap .mm-pill{border:1px solid #c9dcd5;background:#f7fbf9;color:#234c44;border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.13s;line-height:1.4;font-family:inherit}
+#view-mindmap .mm-pill:hover{border-color:#15705e;background:#e8f6f1}
+#view-mindmap .mm-pill.active{background:#146858;color:#fff;border-color:#146858}
+#view-mindmap .mm-acts{display:flex;flex-wrap:wrap;gap:7px;margin-left:auto}
+#view-mindmap .mm-act{border:1px solid #c5d6d0;background:#fff;color:#284d46;border-radius:9px;padding:6px 12px;font-size:.86rem;font-weight:600;cursor:pointer;line-height:1.4;font-family:inherit}
+#view-mindmap .mm-act:hover{border-color:#15705e;background:#eff8f5}
+#view-mindmap .mm-act.active{background:#eef4ff;border-color:#4466b5;color:#24428a}
+
+#view-mindmap .mm-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:.86rem;color:#516a65;margin:0 0 16px;padding:0 4px;line-height:1.7}
+#view-mindmap .mm-dot-eg{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+
+/* 思维导图主干与章节分支 */
+#view-mindmap .mm-root-spine{position:relative;padding-left:24px;border-left:3px solid #bed6cd;display:flex;flex-direction:column;gap:16px}
+#view-mindmap .mm-ch{position:relative;background:#fff;border:1.5px solid #d5e4de;border-radius:16px;box-shadow:0 2px 10px rgba(17,58,49,.04);overflow:visible}
+#view-mindmap .mm-ch::before{content:"";position:absolute;left:-24px;top:27px;width:24px;height:3px;background:#bed6cd}
+#view-mindmap .mm-ch::after{content:"";position:absolute;left:-30px;top:21px;width:12px;height:12px;border-radius:50%;background:var(--mm-ac,#146858);border:2.5px solid #fff;box-shadow:0 0 0 2px #bed6cd}
+#view-mindmap .mm-ch-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:15px 18px;cursor:pointer;user-select:none;border-radius:15px;background:linear-gradient(90deg,var(--mm-bg,#f4faf7) 0%,#fff 68%)}
+#view-mindmap .mm-ch-head:hover{background:linear-gradient(90deg,var(--mm-bg,#eaf6f1) 0%,#fafdfc 80%)}
+#view-mindmap .mm-ch-chev{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--mm-ac,#146858);color:#fff;font-size:.86rem;font-weight:700;flex-shrink:0;transition:transform .16s}
+#view-mindmap .mm-ch.collapsed .mm-ch-chev{transform:rotate(-90deg)}
+#view-mindmap .mm-ch-title-wrap{flex:1 1 260px;min-width:0}
+#view-mindmap .mm-ch-course{font-size:.8rem;font-weight:700;color:var(--mm-ac,#146858);letter-spacing:.02em;margin-bottom:2px}
+#view-mindmap .mm-ch-title{font-size:1.08rem;font-weight:750;color:#12332d;line-height:1.45}
+#view-mindmap .mm-ch-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#view-mindmap .mm-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:#eef5f2;color:#245249;line-height:1.35}
+#view-mindmap .mm-chip.hit{background:#e3f5ec;color:#0e6246}
+#view-mindmap .mm-chip.case{background:#ffefe9;color:#b13322}
+#view-mindmap .mm-jump-ch{border:1px solid #c4dad2;background:#fff;color:#175a4c;border-radius:8px;padding:5px 11px;font-size:.84rem;font-weight:600;cursor:pointer;line-height:1.35;font-family:inherit}
+#view-mindmap .mm-jump-ch:hover{background:#146858;color:#fff;border-color:#146858}
+
+/* 章节展开体：节分支 → 知识点叶子节点 */
+#view-mindmap .mm-ch-body{padding:14px 18px 18px 26px;border-top:1px dashed #d8e6e0;display:flex;flex-direction:column;gap:16px}
+#view-mindmap .mm-ch.collapsed .mm-ch-body{display:none}
+#view-mindmap .mm-sec{position:relative}
+#view-mindmap .mm-sec-head{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:10px;background:#f0f6f4;border:1px solid #d1e3dc;font-size:.94rem;font-weight:700;color:#1c473f;margin-bottom:10px;line-height:1.5}
+#view-mindmap .mm-sec-cnt{font-size:.82rem;font-weight:600;color:#597670}
+
+#view-mindmap .mm-leaves{position:relative;margin-left:14px;padding-left:20px;border-left:2.5px solid #cfe0d9;display:flex;flex-direction:column;gap:10px}
+#view-mindmap .mm-leaf{position:relative;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 16px;padding:12px 15px;border-radius:12px;border:1px solid #dde9e4;background:#fcfefd;transition:.13s}
+#view-mindmap .mm-leaf::before{content:"";position:absolute;left:-20px;top:22px;width:20px;height:2px;background:#cfe0d9}
+#view-mindmap .mm-leaf:hover{border-color:#7bb5a4;background:#f4fbf8;box-shadow:0 3px 10px rgba(17,77,64,.07)}
+#view-mindmap .mm-leaf.has-case{border-left:4px solid #d64933}
+#view-mindmap .mm-leaf.is-hot:not(.has-case){border-left:4px solid #d98218}
+#view-mindmap .mm-leaf.is-hit:not(.has-case):not(.is-hot){border-left:4px solid #187a65}
+
+#view-mindmap .mm-leaf-main{flex:1 1 320px;min-width:0;display:flex;align-items:flex-start;gap:9px}
+#view-mindmap .mm-node-dot{width:10px;height:10px;border-radius:50%;margin-top:10px;flex-shrink:0;background:#b4c6c0}
+#view-mindmap .mm-leaf.is-hit .mm-node-dot{background:#187a65}
+#view-mindmap .mm-leaf.is-hot .mm-node-dot{background:#d98218}
+#view-mindmap .mm-leaf.has-case .mm-node-dot{background:#d64933}
+#view-mindmap .mm-leaf-title{background:none;border:none;padding:0;margin:0;text-align:left;font-family:inherit;font-size:.98rem;font-weight:650;color:#143630;line-height:1.75;cursor:pointer}
+#view-mindmap .mm-leaf-title:hover{color:#0e6b58;text-decoration:underline}
+#view-mindmap .mm-mastery{display:inline-block;margin-left:7px;padding:1px 8px;border-radius:999px;font-size:.78rem;font-weight:700;vertical-align:middle}
+#view-mindmap .mm-mastery.ok{background:#e4f6ec;color:#146d44}
+#view-mindmap .mm-mastery.rev{background:#fff4df;color:#995807}
+
+#view-mindmap .mm-years{flex:0 1 460px;display:flex;flex-wrap:wrap;align-items:center;gap:7px;justify-content:flex-end}
+#view-mindmap .mm-freq{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.82rem;font-weight:750;background:#fff3da;color:#9e5305;border:1px solid #f0cf8c;line-height:1.4}
+#view-mindmap .mm-yr{display:inline-flex;align-items:center;gap:3px;padding:4px 10px;border-radius:999px;font-size:.84rem;font-weight:650;line-height:1.4;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:.12s;font-family:inherit;font-variant-numeric:tabular-nums}
+#view-mindmap .mm-yr.single{background:#e7f6f2;color:#0e6253;border-color:#b5ddd1}
+#view-mindmap .mm-yr.single:hover{background:#127260;color:#fff;border-color:#127260}
+#view-mindmap .mm-yr.multi{background:#edf1ff;color:#32479b;border-color:#c4cff7}
+#view-mindmap .mm-yr.multi:hover{background:#3a52b0;color:#fff;border-color:#3a52b0}
+#view-mindmap .mm-yr.case{background:#fff0ec;color:#b22e1d;border-color:#f2bab0}
+#view-mindmap .mm-yr.case:hover{background:#c53724;color:#fff;border-color:#c53724}
+#view-mindmap .mm-yr.early{background:#f4f5f7;color:#5a6975;border-color:#d8dfe4;cursor:default;font-weight:500}
+#view-mindmap .mm-yr.none{background:#f6f8f8;color:#7d8e8a;border-color:#e2eae7;cursor:default;font-weight:500}
+
+/* 章节清单视图（去树干线条，纯清单式总览） */
+#view-mindmap.mm-list-mode .mm-root-spine{padding-left:0;border-left:none}
+#view-mindmap.mm-list-mode .mm-ch::before,#view-mindmap.mm-list-mode .mm-ch::after,#view-mindmap.mm-list-mode .mm-leaf::before{display:none}
+#view-mindmap.mm-list-mode .mm-leaves{margin-left:0;padding-left:0;border-left:none}
+#view-mindmap.mm-list-mode .mm-ch-body{padding:12px 16px 16px}
+
+@media(max-width:720px){
+  #view-mindmap .mm-root-spine{padding-left:14px}
+  #view-mindmap .mm-ch::before{left:-14px;width:14px}
+  #view-mindmap .mm-ch::after{left:-20px}
+  #view-mindmap .mm-ch-body{padding:10px 12px 14px 14px}
+  #view-mindmap .mm-leaves{margin-left:6px;padding-left:12px}
+  #view-mindmap .mm-leaf::before{left:-12px;width:12px}
+  #view-mindmap .mm-years{justify-content:flex-start;flex-basis:100%}
+  #view-mindmap .mm-acts{margin-left:0;width:100%}
+}
+</style>
 
 </head>
 <body>
@@ -1676,6 +1783,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     <div class="rail-logo" title="个人备考工作台">学</div>
     <button class="rail-btn active" data-view="home" title="今日学习与日记">⌂</button>
     <button class="rail-btn" data-view="knowledge" title="蒸馏知识卡片库">▤</button>
+    <button class="rail-btn" data-view="mindmap" title="知识导图与历年考情总览">◈</button>
     <button class="rail-btn" data-view="quiz" title="考官视角真题与变式库">✎</button>
     <button class="rail-btn" data-view="standards" title="原书PDF与规范地图">§</button>
     <div class="rail-bottom">
@@ -1702,6 +1810,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     <nav id="mainNav" class="side-nav">
       <button class="nav-item active" data-view="home"><span class="nav-ico">⌂</span><span class="nav-txt">今日学习</span><span class="nav-cnt" id="navCntDue">0</span></button>
       <button class="nav-item" data-view="knowledge"><span class="nav-ico">▤</span><span class="nav-txt" id="navKnowTxt">蒸馏知识库</span><span class="nav-cnt" id="navCntNotes">0</span></button>
+      <button class="nav-item" data-view="mindmap"><span class="nav-ico">◈</span><span class="nav-txt" id="navMapTxt">知识导图总览</span><span class="nav-cnt" id="navCntMap">0</span></button>
       <button class="nav-item" data-view="quiz"><span class="nav-ico">✎</span><span class="nav-txt" id="navQuizTxt">真题与变式库</span><span class="nav-cnt" id="navCntQuiz">0</span></button>
       <button class="nav-item" data-view="standards"><span class="nav-ico">§</span><span class="nav-txt" id="navStdTxt">原书 PDF 阅读器</span><span class="nav-cnt" id="navCntStd">0</span></button>
     </nav>
@@ -1894,6 +2003,16 @@ progress{width:100%;height:7px;accent-color:#16745b}
         <!-- 扁平展开的教材完整目录（无 1.1.1 深层编号） -->
         <details class="course-index"><summary>按章节和考点筛选</summary><div id="knowledgeTopicDeck" class="topic-deck"></div></details><div id="notePagination"></div>
         <div id="notesList" class="card-feed"></div><div id="notePaginationEnd"></div>
+      </section>
+
+      <!-- 3.5 知识导图与历年考情总览 -->
+      <section class="view" id="view-mindmap">
+        <div class="feed-header">
+          <div class="feed-icon">◈</div>
+          <h1 id="mmViewTitle">知识导图与历年考情总览</h1>
+          <p class="feed-sub" id="mmViewSub">按章 → 节 → 知识点展开全景导图，右侧标注精确历年真题年份与题号；点知识点看卡片，点年份直达真题</p>
+        </div>
+        <div id="mindmapRoot"></div>
       </section>
 
       <!-- 4. 原书 PDF 阅读器（岩土专业额外包含 50 本规范作战地图） -->
@@ -4012,14 +4131,13 @@ progress{width:100%;height:7px;accent-color:#16745b}
   });
 
   function switchView(v) {
-    if (v === "mindmap") v = "knowledge";
     $$(".view").forEach(x => x.classList.toggle("active", x.id === "view-" + v));
     $$(".nav-item").forEach(x => x.classList.toggle("active", x.dataset.view === v));
     $$(".rail-btn").forEach(x=>{
       x.classList.toggle("active",x.dataset.view===v);
       if(x.dataset.view===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');
     });
-    $("#breadcrumb").textContent = ({ home: "今日学习", quiz: getExamProfile() === "grad_english" ? "真题阅读与逻辑陷阱" : "真题与变式练习", knowledge: "蒸馏知识卡片库", standards: isGeotechProExam() ? "岩土专业规范地图 & PDF" : "云端资料与本地原书", settings: "云端同步与数据管理" })[v] || v;
+    $("#breadcrumb").textContent = ({ home: "今日学习", quiz: getExamProfile() === "grad_english" ? "真题阅读与逻辑陷阱" : "真题与变式练习", knowledge: "蒸馏知识卡片库", mindmap: "知识导图与考情总览", standards: isGeotechProExam() ? "岩土专业规范地图 & PDF" : "云端资料与本地原书", settings: "云端同步与数据管理" })[v] || v;
     drawer(false);
     if(v==='settings')storageReport();
     if(phoneScreen()){
@@ -4033,6 +4151,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     updateContentWidth();
     if (v === "quiz") renderQuiz();
     if (v === "knowledge") renderKnowledge();
+    if (v === "mindmap") renderMindmap();
   }
 
   function updateContentWidth() {
@@ -4042,7 +4161,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       activeStdTab === "local" ||
       (activeStdTab === "norms" && selectedNormIndex !== null && normLayoutMode === "dual")
     );
-    let isWide = isWideStd || isDualQuiz;
+    let isWide = isWideStd || isDualQuiz || activeId === "view-mindmap";
     $("#content").classList.toggle("wide-mode", isWide);
   }
 
@@ -4054,6 +4173,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     renderHome();
     if($("#view-quiz").classList.contains("active"))renderQuiz();
     if($("#view-knowledge").classList.contains("active"))renderKnowledge();
+    if($("#view-mindmap")?.classList.contains("active"))renderMindmap();
     renderStandardsView();
     updateContentWidth();
   }
@@ -4087,6 +4207,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
     $("#navCntDue").textContent = countDue();
     $("#navCntQuiz").textContent = examQuizzes().length;
     $("#navCntNotes").textContent = notes.length;
+    if ($("#navCntMap")) {
+      const chSet = new Set(notes.map(n => (n.course || "") + "||" + (n.topic || n.chapter || "未分章")));
+      $("#navCntMap").textContent = chSet.size ? chSet.size + "章" : "0";
+    }
     if ($("#navKnowTxt")) {
       $("#navKnowTxt").textContent = prof === "grad_politics" ? "错题排雷 & 冲刺卡" : (prof === "grad_english" ? "真题语境词卡库" : "蒸馏知识库");
     }
@@ -8644,6 +8768,532 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   $("#signOut").onclick = async () => { if (sbClient) await sbClient.auth.signOut(); currentUser = null; itemStatus("日记与网盘 · 仅本机"); updateUser(); setCloudStatus("已退出登录。"); };
   $("#syncNow").onclick = () => Promise.all([pushCloud(false),syncItems()]);
   $("#syncItemsBtn").onclick = ()=>syncItems();
+
+
+  /* ====== 知识导图与历年考情总览（#view-mindmap） ====== */
+  const mmState = {
+    examId: "",
+    course: "全部",
+    filter: "all",
+    q: "",
+    mode: "tree",
+    expanded: new Set(),
+    initedFor: "",
+    dec: { jd: null, az: null, jdLoading: false, azLoading: false }
+  };
+
+  function ensureMindmapDeconstruct() {
+    const eid = data.active_exam_id;
+    if (eid === "exam_constructor_1" && !mmState.dec.jd && !mmState.dec.jdLoading) {
+      mmState.dec.jdLoading = true;
+      fetch("data/yijian_jidian/deconstruct.json")
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          mmState.dec.jd = d || { years: [] };
+          mmState.dec.jdLoading = false;
+          if ($("#view-mindmap")?.classList.contains("active")) renderMindmap();
+        })
+        .catch(() => { mmState.dec.jdLoading = false; });
+    }
+    if (eid === "exam_cost_install" && !mmState.dec.az && !mmState.dec.azLoading) {
+      mmState.dec.azLoading = true;
+      fetch("data/yizao_anzhuang/deconstruct.json")
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          mmState.dec.az = d || { years: [] };
+          mmState.dec.azLoading = false;
+          if ($("#view-mindmap")?.classList.contains("active")) renderMindmap();
+        })
+        .catch(() => { mmState.dec.azLoading = false; });
+    }
+  }
+
+  function buildMindmapExamIndex(notes) {
+    const hitsById = new Map();
+    const earlyById = new Map();
+    const keyToIds = new Map();
+    for (const n of notes) {
+      if (n.note_key) {
+        if (!keyToIds.has(n.note_key)) keyToIds.set(n.note_key, []);
+        keyToIds.get(n.note_key).push(n.id);
+      }
+    }
+    const pushToNoteId = (nid, hit) => {
+      if (!nid) return;
+      if (!hitsById.has(nid)) hitsById.set(nid, []);
+      const arr = hitsById.get(nid);
+      if (!arr.some(x => x.dedup === hit.dedup)) arr.push(hit);
+    };
+    const pushByKey = (noteKey, hit) => {
+      const ids = keyToIds.get(noteKey);
+      if (!ids) return;
+      for (const nid of ids) pushToNoteId(nid, hit);
+    };
+
+    const eid = data.active_exam_id;
+    const quizzes = examQuizzes();
+    const qByKey = new Map(quizzes.filter(q => q.quiz_key).map(q => [q.quiz_key, q]));
+
+    if (eid === "exam_constructor_1") {
+      const decMap = new Map();
+      for (const y of (mmState.dec.jd?.years || [])) {
+        for (const c of (y.cases || [])) decMap.set(c.id, c);
+      }
+      const src = jdCatalog.length ? jdCatalog : quizzes;
+      for (const q of src) {
+        const m = String(q.title || "").match(/^(\d{4}(?:补考?)?)\s*·\s*(单选|多选|案例)\s*(\d+)/);
+        if (!m) continue;
+        const yr = m[1].replace("补考", "补");
+        const yrKey = yr.replace("补", "b");
+        const kindRaw = m[2];
+        const no = m[3];
+        const shortKind = kindRaw === "单选" ? "单" : (kindRaw === "多选" ? "多" : "案例");
+        const decId = kindRaw === "案例" && decMap.has(yrKey + "_" + no) ? (yrKey + "_" + no) : null;
+        const decObj = decId ? decMap.get(decId) : null;
+        const matchedQ = qByKey.get(q.quiz_key);
+        const hit = {
+          dedup: yr + "_" + shortKind + "_" + no,
+          year: yr,
+          sortYear: parseInt(yr, 10) * 10 + (yr.includes("补") ? 5 : 0),
+          sortNo: Number(no) || 0,
+          kind: kindRaw === "案例" ? "case" : (kindRaw === "多选" ? "multi" : "single"),
+          label: yr + shortKind + no,
+          tip: decObj ? decObj.title : (q.title + (q.chapter ? " · " + q.chapter : "")),
+          href: decId ? ("jd-deconstruct.html#" + decId) : "",
+          quizId: !decId && matchedQ ? matchedQ.id : ""
+        };
+        for (const k of (q.linked_note_keys || [])) pushByKey(k, hit);
+      }
+      for (const y of (mmState.dec.jd?.years || [])) {
+        const yr = String(y.year).replace("b", "补");
+        for (const c of (y.cases || [])) {
+          const noM = String(c.id || "").match(/_(\d+)$/);
+          const no = noM ? noM[1] : "";
+          const hit = {
+            dedup: yr + "_案例_" + no,
+            year: yr,
+            sortYear: parseInt(yr, 10) * 10 + (yr.includes("补") ? 5 : 0),
+            sortNo: Number(no) || 99,
+            kind: "case",
+            label: yr + "案例" + no,
+            tip: c.title || "",
+            href: "jd-deconstruct.html#" + c.id
+          };
+          for (const k of (c.note_keys || [])) pushByKey(k, hit);
+        }
+      }
+    } else if (eid === "exam_cost_install") {
+      if (azData) {
+        const papers = { ...(azData.pastTips || {}), ...(azData.tips ? { 2026: azData.tips } : {}) };
+        for (const yr of Object.keys(papers)) {
+          const yNum = parseInt(yr, 10) || 2020;
+          for (const [noStr, arr] of Object.entries(papers[yr] || {})) {
+            if (!Array.isArray(arr)) continue;
+            const no = Number(noStr);
+            const [main, title, , extra = []] = arr;
+            const isMulti = yNum >= 2025 ? (no > 60) : (no > 40 && no <= 60);
+            const isOpt = yNum < 2025 && no > 60;
+            const sk = isMulti ? "多" : (isOpt ? "选" : "单");
+            const hit = {
+              dedup: yr + "_Q_" + no,
+              year: yr,
+              sortYear: yNum * 10,
+              sortNo: no,
+              kind: isMulti ? "multi" : "single",
+              label: yr + sk + no,
+              tip: yr + "年 第" + no + "题 · " + (title || ""),
+              azPaper: yr + "-" + no
+            };
+            for (const k of [main, ...extra]) pushByKey(k, hit);
+          }
+        }
+      }
+      for (const y of (mmState.dec.az?.years || [])) {
+        for (const c of (y.cases || [])) {
+          const qNoM = String(c.title || "").match(/第\s*(\d+)\s*题/);
+          const qNo = qNoM ? qNoM[1] : "";
+          const hit = {
+            dedup: y.year + "_CASE_" + (qNo || c.id),
+            year: String(y.year),
+            sortYear: Number(y.year) * 10 + 5,
+            sortNo: Number(qNo) || 0,
+            kind: "case",
+            label: y.year + "案例" + qNo,
+            tip: c.title || "",
+            href: "az-deconstruct.html#" + c.id
+          };
+          for (const k of (c.note_keys || [])) pushByKey(k, hit);
+        }
+      }
+      if (azData?.sets) {
+        for (const [i, row] of azData.sets.entries()) {
+          const [book, , , k, title] = row;
+          if (!k || (book !== 1 && book !== 6)) continue;
+          const rv = azData.review?.["set" + i];
+          const ym = String(title || "").match(/20\d{2}/);
+          const yr = ym ? ym[0] : "";
+          if (!yr) continue;
+          for (const link of [k, ...(rv?.extra || [])]) {
+            const ids = keyToIds.get(link);
+            if (!ids) continue;
+            for (const nid of ids) {
+              const cur = hitsById.get(nid) || [];
+              if (book === 1 && cur.some(x => x.kind === "case" && x.year === yr)) continue;
+              pushToNoteId(nid, {
+                dedup: "set_" + book + "_" + yr + "_" + i,
+                year: yr,
+                sortYear: Number(yr) * 10 + 4,
+                sortNo: book === 6 ? 5 : i,
+                kind: "case",
+                label: book === 6 ? (yr + "安装案例") : (yr + "案例"),
+                tip: title || "",
+                azPaper: "set" + i
+              });
+            }
+          }
+        }
+      }
+      // 一造 233 讲义中的 2013–2020 早期考频提示（与 2021–2026 精确题号分栏展示）
+      for (const n of notes) {
+        const g = String(n.guide_note || "");
+        const m = g.match(/考频与考法[\s\S]{0,650}/);
+        if (!m) continue;
+        const yrs = new Set();
+        const re = /(?:^|[^\d])(1[3-9]|20)(?:年|\/|补|单|多|、|\)|）)/g;
+        let r;
+        while ((r = re.exec(m[0]))) yrs.add(r[1]);
+        if (yrs.size) earlyById.set(n.id, [...yrs].sort());
+      }
+    } else {
+      for (const n of notes) {
+        const qs = getQuizzesForNote(n);
+        for (const q of qs) {
+          const ym = String(q.title || "").match(/(20\d{2})/);
+          const yr = ym ? ym[1] : "";
+          const isCase = /案例/.test(q.title || "");
+          pushToNoteId(n.id, {
+            dedup: q.id,
+            year: yr,
+            sortYear: yr ? Number(yr) * 10 : 0,
+            sortNo: 0,
+            kind: isCase ? "case" : "single",
+            label: yr ? (yr + (isCase ? "案例" : "真题")) : String(q.title || "关联题").slice(0, 10),
+            tip: q.title || "",
+            quizId: q.id
+          });
+        }
+      }
+    }
+
+    for (const arr of hitsById.values()) {
+      arr.sort((a, b) => (b.sortYear - a.sortYear) || (a.sortNo - b.sortNo));
+    }
+    return { hitsById, earlyById };
+  }
+
+  function renderMindmap() {
+    const root = $("#mindmapRoot");
+    if (!root) return;
+    ensureMindmapDeconstruct();
+
+    const eid = data.active_exam_id;
+    if (mmState.examId !== eid) {
+      mmState.examId = eid;
+      mmState.course = "全部";
+      mmState.filter = "all";
+      mmState.q = "";
+      mmState.expanded = new Set();
+      mmState.initedFor = "";
+    }
+
+    const ex = currentExam();
+    const notes = examNotes();
+    $("#mmViewTitle").textContent = (ex?.name || "当前考试") + " · 知识导图与考情总览";
+
+    if (!notes.length) {
+      root.innerHTML = '<div class="empty" style="padding:36px">当前考试空间暂无知识卡片。先导入或同步知识包后，这里会自动生成按章展开的思维导图与历年真题考情总览。</div>';
+      return;
+    }
+
+    const { hitsById, earlyById } = buildMindmapExamIndex(notes);
+    const revMap = new Map((data.reviews || []).filter(r => r.item_type !== "quiz").map(r => [r.ref_id, r]));
+
+    // 课程顺序 & 颜色
+    const courseNames = [];
+    for (const n of notes) {
+      const c = n.course || "未分科";
+      if (!courseNames.includes(c)) courseNames.push(c);
+    }
+    const palettes = [
+      { ac: "#0e6b5b", bg: "#eef9f5" },
+      { ac: "#34569e", bg: "#eff4ff" },
+      { ac: "#b0482a", bg: "#fff2ee" },
+      { ac: "#1f7a4c", bg: "#eef9f2" },
+      { ac: "#6d489c", bg: "#f5f0ff" }
+    ];
+    const coursePal = new Map(courseNames.map((c, i) => [c, palettes[i % palettes.length]]));
+
+    // 全局统计（当前筛选科目范围）
+    const scopedNotes = mmState.course === "全部" ? notes : notes.filter(n => (n.course || "未分科") === mmState.course);
+    let testedCnt = 0, highFreqCnt = 0, caseNodeCnt = 0, totalHitLinks = 0;
+    for (const n of scopedNotes) {
+      const hs = hitsById.get(n.id) || [];
+      if (hs.length) testedCnt++;
+      if (hs.length >= 2) highFreqCnt++;
+      if (hs.some(h => h.kind === "case")) caseNodeCnt++;
+      totalHitLinks += hs.length;
+    }
+
+    // 按 (course, topic) 分章，章内按 chapter 分节
+    const chOrder = [];
+    const chMap = new Map();
+    for (const n of scopedNotes) {
+      const course = n.course || "未分科";
+      const topic = n.topic || n.chapter || "核心考点";
+      const chKey = course + "||" + topic;
+      if (!chMap.has(chKey)) {
+        const chObj = { key: chKey, course, topic, sections: new Map(), secOrder: [], total: 0, tested: 0, hitSum: 0, caseHits: 0 };
+        chMap.set(chKey, chObj);
+        chOrder.push(chObj);
+      }
+      const ch = chMap.get(chKey);
+      const secName = n.chapter || topic;
+      if (!ch.sections.has(secName)) {
+        ch.sections.set(secName, []);
+        ch.secOrder.push(secName);
+      }
+      const hits = hitsById.get(n.id) || [];
+      const early = earlyById.get(n.id) || [];
+      ch.total++;
+      if (hits.length) ch.tested++;
+      ch.hitSum += hits.length;
+      ch.caseHits += hits.filter(h => h.kind === "case").length;
+      ch.sections.get(secName).push({ note: n, hits, early });
+    }
+
+    // 默认展开前 2 章（让首屏既有完整导图感又不会太长）
+    if (mmState.initedFor !== eid + "::" + mmState.course) {
+      mmState.expanded = new Set(chOrder.slice(0, 2).map(c => c.key));
+      mmState.initedFor = eid + "::" + mmState.course;
+    }
+
+    const qStr = mmState.q.trim().toLowerCase();
+    const hasFilter = mmState.filter !== "all" || !!qStr;
+
+    const matchLeaf = (item, ch) => {
+      const { note, hits, early } = item;
+      if (mmState.filter === "tested" && !hits.length && !early.length) return false;
+      if (mmState.filter === "high" && hits.length < 2) return false;
+      if (mmState.filter === "case" && !hits.some(h => h.kind === "case")) return false;
+      if (mmState.filter === "untested" && (hits.length > 0 || early.length > 0)) return false;
+      if (!qStr) return true;
+      const hay = [
+        ch.course, ch.topic, note.chapter || "", note.title || "",
+        hits.map(h => h.label + " " + (h.tip || "")).join(" "),
+        early.length ? ("20" + early.join(" 20")) : ""
+      ].join(" ").toLowerCase();
+      return hay.includes(qStr);
+    };
+
+    // 过滤后的章节树
+    const filteredChapters = [];
+    let visibleLeafCount = 0;
+    for (const ch of chOrder) {
+      const keptSecs = [];
+      let chVis = 0;
+      for (const secName of ch.secOrder) {
+        const items = ch.sections.get(secName).filter(it => matchLeaf(it, ch));
+        if (items.length) {
+          keptSecs.push({ name: secName, items });
+          chVis += items.length;
+        }
+      }
+      if (keptSecs.length) {
+        filteredChapters.push({ ...ch, keptSecs, visCount: chVis });
+        visibleLeafCount += chVis;
+      }
+    }
+
+    const viewEl = $("#view-mindmap");
+    if (viewEl) viewEl.classList.toggle("mm-list-mode", mmState.mode === "list");
+
+    const pct = scopedNotes.length ? Math.round(testedCnt * 100 / scopedNotes.length) : 0;
+    const yearRangeTxt = eid === "exam_constructor_1"
+      ? "已汇总 2020–2026（含2022补考）共 8 套真题 + 40 道案例深度解构"
+      : (eid === "exam_cost_install"
+        ? "已汇总 2021–2026 安装真题（560题）+ 2022–2026 公共案例 + 2013–2025 安装案例 + 早期考频"
+        : "已自动关联当前考试空间的全部真题与练习记录");
+
+    const renderBadge = h => {
+      const tip = esc(h.tip || h.label);
+      const cls = "mm-yr " + (h.kind === "case" ? "case" : (h.kind === "multi" ? "multi" : "single"));
+      const prefix = h.kind === "case" ? "🔴 " : "";
+      if (h.href) {
+        return `<a class="${cls}" href="${esc(h.href)}" target="_blank" rel="noopener" title="点击打开真题深度解构：${tip}">${prefix}${esc(h.label)}</a>`;
+      }
+      if (h.azPaper) {
+        return `<button type="button" class="${cls}" data-az-paper="${esc(h.azPaper)}" title="点击查看真题与解析：${tip}">${prefix}${esc(h.label)}</button>`;
+      }
+      if (h.quizId) {
+        return `<button type="button" class="${cls}" data-open-linked-quiz="${esc(h.quizId)}" title="点击弹窗查看该真题：${tip}">${prefix}${esc(h.label)}</button>`;
+      }
+      return `<span class="${cls}" title="${tip}">${prefix}${esc(h.label)}</span>`;
+    };
+
+    const chaptersHtml = filteredChapters.length ? filteredChapters.map(ch => {
+      const pal = coursePal.get(ch.course) || palettes[0];
+      const isOpen = hasFilter || mmState.expanded.has(ch.key);
+      const showSecHead = ch.keptSecs.length > 1 || (ch.keptSecs[0] && ch.keptSecs[0].name !== ch.topic);
+      const secHtml = ch.keptSecs.map(sec => `
+        <div class="mm-sec">
+          ${showSecHead ? `<div class="mm-sec-head"><span>📂 ${esc(sec.name)}</span><span class="mm-sec-cnt">${sec.items.length} 个知识点</span></div>` : ""}
+          <div class="mm-leaves">
+            ${sec.items.map(({ note, hits, early }) => {
+              const hasCase = hits.some(h => h.kind === "case");
+              const isHot = hits.length >= 2;
+              const isHit = hits.length > 0;
+              const rev = revMap.get(note.id);
+              const masteryHtml = rev
+                ? (rev.graduated ? '<span class="mm-mastery ok">✓ 已掌握</span>' : '<span class="mm-mastery rev">↺ 复习中</span>')
+                : "";
+              const leafCls = "mm-leaf" + (hasCase ? " has-case" : "") + (isHot ? " is-hot" : "") + (isHit ? " is-hit" : "");
+              const freqHtml = hits.length >= 3 ? `<span class="mm-freq" title="近几年真题命中次数">🔥 考${hits.length}次</span>` : "";
+              const badgesHtml = hits.map(renderBadge).join("");
+              const earlyHtml = early.length
+                ? `<span class="mm-yr early" title="233精讲标注的早期考过年份">早期: ${esc(early.join("/"))}年</span>`
+                : "";
+              const emptyHtml = (!hits.length && !early.length) ? '<span class="mm-yr none">暂未直接出题</span>' : "";
+              return `
+                <div class="${leafCls}">
+                  <div class="mm-leaf-main">
+                    <span class="mm-node-dot" aria-hidden="true"></span>
+                    <button type="button" class="mm-leaf-title" data-open-linked-note="${esc(note.id)}" title="点击预览完整知识卡片">${esc(note.title)}${masteryHtml}</button>
+                  </div>
+                  <div class="mm-years">${freqHtml}${badgesHtml}${earlyHtml}${emptyHtml}</div>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>`).join("");
+
+      return `
+        <article class="mm-ch${isOpen ? "" : " collapsed"}" style="--mm-ac:${pal.ac};--mm-bg:${pal.bg}">
+          <div class="mm-ch-head" data-mm-toggle="${esc(ch.key)}">
+            <span class="mm-ch-chev" aria-hidden="true">▾</span>
+            <div class="mm-ch-title-wrap">
+              ${courseNames.length > 1 ? `<div class="mm-ch-course">${esc(ch.course)}</div>` : ""}
+              <div class="mm-ch-title">${esc(ch.topic)}</div>
+            </div>
+            <div class="mm-ch-meta">
+              <span class="mm-chip">${hasFilter ? (ch.visCount + "/" + ch.total) : ch.total} 个知识点</span>
+              <span class="mm-chip hit">${ch.tested} 个考过真题</span>
+              ${ch.hitSum ? `<span class="mm-chip">命中 ${ch.hitSum} 题</span>` : ""}
+              ${ch.caseHits ? `<span class="mm-chip case">🔴 案例 ${ch.caseHits} 次</span>` : ""}
+              <button type="button" class="mm-jump-ch" data-mm-jump-course="${esc(ch.course)}" data-mm-jump-topic="${esc(ch.topic)}" title="跳转到蒸馏知识库精读本章全部卡片">精读本章 →</button>
+            </div>
+          </div>
+          <div class="mm-ch-body">${secHtml}</div>
+        </article>`;
+    }).join("") : '<div class="empty" style="padding:36px">没有找到符合条件的知识点，试试清空搜索词或切换上方筛选标签。</div>';
+
+    root.innerHTML = `
+      <div class="mm-hero">
+        <div class="mm-hero-top">
+          <div>
+            <h2>🌳 ${esc(ex?.name || "")} · 全书知识导图与考情雷达</h2>
+            <p class="mm-hero-sub">${esc(yearRangeTxt)}</p>
+          </div>
+        </div>
+        <div class="mm-stats">
+          <div class="mm-stat"><b>${chOrder.length} 章</b><span>当前范围章节数</span></div>
+          <div class="mm-stat"><b>${scopedNotes.length} 个</b><span>知识卡片总数</span></div>
+          <div class="mm-stat"><b>${testedCnt} 个（${pct}%）</b><span>考过历年真题</span></div>
+          <div class="mm-stat gold"><b>${highFreqCnt} 个</b><span>高频必背（考≥2次）</span></div>
+          <div class="mm-stat hot"><b>${caseNodeCnt} 个</b><span>考过案例大题</span></div>
+        </div>
+      </div>
+
+      ${courseNames.length > 1 ? `
+        <div class="mm-courses">
+          <button type="button" class="mm-course-btn${mmState.course === "全部" ? " active" : ""}" data-mm-course="全部">全部科目（${notes.length}）</button>
+          ${courseNames.map(c => {
+            const cnt = notes.filter(n => (n.course || "未分科") === c).length;
+            return `<button type="button" class="mm-course-btn${mmState.course === c ? " active" : ""}" data-mm-course="${esc(c)}">${esc(c)}（${cnt}）</button>`;
+          }).join("")}
+        </div>` : ""}
+
+      <div class="mm-bar">
+        <input id="mmSearchInput" class="mm-search" type="search" value="${esc(mmState.q)}" placeholder="搜章节、知识点、或真题年份（如 2026、2025、案例、焊接）…">
+        <div class="mm-filters">
+          <button type="button" class="mm-pill${mmState.filter === "all" ? " active" : ""}" data-mm-filter="all">全部（${scopedNotes.length}）</button>
+          <button type="button" class="mm-pill${mmState.filter === "tested" ? " active" : ""}" data-mm-filter="tested">🔥 考过真题（${testedCnt}）</button>
+          <button type="button" class="mm-pill${mmState.filter === "high" ? " active" : ""}" data-mm-filter="high">🏆 高频≥2次（${highFreqCnt}）</button>
+          <button type="button" class="mm-pill${mmState.filter === "case" ? " active" : ""}" data-mm-filter="case">🔴 案例考点（${caseNodeCnt}）</button>
+          <button type="button" class="mm-pill${mmState.filter === "untested" ? " active" : ""}" data-mm-filter="untested">⚪ 暂未考过</button>
+        </div>
+        <div class="mm-acts">
+          <button type="button" class="mm-act" id="mmExpandAll">全部展开</button>
+          <button type="button" class="mm-act" id="mmCollapseAll">全部收起</button>
+          <button type="button" class="mm-act${mmState.mode === "tree" ? " active" : ""}" data-mm-mode="tree">🌳 思维导图</button>
+          <button type="button" class="mm-act${mmState.mode === "list" ? " active" : ""}" data-mm-mode="list">📋 章节清单</button>
+        </div>
+      </div>
+
+      <div class="mm-legend">
+        <span><i class="mm-dot-eg" style="background:#d64933"></i>红点/红标 = 考过案例大题（点年份直达解构）</span>
+        <span><i class="mm-dot-eg" style="background:#d98218"></i>橙点 = 高频考点（考≥2次）</span>
+        <span><i class="mm-dot-eg" style="background:#187a65"></i>青标/蓝标 = 单选/多选真题（点题号直看原题）</span>
+        <span>💡 当前显示 <b>${filteredChapters.length}</b> 章 · <b>${visibleLeafCount}</b> 个知识点</span>
+      </div>
+
+      <div class="mm-root-spine">${chaptersHtml}</div>
+    `;
+
+    const inp = $("#mmSearchInput");
+    if (inp) {
+      inp.oninput = e => {
+        const pos = e.target.selectionStart;
+        mmState.q = e.target.value;
+        renderMindmap();
+        const nextInp = $("#mmSearchInput");
+        if (nextInp) {
+          nextInp.focus();
+          try { nextInp.setSelectionRange(pos, pos); } catch {}
+        }
+      };
+    }
+    const expBtn = $("#mmExpandAll");
+    if (expBtn) expBtn.onclick = () => { mmState.expanded = new Set(chOrder.map(c => c.key)); renderMindmap(); };
+    const colBtn = $("#mmCollapseAll");
+    if (colBtn) colBtn.onclick = () => { mmState.expanded = new Set(); mmState.q = ""; mmState.filter = "all"; renderMindmap(); };
+  }
+
+  document.addEventListener("click", e => {
+    const jumpBtn = e.target.closest("[data-mm-jump-topic]");
+    if (jumpBtn) {
+      e.stopPropagation();
+      selectedCourse = jumpBtn.dataset.mmJumpCourse || "全部";
+      selectedTopic = jumpBtn.dataset.mmJumpTopic || "";
+      selectedPoint = "";
+      resetSearch();
+      switchView("knowledge");
+      return;
+    }
+    const tog = e.target.closest("[data-mm-toggle]");
+    if (tog) {
+      const k = tog.dataset.mmToggle;
+      if (mmState.expanded.has(k)) mmState.expanded.delete(k);
+      else mmState.expanded.add(k);
+      const card = tog.closest(".mm-ch");
+      if (card) card.classList.toggle("collapsed", !mmState.expanded.has(k));
+      return;
+    }
+    const cBtn = e.target.closest("[data-mm-course]");
+    if (cBtn) { mmState.course = cBtn.dataset.mmCourse; renderMindmap(); return; }
+    const fBtn = e.target.closest("[data-mm-filter]");
+    if (fBtn) { mmState.filter = fBtn.dataset.mmFilter; renderMindmap(); return; }
+    const mBtn = e.target.closest("[data-mm-mode]");
+    if (mBtn) { mmState.mode = mBtn.dataset.mmMode; renderMindmap(); return; }
+  });
 
   load();
 })();
