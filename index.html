@@ -1438,7 +1438,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
  .phone-ui{display:block}
  .main,.content,.view,.sn-card>*{min-width:0;overflow-wrap:anywhere}
  .content{padding:12px max(12px,env(safe-area-inset-right)) calc(var(--foot) + 22px) max(12px,env(safe-area-inset-left))}
- .rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100%;height:var(--foot);inset:auto 0 0;z-index:7;background:white;border:0;border-top:1px solid #dce5e4;padding:4px max(6px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ .rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;width:100%;height:var(--foot);inset:auto 0 0;z-index:7;background:white;border:0;border-top:1px solid #dce5e4;padding:4px max(6px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
  .rail-logo,.rail-btn>.desktop-icon,.crumb-pill,.top-actions,.topbar .countdown-pill{display:none}
  .rail-bottom{display:contents}
  .rail-btn{width:100%;height:52px;align-content:center;gap:1px;background:none;color:#586677;font:inherit;border-radius:12px}
@@ -8474,12 +8474,14 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   const tabs={
     home:['学习','M4 10a8 8 0 1 1 2 8M4 4v6h6M12 8v5l3 2'],
     knowledge:['卡片','M3 8h18v13H3zM6 5h12M9 2h6M7 13h10M7 17h6'],
+    mindmap:['导图','M4 12h4m0 0V6h4m-4 6v6h4m0-12h4m-4 6h4m-4 6h4'],
     quiz:['刷题','M14 4H4v17h16V11M10 11l9-9 3 3-9 9-4 1z'],
     standards:['原书','M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5Q16 3 12 6v15'],
     settings:['设置','M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0']
   };
   for(const btn of $$('.rail-btn')){
-    const [label,path]=tabs[btn.dataset.view];
+    const tab=tabs[btn.dataset.view];if(!tab)continue;
+    const [label,path]=tab;
     btn.setAttribute('aria-label',label);
     btn.innerHTML='<span class="desktop-icon">'+btn.textContent+'</span><svg aria-hidden="true" class="phone-ui" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><span class="phone-ui">'+label+'</span>';
   }
