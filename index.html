@@ -2393,7 +2393,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     { norm_index: 1, tier: "核心★★★★★", code: "GB 50021-2001(2009年版)", name: "岩土工程勘察规范", exam_modules: ["岩土工程勘察"], exam_comment: "勘察模块总计8题，直接考查1-2题，国标纲领性规范，对其他规范学习至关重要。", skill_status: "已成丹", skill_content: "", drive_url: "" },
     { norm_index: 14, tier: "核心★★★★★", code: "GB 50007-2011", name: "建筑地基基础设计规范", exam_modules: ["浅基础"], exam_comment: "浅基础模块总计8题，本规范直接考查一般6-7题，重中之重。", skill_status: "已成丹", skill_content: "", drive_url: "" },
     { norm_index: 18, tier: "核心★★★★★", code: "JGJ 94-2008", name: "建筑桩基技术规范", exam_modules: ["深基础"], exam_comment: "深基础模块总计5题，本规范直接考查一般4题。", skill_status: "已成丹", skill_content: "", drive_url: "" },
-    { norm_index: 19, tier: "核心★★★★★", code: "JGJ 79-2012", name: "建筑地基处理技术规范", exam_modules: ["地基处理"], exam_comment: "地基处理模块总计6题，本规范直接考查一般4-5题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
+    { norm_index: 19, tier: "核心★★★★★", code: "JGJ 79-2012", name: "建筑地基处理技术规范", exam_modules: ["地基处理"], exam_comment: "地基处理模块总计6题，本规范直接考查一般4-5题。", skill_status: "已成丹", skill_content: "", drive_url: "" },
     { norm_index: 26, tier: "核心★★★★★", code: "GB 50330-2013", name: "建筑边坡工程技术规范", exam_modules: ["土工与边坡"], exam_comment: "土工与边坡模块总计6题，本规范直接考查一般5题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
     { norm_index: 27, tier: "核心★★★★★", code: "JGJ 120-2012", name: "建筑基坑支护技术规程", exam_modules: ["基坑与地下工程"], exam_comment: "基坑与地下工程模块总计4题，本规范直接考查一般3题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
     { norm_index: 37, tier: "核心★★★★★", code: "GB 50011-2010(2016年版)", name: "建筑抗震设计规范", exam_modules: ["地震工程"], exam_comment: "地震工程模块总计4题，本规范直接考查一般3题。", skill_status: "待提纯", skill_content: "", drive_url: "" },
@@ -6609,9 +6609,8 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       s = s
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
         .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-        .replace(/🔴【强条】/g, '<span class="norm-tag-red">🔴 强条</span>')
-        .replace(/📝【09局部修订】/g, '<span class="norm-tag-rev">📝 09局部修订</span>')
-        .replace(/📝【09修订】/g, '<span class="norm-tag-rev">📝 09修订</span>');
+        .replace(/🔴\s*(?:<strong>)?【(?:原)?强条】(?:<\/strong>)?/g, '<span class="norm-tag-red">🔴 原强条</span>')
+        .replace(/📝\s*(?:<strong>)?【(09|16|2016)(?:局部)?修订】(?:<\/strong>)?/g, '<span class="norm-tag-rev">📝 $1局部修订</span>');
       return s.replace(/\x00T(\d+)\x00/g, (_, idx) => tokens[Number(idx)] || "");
     };
     const splitTblRow = row => {
@@ -6630,11 +6629,13 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       cells.push(cur.trim());
       return cells;
     };
-    const isTblSep = line => /^\s*\|?(?:\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?\s*$/.test(line);
+    const stripBq = s => s.replace(/^\s*>\s?/, "");
+    const isTblSep = line => /^\s*(?:>\s?)?\|?(?:\s*:?-{2,}:?\s*\|)+\s*:?-{2,}:?\s*\|?\s*$/.test(line);
 
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
       const t = line.trim();
+      const tb = stripBq(line).trim();
       if (t.startsWith("```")) {
         closeLists();
         if (!inCode) { inCode = true; codeBuf = []; }
@@ -6643,35 +6644,35 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       }
       if (inCode) { codeBuf.push(line); continue; }
 
-      // 独立行块级公式 $$ ... $$
+      // 独立行块级公式 $$ ... $$（兼容引用块内 > $$ ... $$）
       if (inMath) {
-        if (t === "$$" || t.endsWith("$$")) {
-          if (t !== "$$") mathBuf.push(t.slice(0, -2));
+        if (tb === "$$" || tb.endsWith("$$")) {
+          if (tb !== "$$") mathBuf.push(tb.slice(0, -2));
           html.push(`<div class="norm-eq">${renderKatexSafe(mathBuf.join("\n"), true)}</div>`);
           inMath = false; mathBuf = [];
         } else {
-          mathBuf.push(line);
+          mathBuf.push(stripBq(line));
         }
         continue;
       }
-      if (t === "$$") { closeLists(); inMath = true; mathBuf = []; continue; }
-      if (t.startsWith("$$") && t.endsWith("$$") && t.length > 4) {
+      if (tb === "$$") { closeLists(); inMath = true; mathBuf = []; continue; }
+      if (tb.startsWith("$$") && tb.endsWith("$$") && tb.length > 4) {
         closeLists();
-        html.push(`<div class="norm-eq">${renderKatexSafe(t.slice(2, -2), true)}</div>`);
+        html.push(`<div class="norm-eq">${renderKatexSafe(tb.slice(2, -2), true)}</div>`);
         continue;
       }
 
-      if (!t) { closeLists(); continue; }
+      if (!t || t === ">") { closeLists(); continue; }
       if (/^---+$/.test(t)) { closeLists(); html.push("<hr>"); continue; }
 
-      // Markdown 表格块
-      if (t.includes("|") && i + 1 < lines.length && isTblSep(lines[i + 1])) {
+      // Markdown 表格块（兼容引用块内 > |...|）
+      if (tb.includes("|") && i + 1 < lines.length && isTblSep(lines[i + 1])) {
         closeLists();
-        const headers = splitTblRow(line);
+        const headers = splitTblRow(tb);
         i += 2;
         const bodyRows = [];
-        while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
-          bodyRows.push(splitTblRow(lines[i]));
+        while (i < lines.length && stripBq(lines[i]).trim() && stripBq(lines[i]).includes("|")) {
+          bodyRows.push(splitTblRow(stripBq(lines[i])));
           i++;
         }
         i--;
@@ -6687,7 +6688,16 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
 
       let h = t.match(/^(#{1,4})\s+(.*)$/);
       if (h) { closeLists(); let lvl = h[1].length; html.push(`<h${lvl}>${inlineFmt(h[2])}</h${lvl}>`); continue; }
-      if (t.startsWith("> ")) { closeLists(); html.push(`<blockquote>${inlineFmt(t.slice(2))}</blockquote>`); continue; }
+      if (t.startsWith("> ")) {
+        closeLists();
+        const bqBody = t.slice(2).trim();
+        let bqCls = "";
+        if (/^⚠️/.test(bqBody)) bqCls = ' class="norm-callout-note"';
+        else if (/^📖/.test(bqBody)) bqCls = ' class="norm-callout-exp"';
+        else if (/^⚡/.test(bqBody)) bqCls = ' class="norm-callout-warn"';
+        html.push(bqCls ? `<div${bqCls}>${inlineFmt(bqBody)}</div>` : `<blockquote>${inlineFmt(bqBody)}</blockquote>`);
+        continue;
+      }
       let ul = t.match(/^[-*•]\s+(.*)$/);
       if (ul) {
         if (inOl) { html.push("</ol>"); inOl = false; }
