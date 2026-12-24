@@ -16,6 +16,14 @@
       "formulas": 194,
       "mandatory": 28,
       "updated": "2026-12-24"
+    },
+    "18": {
+      "file": "norm_18.json",
+      "chapters": 10,
+      "tables": 63,
+      "formulas": 153,
+      "mandatory": 12,
+      "updated": "2026-12-24"
     }
   }
 }
