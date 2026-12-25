@@ -9824,6 +9824,12 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   }
 
   document.addEventListener("click", e => {
+    const jNorm = e.target.closest("[data-jump-norm]");
+    if (jNorm) {
+      e.stopPropagation();
+      jumpToNormClause(Number(jNorm.dataset.jumpNorm), jNorm.dataset.jumpCh || "", jNorm.dataset.jumpQ || "", jNorm.dataset.jumpFrom || "", jNorm.dataset.jumpNoteId || "");
+      return;
+    }
     const jumpBtn = e.target.closest("[data-mm-jump-topic]");
     if (jumpBtn) {
       e.stopPropagation();
@@ -9849,12 +9855,6 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if (fBtn) { mmState.filter = fBtn.dataset.mmFilter; renderMindmap(); return; }
     const mBtn = e.target.closest("[data-mm-mode]");
     if (mBtn) { mmState.mode = mBtn.dataset.mmMode; renderMindmap(); return; }
-    const jNorm = e.target.closest("[data-jump-norm]");
-    if (jNorm) {
-      e.stopPropagation();
-      jumpToNormClause(Number(jNorm.dataset.jumpNorm), jNorm.dataset.jumpCh || "", jNorm.dataset.jumpQ || "", jNorm.dataset.jumpFrom || "", jNorm.dataset.jumpNoteId || "");
-      return;
-    }
     if (e.target.closest("[data-norm-return]")) { returnFromNormJump(); return; }
     const ncScope = e.target.closest("[data-norm-card-scope]");
     if (ncScope) { geoCross.normCardScope = ncScope.dataset.normCardScope; geoCross.normCardCourse = "全部"; renderGeotechNorms(); return; }
