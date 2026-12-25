@@ -1723,6 +1723,33 @@ progress{width:100%;height:7px;accent-color:#16745b}
 #view-mindmap .mm-geo-mode-btn:hover{background:#ecf8f3;border-color:#146858}
 #view-mindmap .mm-geo-mode-btn.active{background:#126858;border-color:#126858;color:#fff}
 #view-mindmap .mm-ch-norms{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+
+/* ====== 岩土专业高强度交叉复核与专题融合作战卡 ====== */
+.geo-rev-box{margin:10px 0;padding:12px 15px;border-radius:12px;border:1.5px solid #d7e4df;background:#f8fbfa;line-height:1.85;font-size:calc(14px * var(--sf-scale, 1))}
+.geo-rev-box.sev-errata{background:#fff5f3;border-color:#efb3a7}
+.geo-rev-box.sev-conflict{background:#fffaf0;border-color:#edd08e}
+.geo-rev-box.sev-version{background:#f2f6ff;border-color:#b8ccf5}
+.geo-rev-box.sev-tip,.geo-rev-box.sev-enrich{background:#f1faf6;border-color:#aedbc8}
+.geo-rev-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;font-weight:750;font-size:.94rem}
+.geo-rev-badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:750}
+.sev-errata .geo-rev-badge{background:#d93829;color:#fff}
+.sev-conflict .geo-rev-badge{background:#c97a08;color:#fff}
+.sev-version .geo-rev-badge{background:#2c56b8;color:#fff}
+.sev-tip .geo-rev-badge,.sev-enrich .geo-rev-badge{background:#12715e;color:#fff}
+.geo-rev-basis{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(0,0,0,.12);font-size:.84rem;color:#47635d}
+.geo-rev-md p{margin:5px 0}
+.geo-rev-md ul{margin:5px 0 5px 18px;padding:0}
+.geo-rev-md li{margin:4px 0}
+.mm-fusion-card{margin:10px 0 14px;border:1.5px solid #a8d5c4;border-radius:14px;background:linear-gradient(180deg,#f3fbf7 0%,#ffffff 100%);overflow:hidden}
+.mm-fusion-card>summary{padding:12px 16px;cursor:pointer;font-weight:750;color:#0f5849;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+.mm-fusion-card>summary:hover{background:#eaf7f1}
+.mm-fusion-body{padding:4px 16px 16px;border-top:1px solid #d5ebe2}
+.mm-fusion-sum{padding:10px 13px;border-radius:10px;background:#eef8f4;color:#1b4a40;font-size:.92rem;line-height:1.8;margin:10px 0 12px}
+.mm-fusion-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.mm-rev-tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:.74rem;font-weight:700;margin-left:6px;vertical-align:middle}
+.mm-rev-tag.errata{background:#fde9e6;color:#b8281a;border:1px solid #f2b7ae}
+.mm-rev-tag.conflict{background:#fff3d6;color:#995c06;border:1px solid #ecd08c}
+.mm-rev-tag.version{background:#e8f0ff;color:#254ca3;border:1px solid #bdd0f7}
 </style>
 <style id="mindmap-css">
 /* 知识导图与历年考情总览（宽松护眼，完全跟随 study-format.js --sf-scale 缩放） */
@@ -4423,6 +4450,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
     }
     if (prof === "geotech_pro") {
       ensureGeoCrossLinks();
+      ensureGeoFusion();
+      html += renderGeoCardReviewBox(n);
       const gLinks = getNoteNormLinks(n);
       if (gLinks.length) {
         html += renderGeoNormStrip(gLinks, "📘 关联规范直达", n.title || "知识卡片", idPrefix === "popup" ? n.id : "");
@@ -4568,6 +4597,9 @@ progress{width:100%;height:7px;accent-color:#16745b}
       if (item.std_chain || item.std_ref) blocks.push(`<div class="examiner-block"><b>📜 规范定位链路（精确到条款及条文说明）</b>${renderClozeHtml(item.std_chain || item.std_ref, false)}</div>`);
       if (prof === "geotech_pro") {
         ensureGeoCrossLinks();
+        ensureGeoFusion();
+        const qRevHtml = renderGeoQuizReviewBox(item);
+        if (qRevHtml) blocks.push(qRevHtml);
         const qNorms = getQuizNormLinks(item);
         if (qNorms.length) blocks.push(renderGeoNormStrip(qNorms, "📘 翻规范直达（开卷速查）", item.title || "真题解析", ""));
       }
@@ -6771,6 +6803,64 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if (inMath && mathBuf.length) html.push(`<div class="norm-eq">${renderKatexSafe(mathBuf.join("\n"), true)}</div>`);
     closeLists();
     return html.join("");
+  }
+
+  /* 岩土专业高强度交叉复核与专题融合数据包（data/geotech_pro/fusion_review.json） */
+  const geoFusion = {
+    data: null,
+    loading: false,
+    modTab: new Map() // modId -> "sop" | "matrix"
+  };
+  function ensureGeoFusion() {
+    if (geoFusion.data || geoFusion.loading) return;
+    geoFusion.loading = true;
+    fetch("data/geotech_pro/fusion_review.json")
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        geoFusion.data = d || { stats: {}, modules: {}, card_reviews: {}, quiz_reviews: {} };
+        geoFusion.loading = false;
+        if (getExamProfile() === "geotech_pro") {
+          if ($("#view-knowledge")?.classList.contains("active")) renderKnowledge();
+          if ($("#view-mindmap")?.classList.contains("active")) renderMindmap();
+          if ($("#view-quiz")?.classList.contains("active")) renderQuiz();
+        }
+      })
+      .catch(() => { geoFusion.data = { stats: {}, modules: {}, card_reviews: {}, quiz_reviews: {} }; geoFusion.loading = false; });
+  }
+  function renderGeoCardReviewBox(note) {
+    if (!note?.note_key) return "";
+    ensureGeoFusion();
+    const rev = geoFusion.data?.card_reviews?.[note.note_key];
+    if (!rev) return "";
+    const sev = rev.sev || "tip";
+    const icon = sev === "errata" ? "🔴" : sev === "conflict" ? "🟠" : sev === "version" ? "🔵" : "🟢";
+    const labelMap = { errata: "高强度复核 · 实证勘误", conflict: "高强度复核 · 跨规/跨书口径", version: "高强度复核 · 现行新规升级", tip: "高强度复核 · 规范精校排雷" };
+    return `
+      <div class="geo-rev-box sev-${esc(sev)}">
+        <div class="geo-rev-head">
+          <span class="geo-rev-badge">${icon} ${esc(rev.tag || labelMap[sev] || "交叉复核")}</span>
+          <span>${esc(labelMap[sev] || "高强度交叉复核")}</span>
+        </div>
+        <div class="geo-rev-md">${renderSimpleMarkdown(rev.text || "")}</div>
+        ${rev.basis ? `<div class="geo-rev-basis">📜 <b>复核权威依据：</b>${esc(rev.basis)}</div>` : ""}
+      </div>`;
+  }
+  function renderGeoQuizReviewBox(quiz) {
+    if (!quiz?.quiz_key) return "";
+    ensureGeoFusion();
+    const rev = geoFusion.data?.quiz_reviews?.[quiz.quiz_key];
+    if (!rev) return "";
+    const sev = rev.sev || "enrich";
+    const icon = sev === "errata" ? "🔴" : sev === "conflict" ? "🟠" : sev === "version" ? "🔵" : "✅";
+    return `
+      <div class="geo-rev-box sev-${esc(sev)}">
+        <div class="geo-rev-head">
+          <span class="geo-rev-badge">${icon} ${esc(rev.tag || "高强度复核")}</span>
+          <span>${esc(rev.ans || "答案验算确认无误")}</span>
+        </div>
+        <div class="geo-rev-md">${renderSimpleMarkdown(rev.text || "")}</div>
+        ${rev.basis ? `<div class="geo-rev-basis">📜 <b>复核权威依据：</b>${esc(rev.basis)}</div>` : ""}
+      </div>`;
   }
 
   /* 岩土专业四维联动图谱引擎（data/geotech_pro/cross_links.json） */
@@ -9521,7 +9611,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     const root = $("#mindmapRoot");
     if (!root) return;
     ensureMindmapDeconstruct();
-    if (data.active_exam_id === "exam_geotech_pro") ensureGeoCrossLinks();
+    if (data.active_exam_id === "exam_geotech_pro") { ensureGeoCrossLinks(); ensureGeoFusion(); }
 
     const eid = data.active_exam_id;
     if (mmState.examId !== eid) {
@@ -9669,7 +9759,9 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       ? "已汇总 2020–2026（含2022补考）共 8 套真题 + 40 道案例深度解构"
       : (eid === "exam_cost_install"
         ? "已汇总 2021–2026 安装真题（560题）+ 2022–2026 公共案例 + 2013–2025 安装案例 + 早期考频"
-        : "已打通 11 本教材讲义（862 张卡）↔ 7 大核心精蒸规范（65 章）↔ 188 道配套习题双向直达");
+        : (geoFusion.data?.stats?.cards_flagged
+          ? `已打通 11 本教材讲义（862卡）↔ 7 大核心规范（65章）↔ 188 题，并完成高强度复核（实证纠偏 ${geoFusion.data.stats.errata} 处勘误 · ${geoFusion.data.stats.conflict} 处跨规冲突 · ${geoFusion.data.stats.version_updates} 处新规升级）`
+          : "已打通 11 本教材讲义（862 张卡）↔ 7 大核心精蒸规范（65 章）↔ 188 道配套习题双向直达"));
 
     const renderBadge = h => {
       const tip = esc(h.tip || h.label);
@@ -9709,6 +9801,10 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
               const earlyHtml = early.length
                 ? `<span class="mm-yr early" title="233精讲标注的早期考过年份">早期: ${esc(early.join("/"))}年</span>`
                 : "";
+              const geoRev = eid === "exam_geotech_pro" && note.note_key ? geoFusion.data?.card_reviews?.[note.note_key] : null;
+              const geoRevTag = geoRev && geoRev.sev !== "tip"
+                ? `<span class="mm-rev-tag ${esc(geoRev.sev)}" title="${esc(geoRev.tag || "")}">${geoRev.sev === "errata" ? "🔴 勘误" : geoRev.sev === "conflict" ? "🟠 口径" : "🔵 新规"}</span>`
+                : "";
               const geoNormHtml = eid === "exam_geotech_pro"
                 ? renderGeoNormChipsInline(getNoteNormLinks(note).slice(0, 2), note.title || "知识导图", note.id, true)
                 : "";
@@ -9717,7 +9813,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
                 <div class="${leafCls}">
                   <div class="mm-leaf-main">
                     <span class="mm-node-dot" aria-hidden="true"></span>
-                    <button type="button" class="mm-leaf-title" data-open-linked-note="${esc(note.id)}" title="点击预览完整知识卡片">${esc(note.title)}${masteryHtml}</button>
+                    <button type="button" class="mm-leaf-title" data-open-linked-note="${esc(note.id)}" title="点击预览完整知识卡片">${esc(note.title)}${geoRevTag}${masteryHtml}</button>
                   </div>
                   <div class="mm-years">${geoNormHtml}${freqHtml}${badgesHtml}${earlyHtml}${emptyHtml}</div>
                 </div>`;
@@ -9742,7 +9838,30 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
               ${!isGeoModView ? `<button type="button" class="mm-jump-ch" data-mm-jump-course="${esc(ch.course)}" data-mm-jump-topic="${esc(ch.topic)}" title="跳转到蒸馏知识库精读本章全部卡片">精读本章 →</button>` : ""}
             </div>
           </div>
-          <div class="mm-ch-body">${secHtml}</div>
+          <div class="mm-ch-body">
+            ${(() => {
+              if (!isGeoModView || !ch.modId || !geoFusion.data?.modules?.[ch.modId]) return "";
+              const fm = geoFusion.data.modules[ch.modId];
+              const curTab = geoFusion.modTab.get(ch.modId) || "matrix";
+              const st = fm.stats || {};
+              return `
+                <details class="mm-fusion-card">
+                  <summary>
+                    <span>⚗️ ${esc(fm.id)} 专题高强度交叉融合与排雷作战卡（跨书 SOP ＋ 多规范对照矩阵）</span>
+                    <span style="font-size:.8rem;font-weight:600;color:#28685c">🔴 勘误 ${st.errata||0} · 🟠 冲突 ${st.conflict||0} · 🔵 新规 ${st.version||0} · 点击展开 ▾</span>
+                  </summary>
+                  <div class="mm-fusion-body">
+                    ${fm.summary ? `<div class="mm-fusion-sum"><b>📌 本专题复核总评：</b>${esc(fm.summary)}</div>` : ""}
+                    <div class="mm-fusion-tabs">
+                      <button type="button" class="norm-ch-pill${curTab === "matrix" ? " active" : ""}" data-fusion-mod="${esc(ch.modId)}" data-fusion-tab="matrix">📊 多规范/跨书对照排雷矩阵</button>
+                      <button type="button" class="norm-ch-pill${curTab === "sop" ? " active" : ""}" data-fusion-mod="${esc(ch.modId)}" data-fusion-tab="sop">🧭 跨书 × 规范考场实战 SOP</button>
+                    </div>
+                    <div class="norm-md-preview">${renderSimpleMarkdown(curTab === "sop" ? (fm.sop || "") : (fm.matrix || ""))}</div>
+                  </div>
+                </details>`;
+            })()}
+            ${secHtml}
+          </div>
         </article>`;
     }).join("") : '<div class="empty" style="padding:36px">没有找到符合条件的知识点，试试清空搜索词或切换上方筛选标签。</div>';
 
@@ -9860,6 +9979,19 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if (ncScope) { geoCross.normCardScope = ncScope.dataset.normCardScope; geoCross.normCardCourse = "全部"; renderGeotechNorms(); return; }
     const ncCourse = e.target.closest("[data-norm-card-course]");
     if (ncCourse) { geoCross.normCardCourse = ncCourse.dataset.normCardCourse; renderGeotechNorms(); return; }
+    const fusTab = e.target.closest("[data-fusion-tab]");
+    if (fusTab) {
+      geoFusion.modTab.set(fusTab.dataset.fusionMod, fusTab.dataset.fusionTab);
+      const card = fusTab.closest(".mm-fusion-card");
+      const fm = geoFusion.data?.modules?.[fusTab.dataset.fusionMod];
+      if (card && fm) {
+        const curTab = fusTab.dataset.fusionTab;
+        card.querySelectorAll("[data-fusion-tab]").forEach(b => b.classList.toggle("active", b.dataset.fusionTab === curTab));
+        const prevEl = card.querySelector(".norm-md-preview");
+        if (prevEl) prevEl.innerHTML = renderSimpleMarkdown(curTab === "sop" ? (fm.sop || "") : (fm.matrix || ""));
+      }
+      return;
+    }
     const geoGrp = e.target.closest("[data-mm-geo-group]");
     if (geoGrp) { mmState.geoGroup = geoGrp.dataset.mmGeoGroup; mmState.course = "全部"; mmState.initedFor = ""; renderMindmap(); return; }
     const nCh = e.target.closest("[data-norm-ch]");
