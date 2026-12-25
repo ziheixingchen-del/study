@@ -1696,6 +1696,33 @@ progress{width:100%;height:7px;accent-color:#16745b}
 #geoPractice canvas.gp-wide{max-width:none;width:auto;cursor:zoom-out}
 #geoPractice #gpChoices button{min-width:48px;font-weight:700}
 #gpResult{font-weight:600;margin:8px 0}
+
+/* ====== 岩土四维联动：教材卡片 ↔ 核心规范 ↔ 习题 ↔ 导图 ====== */
+.geo-norm-strip{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:10px 0;padding:10px 12px;border-radius:12px;background:#f2faf6;border:1px solid #cce7dc}
+.geo-norm-strip-label{font-size:.86rem;font-weight:700;color:#115749;margin-right:2px}
+.geo-norm-chip{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;font-size:.84rem;font-weight:600;line-height:1.35;cursor:pointer;border:1px solid #9fd4bf;background:#fff;color:#0e5e4e;transition:.14s;font-family:inherit}
+.geo-norm-chip:hover{background:#126c5a;color:#fff;border-color:#126c5a}
+.geo-norm-chip.is-distilled{background:#e7f7f0;border-color:#7cc7ab;color:#0b5647}
+.geo-norm-chip.is-distilled:hover{background:#0f6856;color:#fff;border-color:#0f6856}
+.geo-norm-chip.is-map{background:#f3f6fc;border-color:#c6d4ef;color:#2e4a87}
+.geo-norm-chip.is-map:hover{background:#34569e;color:#fff;border-color:#34569e}
+.geo-norm-chip.compact{padding:3px 8px;font-size:.78rem}
+.norm-return-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;margin-bottom:12px;border-radius:12px;background:#fff8eb;border:1.5px solid #f0cf85;color:#7a4e08;font-size:.88rem}
+.norm-linked-cards{margin:16px 0;padding:14px 16px;border-radius:14px;background:#f7fbf9;border:1px solid #d2e6de}
+.norm-linked-cards-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.norm-linked-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;max-height:360px;overflow-y:auto;padding-right:4px}
+.norm-linked-card-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;border-radius:11px;border:1px solid #d5e5df;background:#fff;text-align:left;cursor:pointer;transition:.14s;font-family:inherit;width:100%}
+.norm-linked-card-btn:hover{border-color:#136f5d;background:#eef9f4;transform:translateY(-1px)}
+.norm-linked-card-src{font-size:.76rem;color:#146858;font-weight:700}
+.norm-linked-card-ttl{font-size:.9rem;color:#15332d;font-weight:600;line-height:1.45}
+.norm-linked-card-meta{font-size:.76rem;color:#5a746f;line-height:1.4}
+@keyframes normClauseFlash{0%{background:#fff0a6;box-shadow:0 0 0 4px #fff0a6}100%{background:transparent;box-shadow:none}}
+.norm-clause-flash{animation:normClauseFlash 2.6s ease-out;border-radius:6px}
+#view-mindmap .mm-geo-mode{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+#view-mindmap .mm-geo-mode-btn{border:1.5px solid #9cc7b9;background:#fff;color:#155347;border-radius:11px;padding:8px 14px;font-size:.92rem;font-weight:700;cursor:pointer;transition:.14s;font-family:inherit}
+#view-mindmap .mm-geo-mode-btn:hover{background:#ecf8f3;border-color:#146858}
+#view-mindmap .mm-geo-mode-btn.active{background:#126858;border-color:#126858;color:#fff}
+#view-mindmap .mm-ch-norms{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 </style>
 <style id="mindmap-css">
 /* 知识导图与历年考情总览（宽松护眼，完全跟随 study-format.js --sf-scale 缩放） */
@@ -4338,8 +4365,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
   const soilModelKeys=['thu_sm23_0_00','thu_sm23_1_04','thu_sm23_2_17','thu_sm23_3_22',
     'thu_sm23_4_35','thu_sm23_5_40','thu_sm23_6_47','thu_sm23_7_54','thu_sm23_8_64','tlm3_03_019','jx26_085'];
   function soilExtras(n){
-    const links=soilPairs.get(n.note_key);
-    const related=links?examNotes().filter(x=>links.has(x.note_key)):[];
+    const links=new Set(soilPairs.get(n.note_key)||[]);
+    const crossSibs=geoCross.data?.note_links?.[n.note_key]?.s||[];
+    for(const sk of crossSibs)links.add(sk);
+    const related=links.size?examNotes().filter(x=>links.has(x.note_key)):[];
     let out='';
     if(related.length){
       out='<div class="sn-tags soil-related">'+related.map(x=>
@@ -4392,6 +4421,13 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if ((prof === "geotech_pro" || prof === "geotech_basic") && n.std_ref) {
       html += `<div class="notice"><b>📜 规范精确条文（含附录/条文说明）：</b>${field(n.std_ref)}</div>`;
     }
+    if (prof === "geotech_pro") {
+      ensureGeoCrossLinks();
+      const gLinks = getNoteNormLinks(n);
+      if (gLinks.length) {
+        html += renderGeoNormStrip(gLinks, "📘 关联规范直达", n.title || "知识卡片", idPrefix === "popup" ? n.id : "");
+      }
+    }
     if ((prof === "geotech_pro" || prof === "geotech_basic") && n.soil_link) {
       html += `<div class="notice"><b>🧱 土力学底层物理模型与对应关系：</b>${field(n.soil_link)}</div>`;
     }
@@ -4407,7 +4443,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     // 正文 100% 平权展示（支持【】遮罩挖空）
     html += `<div class="sn-card-body">${renderClozeHtml(n.content || "", enableMask)}</div>`;
 
-    if(prof==='geotech_pro' && (soilBooks.includes(n.course)||soilPairs.has(n.note_key)))html+=soilExtras(n);
+    if(prof==='geotech_pro')html+=soilExtras(n);
 
     // 一建 / 一造：底部讲义口诀外挂折叠块（无则不占空间）
     if (prof === "jian_zao" && n.guide_note && n.guide_note.trim()) {
@@ -4530,6 +4566,11 @@ progress{width:100%;height:7px;accent-color:#16745b}
       if (item.qualitative_break) blocks.push(`<div class="examiner-block"><b>🧭 定性破题（第一步锁定规范与章节）</b>${renderClozeHtml(item.qualitative_break, false)}</div>`);
       if (item.hidden_conditions) blocks.push(`<div class="examiner-block trap-block"><b>🔍 隐含条件挖掘</b>${renderClozeHtml(item.hidden_conditions, false)}</div>`);
       if (item.std_chain || item.std_ref) blocks.push(`<div class="examiner-block"><b>📜 规范定位链路（精确到条款及条文说明）</b>${renderClozeHtml(item.std_chain || item.std_ref, false)}</div>`);
+      if (prof === "geotech_pro") {
+        ensureGeoCrossLinks();
+        const qNorms = getQuizNormLinks(item);
+        if (qNorms.length) blocks.push(renderGeoNormStrip(qNorms, "📘 翻规范直达（开卷速查）", item.title || "真题解析", ""));
+      }
       if (item.calc_pitfalls) blocks.push(`<div class="examiner-block trap-block"><b>⚠️ 计算避坑点（单位 / 系数 / 荷载组合）</b>${renderClozeHtml(item.calc_pitfalls, false)}</div>`);
     } else {
       if (item.examiner_intent) blocks.push(`<div class="examiner-block"><b>🎯 考官出题意图</b>${renderClozeHtml(item.examiner_intent, false)}</div>`);
@@ -6240,8 +6281,15 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
 
     const renderLinkedNotesChips = item => {
       let linked = getNotesForQuiz(item);
-      if (!linked.length) return item.chapter ? `<button type="button" class="tag-link" data-jump-point-notes="${esc(item.chapter)}">📍 ${esc(item.chapter)}</button>` : "";
-      return linked.map(ln => `<button type="button" class="chip-btn anchor-chip" data-open-linked-note="${ln.id}" title="点击弹窗查看对应蒸馏知识卡片与原书页码">📌 ${esc(ln.title)}${ln.pdf_anchor ? ` · ${esc(ln.pdf_anchor)}` : ""}</button>`).join(" ");
+      let base = !linked.length
+        ? (item.chapter ? `<button type="button" class="tag-link" data-jump-point-notes="${esc(item.chapter)}">📍 ${esc(item.chapter)}</button>` : "")
+        : linked.map(ln => `<button type="button" class="chip-btn anchor-chip" data-open-linked-note="${ln.id}" title="点击弹窗查看对应蒸馏知识卡片与原书页码">📌 ${esc(ln.title)}${ln.pdf_anchor ? ` · ${esc(ln.pdf_anchor)}` : ""}</button>`).join(" ");
+      if (prof === "geotech_pro") {
+        ensureGeoCrossLinks();
+        const qNorms = getQuizNormLinks(item);
+        if (qNorms.length) base += " " + renderGeoNormChipsInline(qNorms, item.title || "习题", "", true);
+      }
+      return base;
     };
 
     const renderSourceBadge = item => {
@@ -6725,6 +6773,167 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     return html.join("");
   }
 
+  /* 岩土专业四维联动图谱引擎（data/geotech_pro/cross_links.json） */
+  const geoCross = {
+    data: null,
+    loading: false,
+    pendingScrollQ: "",
+    normCardScope: "ch", // "ch" | "all"
+    normCardCourse: "全部",
+    returnCtx: null // { view, scrollY, noteId, label }
+  };
+  function ensureGeoCrossLinks() {
+    if (geoCross.data || geoCross.loading) return;
+    geoCross.loading = true;
+    fetch("data/geotech_pro/cross_links.json")
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        geoCross.data = d || { modules: [], distilled: {}, note_links: {}, quiz_links: {} };
+        geoCross.loading = false;
+        if (getExamProfile() === "geotech_pro") {
+          if ($("#view-knowledge")?.classList.contains("active")) renderKnowledge();
+          if ($("#view-standards")?.classList.contains("active")) renderGeotechNorms();
+          if ($("#view-mindmap")?.classList.contains("active")) renderMindmap();
+          if ($("#view-quiz")?.classList.contains("active")) renderQuiz();
+        }
+      })
+      .catch(() => { geoCross.data = { modules: [], distilled: {}, note_links: {}, quiz_links: {} }; geoCross.loading = false; });
+  }
+  function getGeoNormObj(idx) {
+    const nIdx = Number(idx);
+    return (data.geotech_norms || []).find(x => Number(x.norm_index) === nIdx)
+      || INITIAL_GEOTECH_NORMS.find(x => Number(x.norm_index) === nIdx)
+      || null;
+  }
+  function shortNormCode(code) {
+    const m = String(code || "").match(/([A-Z]+(?:\/[A-Z]+)?\s*\d+(?:\.\d+)?)/i);
+    return m ? m[1].replace(/\s+/g, " ") : String(code || "").slice(0, 12);
+  }
+  function expandNormTriples(arr) {
+    if (!Array.isArray(arr) || !arr.length) return [];
+    const dist = geoCross.data?.distilled || {};
+    return arr.map(([idx, chId, hint]) => {
+      const obj = getGeoNormObj(idx);
+      const dInfo = dist[String(idx)] || null;
+      const chLabel = (dInfo && chId && dInfo.chapters?.[chId]) ? dInfo.chapters[chId] : "";
+      return {
+        idx: Number(idx),
+        code: obj?.code || dInfo?.code || ("规范 #" + idx),
+        shortCode: shortNormCode(obj?.code || dInfo?.code || ""),
+        name: obj?.name || dInfo?.name || "",
+        chId: chId || "",
+        chLabel,
+        hint: hint || "",
+        distilled: !!dInfo
+      };
+    });
+  }
+  function getNoteNormLinks(note) {
+    if (!note?.note_key || !geoCross.data?.note_links) return [];
+    return expandNormTriples(geoCross.data.note_links[note.note_key]?.n || []);
+  }
+  function getQuizNormLinks(quiz) {
+    if (!quiz) return [];
+    if (quiz.quiz_key && geoCross.data?.quiz_links?.[quiz.quiz_key]) {
+      return expandNormTriples(geoCross.data.quiz_links[quiz.quiz_key].n || []);
+    }
+    const linked = getNotesForQuiz(quiz);
+    const seen = new Set(), out = [];
+    for (const ln of linked) {
+      for (const item of getNoteNormLinks(ln)) {
+        if (seen.has(item.idx)) continue;
+        seen.add(item.idx);
+        out.push(item);
+        if (out.length >= 3) return out;
+      }
+    }
+    return out;
+  }
+  function renderGeoNormChipsInline(links, fromLabel = "", returnNoteId = "", compact = false) {
+    return links.map(l => {
+      const cls = "geo-norm-chip" + (l.distilled ? " is-distilled" : " is-map") + (compact ? " compact" : "");
+      const chShort = l.chLabel ? l.chLabel.replace(/（.*?）/g, "").slice(0, compact ? 10 : 18) : (l.hint ? l.hint.slice(0, 14) : l.name.slice(0, 10));
+      const clauseTag = l.hint && /^([A-Z]\.\d+|\d+\.\d+)/.test(l.hint) ? (" §" + l.hint) : "";
+      const txt = (l.distilled ? "✦ " : "§ ") + (l.shortCode || l.name.slice(0, 8)) + (clauseTag || (chShort ? (" · " + chShort) : ""));
+      const tip = l.code + "《" + l.name + "》" + (l.chLabel ? (" → " + l.chLabel) : "") + (l.distilled ? "（已分章精蒸，点击直达正文）" : "（点击定位到50本规范作战地图）");
+      return `<button type="button" class="${cls}" data-jump-norm="${l.idx}" data-jump-ch="${esc(l.chId)}" data-jump-q="${esc(l.hint)}" data-jump-from="${esc(fromLabel)}" data-jump-note-id="${esc(returnNoteId)}" title="${esc(tip)}">${esc(txt)} ↗</button>`;
+    }).join("");
+  }
+  function renderGeoNormStrip(links, label = "📘 关联规范直达", fromLabel = "", returnNoteId = "") {
+    if (!links?.length) return "";
+    return `<div class="geo-norm-strip"><span class="geo-norm-strip-label">${esc(label)}：</span>${renderGeoNormChipsInline(links, fromLabel, returnNoteId, false)}</div>`;
+  }
+  function getNormLinkedNotes(normIdx, activeChId = "") {
+    const nl = geoCross.data?.note_links;
+    if (!nl) return { all: [], inCh: [] };
+    const nIdx = Number(normIdx);
+    const notes = examNotes();
+    const all = [], inCh = [];
+    for (const n of notes) {
+      const rec = n.note_key ? nl[n.note_key] : null;
+      if (!rec || !Array.isArray(rec.n)) continue;
+      const hit = rec.n.find(x => Number(x[0]) === nIdx);
+      if (!hit) continue;
+      const entry = { note: n, chId: hit[1] || "", hint: hit[2] || "" };
+      all.push(entry);
+      if (activeChId && activeChId !== "__all__" && entry.chId === activeChId) inCh.push(entry);
+    }
+    return { all, inCh };
+  }
+  function tryScrollNormClause() {
+    const q = (geoCross.pendingScrollQ || "").trim();
+    if (!q || !/^([A-Z]\.\d+|\d+\.\d+)/.test(q)) { geoCross.pendingScrollQ = ""; return; }
+    const box = $("#normDetailCol .norm-md-preview");
+    if (!box) return;
+    const els = [...box.querySelectorAll("h2,h3,h4,strong,td,p,li")];
+    const target = els.find(el => el.textContent && el.textContent.includes(q));
+    if (target) {
+      geoCross.pendingScrollQ = "";
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.remove("norm-clause-flash");
+      void target.offsetWidth;
+      target.classList.add("norm-clause-flash");
+    }
+  }
+  function jumpToNormClause(normIdx, chId = "", hint = "", fromLabel = "", returnNoteId = "") {
+    const activeViewEl = $(".view.active");
+    const prevView = activeViewEl ? activeViewEl.id.replace(/^view-/, "") : "knowledge";
+    geoCross.returnCtx = {
+      view: prevView,
+      scrollY: window.scrollY || 0,
+      noteId: returnNoteId || "",
+      label: fromLabel || (prevView === "mindmap" ? "知识导图总览" : prevView === "quiz" ? "真题与练习库" : "蒸馏知识卡片")
+    };
+    if (typeof closeModal === "function") closeModal();
+    ensureGeoCrossLinks();
+    ensureGeotechNorms();
+    ensureNormManifest();
+    activeStdTab = "norms";
+    selectedNormIndex = Number(normIdx);
+    normPackState.q = "";
+    normPackState.onlyMandatory = false;
+    geoCross.normCardScope = chId ? "ch" : "all";
+    geoCross.normCardCourse = "全部";
+    if (chId) normPackState.activeCh.set(String(normIdx), chId);
+    geoCross.pendingScrollQ = /^([A-Z]\.\d+|\d+\.\d+)/.test(hint || "") ? hint : "";
+    switchView("standards");
+    renderGeotechNorms();
+    setTimeout(() => {
+      $("#normDetailCol")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      tryScrollNormClause();
+    }, 120);
+  }
+  function returnFromNormJump() {
+    const ctx = geoCross.returnCtx;
+    if (!ctx) return;
+    geoCross.returnCtx = null;
+    switchView(ctx.view || "knowledge");
+    setTimeout(() => {
+      window.scrollTo({ top: ctx.scrollY || 0, behavior: "instant" });
+      if (ctx.noteId) openLinkedNotePopup(ctx.noteId);
+    }, 60);
+  }
+
   /* 内置分章规范精蒸包加载器（data/geotech_pro/norms/manifest.json + norm_XX.json） */
   const normPackState = {
     manifest: null,
@@ -6761,7 +6970,10 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
         normPackState.loading.delete(key);
         if (d) {
           normPackState.cache.set(key, d);
-          if (selectedNormIndex === Number(idx) && $("#view-standards")?.classList.contains("active")) renderGeotechNorms();
+          if (selectedNormIndex === Number(idx) && $("#view-standards")?.classList.contains("active")) {
+            renderGeotechNorms();
+            setTimeout(tryScrollNormClause, 80);
+          }
         }
       })
       .catch(() => { normPackState.loading.delete(key); });
@@ -6772,7 +6984,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     // 按二级/三级标题拆块过滤，保留命中的条款整块（含附表和条文说明）
     const blocks = String(md || "").split(/(?=\n#{2,3}\s)/);
     const kept = blocks.filter(b => {
-      if (onlyMandatory && !b.includes("🔴【强条】")) return false;
+      if (onlyMandatory && !/🔴\s*(?:\*\*)?【(?:原)?强条】/.test(b)) return false;
       if (ql && !b.toLowerCase().includes(ql)) return false;
       return true;
     });
@@ -6866,10 +7078,15 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     return "memory";
   }
   function getNormLinkedQuizzes(norm, qType = "all") {
-    let baseCode = String(norm.code || "").split(/[(\s]/)[0].trim();
+    const nIdx = Number(norm.norm_index);
+    const codeM = String(norm.code || "").match(/([A-Z]+(?:\/[A-Z]+)?\s*\d+(?:\.\d+)?)/i);
+    const baseCode = codeM ? codeM[1].replace(/\s+/g, "").toLowerCase() : "";
+    const ql = geoCross.data?.quiz_links || {};
     let list = examQuizzes().filter(q => {
-      let hay = [q.std_ref, q.title, q.content, q.ai_analysis].join(" ");
-      return (baseCode && baseCode.length >= 4 && hay.includes(baseCode)) || (norm.name && hay.includes(norm.name));
+      if (q.quiz_key && ql[q.quiz_key]?.n?.some(x => Number(x[0]) === nIdx)) return true;
+      let hay = [q.std_ref, q.std_chain, q.title, q.question, q.content, q.ai_analysis].join(" ");
+      let hayCompact = hay.replace(/\s+/g, "").toLowerCase();
+      return (baseCode && baseCode.length >= 5 && hayCompact.includes(baseCode)) || (norm.name && hay.includes(norm.name));
     });
     if (window.geotechNormsExt && typeof window.geotechNormsExt.getQuestions === "function") {
       try {
@@ -6902,6 +7119,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   function renderGeotechNorms() {
     ensureGeotechNorms();
     ensureNormManifest();
+    ensureGeoCrossLinks();
     let allNorms = [...(data.geotech_norms || [])];
     $("#archivePills").innerHTML = ["全部目录",...archiveNames].map((label,i) =>
       '<button type="button" class="norm-tier-pill '+(archiveFilter===i-1?"active":"")+'" data-archive-group="'+(i-1)+'">'+label+' · '+(i?allNorms.filter(n=>archiveGroup(n)===i-1).length:allNorms.length)+'</button>').join("");
@@ -6988,9 +7206,48 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     let isDone = (cur.skill_status || "待提纯") === "已成丹" || !!curPackMeta;
     let idxLabel = Number(cur.norm_index) === 0 ? "手册" : `序号 ${cur.norm_index}`;
     let linkedQuizzes = getNormLinkedQuizzes(cur, normQuestionTypeFilter);
+    let activeNormChId = normPackState.activeCh.get(String(cur.norm_index)) || (normPackState.cache.get(String(cur.norm_index))?.chapters?.[0]?.id || "");
+    let linkedNotesPack = getNormLinkedNotes(cur.norm_index, activeNormChId);
+    let noteScopeList = (curPackMeta && geoCross.normCardScope === "ch" && activeNormChId && activeNormChId !== "__all__" && linkedNotesPack.inCh.length)
+      ? linkedNotesPack.inCh : linkedNotesPack.all;
+    let noteCourses = [...new Set(noteScopeList.map(x => x.note.course || "其他"))];
+    let filteredNoteList = geoCross.normCardCourse === "全部" || !noteCourses.includes(geoCross.normCardCourse)
+      ? noteScopeList : noteScopeList.filter(x => (x.note.course || "其他") === geoCross.normCardCourse);
+    let returnBarHtml = geoCross.returnCtx ? `
+      <div class="norm-return-bar">
+        <span>🔖 已从「<b>${esc(geoCross.returnCtx.label)}</b>」定位到本规范</span>
+        <button type="button" class="chip-btn primary-chip" data-norm-return="1">← 返回刚才的学习位置</button>
+      </div>` : "";
+    let linkedNotesHtml = linkedNotesPack.all.length ? `
+      <details class="norm-linked-cards" ${linkedNotesPack.all.length <= 24 || geoCross.normCardScope === "ch" ? "open" : ""}>
+        <summary style="cursor:pointer;font-weight:750;font-size:.95rem;color:#124c41;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>📚 关联教材与讲义知识卡片（本规范共 ${linkedNotesPack.all.length} 张${curPackMeta && linkedNotesPack.inCh.length ? ` · 当前精蒸章 ${linkedNotesPack.inCh.length} 张` : ""}）</span>
+          <span style="font-size:.8rem;color:#4f6f68;font-weight:500">点卡片弹窗精读，不离开本规范 ▾</span>
+        </summary>
+        <div class="norm-linked-cards-head" style="margin-top:10px">
+          <div class="sn-tags">
+            ${curPackMeta && linkedNotesPack.inCh.length ? `
+              <button type="button" class="norm-ch-pill${geoCross.normCardScope === "ch" ? " active" : ""}" data-norm-card-scope="ch">📌 仅看当前精蒸章（${linkedNotesPack.inCh.length}）</button>
+              <button type="button" class="norm-ch-pill${geoCross.normCardScope === "all" ? " active" : ""}" data-norm-card-scope="all">📚 本规范全部（${linkedNotesPack.all.length}）</button>
+            ` : ""}
+            <button type="button" class="norm-ch-pill${geoCross.normCardCourse === "全部" || !noteCourses.includes(geoCross.normCardCourse) ? " active" : ""}" data-norm-card-course="全部">全部书目</button>
+            ${noteCourses.map(c => `<button type="button" class="norm-ch-pill${geoCross.normCardCourse === c ? " active" : ""}" data-norm-card-course="${esc(c)}">${esc(c.replace(/（.*?）/g, ""))}（${noteScopeList.filter(x => (x.note.course || "其他") === c).length}）</button>`).join("")}
+          </div>
+        </div>
+        <div class="norm-linked-cards-grid">
+          ${filteredNoteList.slice(0, 80).map(({ note, hint }) => `
+            <button type="button" class="norm-linked-card-btn" data-open-linked-note="${esc(note.id)}">
+              <span class="norm-linked-card-src">${esc((note.course || "").replace(/（.*?）/g, ""))}${hint ? ` · ${esc(hint.slice(0, 14))}` : ""}</span>
+              <span class="norm-linked-card-ttl">${esc(note.title)}</span>
+              <span class="norm-linked-card-meta">${esc(note.topic || note.chapter || "")}${note.pdf_anchor ? ` · ${esc(note.pdf_anchor)}` : ""}</span>
+            </button>`).join("")}
+        </div>
+        ${filteredNoteList.length > 80 ? `<div style="font-size:.82rem;color:#5a746f;margin-top:8px">当前筛选共 ${filteredNoteList.length} 张，已展示前 80 张，可切换上方书目或按精蒸章节缩小范围。</div>` : ""}
+      </details>` : "";
 
     detailCol.innerHTML = `
       <div class="norm-detail-pane">
+        ${returnBarHtml}
         <div class="norm-detail-head">
           <div>
             <div class="norm-title-row" style="margin-bottom:4px">
@@ -7030,6 +7287,8 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
 
         ${curPackMeta ? renderBuiltInNormPack(cur.norm_index) : ""}
 
+        ${linkedNotesHtml}
+
         <div class="norm-skill-head">
           <h3>⚗️ ${curPackMeta ? "个人补充笔记 / 自定义 Skill 规则" : "蒸馏 Skill 规则库（Trigger / SOP / 排雷反例）"}</h3>
           <div class="sn-tags">
@@ -7068,12 +7327,12 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
           ${linkedQuizzes.length ? `
             <div class="card-feed" style="gap:8px">
               ${linkedQuizzes.map(q => `
-                <div class="manage-row" style="flex-direction:column;align-items:stretch;gap:4px">
+                <div class="manage-row" style="flex-direction:column;align-items:stretch;gap:4px;cursor:pointer" data-open-linked-quiz="${esc(q.id)}">
                   <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
-                    <b style="font-size:13px">${esc(q.title || "关联真题")}</b>
+                    <b style="font-size:13px;color:var(--accent)">${esc(q.title || "关联真题")} ↗</b>
                     <span class="norm-mod-tag">${detectQuizQType(q) === "calc" ? "计算" : "记忆"}</span>
                   </div>
-                  <div style="font-size:12px;color:var(--text-sub)">${esc((q.content || "").slice(0, 120))}${(q.content || "").length > 120 ? "…" : ""}</div>
+                  <div style="font-size:12px;color:var(--text-sub)">${esc((q.question || q.content || "").slice(0, 120))}${(q.question || q.content || "").length > 120 ? "…" : ""}</div>
                 </div>`).join("")}
             </div>` : `
             <div class="empty" style="padding:16px">
@@ -9043,6 +9302,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     filter: "all",
     q: "",
     mode: "tree",
+    geoGroup: "module", // "module" (按9大考纲专题整合) | "book" (按11本原始书目)
     expanded: new Set(),
     initedFor: "",
     dec: { jd: null, az: null, jdLoading: false, azLoading: false }
@@ -9261,6 +9521,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     const root = $("#mindmapRoot");
     if (!root) return;
     ensureMindmapDeconstruct();
+    if (data.active_exam_id === "exam_geotech_pro") ensureGeoCrossLinks();
 
     const eid = data.active_exam_id;
     if (mmState.examId !== eid) {
@@ -9284,12 +9545,28 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     const { hitsById, earlyById } = buildMindmapExamIndex(notes);
     const revMap = new Map((data.reviews || []).filter(r => r.item_type !== "quiz").map(r => [r.ref_id, r]));
 
-    // 课程顺序 & 颜色
+    // 岩土专业支持「按 9 大考纲专题整合（跨11本书 + 7大核心规范）」与「按 11 本书分看」双视图
+    const isGeoModView = eid === "exam_geotech_pro" && mmState.geoGroup === "module" && !!geoCross.data?.modules?.length;
+    const geoModMeta = new Map((geoCross.data?.modules || []).map(m => [m.id, m]));
+    const getGroupName = n => {
+      if (!isGeoModView) return n.course || "未分科";
+      const mid = geoCross.data?.note_links?.[n.note_key]?.m || "M2";
+      const mo = geoModMeta.get(mid);
+      return mo ? (mo.id + " · " + mo.name) : "M2 · 土力学与基本原理";
+    };
     const courseNames = [];
-    for (const n of notes) {
-      const c = n.course || "未分科";
-      if (!courseNames.includes(c)) courseNames.push(c);
+    if (isGeoModView) {
+      for (const mo of (geoCross.data.modules || [])) {
+        const nm = mo.id + " · " + mo.name;
+        if (notes.some(n => getGroupName(n) === nm)) courseNames.push(nm);
+      }
+    } else {
+      for (const n of notes) {
+        const c = n.course || "未分科";
+        if (!courseNames.includes(c)) courseNames.push(c);
+      }
     }
+    if (mmState.course !== "全部" && !courseNames.includes(mmState.course)) mmState.course = "全部";
     const palettes = [
       { ac: "#0e6b5b", bg: "#eef9f5" },
       { ac: "#34569e", bg: "#eff4ff" },
@@ -9300,7 +9577,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     const coursePal = new Map(courseNames.map((c, i) => [c, palettes[i % palettes.length]]));
 
     // 全局统计（当前筛选科目范围）
-    const scopedNotes = mmState.course === "全部" ? notes : notes.filter(n => (n.course || "未分科") === mmState.course);
+    const scopedNotes = mmState.course === "全部" ? notes : notes.filter(n => getGroupName(n) === mmState.course);
     let testedCnt = 0, highFreqCnt = 0, caseNodeCnt = 0, totalHitLinks = 0;
     for (const n of scopedNotes) {
       const hs = hitsById.get(n.id) || [];
@@ -9310,20 +9587,22 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       totalHitLinks += hs.length;
     }
 
-    // 按 (course, topic) 分章，章内按 chapter 分节
+    // 按 (course, topic) 分章（岩土专题整合模式下：章=考纲专题，节=各教材/讲义书目，实现跨书一站聚合）
     const chOrder = [];
     const chMap = new Map();
     for (const n of scopedNotes) {
-      const course = n.course || "未分科";
-      const topic = n.topic || n.chapter || "核心考点";
-      const chKey = course + "||" + topic;
+      const course = getGroupName(n);
+      const modId = isGeoModView ? (geoCross.data?.note_links?.[n.note_key]?.m || "M2") : "";
+      const topic = isGeoModView ? (geoModMeta.get(modId)?.name || course) : (n.topic || n.chapter || "核心考点");
+      const chKey = (isGeoModView ? ("MOD||" + modId) : (course + "||" + topic));
       if (!chMap.has(chKey)) {
-        const chObj = { key: chKey, course, topic, sections: new Map(), secOrder: [], total: 0, tested: 0, hitSum: 0, caseHits: 0 };
+        const mo = isGeoModView ? geoModMeta.get(modId) : null;
+        const chObj = { key: chKey, course, topic, modId, modMeta: mo, realCourse: n.course || "", sections: new Map(), secOrder: [], total: 0, tested: 0, hitSum: 0, caseHits: 0 };
         chMap.set(chKey, chObj);
         chOrder.push(chObj);
       }
       const ch = chMap.get(chKey);
-      const secName = n.chapter || topic;
+      const secName = isGeoModView ? ((n.course || "教材") + " · " + (n.topic || n.chapter || "")) : (n.chapter || topic);
       if (!ch.sections.has(secName)) {
         ch.sections.set(secName, []);
         ch.secOrder.push(secName);
@@ -9353,8 +9632,10 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       if (mmState.filter === "case" && !hits.some(h => h.kind === "case")) return false;
       if (mmState.filter === "untested" && (hits.length > 0 || early.length > 0)) return false;
       if (!qStr) return true;
+      const gNorms = eid === "exam_geotech_pro" ? getNoteNormLinks(note) : [];
       const hay = [
-        ch.course, ch.topic, note.chapter || "", note.title || "",
+        ch.course, ch.topic, note.course || "", note.chapter || "", note.title || "",
+        gNorms.map(g => g.code + " " + g.name + " " + g.chLabel + " " + g.hint).join(" "),
         hits.map(h => h.label + " " + (h.tip || "")).join(" "),
         early.length ? ("20" + early.join(" 20")) : ""
       ].join(" ").toLowerCase();
@@ -9388,7 +9669,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       ? "已汇总 2020–2026（含2022补考）共 8 套真题 + 40 道案例深度解构"
       : (eid === "exam_cost_install"
         ? "已汇总 2021–2026 安装真题（560题）+ 2022–2026 公共案例 + 2013–2025 安装案例 + 早期考频"
-        : "已自动关联当前考试空间的全部真题与练习记录");
+        : "已打通 11 本教材讲义（862 张卡）↔ 7 大核心精蒸规范（65 章）↔ 188 道配套习题双向直达");
 
     const renderBadge = h => {
       const tip = esc(h.tip || h.label);
@@ -9428,14 +9709,17 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
               const earlyHtml = early.length
                 ? `<span class="mm-yr early" title="233精讲标注的早期考过年份">早期: ${esc(early.join("/"))}年</span>`
                 : "";
-              const emptyHtml = (!hits.length && !early.length) ? '<span class="mm-yr none">暂未直接出题</span>' : "";
+              const geoNormHtml = eid === "exam_geotech_pro"
+                ? renderGeoNormChipsInline(getNoteNormLinks(note).slice(0, 2), note.title || "知识导图", note.id, true)
+                : "";
+              const emptyHtml = (!hits.length && !early.length && !geoNormHtml) ? '<span class="mm-yr none">暂未直接出题</span>' : "";
               return `
                 <div class="${leafCls}">
                   <div class="mm-leaf-main">
                     <span class="mm-node-dot" aria-hidden="true"></span>
                     <button type="button" class="mm-leaf-title" data-open-linked-note="${esc(note.id)}" title="点击预览完整知识卡片">${esc(note.title)}${masteryHtml}</button>
                   </div>
-                  <div class="mm-years">${freqHtml}${badgesHtml}${earlyHtml}${emptyHtml}</div>
+                  <div class="mm-years">${geoNormHtml}${freqHtml}${badgesHtml}${earlyHtml}${emptyHtml}</div>
                 </div>`;
             }).join("")}
           </div>
@@ -9448,13 +9732,14 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
             <div class="mm-ch-title-wrap">
               ${courseNames.length > 1 ? `<div class="mm-ch-course">${esc(ch.course)}</div>` : ""}
               <div class="mm-ch-title">${esc(ch.topic)}</div>
+              ${ch.modMeta ? `<div class="mm-ch-norms">${renderGeoNormChipsInline(expandNormTriples((ch.modMeta.core_norms || []).map(i => [i, "", ""])), ch.topic, "", true)}</div>` : ""}
             </div>
             <div class="mm-ch-meta">
               <span class="mm-chip">${hasFilter ? (ch.visCount + "/" + ch.total) : ch.total} 个知识点</span>
               <span class="mm-chip hit">${ch.tested} 个考过真题</span>
               ${ch.hitSum ? `<span class="mm-chip">命中 ${ch.hitSum} 题</span>` : ""}
               ${ch.caseHits ? `<span class="mm-chip case">🔴 案例 ${ch.caseHits} 次</span>` : ""}
-              <button type="button" class="mm-jump-ch" data-mm-jump-course="${esc(ch.course)}" data-mm-jump-topic="${esc(ch.topic)}" title="跳转到蒸馏知识库精读本章全部卡片">精读本章 →</button>
+              ${!isGeoModView ? `<button type="button" class="mm-jump-ch" data-mm-jump-course="${esc(ch.course)}" data-mm-jump-topic="${esc(ch.topic)}" title="跳转到蒸馏知识库精读本章全部卡片">精读本章 →</button>` : ""}
             </div>
           </div>
           <div class="mm-ch-body">${secHtml}</div>
@@ -9478,11 +9763,16 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
         </div>
       </div>
 
+      ${eid === "exam_geotech_pro" ? `
+        <div class="mm-geo-mode">
+          <button type="button" class="mm-geo-mode-btn${mmState.geoGroup === "module" ? " active" : ""}" data-mm-geo-group="module">🧭 按 9 大考纲专题整合（跨 11 本书 + 7 大核心规范）</button>
+          <button type="button" class="mm-geo-mode-btn${mmState.geoGroup === "book" ? " active" : ""}" data-mm-geo-group="book">📚 按 11 本原始书目分看</button>
+        </div>` : ""}
       ${courseNames.length > 1 ? `
         <div class="mm-courses">
-          <button type="button" class="mm-course-btn${mmState.course === "全部" ? " active" : ""}" data-mm-course="全部">全部科目（${notes.length}）</button>
+          <button type="button" class="mm-course-btn${mmState.course === "全部" ? " active" : ""}" data-mm-course="全部">${isGeoModView ? "全部 9 大专题" : "全部科目"}（${notes.length}）</button>
           ${courseNames.map(c => {
-            const cnt = notes.filter(n => (n.course || "未分科") === c).length;
+            const cnt = notes.filter(n => getGroupName(n) === c).length;
             return `<button type="button" class="mm-course-btn${mmState.course === c ? " active" : ""}" data-mm-course="${esc(c)}">${esc(c)}（${cnt}）</button>`;
           }).join("")}
         </div>` : ""}
@@ -9559,8 +9849,21 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if (fBtn) { mmState.filter = fBtn.dataset.mmFilter; renderMindmap(); return; }
     const mBtn = e.target.closest("[data-mm-mode]");
     if (mBtn) { mmState.mode = mBtn.dataset.mmMode; renderMindmap(); return; }
+    const jNorm = e.target.closest("[data-jump-norm]");
+    if (jNorm) {
+      e.stopPropagation();
+      jumpToNormClause(Number(jNorm.dataset.jumpNorm), jNorm.dataset.jumpCh || "", jNorm.dataset.jumpQ || "", jNorm.dataset.jumpFrom || "", jNorm.dataset.jumpNoteId || "");
+      return;
+    }
+    if (e.target.closest("[data-norm-return]")) { returnFromNormJump(); return; }
+    const ncScope = e.target.closest("[data-norm-card-scope]");
+    if (ncScope) { geoCross.normCardScope = ncScope.dataset.normCardScope; geoCross.normCardCourse = "全部"; renderGeotechNorms(); return; }
+    const ncCourse = e.target.closest("[data-norm-card-course]");
+    if (ncCourse) { geoCross.normCardCourse = ncCourse.dataset.normCardCourse; renderGeotechNorms(); return; }
+    const geoGrp = e.target.closest("[data-mm-geo-group]");
+    if (geoGrp) { mmState.geoGroup = geoGrp.dataset.mmGeoGroup; mmState.course = "全部"; mmState.initedFor = ""; renderMindmap(); return; }
     const nCh = e.target.closest("[data-norm-ch]");
-    if (nCh && selectedNormIndex !== null) { normPackState.activeCh.set(String(selectedNormIndex), nCh.dataset.normCh); renderGeotechNorms(); return; }
+    if (nCh && selectedNormIndex !== null) { normPackState.activeCh.set(String(selectedNormIndex), nCh.dataset.normCh); geoCross.normCardCourse = "全部"; renderGeotechNorms(); return; }
     if (e.target.closest("[data-norm-only-m]")) { normPackState.onlyMandatory = !normPackState.onlyMandatory; renderGeotechNorms(); return; }
     if (e.target.closest("[data-norm-clear-q]")) { normPackState.q = ""; normPackState.onlyMandatory = false; renderGeotechNorms(); return; }
   });
