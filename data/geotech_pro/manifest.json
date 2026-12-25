@@ -1,5 +1,5 @@
 {
-  "version": "geotech.knowledge.11",
+  "version": "geotech.knowledge.12",
   "packs": [
     {
       "id": "geotech_pro_jcgc_ch01_v1",
@@ -114,6 +114,12 @@
       "exam_id": "exam_geotech_pro",
       "file": "data/geotech_pro/past_cases_2024.json",
       "title": "历年案例真题 · 2024年（上下午50题）"
+    },
+    {
+      "id": "geotech_pro_past_cases_2023_v1",
+      "exam_id": "exam_geotech_pro",
+      "file": "data/geotech_pro/past_cases_2023.json",
+      "title": "历年案例真题 · 2023年（上下午50题）"
     }
   ]
 }
