@@ -1,5 +1,5 @@
 {
-  "version": "geotech.knowledge.7",
+  "version": "geotech.knowledge.11",
   "packs": [
     {
       "id": "geotech_pro_jcgc_ch01_v1",
@@ -96,6 +96,24 @@
       "exam_id": "exam_geotech_pro",
       "file": "data/geotech_pro/fei27.json",
       "title": "费曼案例一点通（2027 · 上册）"
+    },
+    {
+      "id": "geotech_pro_past_cases_2026_v1",
+      "exam_id": "exam_geotech_pro",
+      "file": "data/geotech_pro/past_cases_2026.json",
+      "title": "历年案例真题 · 2026年（上下午50题）"
+    },
+    {
+      "id": "geotech_pro_past_cases_2025_v1",
+      "exam_id": "exam_geotech_pro",
+      "file": "data/geotech_pro/past_cases_2025.json",
+      "title": "历年案例真题 · 2025年（上下午50题）"
+    },
+    {
+      "id": "geotech_pro_past_cases_2024_v1",
+      "exam_id": "exam_geotech_pro",
+      "file": "data/geotech_pro/past_cases_2024.json",
+      "title": "历年案例真题 · 2024年（上下午50题）"
     }
   ]
 }

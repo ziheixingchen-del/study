@@ -4534,18 +4534,25 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
 
   /* 弹窗快速刷关联题目（从点到题） */
+  function renderGeoRichText(str) {
+    return renderSimpleMarkdown(String(str || ""));
+  }
+  function renderGeoInlineMath(str) {
+    return String(esc(str || "")).replace(/(?<!\\)\$([^$\n]+?)(?<!\\)\$/g, (_, m) => renderKatexSafe(m, false));
+  }
   function openQuizQuickPopup(quizId) {
     let q = (data.quizzes || []).find(x => x.id === quizId);
     q=jdView(q);if (!q) { toast("未找到该题目"); return; }
     let prof = getExamProfile();
+    let isGeoCase = prof === "geotech_pro" && String(q.quiz_key || "").startsWith("gt_case_");
     openModal(`${q.source_type === "ai_variant" ? "🤖 AI 变式题" : "📜 历年真题"} · ${q.title}`, `
       <div>
         <div class="sn-tags" style="margin-bottom:10px">
           <span class="gene-badge ${q.source_type === "ai_variant" ? "gene-variant" : "gene-past"}">${q.source_type === "ai_variant" ? `AI 变式题${q.variant_subtype ? " · " + esc(q.variant_subtype) : ""}` : "历年真题"}</span>
           <span class="sn-badge">${esc(q.course)} · ${esc(q.chapter || "")}</span>
         </div>
-        <div class="sn-card-body" style="margin-bottom:10px">${jdRich(esc(q.question || ""))}</div>
-        ${Array.isArray(q.options) && q.options.length ? `<div class="sn-card-body" style="margin-bottom:10px;color:#475569">${esc(q.options.join("\n"))}</div>` : ""}
+        <div class="sn-card-body norm-md-preview" style="margin-bottom:10px">${isGeoCase ? renderGeoRichText(q.question || "") : jdRich(esc(q.question || ""))}</div>
+        ${Array.isArray(q.options) && q.options.length ? `<div class="sn-card-body" style="margin-bottom:10px;color:#475569">${isGeoCase ? q.options.map(o => `<div style="margin:4px 0">${renderGeoInlineMath(o)}</div>`).join("") : esc(q.options.join("\n"))}</div>` : ""}
         ${renderImagesHtml(q.images)}
         <details class="guide-collapse">
           <summary>作答后查看参考答案与解析</summary>
@@ -4610,7 +4617,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
       if (item.scoring_points) blocks.push(`<div class="examiner-block score-block"><b>✅ 标准踩分点</b>${renderClozeHtml(item.scoring_points, false)}</div>`);
     }
     if (item.ai_analysis) {
-      blocks.push(`<div class="examiner-block"><b>${jd?.bank[item.quiz_key]?(review?.status?'机构原解析（保留对照）':'机构参考解析')+' · PDF '+jd.bank[item.quiz_key].ap:'✨ 完整深度解析'}</b>${jdRich(renderClozeHtml(item.ai_analysis, false))}</div>`);
+      const isGeoCaseAns = prof === "geotech_pro" && String(item.quiz_key || "").startsWith("gt_case_");
+      blocks.push(`<div class="examiner-block"><b>${jd?.bank[item.quiz_key]?(review?.status?'机构原解析（保留对照）':'机构参考解析')+' · PDF '+jd.bank[item.quiz_key].ap:'✨ 完整深度解析'}</b>${isGeoCaseAns ? `<div class="norm-md-preview">${renderGeoRichText(item.ai_analysis)}</div>` : jdRich(renderClozeHtml(item.ai_analysis, false))}</div>`);
     }
     if (!blocks.length) return `<div class="examiner-block">暂无解析，点击「编辑」补充考官视角解析。</div>`;
     return `<div class="examiner-grid">${blocks.join("")}</div>`;
@@ -6347,7 +6355,8 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
                     if (letter === (item.answer || "").trim().toUpperCase()) cls.push("correct");
                     else if (letter === userAns) cls.push("wrong");
                   }
-                  return `<button type="button" class="${cls.join(" ")}" data-pick-opt="${item.id}" data-opt-val="${esc(letter)}">${esc(opt)}</button>`;
+                  const isGeoCaseOpt = prof === "geotech_pro" && String(item.quiz_key || "").startsWith("gt_case_");
+                  return `<button type="button" class="${cls.join(" ")}" data-pick-opt="${item.id}" data-opt-val="${esc(letter)}">${isGeoCaseOpt ? renderGeoInlineMath(opt) : esc(opt)}</button>`;
                 }).join("")}
               </div>
               ${userAns && !mockState.active ? `<div style="margin-top:10px">${renderExaminerAnalysisHtml(item, prof)}</div>` : ""}` : `
@@ -6382,7 +6391,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
                     <button class="chip-btn desktop-only-inline" ${jd?.bank[item.quiz_key]?'disabled style="display:none"':''} data-edit-quiz="${item.id}">编辑</button>
                   </div>
                 </div>
-                <div class="sn-card-body">${jdRich(esc(item.question || ""))}</div>
+                <div class="sn-card-body${prof === "geotech_pro" && String(item.quiz_key || "").startsWith("gt_case_") ? " norm-md-preview" : ""}">${prof === "geotech_pro" && String(item.quiz_key || "").startsWith("gt_case_") ? renderGeoRichText(item.question || "") : jdRich(esc(item.question || ""))}</div>
                 ${renderImagesHtml(item.images)}
                 ${optsHtml}
                 <div class="sn-card-foot">
@@ -9584,17 +9593,25 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       for (const n of notes) {
         const qs = getQuizzesForNote(n);
         for (const q of qs) {
-          const ym = String(q.title || "").match(/(20\d{2})/);
+          const ttl = String(q.title || "");
+          const ym = ttl.match(/(20\d{2})/);
           const yr = ym ? ym[1] : "";
-          const isCase = /案例/.test(q.title || "");
+          const isCase = /案例/.test(ttl);
+          const isBu = /补考/.test(ttl);
+          const sess = /上午/.test(ttl) ? "上" : (/下午/.test(ttl) ? "下" : "");
+          const noM = ttl.match(/第\s*(\d+)\s*题/);
+          const qNo = noM ? Number(noM[1]) : 0;
+          const lbl = (yr && sess && qNo)
+            ? (yr + (isBu ? "补" : "") + sess + qNo)
+            : (yr ? (yr + (isBu ? "补" : "") + (isCase ? "案例" : "真题")) : ttl.slice(0, 10));
           pushToNoteId(n.id, {
             dedup: q.id,
             year: yr,
-            sortYear: yr ? Number(yr) * 10 : 0,
-            sortNo: 0,
+            sortYear: yr ? Number(yr) * 10 + (isBu ? 2 : 0) + (sess === "下" ? 1 : 0) : 0,
+            sortNo: qNo,
             kind: isCase ? "case" : "single",
-            label: yr ? (yr + (isCase ? "案例" : "真题")) : String(q.title || "关联题").slice(0, 10),
-            tip: q.title || "",
+            label: lbl,
+            tip: ttl,
             quizId: q.id
           });
         }
