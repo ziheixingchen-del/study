@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.25",
+  "version": "2026.12.26",
   "norms": {
     "1": {
       "file": "norm_01.json",
@@ -8,6 +8,14 @@
       "formulas": 78,
       "mandatory": 16,
       "updated": "2026-12-24"
+    },
+    "3": {
+      "file": "norm_03.json",
+      "chapters": 5,
+      "tables": 49,
+      "formulas": 14,
+      "mandatory": 0,
+      "updated": "2026-12-26"
     },
     "14": {
       "file": "norm_14.json",
@@ -48,6 +56,22 @@
       "formulas": 117,
       "mandatory": 5,
       "updated": "2026-12-25"
+    },
+    "30": {
+      "file": "norm_30.json",
+      "chapters": 8,
+      "tables": 40,
+      "formulas": 47,
+      "mandatory": 6,
+      "updated": "2026-12-26"
+    },
+    "31": {
+      "file": "norm_31.json",
+      "chapters": 6,
+      "tables": 41,
+      "formulas": 28,
+      "mandatory": 3,
+      "updated": "2026-12-26"
     },
     "37": {
       "file": "norm_37.json",
