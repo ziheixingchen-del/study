@@ -5813,7 +5813,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       source=activeFiles().filter(r=>driveUrl(r.url));
       if(mounted){if($g('gpReader').hidden&&pack)$g('gpStart').textContent='继续刷题';return}
       mounted=true;
-      el.innerHTML=`<div class="gp-line"><div><b>岩土逐题练习</b><div class="gp-meta" id="gpInfo" role="status">读取本机题库…</div></div>
+      el.innerHTML=`<div class="gp-line"><div><b>岩土逐题练习</b>　<a class="chip-btn" href="geo-decade.html">十年案例 · 考点查漏与老题补练 ↗</a><div class="gp-meta" id="gpInfo" role="status">读取本机题库…</div></div>
       <button type="button" class="btn btn-primary" id="gpStart" hidden>开始刷题</button>
       <label class="chip-btn" style="cursor:pointer">导入本机题包<input type="file" id="gpLoad" accept=".geoq" hidden></label></div>
       <div class="gp-line"><button id="gpMirror">加载云端题库</button><button id="gpCloud">连接谷歌网盘</button><button id="gpChoose" hidden>更换题包</button><small id="gpDriveInfo"></small></div>
