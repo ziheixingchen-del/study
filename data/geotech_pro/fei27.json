@@ -1646,7 +1646,7 @@
       "ai_analysis": "干质量 150/1.25=120 t，加水 120×0.05=6 t。",
       "source_type": "ai_variant",
       "variant_subtype": "案例原创自测",
-      "calc_pitfalls": "6 个百分点要乘干土质量，不能乘原湿质量。",
+      "calc_pitfalls": "含水率增加5个百分点，乘干土质量120 t，得到需加水6 t。",
       "linked_note_keys": [
         "fm27_002"
       ],
@@ -1690,7 +1690,7 @@
       "ai_analysis": "20+0.25×(100−20)=40。",
       "source_type": "ai_variant",
       "variant_subtype": "案例原创自测",
-      "calc_pitfalls": "题目若直接给偏应力增量 60，不再减围压。",
+      "calc_pitfalls": "偏应力增量100−20＝80 kPa。若直接给出80，不再减围压。",
       "linked_note_keys": [
         "fm27_014"
       ],

@@ -3438,7 +3438,7 @@
       "ai_analysis": "残余读数扣初始值，7−2=5。",
       "source_type": "ai_variant",
       "variant_subtype": "案例原创自测",
-      "calc_pitfalls": "回弹量为 9 mm，不能当残余变形。",
+      "calc_pitfalls": "回弹18−7＝11 mm，残余上拔7−2＝5 mm。",
       "linked_note_keys": [
         "jm26_121"
       ],
@@ -3548,7 +3548,7 @@
       "ai_analysis": "3/3×(16+4+8)=28。",
       "source_type": "ai_variant",
       "variant_subtype": "案例原创自测",
-      "calc_pitfalls": "仅上下底面积做算术平均会得到 19.5 m³，棱台并非线性变面积。",
+      "calc_pitfalls": "只对底面积作算术平均会算成30 m³。相似平行底面棱台还须计入面积几何平均项。",
       "linked_note_keys": [
         "jm26_135"
       ],

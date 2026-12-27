@@ -2191,7 +2191,7 @@
       "course": "建侠土力学全书（2026 · 上下册）",
       "topic": "第2章 渗透性和渗流",
       "chapter": "成层渗流",
-      "title": "例 2-7 · 三层等厚，水平和竖向相差多大",
+      "title": "两层等厚土的平行与穿层渗透",
       "question": "两层等厚土的 k 分别为 1 和 9 m/d，平行层面与垂直穿层的等效值依次为多少 m/d？",
       "options": [
         "A. 1与9",
@@ -2203,7 +2203,7 @@
       "ai_analysis": "平行取算术平均 5，穿层取调和平均 2/(1+1/9)=1.8。",
       "source_type": "ai_variant",
       "variant_subtype": "建侠自测",
-      "calc_pitfalls": "同一组土层仅改变流向就可相差三个数量级。",
+      "calc_pitfalls": "平行等效值是穿层值的5/1.8≈2.78倍。等厚土层按流向分别用算术、调和平均。",
       "linked_note_keys": [
         "jx26_016"
       ],
@@ -2389,7 +2389,7 @@
       "course": "建侠土力学全书（2026 · 上下册）",
       "topic": "第5章 抗剪强度",
       "chapter": "指标选用",
-      "title": "破坏时偏应力 165 kPa，怎样反求孔压",
+      "title": "由破坏主应力和有效主应力比反求孔压",
       "question": "破坏主应力为 330 和 150 kPa，有效主应力比为 3，孔压多少 kPa？",
       "options": [
         "A. 30",
@@ -2401,7 +2401,7 @@
       "ai_analysis": "330−u=3(150−u)，解得 60 kPa。",
       "source_type": "ai_variant",
       "variant_subtype": "建侠自测",
-      "calc_pitfalls": "本步 B=1 且从已固结状态起算。有效主应力差仍应为 165 kPa。",
+      "calc_pitfalls": "同一孔压从两个主应力同时扣除，差值仍为330−150＝180 kPa。",
       "linked_note_keys": [
         "jx26_051"
       ],

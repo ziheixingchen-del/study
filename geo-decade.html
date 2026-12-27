@@ -7,25 +7,25 @@
 <nav id="tabs"></nav><div id="tools"><input id="find" placeholder="搜索题名、年份、条号或考点"><select id="book"><option value="">全部规范及资料</option></select><button id="reset">清空筛选</button></div>
 <div id="count"></div><main id="list">读取题库中…</main><script src="study-format.js"></script><script>
 const $=id=>document.getElementById(id), path='data/geotech_pro/',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),fmt=s=>window.StudyFormat?StudyFormat.renderExamHtml(s):esc(s),cache={}
-async function read(f){let r=await fetch(path+f+'?v=dec27b');if(!r.ok)throw Error(f);return r.json()}
+async function read(f){let r=await fetch(path+f+'?v=dec27c');if(!r.ok)throw Error(f);return r.json()}
 async function run(){
 let {stat,rows,books,sup,lessons,review}=await read('decade.json'),names=Object.fromEntries(stat.map(t=>[t[0],t[1]])),tab=0,topic=''
-let tabs=['全部考点','查漏补缺','老题补练','十年真题','待补证 19','教材例题 26','本轮复核 41']
+let tabs=['全部考点','查漏补缺','老题补练','十年真题','待补证 '+rows.filter(r=>r[5]).length,'教材例题 '+lessons.length,'本轮复核 '+Object.keys(review).length]
 for(let [k,v] of Object.entries(books))$('book').add(new Option(v+' · '+rows.filter(x=>x[7].some(n=>n[0]==k)).length,k))
 $('book').add(new Option('无结构化条文编号','-'))
 function show(i,k=''){tab=i;topic=k;$('find').value='';$('book').value='';draw();$('tabs').scrollIntoView({block:'nearest'})}
 function practice(el,q,opts,a,why,flag){
-el.innerHTML='<section>'+fmt(q)+'</section><div class="opts"></div><details><summary>'+(flag?'查看参考口径与疑点':'查看答案与独立复算')+'</summary><div class="answer"><b>参考选项 '+esc(a)+'</b>'+fmt(why)+'</div></details>'
+el.innerHTML='<section>'+fmt(q)+'</section><div class="opts"></div><details><summary>'+(flag?'查看参考口径与疑点':'查看答案与独立复算')+'</summary><div class="answer"><b>'+(flag?'条件参考 ':'参考选项 ')+esc(a)+'</b>'+fmt(why.replaceAll('**',''))+'</div></details>'
 opts.forEach((o,i)=>{let b=document.createElement('button');b.className='opt';b.innerHTML=fmt(o);b.onclick=()=>{el.querySelectorAll('.opt').forEach(n=>n.classList.remove('picked'));b.classList.add('picked');el.querySelector('details').open=true};el.querySelector('.opts').append(b)})
 }
 function draw(){
 $('tabs').innerHTML=tabs.map((s,i)=>'<button class="'+(i===tab?'active':'')+'" data-tab="'+i+'">'+s+'</button>').join('')
 let v=$('find').value.toLowerCase().replace(/\s/g,''),b=$('book').value,test=s=>String(s).toLowerCase().replace(/\s/g,'').includes(v),list=$('list')
-let rr=rows.filter(x=>(tab!==6||review[x[0]])&&(!topic||x[1]===topic||x[2]===topic)&&(!b||(b==='-'?!x[7].length:x[7].some(n=>n[0]==b)))&&(tab!==4||x[5])&&test([names[x[1]],names[x[2]]||'',x[3],x[4],x[7].map(n=>n[2])]))
+let rr=rows.filter(x=>(tab!==6||review[x[0]])&&(!topic||x[1]===topic||x[2]===topic)&&(!b||(b==='-'?!x[7].length:x[7].some(n=>n[0]==b)))&&(tab!==4||x[5])&&(!b||b==='-'?test([names[x[1]],names[x[2]]||'',x[3],x[4],x[7].map(n=>n[2])]):test([names[x[1]],names[x[2]]||'',x[3],x[7].filter(n=>n[0]==b).map(n=>n[2])])))
 list.innerHTML='';$('book').hidden=(tab===2||tab===5)
 if(tab<2){
 let ts=stat.filter(x=>(!tab||x[2]!=='有多题')&&((!b&&test(x[1]+x[2]))||rr.some(r=>r[1]===x[0]||r[2]===x[0])))
-$('count').textContent=ts.length+' 个小节 · 37 项有多题，10 项覆盖不足，18 项无主考题。卡片数量为十年合计。'
+$('count').textContent=ts.length+' 个小节 · '+stat.filter(x=>x[2]==='有多题').length+' 项有多题，'+stat.filter(x=>x[2]==='覆盖不足').length+' 项覆盖不足，'+stat.filter(x=>x[2]==='未覆盖').length+' 项无主考题。卡片数量为十年合计。'
 list.innerHTML='<div class="grid">'+ts.map(([k,n,l,m,c,y,a,o])=>'<button data-topic="'+k+'"><b>'+n+'</b><br><small>'+l+' · 主考 '+m+' 道 / 排疑后 '+c+' 道<br>跨 '+y+' 年 · 辅助 '+a+' 道 · 补练 '+o+' 道 · 教材 '+lessons.filter(x=>x[0]===k).length+' 道</small></button>').join('')+'</div>';return}
 let ss=(tab===5?lessons:sup).filter(x=>(!topic||x[0]===topic)&&test([names[x[0]],x[1],x[2],x[3],x[7]]))
 $('count').textContent=(topic?names[topic]+' · ':'')+((tab===2||tab===5)?ss.length+' 道补练':rr.length+' 道真题')

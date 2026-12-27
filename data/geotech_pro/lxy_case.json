@@ -2309,7 +2309,7 @@
       "ai_analysis": "圆心 180、半径 90，大主应力 270，sinφ=90/180。",
       "source_type": "ai_variant",
       "variant_subtype": "案例原创自测",
-      "calc_pitfalls": "这里给的是最大剪应力面，不能直接将 132/264 当 tanφ。",
+      "calc_pitfalls": "最大剪应力面上的90/180是莫尔圆半径与圆心横坐标之比。无黏性砂达到极限状态时，该比值等于sinφ。",
       "linked_note_keys": [
         "lc14_015"
       ],
@@ -2715,7 +2715,7 @@
       "course": "专业案例精讲（李向阳 · 2014）",
       "topic": "第八篇 地震工程",
       "chapter": "场地判别",
-      "title": "案例自测 · 计算深度在第三层中间怎么办",
+      "title": "案例自测 · 计算深度截入第二层",
       "question": "计算深度 16 m，上层厚 4 m、波速 100 m/s，下层厚 20 m、波速 300 m/s。等效剪切波速多少 m/s？",
       "options": [
         "A. 160",
@@ -2727,7 +2727,7 @@
       "ai_analysis": "下层只计 12 m，16/(4/100+12/300)=200。",
       "source_type": "ai_variant",
       "variant_subtype": "案例原创自测",
-      "calc_pitfalls": "第三层原厚 10 m，只截到规定深度。复核量纲为总厚度除以总时间。",
+      "calc_pitfalls": "第二层原厚20 m，只取16−4＝12 m，按总厚度除以传播时间。",
       "linked_note_keys": [
         "lc14_088"
       ],

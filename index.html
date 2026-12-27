@@ -4441,17 +4441,20 @@ progress{width:100%;height:7px;accent-color:#16745b}
       return html;
     }
 
+    const revGeo=prof==='geotech_pro'?geoFusion.data?.card_reviews?.[n.note_key]:null;
+    const flaggedGeo=revGeo?.sev==='errata'&&revGeo?.tag!=='正文已更新'&&(n.pitfalls||n.std_ref);
+    if (prof==='geotech_pro') html+=renderGeoCardReviewBox(n);
+    if(flaggedGeo)html+='<details><summary>查看原卡提示与出处（含待修订内容，请先看上方勘误）</summary>';
     // 岩土（基础/专业）与考研数学：排雷区高亮置顶
     if ((prof === "geotech_pro" || prof === "geotech_basic" || prof === "grad_math") && n.pitfalls) {
-      html += `<div class="pitfall-top-box"><b>⚠️ 高频排雷区（荷载组合 / 重度 / 折减系数 / 禁用条件）</b>${renderClozeHtml(n.pitfalls, enableMask)}</div>`;
+      html += `<div class="pitfall-top-box"><b>⚠️ 易错点</b>${renderClozeHtml(n.pitfalls, enableMask)}</div>`;
     }
     if ((prof === "geotech_pro" || prof === "geotech_basic") && n.std_ref) {
-      html += `<div class="notice"><b>📜 规范精确条文（含附录/条文说明）：</b>${field(n.std_ref)}</div>`;
+      html += `<div class="notice"><b>📜 规范出处</b>${field(n.std_ref)}</div>`;
     }
+    if(flaggedGeo)html+='</details>';
     if (prof === "geotech_pro") {
       ensureGeoCrossLinks();
-      ensureGeoFusion();
-      html += renderGeoCardReviewBox(n);
       const gLinks = getNoteNormLinks(n);
       if (gLinks.length) {
         html += renderGeoNormStrip(gLinks, "📘 关联规范直达", n.title || "知识卡片", idPrefix === "popup" ? n.id : "");
@@ -4568,6 +4571,9 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
 
   /* 考官视角结构化解析渲染 */
+  function geoPending(item) {
+    return String(item?.quiz_key||'').startsWith('gt_case_') && String(item.title||'').includes('【待核】');
+  }
   function renderExaminerAnalysisHtml(item, prof) {
     item=jdView(item);
     let blocks = [];
@@ -4597,7 +4603,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       const refs=orig&&(review.compare||!item.answer||review.status)?'<div>本站原资料 '+esc(orig)+(review.compare?'　·　小肥虎 '+esc(review.compare):'')+'</div>':'';
       blocks.push('<div class="examiner-block trap-block"><b>交叉复核 · '+esc(review.tag)+'</b>'+refs+esc(review.text)+jdEvidence(review)+'</div>');
     }
-    if(item.answer)blocks.push('<div class="examiner-block"><b>参考答案</b>'+esc(item.answer)+'</div>');
+    if(item.answer)blocks.push('<div class="examiner-block"><b>'+(geoPending(item)?'条件参考（不计对错）':'参考答案')+'</b>'+esc(item.answer)+'</div>');
     if (prof === "geotech_pro" || prof === "geotech_basic") {
       if (item.qualitative_break) blocks.push(`<div class="examiner-block"><b>🧭 定性破题（第一步锁定规范与章节）</b>${renderClozeHtml(item.qualitative_break, false)}</div>`);
       if (item.hidden_conditions) blocks.push(`<div class="examiner-block trap-block"><b>🔍 隐含条件挖掘</b>${renderClozeHtml(item.hidden_conditions, false)}</div>`);
@@ -6350,7 +6356,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
                 ${item.options.map(opt => {
                   let letter = opt.trim().slice(0, 1).toUpperCase();
                   let cls = ["quiz-opt"];
-                  if(mockState.active){if(userAns===letter)cls.push("chosen");}
+                  if(mockState.active||geoPending(item)){if(userAns===letter)cls.push("chosen");}
                   else if (userAns) {
                     if (letter === (item.answer || "").trim().toUpperCase()) cls.push("correct");
                     else if (letter === userAns) cls.push("wrong");
@@ -6884,7 +6890,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   function ensureGeoCrossLinks() {
     if (geoCross.data || geoCross.loading) return;
     geoCross.loading = true;
-    fetch("data/geotech_pro/cross_links.json")
+    fetch("data/geotech_pro/cross_links.json",{cache:"no-cache"})
       .then(r => r.ok ? r.json() : null)
       .then(d => {
         geoCross.data = d || { modules: [], distilled: {}, note_links: {}, quiz_links: {} };
@@ -7667,7 +7673,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if(ans&&ans===(jdView(q).answer||'').trim().toUpperCase())q.correct_count=(q.correct_count||0)+1;
   }
   function startMockExamModal() {
-    const eligible=examQuizzes().map(jdView).filter(q=>q.options?.length>=2 && /^[A-Z]$/i.test(q.answer?.trim()) && q.options.some(o=>o.trim()[0]?.toUpperCase()===q.answer.trim().toUpperCase()));
+    const eligible=examQuizzes().map(jdView).filter(q=>!geoPending(q)&&q.options?.length>=2 && /^[A-Z]$/i.test(q.answer?.trim()) && q.options.some(o=>o.trim()[0]?.toUpperCase()===q.answer.trim().toUpperCase()));
     let totalAvailable = eligible.length;
     if (!totalAvailable) { toast("当前没有可自动判分的单选题"); return; }
     openModal("⏱️ 开启考前随机模拟计时测试", `
@@ -8921,9 +8927,9 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       if(userQuizAnswers[qid])return;
       delete jdDraft[qid];userQuizAnswers[qid] = val;
       let qObj = picked;
-      if(qObj)trackAnswer(qObj,val);
+      if(qObj&&!geoPending(qObj))trackAnswer(qObj,val);
       recordStudyLog("reviewed_quizzes", 1);
-      if (qObj && jdView(qObj).answer && val !== jdView(qObj).answer.trim().toUpperCase()) {
+      if (qObj && !geoPending(qObj) && jdView(qObj).answer && val !== jdView(qObj).answer.trim().toUpperCase()) {
         qObj.wrong_count = (qObj.wrong_count || 0) + 1;
         recordStudyLog("wrong", 1);
         enqueueEbbinghaus(qObj, "quiz", "forgot");
@@ -9777,8 +9783,8 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       : (eid === "exam_cost_install"
         ? "已汇总 2021–2026 安装真题（560题）+ 2022–2026 公共案例 + 2013–2025 安装案例 + 早期考频"
         : (geoFusion.data?.stats?.cards_flagged
-          ? `已打通 11 本教材讲义（862卡）↔ 7 大核心规范（65章）↔ 188 题，并完成高强度复核（实证纠偏 ${geoFusion.data.stats.errata} 处勘误 · ${geoFusion.data.stats.conflict} 处跨规冲突 · ${geoFusion.data.stats.version_updates} 处新规升级）`
-          : "已打通 11 本教材讲义（862 张卡）↔ 7 大核心精蒸规范（65 章）↔ 188 道配套习题双向直达"));
+          ? `已打通 11 本教材讲义（862卡）↔ 分章规范 ↔ 188 道配套习题与历年案例。教材卡复核记录（实证纠偏 ${geoFusion.data.stats.errata} 处勘误 · ${geoFusion.data.stats.conflict} 处跨规冲突 · ${geoFusion.data.stats.version_updates} 处新规升级）`
+          : "已打通 11 本教材讲义（862 张卡）↔ 分章规范 ↔ 188 道配套习题与历年案例"));
 
     const renderBadge = h => {
       const tip = esc(h.tip || h.label);
@@ -9901,7 +9907,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
 
       ${eid === "exam_geotech_pro" ? `
         <div class="mm-geo-mode">
-          <button type="button" class="mm-geo-mode-btn${mmState.geoGroup === "module" ? " active" : ""}" data-mm-geo-group="module">🧭 按 9 大考纲专题整合（跨 11 本书 + 7 大核心规范）</button>
+          <button type="button" class="mm-geo-mode-btn${mmState.geoGroup === "module" ? " active" : ""}" data-mm-geo-group="module">🧭 按 9 大考纲专题整合（教材、讲义与分章规范）</button>
           <button type="button" class="mm-geo-mode-btn${mmState.geoGroup === "book" ? " active" : ""}" data-mm-geo-group="book">📚 按 11 本原始书目分看</button>
         </div>` : ""}
       ${courseNames.length > 1 ? `

@@ -1538,7 +1538,7 @@
       "source_type": "ai_variant",
       "variant_subtype": "讲义自测",
       "ai_analysis": "每降 0.5 m，总水头 20.5 m。扣除 8.5 m 得压力水头 12 m，换成压力为 120 kPa。",
-      "calc_pitfalls": "12.7 m 是压力水头。计算局部坡降时再用 0.5 m 除该格沿流线的长度。",
+      "calc_pitfalls": "压力水头20.5−8.5＝12 m，每格势降0.5 m。",
       "linked_note_keys": [
         "thu_sm23_2_17"
       ],
