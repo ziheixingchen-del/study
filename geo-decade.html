@@ -2,17 +2,17 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:22px 16px;background:#f3f6f4;color:#193a36;font:16px/1.65 system-ui}header{background:#123e39;color:white;padding:23px;border-radius:16px}a{color:inherit}h1{margin:6px 0;font-size:clamp(23px,4vw,32px)}small,p{font-size:14px}small{color:#536865}header small{color:#cef3d7}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #cadad5;border-radius:9px;padding:7px 11px;max-width:100%;cursor:pointer}button:hover,.active{background:#137263;color:white}nav,#tools{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}#find{flex:1;min-width:155px}article,details{margin:10px 0;background:white;border-radius:12px;padding:14px;border:1px solid #dbe6e0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650}summary small{display:block;font-weight:400;margin-top:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:10px}.grid button{text-align:left;padding:15px}.grid button:hover small{color:white}.warn{color:#aa5019}aside{padding:12px;background:#e4f1ea;border-radius:10px;margin:12px 0}button.opt{display:block;margin:6px 0;text-align:left;width:100%}.opt.picked{outline:2px solid #22806a}.answer{border-left:4px solid #21836a;padding:12px;white-space:pre-wrap;background:#f6faf7;overflow:auto}h3{margin:5px 0}section{overflow:auto}.sf-block{min-width:0}button:disabled{cursor:default}article a{color:#126754}
 </style>
-<header><small><a href="./">返回学习站</a>　 /　2017 — 2026　含 2022 补考</small><h1>岩土案例 · 十年考点地图</h1>560 道真题　·　65 个大纲小节　·　11 道老题补练</header>
-<details><summary>怎么看覆盖度与规范版本？</summary><p>按<a href="https://zjt.fujian.gov.cn/hygl/fjsjszyzgzczx/zgks/ksjs/201006/t20100602_5337010.htm">福建省住建厅公开的专业考试大纲（注工〔2006〕18号）</a>的小节编号归类，短标题为学习用概括。考试携带资料另看<a href="https://hrss.sz.gov.cn/szksy/zwgk/bmxx/content/post_12939559.html">2026 考务通知</a>及当年指定目录。条文和页码沿用逐题复算记录，整理卷可能采用后版。</p><p>每题只计一个主考点，辅助关联单列。没有主考题标为未覆盖。排除题名或解析含“待核、缺直接依据、争议”的题后，至少3题且跨2个年份记为有多题，其余为覆盖不足。这是练习量筛查，不代表掌握程度或每个细项都已覆盖。两套2022计一个年份。第11章偏专业知识，案例空白不等于可跳过。</p><p>规范反查按现有题库的资料编号统计，同题可有多个出处。没有编号的题保留原推导或文字出处。老题不改变十年统计，按题中条件练习，不能直接作为工程结论。</p></details>
+<header><small><a href="./">返回学习站</a>　 /　2017 — 2026　含 2022 补考</small><h1>岩土案例 · 十年考点地图</h1>560 道真题　·　65 个大纲小节　·　11 道老题补练　·　26 道教材例题</header>
+<details><summary>怎么看覆盖度与规范版本？</summary><p>按<a href="https://zjt.fujian.gov.cn/hygl/fjsjszyzgzczx/zgks/ksjs/201006/t20100602_5337010.htm">福建省住建厅公开的专业考试大纲（注工〔2006〕18号）</a>的小节编号归类，短标题为学习用概括。考试携带资料另看<a href="https://hrss.sz.gov.cn/szksy/zwgk/bmxx/content/post_12939559.html">2026 考务通知</a>及当年指定目录。条文和页码沿用逐题复算记录，整理卷可能采用后版。</p><p>每题只计一个主考点，辅助关联单列。没有主考题标为未覆盖。排除仍需补证的条件题后，至少3题且跨2个年份记为有多题，其余为覆盖不足。这是练习量筛查，不代表掌握程度或每个细项都已覆盖。两套2022计一个年份。第11章偏专业知识，案例空白不等于可跳过。</p><p>规范反查按现有题库的资料编号统计，同题可有多个出处。没有编号的题保留原推导或文字出处。教材例题按原算例改编，选项自拟，关联题仅练部分步骤。老题和教材题不改变十年统计，按题中条件练习，不能直接作为工程结论。</p></details>
 <nav id="tabs"></nav><div id="tools"><input id="find" placeholder="搜索题名、年份、条号或考点"><select id="book"><option value="">全部规范及资料</option></select><button id="reset">清空筛选</button></div>
 <div id="count"></div><main id="list">读取题库中…</main><script src="study-format.js"></script><script>
 const $=id=>document.getElementById(id), path='data/geotech_pro/',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),fmt=s=>window.StudyFormat?StudyFormat.renderExamHtml(s):esc(s),cache={}
-async function read(f){let r=await fetch(path+f+'?v=dec27a');if(!r.ok)throw Error(f);return r.json()}
+async function read(f){let r=await fetch(path+f+'?v=dec27b');if(!r.ok)throw Error(f);return r.json()}
 async function run(){
-let {stat,rows,books,sup}=await read('decade.json'),names=Object.fromEntries(stat.map(t=>[t[0],t[1]])),tab=0,topic=''
-let tabs=['全部考点','查漏补缺','老题补练','十年真题','疑点回看']
+let {stat,rows,books,sup,lessons,review}=await read('decade.json'),names=Object.fromEntries(stat.map(t=>[t[0],t[1]])),tab=0,topic=''
+let tabs=['全部考点','查漏补缺','老题补练','十年真题','待补证 19','教材例题 26','本轮复核 41']
 for(let [k,v] of Object.entries(books))$('book').add(new Option(v+' · '+rows.filter(x=>x[7].some(n=>n[0]==k)).length,k))
-$('book').add(new Option('无结构化条文编号 · 26','-'))
+$('book').add(new Option('无结构化条文编号','-'))
 function show(i,k=''){tab=i;topic=k;$('find').value='';$('book').value='';draw();$('tabs').scrollIntoView({block:'nearest'})}
 function practice(el,q,opts,a,why,flag){
 el.innerHTML='<section>'+fmt(q)+'</section><div class="opts"></div><details><summary>'+(flag?'查看参考口径与疑点':'查看答案与独立复算')+'</summary><div class="answer"><b>参考选项 '+esc(a)+'</b>'+fmt(why)+'</div></details>'
@@ -21,20 +21,20 @@ opts.forEach((o,i)=>{let b=document.createElement('button');b.className='opt';b.
 function draw(){
 $('tabs').innerHTML=tabs.map((s,i)=>'<button class="'+(i===tab?'active':'')+'" data-tab="'+i+'">'+s+'</button>').join('')
 let v=$('find').value.toLowerCase().replace(/\s/g,''),b=$('book').value,test=s=>String(s).toLowerCase().replace(/\s/g,'').includes(v),list=$('list')
-let rr=rows.filter(x=>(!topic||x[1]===topic||x[2]===topic)&&(!b||(b==='-'?!x[7].length:x[7].some(n=>n[0]==b)))&&(tab!==4||x[5])&&test([names[x[1]],names[x[2]]||'',x[3],x[4],x[7].map(n=>n[2])]))
-list.innerHTML='';$('book').hidden=tab===2
+let rr=rows.filter(x=>(tab!==6||review[x[0]])&&(!topic||x[1]===topic||x[2]===topic)&&(!b||(b==='-'?!x[7].length:x[7].some(n=>n[0]==b)))&&(tab!==4||x[5])&&test([names[x[1]],names[x[2]]||'',x[3],x[4],x[7].map(n=>n[2])]))
+list.innerHTML='';$('book').hidden=(tab===2||tab===5)
 if(tab<2){
 let ts=stat.filter(x=>(!tab||x[2]!=='有多题')&&((!b&&test(x[1]+x[2]))||rr.some(r=>r[1]===x[0]||r[2]===x[0])))
-$('count').textContent=ts.length+' 个小节 · 36 项有多题，11 项覆盖不足，18 项无主考题。卡片数量为十年合计。'
-list.innerHTML='<div class="grid">'+ts.map(([k,n,l,m,c,y,a,o])=>'<button data-topic="'+k+'"><b>'+n+'</b><br><small>'+l+' · 主考 '+m+' 道 / 排疑后 '+c+' 道<br>跨 '+y+' 年 · 辅助 '+a+' 道 · 补练 '+o+' 道</small></button>').join('')+'</div>';return}
-let ss=sup.filter(x=>(!topic||x[0]===topic)&&test([names[x[0]],x[1],x[2],x[3],x[7]]))
-$('count').textContent=(topic?names[topic]+' · ':'')+(tab===2?ss.length+' 道补练':rr.length+' 道真题')
-if(topic){let t=stat.find(x=>x[0]===topic);list.innerHTML='<aside>'+t[8]+' <button data-go="'+(tab===2?3:2)+'">'+(tab===2?'返回专题真题':'同专题补练 '+t[7])+'</button></aside>'}
-if(tab===2)ss.forEach(([k,title,p,q,o,a,why,ref])=>{let el=document.createElement('article');el.innerHTML='<small>'+names[k]+'　'+p+'</small><h3>'+title+'</h3><div></div><button data-topic="'+k+'">对照近十年</button>';practice(el.querySelector('div'),q,o.split(' ').map((v,i)=>'ABCD'[i]+'. '+v),a,why+'\n'+ref,ref.includes('疑点'));list.append(el)})
-else rr.forEach(([id,k,h,title,ref,f,file,n])=>{let el=document.createElement('details');el.innerHTML='<summary>'+(f?'<span class="warn">复查 · </span>':'')+esc(title)+'<small>'+names[k]+(h?'　关联 '+names[h]:'')+'<br>'+esc(ref)+'</small></summary><button data-topic="'+k+'">同考点</button> '+n.map(x=>'<button data-book="'+x[0]+'">'+esc((books[x[0]]||'').split('_')[0])+' · 同书</button><button data-clause="'+x[0]+'" data-ref="'+esc(x[2]).replaceAll('"','&quot;')+'">'+esc(x[2])+' · 查首条号</button>').join(' ')+'<section>加载中…</section>';let box=el.querySelector('section');el.ontoggle=async()=>{if(!el.open||box.dataset.ok)return;try{let pack=cache[file]??=await read(file),q=pack.quizzes.find(q=>q.quiz_key===id);practice(box,q.question,q.options,q.answer,q.ai_analysis,f);box.dataset.ok=1}catch{box.textContent='题包未载入，请收起重试。'}};list.append(el)})
-if(!(tab===2?ss:rr).length)list.insertAdjacentHTML('beforeend','<article>当前范围暂无题目。可清空筛选或返回考点列表。</article>')
+$('count').textContent=ts.length+' 个小节 · 37 项有多题，10 项覆盖不足，18 项无主考题。卡片数量为十年合计。'
+list.innerHTML='<div class="grid">'+ts.map(([k,n,l,m,c,y,a,o])=>'<button data-topic="'+k+'"><b>'+n+'</b><br><small>'+l+' · 主考 '+m+' 道 / 排疑后 '+c+' 道<br>跨 '+y+' 年 · 辅助 '+a+' 道 · 补练 '+o+' 道 · 教材 '+lessons.filter(x=>x[0]===k).length+' 道</small></button>').join('')+'</div>';return}
+let ss=(tab===5?lessons:sup).filter(x=>(!topic||x[0]===topic)&&test([names[x[0]],x[1],x[2],x[3],x[7]]))
+$('count').textContent=(topic?names[topic]+' · ':'')+((tab===2||tab===5)?ss.length+' 道补练':rr.length+' 道真题')
+if(topic){let t=stat.find(x=>x[0]===topic);list.innerHTML='<aside>'+t[8]+' <button data-go="'+((tab===2||tab===5)?3:2)+'">'+((tab===2||tab===5)?'返回专题真题':'同专题补练 '+t[7])+'</button> <button data-go="5">教材例题 '+lessons.filter(x=>x[0]===topic).length+'</button></aside>'}
+if((tab===2||tab===5))ss.forEach(([k,title,p,q,o,a,why,ref])=>{let el=document.createElement('article');el.innerHTML='<small>'+names[k]+'　'+p+'</small><h3>'+title+'</h3><div></div><button data-topic="'+k+'">对照近十年</button>';practice(el.querySelector('div'),q,o.split(' ').map((v,i)=>'ABCD'[i]+'. '+v),a,why+'\n'+ref,ref.includes('疑点'));list.append(el)})
+else rr.forEach(([id,k,h,title,ref,f,file,n])=>{let el=document.createElement('details');el.innerHTML='<summary>'+(f?'<span class="warn">复查 · </span>':'')+(review[id]==='改正'?'【已改答案】':'')+esc(title)+'<small>'+names[k]+(h?'　关联 '+names[h]:'')+'<br>'+esc(ref)+'</small></summary><button data-topic="'+k+'">同考点</button> '+n.map(x=>'<button data-book="'+x[0]+'">'+esc((books[x[0]]||'').split('_')[0])+' · 同书</button><button data-clause="'+x[0]+'" data-ref="'+esc(x[2]).replaceAll('"','&quot;')+'">'+esc(x[2])+' · 查首条号</button>').join(' ')+'<section>加载中…</section>';let box=el.querySelector('section');el.ontoggle=async()=>{if(!el.open||box.dataset.ok)return;try{let pack=cache[file]??=await read(file),q=pack.quizzes.find(q=>q.quiz_key===id);practice(box,q.question,q.options,q.answer,q.ai_analysis,f);box.dataset.ok=1}catch{box.textContent='题包未载入，请收起重试。'}};list.append(el)})
+if(!((tab===2||tab===5)?ss:rr).length)list.insertAdjacentHTML('beforeend','<article>当前范围暂无题目。可清空筛选或返回考点列表。</article>')
 }
 document.onclick=e=>{let a=e.target.closest('button')?.dataset;if(!a)return;if(a.tab)show(+a.tab);if(a.go)show(+a.go,topic);if(a.topic)show(3,a.topic);if(a.clause){show(3);$('book').value=a.clause;$('find').value=a.ref.match(/(?:[A-Z]|\d+)\.\d+(?:\.\d+)?/)?.[0]||a.ref;draw()}if(a.book){show(3);$('book').value=a.book;draw()}}
-$('find').oninput=draw;$('book').onchange=()=>{if(tab<3)tab=3;draw()};$('reset').onclick=()=>show(tab);draw()
+$('find').oninput=draw;$('book').onchange=()=>{if(tab<3||tab===5)tab=3;draw()};$('reset').onclick=()=>show(tab);draw()
 }run().catch(e=>$('list').textContent='加载失败，请刷新重试。'+e.message)
 </script></html>
