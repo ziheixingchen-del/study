@@ -139,7 +139,7 @@ function lesson(x){
  '<h3>逐项核对</h3>'+lines+
  (x.extra?'<div class="annot mist"><h3>原卷与资料差异</h3>'+esc(x.extra)+'</div>':'')+
  '<div class="try"><h3>换个条件再做一次</h3><p>'+esc(x.vary)+'</p><details><summary>查看变式结论和理由</summary><p>'+esc(x.worked)+'</p></details></div>'+
- '<p class="meta" style="margin:14px 0">'+(x.course==='jd'?'2026 版机电教材 · 第 ':'安装教材 · 第 ')+esc(x.book).replace(/，/,' 页，')+(x.book.includes('，')?'':' 页')+'（纸书页码）</p></div>'
+ '<p class="meta" style="margin:14px 0">'+(x.course==='jd'?'2026 版机电教材 · 第 ':'2025 版安装计量教材 · 第 ')+esc(x.book).replace(/，/,' 页，')+(x.book.includes('，')?'':' 页')+'（纸书页码）</p></div>'
 }
 function updatePicks(){
  const picks=[...document.querySelectorAll('#work [data-letter][aria-pressed="true"]')].map(b=>b.dataset.letter)
