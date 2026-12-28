@@ -1679,6 +1679,13 @@ progress{width:100%;height:7px;accent-color:#16745b}
 .opt-res.ok{background:#e7f6ee;color:#146442;border-left:4px solid #167a4d}
 .opt-res.part{background:#fff6e2;color:#8e500a;border-left:4px solid #d48216}
 .opt-res.ng{background:#ffefec;color:#a53322;border-left:4px solid #c23c2a}
+@media(max-width:900px){body #sf-zoom-bar{bottom:calc(var(--foot) + 8px)}}
+#pendingHub:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;margin:0 0 12px;padding:8px 12px;background:#fff7e6;border:1px solid #f0d6a4;border-radius:12px;color:#74450e;font-size:14px}
+#pendingHub a,.pendingBadge{color:#834407;text-decoration:none}
+#pendingHub a{padding:5px 0}
+#pendingHub strong{margin-right:6px;font-size:16px}
+.pendingBadge{display:inline-block;max-width:100%;white-space:normal;font-size:14px;line-height:1.6;background:#fff1d4;border-radius:8px;padding:5px 10px;overflow-wrap:anywhere}
+.pendingBadge:hover,#pendingHub a:hover{text-decoration:underline}
 .opt-res.hold{background:#eef3f7;color:#355069;border-left:4px solid #4d7598}
  #xf-panel .sn-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}</style>
 <style>
@@ -1982,6 +1989,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
           <p class="feed-sub" id="quizViewSub">支持来源区分（历年真题 / AI 变式题）、考官视角多段式解析与题-点弹窗互跳</p>
         </div>
 
+        <div id="pendingHub" hidden>
+          <a href="pending.html" target="_blank" rel="noopener"><strong>待核题</strong> 三科汇总 ↗</a>
+          <span>查看题目疑点与参考依据</span>
+        </div>
         <div id="englishReadingSwitchBar" class="std-tab-bar" style="display:none">
           <button class="btn btn-primary" data-eng-tab="reading" id="btnEngTabReading">📖 真题阅读全文（点词入库）</button>
           <button class="btn btn-outline" data-eng-tab="quiz" id="btnEngTabQuiz">✎ 阅读题与逻辑陷阱题库</button>
@@ -2212,6 +2223,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
 <script src="jd-tiger-check.js"></script>
 <script src="study-format.js"></script>
 <script src="jd-second.js"></script>
+<script src="review-clues.js"></script>
 <script src="jd-book-checks.js"></script>
 <script src="case-source.js"></script>
 <script>
@@ -4552,6 +4564,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       <div>
         <div class="sn-tags" style="margin-bottom:10px">
           <span class="gene-badge ${q.source_type === "ai_variant" ? "gene-variant" : "gene-past"}">${q.source_type === "ai_variant" ? `AI 变式题${q.variant_subtype ? " · " + esc(q.variant_subtype) : ""}` : "历年真题"}</span>
+          ${isHeldQuiz(q)?pendingBadge(q.quiz_key):''}
           <span class="sn-badge">${esc(q.course)} · ${esc(q.chapter || "")}</span>
         </div>
         <div class="sn-card-body norm-md-preview" style="margin-bottom:10px">${isGeoCase ? renderGeoRichText(q.question || "") : jdRich(esc(q.question || ""))}</div>
@@ -4571,7 +4584,14 @@ progress{width:100%;height:7px;accent-color:#16745b}
   }
 
   /* 考官视角结构化解析渲染 */
-  function geoPending(item) {
+  function pendingBadge(key) {
+    const clue=window.reviewClues?.[key]||'查看分歧与依据';
+    const label=window.JDSecond?.[key]?.steps?'部分问法有分歧':'待核 · 不计分';
+    return '<a class="pendingBadge" href="pending.html#'+encodeURIComponent(key)+'" target="_blank" rel="noopener"><b>'+label+'</b>　'+esc(clue)+' ↗</a>';
+  }
+  function isHeldQuiz(item) {
+    const k=item?.quiz_key;
+    if(window.JDSecond?.[k]?.hold||jdReview[k]?.status==='分歧')return true;
     return String(item?.quiz_key||'').startsWith('gt_case_') && String(item.title||'').includes('【待核】');
   }
   function renderExaminerAnalysisHtml(item, prof) {
@@ -4603,7 +4623,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       const refs=orig&&(review.compare||!item.answer||review.status)?'<div>本站原资料 '+esc(orig)+(review.compare?'　·　小肥虎 '+esc(review.compare):'')+'</div>':'';
       blocks.push('<div class="examiner-block trap-block"><b>交叉复核 · '+esc(review.tag)+'</b>'+refs+esc(review.text)+jdEvidence(review)+'</div>');
     }
-    if(item.answer)blocks.push('<div class="examiner-block"><b>'+(geoPending(item)?'条件参考（不计对错）':'参考答案')+'</b>'+esc(item.answer)+'</div>');
+    if(item.answer)blocks.push('<div class="examiner-block"><b>'+(isHeldQuiz(item)?'条件参考（不计对错）':'参考答案')+'</b>'+esc(item.answer)+'</div>');
     if (prof === "geotech_pro" || prof === "geotech_basic") {
       if (item.qualitative_break) blocks.push(`<div class="examiner-block"><b>🧭 定性破题（第一步锁定规范与章节）</b>${renderClozeHtml(item.qualitative_break, false)}</div>`);
       if (item.hidden_conditions) blocks.push(`<div class="examiner-block trap-block"><b>🔍 隐含条件挖掘</b>${renderClozeHtml(item.hidden_conditions, false)}</div>`);
@@ -4928,7 +4948,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const p=(pick||'').toUpperCase().replace(/[^A-E]/g,'');
     const btns=letters.map(c=>{
       let cls='opt-btn';
-      if(revealed){
+      if(revealed&&!hold){
         if(p.includes(c)&&ans.includes(c))cls+=' ok';
         else if(p.includes(c)&&!ans.includes(c))cls+=' ng';
         else if(!p.includes(c)&&ans.includes(c))cls+=' miss';
@@ -4938,7 +4958,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     let res='';
     if(revealed){
       const score=p===ans?(isMulti?2:1):([ ...p ].every(c=>ans.includes(c))&&p.length?p.length*0.5:0);
-      if(hold)res=`<div class="opt-res hold">⚠️ 本题原书存在分歧（参考 ${esc(ans)}，暂不扣分）｜你的选择：${p?esc(p):'未作答'}，请对照下方复核辨析。</div>`;
+      if(hold)res=`<div class="opt-res hold">待核 · 条件参考 ${esc(ans)}（不计分）｜你的选择：${p?esc(p):'未作答'}，请对照下方复核辨析。</div>`;
       else if(!p)res=`<div class="opt-res hold">未选择作答 ｜ 标准答案：${esc(ans)}</div>`;
       else if(p===ans)res=`<div class="opt-res ok">✅ 回答正确！你的选择：${esc(p)} ｜ 标准答案：${esc(ans)}（得 ${score} 分）</div>`;
       else if(score>0)res=`<div class="opt-res part">🟡 少选得分！你的选择：${esc(p)} ｜ 标准答案：${esc(ans)}（得 ${score} 分，已自动标为「需复习」）</div>`;
@@ -4948,7 +4968,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       ?`<button type="button" class="chip-btn" data-opt-act="redo" data-opt-id="${esc(id)}">重做本题</button><button type="button" class="chip-btn primary-chip" data-opt-act="next" data-opt-id="${esc(id)}">下一题 →</button>`
       :`<button type="button" class="chip-btn primary-chip" data-opt-act="submit" data-opt-id="${esc(id)}">${p?'核对答案（已选 '+esc(p)+'）':'直接看答案'}</button>`;
     return `<div class="opt-pad" data-pad="${esc(id)}" data-multi="${isMulti?1:0}">
-      <div class="opt-pad-head"><span>${isMulti?'多选题（2 分 · 少选每个 0.5 分，错选 0 分）':'单选题（1 分）'}</span><span>${revealed?'绿=选对 · 红=选错 · 黄框=漏选':'点击下方字母作答'}</span></div>
+      <div class="opt-pad-head"><span>${hold?(isMulti?'多选 · 待核不计分':'单选 · 待核不计分'):isMulti?'多选题（2 分 · 少选每个 0.5 分，错选 0 分）':'单选题（1 分）'}</span><span>${hold?'仅供对照':revealed?'绿=选对 · 红=选错 · 黄框=漏选':'点击下方字母作答'}</span></div>
       <div class="opt-pad-btns">${btns}<div class="opt-act">${acts}</div></div>${res}</div>`;
   }
 
@@ -4980,11 +5000,11 @@ let azIndexed,azByCard
 function azReasoning(v,compact=false){
  if(!v?.solve)return ''
  const [answer,choices]=v.solve
- const lead=v.conditional?'按题意推定':v.alt?'复核建议':v.hold?'按教材原题':'选项分析'
+ const lead=v.hold?'待核 · 条件参考':v.conditional?'按题意推定':v.alt?'复核建议':'选项分析'
  const title=lead+' · '+answer
  const list=choices.map((why,i)=>{
   const c='ABCDE'[i],on=answer.includes(c)
-  const label=v.conditional&&on?'待核':on?'选入':'排除'
+  const label=v.hold?'辨析':v.conditional&&on?'待核':on?'选入':'排除'
   return '<div style="display:grid;grid-template-columns:4.2em 1fr;gap:8px;padding:7px 0;border-top:1px solid #82988e40"><'+(on?'b':'span')+'>'+c+' '+label+'</'+(on?'b':'span')+'><span style="overflow-wrap:anywhere">'+esc(why)+'</span></div>'
  }).join('')
  if(compact)return '<details><summary>逐项辨析 · '+choices.length+' 个选项</summary><p><b>'+esc(title)+'</b></p>'+list+'</details>'
@@ -5133,7 +5153,7 @@ function azRender(){
  }
  if(g===0&&azData.review){
   const flagged=Object.entries(azData.review).filter(([,v])=>v.attention).sort(([a],[b])=>a.localeCompare(b,'zh',{numeric:true}))
-  if(flagged.length)html+=row(sel('attention','跨年疑点',['跨年疑点 · '+flagged.length+' 道',...flagged.map(([id,v])=>id+' · '+v.tag)],0))
+  if(flagged.length)html+=row(sel('attention','跨年疑点',['跨年疑点 · '+flagged.length+' 道',...flagged.map(([id,v])=>id+' · '+(v.hold?'待核 · ':'')+v.tag)],0))
   const focusList=list.map((x,j)=>[j,x,azData.review[x.id]]).filter(t=>t[2]?.tag)
   if(focusList.length)html+=row(sel('focus','版本与易错题',['版本与易错题 · '+focusList.length+' 道',...focusList.map(([,x,v])=>'第 '+x.n+' 题 · '+v.tag)],0))
  }
@@ -5148,12 +5168,13 @@ function azRender(){
  const bqFlag=i=>localStorage.getItem('az-qflag-'+r.id+'-q'+(i+1))||''
  const bqMode=!!bq&&!az.page&&azBookCrop
  if(g===1||g===2)html+='<p>'+(bqList?`已拆解为 <b>${bqList.length} 道单题</b>（点击下方字母直接作答判分，也可随时「展开整页」翻看原书）。`:'正在加载本章单题索引…')+'</p>'
- html+=row(btn('prev',g===1||g===2?'上一章':'上一项')+sel('item','练习目录',list.map(x=>(flag(x)==='1'?'☆ ':flag(x)==='2'?'✓ ':'')+x.name),idx)+btn('next',g===1||g===2?'下一章':'下一项')+`<small>${idx+1} / ${list.length}</small>`)
+ html+=row(btn('prev',g===1||g===2?'上一章':'上一项')+sel('item','练习目录',list.map(x=>(g===0&&azData.review?.[x.id]?.hold?'待核 · ':'')+(flag(x)==='1'?'☆ ':flag(x)==='2'?'✓ ':'')+x.name),idx)+btn('next',g===1||g===2?'下一章':'下一项')+`<small>${idx+1} / ${list.length}</small>`)
  if(bqList){
   html+=row(btn('qprev','上一题')+sel('qitem','本题号',bqList.map((_,i)=>(bqFlag(i)==='1'?'☆ ':bqFlag(i)==='2'?'✓ ':'')+`第 ${i+1} / ${bqList.length} 题`),bqi)+btn('qnext','下一题')+btn('ask','看题干',!answer&&!az.page)+btn('solve','看解析',answer&&!az.page)+btn('bcrop',azBookCrop?'📄 展开整页':'✂️ 单题裁切',!azBookCrop)+btn('qmark','☆ 需复习',bqFlag(bqi)==='1')+btn('qdone','已掌握',bqFlag(bqi)==='2')+btn('qreview','错题复习 · '+bqList.filter((_,i)=>bqFlag(i)==='1').length))
  }else{
   html+=row(btn('ask','看题',!answer&&!az.page)+btn('solve','看解析',answer&&!az.page)+btn('mark','☆ 需复习',flag(r)==='1')+btn('done','已掌握',flag(r)==='2')+btn('review','复习标记 · '+list.filter(x=>flag(x)==='1').length))
  }
+ if(rv.hold&&g===0)html+=row(pendingBadge(r.id))
  if(answer&&r.hint&&!az.page){
   const links=linked.map(note=>'<button type="button" class="chip-btn" data-open-linked-note="'+esc(note.id)+'">'+
     esc((note.note_key.startsWith('s56_')?'对照标准':'对照教材')+' · '+note.title.slice(0,20))+'</button>').join('')
@@ -5653,7 +5674,8 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     return x.answer;
   }
   function jdView(q){
-    const x=jd?.bank[q?.quiz_key];if(!x)return q;
+    const x=jd?.bank[q?.quiz_key];
+    if(!x)return q?.quiz_key?.startsWith('jd_past_')&&isHeldQuiz(q)?{...q,answer:''}:q;
     const r=jdReview[q.quiz_key];
     const analysis=x.ai_analysis.replace(/(([一-鿿])\2){3,}/gu,run=>run.replace(/([一-鿿])\1/gu,'$1'));
     return {...q,question:r?.prompt||x.question,options:x.options,ai_analysis:analysis,answer:jdAnswer(q.quiz_key,x,r),hint:jdGuides[q.quiz_key]?.[1]};
@@ -5671,7 +5693,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if(kind==='恢复判分')return !!r?.grade;
     if(kind==='案例复核')return r?.status==='案例';
     if(!x)return false;
-    if(kind==='待核对')return window.JDSecond?.[k]?.hold|| (r?.status?r.status==='分歧':!!(x.warn||r?.hold));
+    if(kind==='待核对')return isHeldQuiz({quiz_key:k})||(!r?.status&&!!(x.warn||r?.hold));
     if(kind==='答案字母不同')return !!r?.compare;
     if(kind==='复核批注')return !!r;
     if(Array.isArray(jdSets[kind]))return jdSets[kind].includes(k);
@@ -5685,7 +5707,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     const flag=jdReview[q.quiz_key];
     const warn=[flag?.status?'':x.warn,flag?.hold?flag.tag:window.JDSecond?.[q.quiz_key]?.hold?'条件待核':''].filter(Boolean).join(' · ');
     const name=x.year==='2026'?'2026一建真题解析--机电9':'233-机电-历年真题-2020-2025';
-    return '<button type="button" class="chip-btn" data-jump-anchor="《'+name+'》 P'+x.p+'">'+(x.year==='2026'?'老妖精':'233')+' · PDF '+x.p+'</button>'+(warn?'<span class="sn-badge err-badge">'+esc(warn)+' · 仅对照</span>':flag?'<span class="sn-badge">附复核批注</span>':'');
+    return '<button type="button" class="chip-btn" data-jump-anchor="《'+name+'》 P'+x.p+'">'+(x.year==='2026'?'老妖精':'233')+' · PDF '+x.p+'</button>'+(warn&&!isHeldQuiz(q)?'<span class="sn-badge err-badge">'+esc(warn)+' · 仅对照</span>':flag?'<span class="sn-badge">附复核批注</span>':'');
   }
   function jdPanel(){
     const root=$('#jd-panel');
@@ -5831,6 +5853,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       <div class="gp-line"><select id="gpFilter" aria-label="练习范围"><option value="">全部题目</option><option>未做</option><option>错题</option><option>收藏</option></select>
       <select id="gpNo" aria-label="跳到题号"></select>
       <button data-do="prev">上一题</button><button data-do="next">下一题</button><button data-do="random">随机</button><button data-do="star">收藏</button></div>
+      <div class="gp-meta" id="gpHoldNotice" hidden>本机扫描卷按原资料核对，题号可能与整理版不同。<a href="pending.html#geo" target="_blank" rel="noopener">对照岩土待核题 ↗</a></div>
       <div class="gp-meta" id="gpProgress"></div><div class="gp-line" id="gpTabs"></div>
       <div id="gpImg"></div><div class="gp-line" id="gpChoices"></div>
       <textarea id="gpDraft" rows="2" placeholder="写下计算过程或答题依据，登录后同步草稿" aria-label="本题草稿"></textarea>
@@ -6168,6 +6191,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       for(let id of ['gpImg','gpChoices','gpTabs','gpResult','gpFull','gpLink'])$g(id).replaceChildren();
       root.querySelector('details').open=false;
       if(!q){$g('gpProgress').textContent='没有符合条件的题目，请调整筛选。';$g('gpDraft').value='';return}
+      $g('gpHoldNotice').hidden=!String(doc.title||'').includes('案例')&&$g('gpType').value!=='专业案例';
       $g('gpDraft').hidden=!!q.ref;$g('gpChoices').hidden=!!q.ref;
       let s=entry(),di=pack.docs.indexOf(doc),page=q.pic[0][1];
       status();$g('gpDraft').value=s.draft||'';$g('gpPage').value=page;
@@ -6253,6 +6277,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     geoPractice();
     renderGeoPapers();
     let prof = getExamProfile();
+    $('#pendingHub').hidden=mockState.active||!(data.active_exam_id==='exam_constructor_1'||isCost()||prof==='geotech_pro');
     let isEng = prof === "grad_english";
     $("#englishReadingSwitchBar").style.display = isEng ? "flex" : "none";
     if (isEng) {
@@ -6341,7 +6366,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     const renderSourceBadge = item => {
       let isVar = item.source_type === "ai_variant";
       let label = isVar ? `AI 变式题${item.variant_subtype ? " · " + item.variant_subtype : ""}` : "历年真题";
-      return jdSource(item) + updateButton(item) + (item.attempts ? `<span class="sn-badge">答对 ${item.correct_count||0} / ${item.attempts}</span>`:"") + `<span class="gene-badge ${isVar ? "gene-variant" : "gene-past"}">${esc(label)}</span>`;
+      return (isHeldQuiz(item)?pendingBadge(item.quiz_key):'') + jdSource(item) + updateButton(item) + (item.attempts ? `<span class="sn-badge">答对 ${item.correct_count||0} / ${item.attempts}</span>`:"") + `<span class="gene-badge ${isVar ? "gene-variant" : "gene-past"}">${esc(label)}</span>`;
     };
 
     if (mode === "practice" || mockState.active) {
@@ -6356,7 +6381,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
                 ${item.options.map(opt => {
                   let letter = opt.trim().slice(0, 1).toUpperCase();
                   let cls = ["quiz-opt"];
-                  if(mockState.active||geoPending(item)){if(userAns===letter)cls.push("chosen");}
+                  if(mockState.active||isHeldQuiz(item)){if(userAns===letter)cls.push("chosen");}
                   else if (userAns) {
                     if (letter === (item.answer || "").trim().toUpperCase()) cls.push("correct");
                     else if (letter === userAns) cls.push("wrong");
@@ -6431,7 +6456,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
                         ${errCnt > 0 ? `<span class="sn-badge err-badge">错 ${errCnt} 次</span>` : ""}
                       </div>
                       <h3>${idx + 1}. ${esc(item.title)}</h3>
-                      <div class="sn-parent">✎ ${esc(item.course)} · 答案：<b>${esc(item.answer || "见踩分点")}</b></div>
+                      <div class="sn-parent">✎ ${esc(item.course)} · ${isHeldQuiz(item)?'条件参考':'答案'}：<b>${esc(item.answer || "见踩分点")}</b></div>
                     </div>
                     <div class="sn-tags">
                       ${errCnt > 0 ? `<button class="chip-btn slay-chip" data-slay-quiz="${item.id}">⚔️ 斩题</button>` : ""}
@@ -7673,7 +7698,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     if(ans&&ans===(jdView(q).answer||'').trim().toUpperCase())q.correct_count=(q.correct_count||0)+1;
   }
   function startMockExamModal() {
-    const eligible=examQuizzes().map(jdView).filter(q=>!geoPending(q)&&q.options?.length>=2 && /^[A-Z]$/i.test(q.answer?.trim()) && q.options.some(o=>o.trim()[0]?.toUpperCase()===q.answer.trim().toUpperCase()));
+    const eligible=examQuizzes().map(jdView).filter(q=>!isHeldQuiz(q)&&q.options?.length>=2 && /^[A-Z]$/i.test(q.answer?.trim()) && q.options.some(o=>o.trim()[0]?.toUpperCase()===q.answer.trim().toUpperCase()));
     let totalAvailable = eligible.length;
     if (!totalAvailable) { toast("当前没有可自动判分的单选题"); return; }
     openModal("⏱️ 开启考前随机模拟计时测试", `
@@ -8927,9 +8952,9 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       if(userQuizAnswers[qid])return;
       delete jdDraft[qid];userQuizAnswers[qid] = val;
       let qObj = picked;
-      if(qObj&&!geoPending(qObj))trackAnswer(qObj,val);
+      if(qObj&&!isHeldQuiz(qObj))trackAnswer(qObj,val);
       recordStudyLog("reviewed_quizzes", 1);
-      if (qObj && !geoPending(qObj) && jdView(qObj).answer && val !== jdView(qObj).answer.trim().toUpperCase()) {
+      if (qObj && !isHeldQuiz(qObj) && jdView(qObj).answer && val !== jdView(qObj).answer.trim().toUpperCase()) {
         qObj.wrong_count = (qObj.wrong_count || 0) + 1;
         recordStudyLog("wrong", 1);
         enqueueEbbinghaus(qObj, "quiz", "forgot");

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>待核题 · 三科真题</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f4;color:#1c3732;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:960px;margin:auto;padding:24px 18px 80px}
+a{color:inherit;text-underline-offset:4px}
+header{background:#123e39;color:white;border-radius:18px;padding:22px 26px}
+header div,nav,.tools,.info{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header div{justify-content:space-between;color:#d9eee9;font-size:14px}
+h1{margin:14px 0 4px;font-size:28px}
+p{margin:6px 0}header p{color:#def1e9}
+nav{margin:18px 0 12px}
+button,input,select{font:inherit;color:inherit;border:1px solid #cddbd5;border-radius:10px;background:white;padding:8px 13px;min-height:44px}
+button,select,summary{cursor:pointer}
+button[aria-pressed=true]{background:#176253;color:white;border-color:#176253}
+input{min-width:110px;flex:1}
+#count{color:#526962;font-size:14px;margin:15px 0 10px}
+article{background:white;border-radius:14px;margin:10px 0;border:1px solid #dae4df;padding:16px 20px;scroll-margin-top:16px;overflow-wrap:anywhere}
+article:target{border-color:#b57828;box-shadow:0 0 0 2px #f4e4bf}
+.info{font-size:14px;color:#526962;justify-content:space-between}
+.info b{color:#8a4b05;background:#fff2d7;padding:2px 9px;border-radius:6px;font-weight:600}
+h2{margin:8px 0 2px;font-size:18px}
+.clue{color:#95520a;margin:4px 0 9px}
+summary{color:#126350;padding:6px 0;font-weight:600}
+details>div{padding:10px 14px;background:#f5f8f7;border-radius:10px;overflow-x:auto}
+details p{white-space:pre-wrap}
+small{display:block;color:#516761;margin:9px 0 2px}
+@media(max-width:560px){main{padding:12px 10px 60px}article,header{padding:14px}button,input,select{padding:7px 9px}nav button{font-size:14px}.tools{gap:5px}h2{font-size:17px}}
+</style>
+<main>
+<header>
+<div><a href="./">← 学习工作台</a><a href="geo-decade.html">岩土十年真题 ↗</a></div>
+<h1>待核题</h1>
+<p id="summary">按题目条件、版本差异和原卷疑点整理。</p>
+<p>先看需要核对的条件，再展开解析。这里的参考选项不计分，也不会自动加入错题本。</p>
+</header>
+<nav aria-label="科目与题型" id="tabs"></nav>
+<div class="tools">
+<input id="find" type="search" aria-label="搜索题号、考点或疑点" placeholder="搜题号、考点或疑点">
+<select id="year" aria-label="年份"><option value="">全部年份</option></select>
+<button id="reset">重置</button>
+</div>
+<div id="count" role="status">正在读取复核记录…</div>
+<section id="list"></section>
+</main>
+<script src="study-format.js"></script>
+<script src="jd-second.js"></script>
+<script src="review-clues.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const groups={all:'全部',jd:'一建选择',az:'造价计量',geo:'岩土案例',cases:'一建案例'};
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt=s=>window.StudyFormat?StudyFormat.renderExamHtml(s):esc(s);
+const details=(label,body)=>'<details><summary>'+label+'</summary><div>'+body+'</div></details>';
+const para=s=>s?'<p>'+esc(s)+'</p>':'';
+let rows=[],group='all';
+async function get(path){
+  const r=await fetch(path,{cache:'no-cache'});
+  if(!r.ok)throw Error(path);
+  return r.json();
+}
+async function jdRows(){
+  const p=await get('data/yijian_jidian/papers.json');
+  return p.quizzes.flatMap(q=>{
+    const id=q.quiz_key,d=window.JDSecond[id],v=p.review[id]||{},isCase=!!d.steps;
+    if(isCase?v.status!=='分歧':!d.hold)return [];
+    const source=[d.p?'原卷 PDF 第 '+d.p+' 页':'',v.pages?'教材第 '+v.pages+' 页':''].filter(Boolean).join(' · ');
+    const body=isCase?para(v.text)+d.steps.map(([t,s],i)=>details('第 '+(i+1)+' 问 · '+esc(t),para(s))).join(''):
+      '<b>条件参考 '+esc(d.pick)+'</b>　原资料 '+esc(d.src)+para(v.text||d.why)+
+      d.opts.map((s,i)=>para('ABCDE'[i]+'　'+s)).join('');
+    return [{id,g:isCase?'cases':'jd',label:q.title,title:d.title||q.chapter,body,source}];
+  });
+}
+async function azRows(){
+  const {azStudy:p}=await get('data/yizao_anzhuang/practice.json');
+  return Object.entries(p.review).filter(([,r])=>r.hold&&r.solve).map(([id,r])=>{
+    const [y,n]=id.split('-'),tip=(y==='2026'?p.tips:p.pastTips[y])[n];
+    const source=[r.book?'2025 版教材第 '+r.book+' 页':'',r.std?'GB/T 50856—2024 第 '+(r.std-12)+' 页':''].filter(Boolean).join(' · ');
+    return {id,g:'az',label:y+' · 计量 '+n,title:tip[1],source,
+      body:para(r.note)+'<b>题库参考 '+esc(r.solve[0])+' · 以所列条件为准</b>'+r.solve[1].map((s,i)=>para('ABCDE'[i]+'　'+s)).join('')};
+  });
+}
+async function geoRows(){
+  const m=await get('data/geotech_pro/manifest.json');
+  const parts=await Promise.all(m.packs.filter(p=>p.file.includes('/past_cases_')).map(p=>get(p.file)));
+  return parts.flatMap(p=>p.quizzes.filter(q=>q.title.includes('【待核】')).map(q=>{
+    const [label,title]=q.title.split('【待核】');
+    return {id:q.quiz_key,g:'geo',label:label.replace(/[ ·]+$/,''),title,
+      question:fmt(q.question)+q.options.map(s=>'<p>'+fmt(s)+'</p>').join(''),
+      body:'<b>条件参考 '+esc(q.answer)+'</b>'+para(q.calc_pitfalls)+details('复算过程与依据',fmt(q.ai_analysis))};
+  }));
+}
+function draw(){
+  $('tabs').innerHTML=Object.entries(groups).map(([k,v])=>'<button data-group="'+k+'" aria-pressed="'+(k===group)+'">'+v+' '+rows.filter(r=>k==='all'||r.g===k).length+'</button>').join('');
+  const text=$('find').value.toLowerCase().trim().split(/\s+/);
+  const list=rows.filter(r=>(group==='all'||r.g===group)&&(!$('year').value||r.year===$('year').value)&&text.every(t=>r.search.includes(t)));
+  $('count').textContent=list.length?'当前显示 '+list.length+' 题，按年份从近到远排列。':'没有符合条件的题目，可重置筛选。';
+  $('list').innerHTML=list.map(r=>'<article id="'+esc(r.id)+'"><div class="info"><span>'+groups[r.g]+'　'+esc(r.label)+'</span><b>'+(r.g==='cases'?'分问有分歧':'待核 · 不计分')+'</b></div><h2>'+esc(r.title)+'</h2><p class="clue">'+esc(r.clue)+'</p>'+
+    (r.question?details('查看题干与选项',r.question):'')+details('查看分歧与依据',r.body+(r.source?'<small>'+esc(r.source)+'</small>':''))+'</article>').join('');
+}
+function route(){
+  const key=location.hash.slice(1),item=rows.find(r=>r.id===key);
+  group=item?.g||(Object.hasOwn(groups,key)?key:'all');
+  $('find').value='';$('year').value='';draw();
+  if(item){const card=$(item.id);card.querySelector(':scope > details:last-of-type').open=true;card.scrollIntoView({block:'start'})}
+}
+async function run(){
+  const sets=await Promise.all([jdRows(),azRows(),geoRows()]);
+  rows=sets.flat().map(r=>{
+    const year=r.id.match(/20\d{2}/)[0],clue=window.reviewClues[r.id]||'题目条件待确认';
+    const num=Number(r.id.match(/\d+$/)[0]);
+    return {...r,year,clue,num,search:[groups[r.g],r.id,r.label,r.title,'第'+num+'题',year+'-'+num,clue].join(' ').toLowerCase()};
+  }).sort((a,b)=>b.year-a.year||a.g.localeCompare(b.g)||a.num-b.num);
+  const cases=rows.filter(r=>r.g==='cases').length;
+  $('summary').textContent=(rows.length-cases)+' 道选择题待核，另有 '+cases+' 道一建案例部分小问有分歧。';
+  for(const y of new Set(rows.map(r=>r.year)))$('year').add(new Option(y+' 年',y));
+  $('tabs').onclick=e=>{if(e.target.dataset.group){group=e.target.dataset.group;history.replaceState(null,'','#'+group);draw()}};
+  $('find').oninput=$('year').onchange=draw;
+  $('reset').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);route()};
+  window.addEventListener('hashchange',route);
+  route();
+}
+run().catch(e=>{console.error(e);$('count').textContent='题库读取不完整，请刷新页面重试。';$('reset').textContent='重试';$('reset').onclick=()=>location.reload()});
+</script>
+</html>
