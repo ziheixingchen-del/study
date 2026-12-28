@@ -144,7 +144,7 @@ function lesson(x){
  '<h3>逐项核对</h3>'+lines+
  (x.extra?'<div class="annot mist"><h3>原卷与资料差异</h3>'+esc(x.extra)+'</div>':'')+
  '<div class="try"><h3>换个条件再做一次</h3><p>'+esc(x.vary)+'</p><details><summary>查看变式结论和理由</summary><p>'+esc(x.worked)+'</p></details></div>'+
- '<p class="meta" style="margin:14px 0">'+(x.course==='jd'?'2026 版机电教材 · 第 ':'2025 版安装计量教材 · 第 ')+esc(x.book).replace(/，/,' 页，')+(x.book.includes('，')?'':' 页')+'（纸书页码）</p></div>'
+ '<p class="meta" style="margin:14px 0">'+(x.course==='jd'?'2026 版机电教材 · 第 ':'2025 版安装计量教材 · 第 ')+esc(x.book).replace(/，/,' 页，')+(x.book.includes('，')?'':' 页')+'（纸书页码）'+(x.id==='az-2026-74'&&!packed?'<a rel="noreferrer" target="_blank" href="https://www.syswgw.com/ueditor/php/upload/file/20240428/1714271178524121.pdf#page=6">电机代号表 3 ↗</a>':'')+'</p></div>'
 }
 function updatePicks(){
  const picks=[...document.querySelectorAll('#work [data-letter][aria-pressed="true"]')].map(b=>b.dataset.letter)
@@ -161,6 +161,20 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='case-261/1'||key==='case-261/2'){
+  const a=step===1
+  const points=a?[[24,'0',-500],[172,'8',-25],[299,'15',10]]:[[24,'0',-735],[134,'10',-45],[244,'20',-45],[299,'25',22]]
+  return frame('年末现金流 · 只画期初投资、修理和残值，年净收入另计',
+   line('M8 65H317')+txt(145,17,a?'第 1～15 年各收净额 80':'第 1～25 年各收净额 100')+
+   points.map(([x,time,value])=>dot(x,65)+txt(x,value<0?53:88,time+' 年')+
+    line(value<0?'M'+x+' 65v40m-4 -5l4 5 4 -5':'M'+x+' 65V37m-4 5l4 -5 4 5',value<0?'#ad5b15':'#137563')+
+    txt(x,value<0?126:28,value<0?'−'+(-value):'+'+value)).join(''))
+ }
+ if(key==='case-263/1')return '<div class="pad"><strong>图 3.1 · 紧前关系重排</strong><p>字母后为持续天数，括号内列紧前工作。虚工作已并入依赖关系。</p><p>起点　A50、B30<br>C50、D10、E35（均接 B）<br>F30（A、D）　I80（F）<br>G10、H40（均接 E、F）<br>J30（C、G）　K20（H、J）<br>L70（J）　M20（I、K）<br>终点　等 L、M 都完成</p></div>'
+ if(key==='case-264/2')return frame('B 的工程量核对 · 原图返工量与新图施工量分别计费',
+  '<rect x="10" y="43" width="74" height="42" fill="#ffeaca"/><rect x="84" y="43" width="135" height="42" fill="#cee9e1"/><rect x="219" y="43" width="95" height="42" fill="#e2f2ed"/>'+
+  txt(162,25,'原合同工程量 900 m³')+txt(47,70,'220')+txt(151,70,'400')+txt(266,70,'280')+
+  line('M10 92v5h74v-5M86 92v5h228v-5')+txt(47,119,'另计返工')+txt(200,119,'680 m³ 只算单价增额'))
  if(key==='jd_past_2026_31/2'){
   return frame('图 1 读图练习 · 只保留水路和标号，按卷图重绘',
    '<rect fill="#cedad8" x="169" width="16" height="111"/>'+line('M6 52H258V101M232 70H284M251 109H265M253 100H263M254 78H266')+
@@ -200,6 +214,10 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'case-261/8':['目标工期','周',35,95,1,60],
+ 'case-262/4':['最低还本比例','%',65,100,1,80],
+ 'case-263/3':['E 中可归属设计变更的延长时间','天',0,10,1,6],
+ 'case-264/4':['质量保证金比例','%',0,3,0.5,3],
  'jd_past_2026_31/2':['钢丝网骨架塑料管工作压力','MPa',0.2,2,0.05,1.25],
  'jd_past_2026_33/3':['G 的工期','天',30,55,1,40],
  'jd_past_2026_34/4':['风管受测长度','m',1,6,0.1,4],
@@ -214,6 +232,10 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='case-261/8')s='一、二、三方案分别为 '+[420+6*v,500+5*v,600+3*v].join('、')+' 万元。'+(v===60?'一、三并列最低。':v<60?'方案一最低。':'方案三最低。')
+ if(key==='case-262/4')s='最低应还 '+(587.2*v/100).toFixed(2)+' 万元。现有 494.53 万元，'+(587.2*v/100>494.53?'尚差 '+(587.2*v/100-494.53).toFixed(2)+' 万元。':'达到最低线，仍应按最大能力还款。')
+ if(key==='case-263/3')s='暴雨顺延后为 196 天。节点 5 在第 '+Math.max(86,81+v)+' 天到达，新增顺延 '+Math.max(v-5,0)+' 天。调整后共 '+(196+Math.max(v-5,0))+' 天。'
+ if(key==='case-264/4')s='按结算价 228.098 万元，扣留 '+(228.098*v/100).toFixed(3)+' 万元，尾款 '+(228.098*(1-v/100)-181.721504).toFixed(3)+' 万元。'
  if(key.endsWith('31/2'))s='按 1.5 倍得 '+(v*1.5).toFixed(3)+' MPa，核下限后取 '+Math.max(.8,v*1.5).toFixed(3)+' MPa。'
  if(key.endsWith('33/3'))s='G 在第 '+(97+v)+' 天结束。'+(v<45?'H 控制，G 还可推迟 '+(45-v)+' 天。':v===45?'H、G 同时控制，出现两条关键线路。':'G 控制，H 提前 '+(v-45)+' 天完成。')+'总工期 '+(Math.max(142,97+v)+33)+' 天。'
  if(key.endsWith('34/4'))s='总漏风量保持 14.4 m³/h。面积 '+(v*2.4).toFixed(2)+' m²，单位面积漏风量 '+(6/v).toFixed(3)+' m³/(h·m²)，'+(6/v<=.0352*Math.pow(940,.65)?'满足':'超过')+' 940 Pa 中压限值。'
@@ -221,13 +243,25 @@ function recalc(input){
  parent.querySelector('output').textContent=s
 }
 document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment]'))recalc(e.target)})
+function verifyLink(x,n,source){
+ if(packed)return ''
+ const links=[]
+ const pdf=source.match(/案例教材 PDF 第 (\d+)/)
+ if(pdf)links.push(['教材原页','case-reader.html#p'+(Number(pdf[1])-1)])
+ if(x.id==='case-261'&&n===10)links.push(['第 10 号令第六条','https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=18519'])
+ if(x.id==='case-261'&&n>10)links.push(['实施条例第五十七条','https://www.ccgp.gov.cn/zcfg/gjfg/202309/t20230907_20661132.htm'])
+ if((x.id==='case-263'&&[2,3].includes(n))||(x.id==='case-261'&&[7,9].includes(n)))links.push(['计价标准条文与应用','https://zjt.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202508/P020250812302407873020.pdf'])
+ if(x.id==='jd_past_2026_31'&&n===2)links.push(['消防给水试压表','https://xxgk.jl.gov.cn/zcbm/fgw_98022/xxgkmlqy/202104/P020210407542189841440.pdf#page=160'])
+ if(x.id==='jd_past_2026_35'&&[3,5].includes(n))links.push(['大型设备吊装安全规程','https://pyso.newswz.cn/upload/202403/202403171129007790.pdf#page=11'])
+ return links.map(([name,href])=>'　<a href="'+esc(href)+'" rel="noreferrer" target="_blank">'+esc(name)+' ↗</a>').join('')
+}
 function caseStep(x,row,i){
  const [title,ask,answer,vary,logic,trap,result,source]=row,n=i+1
  return '<div class="step"><h3>'+n+'　'+esc(title)+'</h3><p>'+esc(ask)+'</p>'+caseAid(x.id,n)+
  '<details class="unit"><summary>看推理与得分点</summary><div class="annot"><strong>命题思路推断</strong><p>'+esc(logic)+'</p></div>'+
  '<h3>作答与推导</h3><p>'+esc(answer)+'</p><div class="annot mist"><strong>容易失分的地方</strong><p>'+esc(trap)+'</p></div>'+
  '<div class="try"><h3>换个条件再做一次</h3><p>'+esc(vary)+'</p><details class="changed"><summary>查看变式答案与推导</summary><p>'+esc(result)+'</p></details></div>'+
- rehearsal(x.id,n)+'<p class="meta">'+esc(source)+'</p></details></div>'
+ rehearsal(x.id,n)+'<p class="meta">'+esc(source)+verifyLink(x,n,source)+'</p></details></div>'
 }
 
 function show(id,scroll=false){
@@ -287,13 +321,13 @@ document.addEventListener('click',e=>{
   b.setAttribute('aria-pressed',String(on));updatePicks();return
  }
  if(a==='reveal'){let s=$('solution');s.hidden=!s.hidden;b.setAttribute('aria-expanded',!s.hidden);b.textContent=s.hidden?'展开思路与选项':'收起思路与选项'}
- if(a==='expand'){let v=b.textContent==='全部展开';document.querySelectorAll('.unit').forEach(el=>el.open=v);b.textContent=v?'全部收起':'全部展开'}
+ if(a==='expand'){let v=b.textContent==='全部展开';document.querySelectorAll('.unit, .changed').forEach(el=>el.open=v);b.textContent=v?'全部收起':'全部展开'}
  if(a==='star'||a==='read'){let m=marks[current]??={};m[a]=!m[a];save();b.textContent=a==='star'?(m.star?'★ 已收藏':'☆ 收藏'):(m.read?'✓ 已拆解':'标记已拆解');b.setAttribute('aria-pressed',m[a]);bar();grid();if(['read','star','new'].includes($('flag').value))filter(true)}
 })
 for(let id of ['yr','typ','topic','kind','flag','query'])$(id).addEventListener(id==='query'?'input':'change',()=>filter())
 function route(){let x=index[location.hash.slice(1)];enter(x?.course||(new URLSearchParams(location.search).get('course')==='az'?'az':'jd'),x?.id)}
 async function start(){
- rows=packed||await (await fetch('data/professional-five.json?v=690deep2')).json()
+ rows=packed||await (await fetch('data/professional-five.json?v=690deep3')).json()
  if(rows.length!==690||new Set(rows.map(x=>x.id)).size!==690)throw Error('题量不完整')
  for(let x of rows){index[x.id]=x;x.search=(label(x)+' '+JSON.stringify(x)).toLowerCase()}
  $('status').textContent='';route();window.addEventListener('hashchange',route)
