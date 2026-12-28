@@ -74,6 +74,11 @@ input,button,select,.button{padding:7px 10px}
 #solution .try summary{font-weight:bold;color:#126553}
 #solution .try p{line-height:1.85;margin:6px 0}
 @media(max-width:560px){#work .trial{grid-template-columns:1fr}}
+#work .aid{max-width:490px;margin:16px auto;padding:10px;border-radius:12px;background:#f5f9f8}
+.aid svg{display:block;width:100%;height:auto}.aid figcaption{font-size:13px;color:#49675f;text-align:center;margin-top:8px}
+.explore{display:block;padding:14px 16px;background:#eaf5f1;border-radius:12px;margin:12px 0}
+.explore input{display:block;width:100%;margin:10px 0;accent-color:#107765;padding:0;height:30px}.explore output{display:block}
+#work .step .meta{font-size:13px}#work .unit[open]>summary{margin-bottom:16px}
 </style></head><body><main>
 <header><nav><a href="./">← 学习工作台</a><button id="jd">一建机电</button><button id="az">造价安装</button><a href="geo-five.html">岩土五年</a></nav><h1 id="title">五年真题拆解</h1><p id="desc"></p><p>命题意图与变式均为学习推演。按原卷题号对照，图表和选项原文请看个人资料包。</p></header>
 <div class="flex tabs"><button id="train">逐题拆解</button><button id="cases">只看案例</button><button id="overview">跨年对照与组卷</button><span class="meta" id="progress"></span></div>
@@ -150,6 +155,81 @@ function updatePicks(){
   v.querySelector('small span').textContent=on?'　已选':''
  }
 }
+function caseAid(id,step){
+ const frame=(caption,inside)=>'<figure class="aid"><svg role="img" aria-label="'+esc(caption)+'" viewBox="0 0 324 142" xmlns="http://www.w3.org/2000/svg">'+inside+'</svg><figcaption>'+esc(caption)+'</figcaption></figure>'
+ const txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#124743" font-size="13">'+s+'</text>'
+ const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
+ const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
+ const key=id+'/'+step
+ if(key==='jd_past_2026_31/2'){
+  return frame('图 1 读图练习 · 只保留水路和标号，按卷图重绘',
+   '<rect fill="#cedad8" x="169" width="16" height="111"/>'+line('M6 52H258V101M232 70H284M251 109H265M253 100H263M254 78H266')+
+   line('M13 45L26 52L13 59M26 45L39 52L26 59')+
+   [53,105].map((x,i)=>'<rect x="'+x+'" y="39" width="36" height="26" rx="2" stroke="#176e5b" fill="#fff"/>'+txt(x+18,57,i?'②':'①')).join('')+
+   txt(28,32,'信号阀')+txt(176,132,'墙')+txt(259,132,'喷头')+txt(253,26,'自动射流装置')+
+   line('M265 82H290M267 105L293 114','#bb6520')+txt(306,120,'③')+txt(300,79,'紫外')+dot(266,82))
+ }
+ if(key==='jd_past_2026_32/3'){
+  let spokes=''
+  for(const [x,n] of [[79,5],[243,6]]){
+   for(let i=0;i<n;i++){
+    const a=i*2*Math.PI/n
+    const px=x+50*Math.cos(a),py=61+50*Math.sin(a)
+    spokes+=line('M'+x+' 61L'+px+' '+py,i===0?'#bb6520':'#187a68')+dot(px,py)
+   }
+   spokes+=dot(x,61,6)+txt(x,135,n===5?'五等分 · 72°':'六等分 · 60°')
+  }
+  return frame('平面角对比 · 只演示等分关系，后背主绳需单独校核',spokes)
+ }
+ if(key==='jd_past_2026_33/3')return frame('三条分支在 K 前汇合 · 数字为各工作持续天数',
+  line('M62 69H83V25H230V69H246M83 69H230M62 69V115H230V69','#a3b7b1')+
+  line('M126 25V69M126 25H230V69H246M62 69H83V25H126','#197564',3)+
+  txt(37,57,'A→B→C')+txt(36,88,'10+12+30')+txt(107,18,'D10→E35')+txt(184,18,'F25→H20')+txt(182,61,'G40')+txt(144,107,'I30→J35')+txt(278,61,'K18→L15')+
+  dot(62,69)+dot(126,25)+dot(230,69))
+ if(key==='jd_past_2026_34/4')return frame('风管四壁展开 · 两个端部开口不算进受检面积',
+   '<rect x="80" y="8" width="175" height="108" fill="#d2ece6"/><path d="M80 44h175v18H80zM80 98h175v18H80z" fill="#ffeece"/>'+
+   [8,44,62,98,116].map(y=>line('M80 '+y+'h175','#609f92',1)).join('')+line('M80 8V116M255 8V116')+
+   [32,58,85,112].map((y,i)=>txt(46,y,i%2?'0.4 m':'0.8 m')).join('')+txt(167,135,'长 4 m')+txt(167,31,'3.2 m²')+txt(167,58,'1.6 m²')+txt(167,85,'3.2 m²')+txt(167,112,'1.6 m²'))
+ if(key==='jd_past_2026_35/3')return frame('由卧到立 · 看塔尾位置与主辅机分工，不表示施工尺寸',
+  line('M8 115H316M8 22H312','#a1b5ac',1)+
+  line('M14 91H86M124 91L177 40M270 91V27','#14776b',12)+
+  line('M14 20V86M124 20V85','#bd631e')+line('M86 20V86M177 20V36M270 20V29')+
+  txt(50,135,'两端起吊')+txt(151,135,'主吊提升')+txt(270,135,'竖立就位')+txt(17,15,'尾')+txt(84,15,'头')+txt(102,109,'→')+txt(207,109,'→'))
+ return ''
+}
+function rehearsal(id,number){
+ const key=id+'/'+number
+ const exp={
+ 'jd_past_2026_31/2':['钢丝网骨架塑料管工作压力','MPa',0.2,2,0.05,1.25],
+ 'jd_past_2026_33/3':['G 的工期','天',30,55,1,40],
+ 'jd_past_2026_34/4':['风管受测长度','m',1,6,0.1,4],
+ 'jd_past_2026_35/2':['当前工况额定起重量','t',330,420,1,389]
+ }[key]
+ if(!exp)return ''
+ const [name,u,min,max,step,v]=exp
+ return '<label class="explore">'+name+' <b>'+v+' '+u+'</b><input data-experiment="'+key+'" data-u="'+u+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"><output></output></label>'
+}
+function recalc(input){
+ const v=Number(input.value),parent=input.parentElement
+ parent.querySelector('b').textContent=v+' '+input.dataset.u
+ const key=input.dataset.experiment
+ let s=''
+ if(key.endsWith('31/2'))s='按 1.5 倍得 '+(v*1.5).toFixed(3)+' MPa，核下限后取 '+Math.max(.8,v*1.5).toFixed(3)+' MPa。'
+ if(key.endsWith('33/3'))s='G 在第 '+(97+v)+' 天结束。'+(v<45?'H 控制，G 还可推迟 '+(45-v)+' 天。':v===45?'H、G 同时控制，出现两条关键线路。':'G 控制，H 提前 '+(v-45)+' 天完成。')+'总工期 '+(Math.max(142,97+v)+33)+' 天。'
+ if(key.endsWith('34/4'))s='总漏风量保持 14.4 m³/h。面积 '+(v*2.4).toFixed(2)+' m²，单位面积漏风量 '+(6/v).toFixed(3)+' m³/(h·m²)，'+(6/v<=.0352*Math.pow(940,.65)?'满足':'超过')+' 940 Pa 中压限值。'
+ if(key.endsWith('35/2'))s='按卷内 364.288 t 静载，'+(v>364.288?'剩余 ':'超过额定值 ')+Math.abs(v-364.288).toFixed(2)+' t。此处只比较主吊单独承重阶段。'
+ parent.querySelector('output').textContent=s
+}
+document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment]'))recalc(e.target)})
+function caseStep(x,row,i){
+ const [title,ask,answer,vary,logic,trap,result,source]=row,n=i+1
+ return '<div class="step"><h3>'+n+'　'+esc(title)+'</h3><p>'+esc(ask)+'</p>'+caseAid(x.id,n)+
+ '<details class="unit"><summary>看推理与得分点</summary><div class="annot"><strong>命题思路推断</strong><p>'+esc(logic)+'</p></div>'+
+ '<h3>作答与推导</h3><p>'+esc(answer)+'</p><div class="annot mist"><strong>容易失分的地方</strong><p>'+esc(trap)+'</p></div>'+
+ '<div class="try"><h3>换个条件再做一次</h3><p>'+esc(vary)+'</p><details class="changed"><summary>查看变式答案与推导</summary><p>'+esc(result)+'</p></details></div>'+
+ rehearsal(x.id,n)+'<p class="meta">'+esc(source)+'</p></details></div>'
+}
+
 function show(id,scroll=false){
  current=id;view=false;bar()
  let i=hits.findIndex(t=>t.id===id),x=hits[i];page=Math.max(0,Math.floor(i/batch));grid()
@@ -167,8 +247,9 @@ function show(id,scroll=false){
  h+='<div class="pad"><h3>这道题想考什么</h3><strong>'+esc(x.ask)+'</strong></div><div class="actions"><button data-action="reveal" class="primary" aria-expanded="false">展开思路与选项</button></div><div id="solution" hidden><section class="annot"><h3>判断依据</h3>'+esc(x.why)+'</section><div class="line"></div><h3>'+(x.flag?'对照选项':'复核参考')+'　'+esc(x.answer)+(x.source&&x.source!==x.answer?'　<small>资料原标 '+esc(x.source)+'</small>':'')+'</h3>'
  h+=x.opts.map((v,j)=>'<div class="option"><b>'+String.fromCharCode(65+j)+'</b><span>'+esc(v)+'</span></div>').join('')
  }else{
- h+='<div class="pad"><h3>整题为什么这样串问</h3>'+esc(x.why)+'</div><p class="tip" style="margin-top:12px">'+esc(x.topic)+(x.second?' · 同时考查 '+esc(x.second):'')+'</p><div class="actions"><button data-action="expand">全部展开</button><small>先答题，再点开每一问核对</small></div>'
- h+=x.sub.map(([a,b,d,v],j)=>'<div class="step"><h3>'+(j+1)+'　'+esc(a)+'</h3><p>'+esc(b)+'</p><details class="unit"><summary>看推理与得分点</summary><p>'+esc(d)+'</p>'+(v?'<p class="annot mist"><b>换个条件</b>　'+esc(v)+'</p>':'')+'</details></div>').join('')
+ h+='<div class="pad"><h3>整题命题思路推断</h3>'+esc(x.why)+'</div><p class="tip" style="margin-top:12px">'+esc(x.topic)+(x.second?' · 同时考查 '+esc(x.second):'')+'</p><div class="actions"><button data-action="expand">全部展开</button><small>先答题，再点开每一问核对</small></div>'
+ if(x.expanded)h+=x.sub.map((row,i)=>caseStep(x,row,i)).join('')
+ else h+=x.sub.map(([a,b,d,v],j)=>'<div class="step"><h3>'+(j+1)+'　'+esc(a)+'</h3><p>'+esc(b)+'</p><details class="unit"><summary>看推理与得分点</summary><p>'+esc(d)+'</p>'+(v?'<p class="annot mist"><b>换个条件</b>　'+esc(v)+'</p>':'')+'</details></div>').join('')
  }
  if(!x.choices&&x.extra)h+='<div class="annot mist"><h3>资料对照与易错点</h3>'+esc(x.extra)+'</div>'
  if(!x.choices&&x.vary)h+='<div class="accent"><b>如果换个条件</b>　'+esc(x.vary)+'</div>'
@@ -179,6 +260,7 @@ function show(id,scroll=false){
  if(related.length||group.length)h+='<details><summary>跨年对照 · '+(related.length?'相关考法':'同专题')+'</summary>'+peer(x,related.length?related:group.slice(0,6))+'</details>'
  h+='<div id="navline" class="flex split"><button data-action="prev" '+(!i?'disabled':'')+'>上一题</button><button data-action="read" aria-pressed="'+!!marks[id]?.read+'">'+(marks[id]?.read?'✓ 已拆解':'标记已拆解')+'</button><button class="primary" data-action="next" '+(i===hits.length-1?'disabled':'')+'>下一题</button></div><div class="meta">'+(i+1)+' / '+hits.length+'　'+(x.sub?(course==='jd'?'分问按卷内顺序排列':'按计算与判断单元拆分，序号可能与原卷不同'):'选项字母按本站题序，使用其他版本请按内容对照。')+'</div>'
  $('work').innerHTML=h
+ document.querySelectorAll('#work input[data-experiment]').forEach(recalc)
  if(scroll)$('work').scrollIntoView({block:'start'})
 }
 function overview(){
@@ -211,7 +293,7 @@ document.addEventListener('click',e=>{
 for(let id of ['yr','typ','topic','kind','flag','query'])$(id).addEventListener(id==='query'?'input':'change',()=>filter())
 function route(){let x=index[location.hash.slice(1)];enter(x?.course||(new URLSearchParams(location.search).get('course')==='az'?'az':'jd'),x?.id)}
 async function start(){
- rows=packed||await (await fetch('data/professional-five.json?v=690deep1')).json()
+ rows=packed||await (await fetch('data/professional-five.json?v=690deep2')).json()
  if(rows.length!==690||new Set(rows.map(x=>x.id)).size!==690)throw Error('题量不完整')
  for(let x of rows){index[x.id]=x;x.search=(label(x)+' '+JSON.stringify(x)).toLowerCase()}
  $('status').textContent='';route();window.addEventListener('hashchange',route)
