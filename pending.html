@@ -92,7 +92,7 @@ async function geoRows(){
     const [label,title]=q.title.split('【待核】');
     return {id:q.quiz_key,g:'geo',label:label.replace(/[ ·]+$/,''),title,
       question:fmt(q.question)+q.options.map(s=>'<p>'+fmt(s)+'</p>').join(''),
-      body:'<b>条件参考 '+esc(q.answer)+'</b>'+para(q.calc_pitfalls)+details('复算过程与依据',fmt(q.ai_analysis))};
+      body:(/^gt_case_202(?:2b?|[3-6])_/.test(q.quiz_key)?'<p><a href="geo-five.html#'+encodeURIComponent(q.quiz_key)+'">查看整题拆解 ↗</a></p>':'')+'<b>条件参考 '+esc(q.answer)+'</b>'+para(q.calc_pitfalls)+details('复算过程与依据',fmt(q.ai_analysis))};
   }));
 }
 function draw(){

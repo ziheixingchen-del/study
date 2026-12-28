@@ -5841,7 +5841,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
       source=activeFiles().filter(r=>driveUrl(r.url));
       if(mounted){if($g('gpReader').hidden&&pack)$g('gpStart').textContent='继续刷题';return}
       mounted=true;
-      el.innerHTML=`<div class="gp-line"><div><b>岩土逐题练习</b>　<a class="chip-btn" href="geo-decade.html">十年案例 · 41题复核与教材补练 ↗</a><div class="gp-meta" id="gpInfo" role="status">读取本机题库…</div></div>
+      el.innerHTML=`<div class="gp-line"><div><b>岩土逐题练习</b>　<a class="chip-btn primary-chip" href="geo-five.html">近五年 · 300 题拆解 ↗</a>　<a class="chip-btn" href="geo-decade.html">十年案例 · 41题复核与教材补练 ↗</a><div class="gp-meta" id="gpInfo" role="status">读取本机题库…</div></div>
       <button type="button" class="btn btn-primary" id="gpStart" hidden>开始刷题</button>
       <label class="chip-btn" style="cursor:pointer">导入本机题包<input type="file" id="gpLoad" accept=".geoq" hidden></label></div>
       <div class="gp-line"><button id="gpMirror">加载云端题库</button><button id="gpCloud">连接谷歌网盘</button><button id="gpChoose" hidden>更换题包</button><small id="gpDriveInfo"></small></div>
@@ -6366,7 +6366,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
     const renderSourceBadge = item => {
       let isVar = item.source_type === "ai_variant";
       let label = isVar ? `AI 变式题${item.variant_subtype ? " · " + item.variant_subtype : ""}` : "历年真题";
-      return (isHeldQuiz(item)?pendingBadge(item.quiz_key):'') + jdSource(item) + updateButton(item) + (item.attempts ? `<span class="sn-badge">答对 ${item.correct_count||0} / ${item.attempts}</span>`:"") + `<span class="gene-badge ${isVar ? "gene-variant" : "gene-past"}">${esc(label)}</span>`;
+      return (!mockState.active && /^gt_case_202(?:2b?|[3-6])_/.test(item.quiz_key)?'<a class="chip-btn" href="geo-five.html#'+encodeURIComponent(item.quiz_key)+'" target="_blank" rel="noopener">整题拆解 ↗</a>':'')+(isHeldQuiz(item)?pendingBadge(item.quiz_key):'') + jdSource(item) + updateButton(item) + (item.attempts ? `<span class="sn-badge">答对 ${item.correct_count||0} / ${item.attempts}</span>`:"") + `<span class="gene-badge ${isVar ? "gene-variant" : "gene-past"}">${esc(label)}</span>`;
     };
 
     if (mode === "practice" || mockState.active) {
