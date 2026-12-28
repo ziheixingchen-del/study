@@ -21,7 +21,7 @@ button[aria-pressed=true]{background:#176253;color:white;border-color:#176253}
 input{min-width:110px;flex:1}
 #count{color:#526962;font-size:14px;margin:15px 0 10px}
 article{background:white;border-radius:14px;margin:10px 0;border:1px solid #dae4df;padding:16px 20px;scroll-margin-top:16px;overflow-wrap:anywhere}
-article:target{border-color:#b57828;box-shadow:0 0 0 2px #f4e4bf}
+article.focused{border-color:#b57828;box-shadow:0 0 0 2px #f4e4bf}
 .info{font-size:14px;color:#526962;justify-content:space-between}
 .info b{color:#8a4b05;background:#fff2d7;padding:2px 9px;border-radius:6px;font-weight:600}
 h2{margin:8px 0 2px;font-size:18px}
@@ -107,7 +107,7 @@ function route(){
   const key=location.hash.slice(1),item=rows.find(r=>r.id===key);
   group=item?.g||(Object.hasOwn(groups,key)?key:'all');
   $('find').value='';$('year').value='';draw();
-  if(item){const card=$(item.id);card.querySelector(':scope > details:last-of-type').open=true;card.scrollIntoView({block:'start'})}
+  if(item){const card=$(item.id);card.classList.add("focused");card.querySelector(':scope > details:last-of-type').open=true;card.scrollIntoView({block:'start'})}
 }
 async function run(){
   const sets=await Promise.all([jdRows(),azRows(),geoRows()]);
