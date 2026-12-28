@@ -92,12 +92,18 @@ input,button,select,.button{padding:7px 10px}
 #work details.record{margin:17px 0;padding:10px 0;border-top:1px solid #dae7e0}
 #work .accent{font-size:17px}
 @media(max-width:520px){#work .proof,#work .lab,#work .pad{padding:11px}#work .stats b{font-size:16px}#work .stats span{font-size:13px}#work .choiceLine{grid-template-columns:50px 1fr}#work .reading{line-height:1.78}#work .annot{padding-left:10px}}
+#work .displayMath{display:flex;flex-wrap:wrap;gap:9px 2px;align-items:center}
+#work .displayMath .mathPiece{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0;scrollbar-width:thin}
+#work .katex-display{display:block;overflow:visible!important;padding:0!important;margin:0!important}
+#work .displayMath math[display=block]{margin:0}#work .inlineMath math{font-size:1.03em}
+#work .mathPiece .katex{font:inherit} #work .reading + .steplabel{margin-top:21px}
+#work .reading .inlineMath {max-width:100%}
 </style></head><body>
 <main>
 <header><nav><a href="./">← 学习工作台</a><a href="geo-decade.html">十年考点地图</a><a href="pending.html#geo">待核题</a></nav>
 <h1>岩土专业案例 · 五年真题拆解</h1>
 <p>2022—2026 年　6 套试卷 · 300 题　含 2022 年补考</p>
-<p>命题意图和误选原因由题目推断。题干为整理版，图题请配合原卷读图。</p></header>
+<p>命题意图和误选原因由题目推断。题干为整理版，图题请配合原卷读图。长公式和表格可左右滑动。</p></header>
 <div class="flex tabs"><button id="train" aria-pressed="true">逐题拆解</button><button id="overview" aria-pressed="false">跨年对照与组卷</button><span class="meta" id="progress"></span></div>
 <div role="status" id="status">正在核对题号与拆解记录…</div>
 <section id="practice" hidden>
@@ -130,7 +136,24 @@ function equation(tex,block=false){
  let s
  try{
   let source=tex.trim().replaceAll('<ft[','\\left[').replace(/\\text\{\s*([a-zA-Z]+)\/([a-zA-Z]+)\}\^(\d)/g,'\\,\\mathrm{$1}/\\mathrm{$2}^{$3}').replace(/\\text\{ +(?=[a-zA-Z])/g,'\\,\\text{')
-  s=katex.renderToString(source,{output:'mathml',displayMode:block,throwOnError:true,strict:'ignore',trust:false,maxExpand:500})
+  let segments=[source]
+  if(block&&!/\\begin/.test(source)){
+   let depth=0,start=0,parts=[]
+   for(let j=0;j<source.length;j++){
+    if(source.startsWith('\\left',j))depth++
+    if(source.startsWith('\\right',j))depth--
+    if(source[j]==='{')depth++
+    if(source[j]==='}')depth--
+    if(!depth&&j>0&&(source[j]==='='||source.startsWith('\\approx',j)||source.startsWith('\\implies',j))){
+     if(source.slice(start,j).trim().length){parts.push(source.slice(start,j));start=j}
+    }
+   }
+   parts.push(source.slice(start))
+   if(parts.length>1&&parts[0].trim().length<17&&parts[1].length<40)parts.splice(0,2,parts[0]+parts[1])
+   if(parts.length>1)segments=parts
+  }
+  const typeset=t=>katex.renderToString(t,{output:'mathml',displayMode:block,throwOnError:true,strict:'ignore',trust:false,maxExpand:500})
+  try{s=segments.map(t=>'<span class="mathPiece">'+typeset(t)+'</span>').join('')}catch{s=typeset(source)}
   s=s.replace(/<annotation[\s\S]*?<\/annotation>/g,'')
  }catch(e){issues.add(tex+' → '+e.message);s=esc(tex)}
  const out='<span class="'+(block?'displayMath':'inlineMath')+'" tabindex="'+(block?0:-1)+'">'+s+'</span>'
@@ -143,7 +166,7 @@ function inline(s){
  return esc(text).replace(/\*\*([\s\S]+?)\*\*/g,'<strong>$1</strong>').replace(/【([^【】]+)】/g,'<mark class="sf-key">$1</mark>').replace(/([A-Za-z0-9α-ω])\^(-?\d+)/g,'$1<sup>$2</sup>').replace(/([a-zA-Zα-ω])_([a-zA-Z0-9]{1,4})/g,'$1<sub>$2</sub>').replace(/\uE012(\d+)\uE013/g,(_,i)=>tok[i])
 }
 function rich(s){
- let a=String(s??'').replaceAll('\r','').replace(/\$\$([^$]+?)\$\$/g,(_,v)=>'$'+v.replace(/\n/g,' ').trim()+'$').split('\n').map(t=>t.trim()).filter(Boolean),html=''
+ let a=String(s??'').replaceAll('\r','').replace(/\$\$([^$]+?)\$\$/g,(_,v)=>'$$'+v.replace(/\n/g,' ').trim()+'$$').split('\n').map(t=>t.trim()).filter(Boolean),html=''
  for(let i=0;i<a.length;){
   if(a[i].startsWith('|')){
    let top=true;html+='<div class="scroll"><table>'
@@ -284,7 +307,7 @@ function proof(r){
  const mistakes=(!risk&&!dup(trap,bounds)&&!dup(trap,core)&&!dup(trap,long)&&!dup(trap,hid)&&!dup(trap,r.trap))?trap:''
  h+=block('容易在哪一步走错',[r.trap,mistakes].filter(Boolean).join('\n'),'annot mist')
  if(extra.options)h+=block('对照选项',extra.options,'proof')
- if(extra.try)h+='<div class="lab"><h3>只换一个条件</h3>'+rich(extra.try)+'<details><summary>看变式验算</summary>'+rich(extra.result)+'</details></div>'
+ if(extra.try)h+='<div class="lab"><h3>命题追问 · 先自己判断</h3>'+rich(extra.try)+'<details><summary>看推理与验算</summary>'+rich(extra.result)+'</details></div>'
  else h+=block('换个条件再想一步',r.change)
  if(risk)h+='<p class="warn">按题设分情况练习，暂不把本题当作唯一答案的模拟题。'+(r.hold?'<a href="pending.html#'+r.id+'">争议记录 ↗</a>':'')+'</p>'
  return h
@@ -372,7 +395,7 @@ document.addEventListener('click',e=>{
  }
 });
 async function get(file){
- const r=await fetch('data/geotech_pro/'+file+'.json?v=geo-rich3',{cache:'no-cache'});
+ const r=await fetch('data/geotech_pro/'+file+'.json?v=geo-rich4',{cache:'no-cache'});
  if(!r.ok)throw Error(file);return r.json();
 }
 async function boot(){
@@ -382,7 +405,7 @@ async function boot(){
   let id=q.quiz_key,[,,year,half,n]=id.split('_'),num=Number(n),e=db.items[id],title=q.title.split(' · ').slice(1).join(' · ').replace('【待核】','').replace('（千枚岩）','');
   if(!e||q.options.length!==4||!title||!q.ai_analysis||e.hold!==q.title.includes('【待核】'))throw Error(id);
   const r={...e,q,id,year,half,num,title};if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
-  r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
+  r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
  if(new Set(all.map(a=>a.id)).size!==300||all.length!==300)throw Error('题号');
  for(let y of db.years)$('paper').add(new Option(short(y),y));
