@@ -116,7 +116,7 @@ details.q-item summary{font-size:1.05rem!important;line-height:1.55!important}
       document.head.appendChild(style);
     }
 
-    if (!document.querySelector('link[href*="katex"]')) {
+    if (!document.querySelector('script[src*="katex-0.16.27"],script[data-local-math]') && !document.querySelector('link[href*="katex"]')) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
       link.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';

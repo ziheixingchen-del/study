@@ -60,6 +60,38 @@ input,button,select,.button{padding:7px 10px}
 #nums{grid-template-columns:repeat(6,1fr)}.tabs{margin:10px 1px}.tabs button{font-size:14px}
 #work h2{font-size:19px}#work .meta{font-size:13px}
 }
+#work .reading{margin:6px 0;line-height:1.9;overflow-wrap:anywhere}
+#work .steplabel{color:#116456;font-weight:700;margin-top:20px;border-top:1px solid #d3e6de;padding-top:13px}
+#work .inlineMath,#work .displayMath{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin;line-height:1.2}
+#work .inlineMath{display:inline-block;padding:.08em .03em .14em}
+#work .displayMath{display:block;padding:12px 6px;margin:7px 0 10px;background:#f2f7f4;border-radius:7px}
+#work math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.09em;white-space:nowrap;word-break:normal}
+#work math[display=block]{display:block math;width:max-content;margin:0 auto}
+#work .katex{font:inherit}#work .reading strong{font-weight:650}
+#work .blocktitle{margin:23px 0 8px;font-size:18px;color:#185f53}
+#work .readBox{margin:10px 0;padding:12px 15px;border-radius:11px;background:#f3f7f5}
+#work .hint{font-size:14px;color:#496862;margin:7px 0 10px}
+#work .readBox p+p,#work .annot p+p{margin-top:10px}
+#work .proof{border-radius:12px;padding:12px 15px;border:1px solid #d2e5dc;margin:12px 0;line-height:1.85}
+#work .proof h3{margin:5px 0;color:#146756}#work .proof p+p{margin-top:9px}
+#work .choiceLine{display:grid;grid-template-columns:66px 1fr;gap:10px;margin-top:10px;padding:11px 12px;background:#f4f6f5;border-radius:8px}
+#work .choiceLine.good{background:#e0f5ed;color:#124b41}#work .choiceLine.mine{box-shadow:inset 0 0 0 2px #ce9327}
+#work .choiceLine.good.mine{box-shadow:inset 0 0 0 2px #30957e}
+#work .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}
+#work .stats span{background:white;border-radius:9px;text-align:center;font-size:14px;padding:7px 2px}
+#work .stats b{display:block;font-size:19px;color:#126557}
+#work .knob{display:block;margin:14px 0}#work .knob input{width:100%;padding:0;min-height:23px;accent-color:#176656}
+#work svg.geometry{display:block;width:100%;max-width:590px;margin:auto;height:auto}
+#work .lab{margin-top:16px;background:#e9f5ef;padding:15px;border-radius:12px}
+#work .lab output{font-weight:700;color:#15564b}
+#work .lab p{margin:8px 0}
+#work td,#work th{padding:7px 5px;white-space:nowrap}
+#work .reading + .reading{margin-top:6px}
+#work .reading:has(>.displayMath){line-height:1.5}
+#work #prompt .reading:has(>mark){margin-top:16px}
+#work details.record{margin:17px 0;padding:10px 0;border-top:1px solid #dae7e0}
+#work .accent{font-size:17px}
+@media(max-width:520px){#work .proof,#work .lab,#work .pad{padding:11px}#work .stats b{font-size:16px}#work .stats span{font-size:13px}#work .choiceLine{grid-template-columns:50px 1fr}#work .reading{line-height:1.78}#work .annot{padding-left:10px}}
 </style></head><body>
 <main>
 <header><nav><a href="./">← 学习工作台</a><a href="geo-decade.html">十年考点地图</a><a href="pending.html#geo">待核题</a></nav>
@@ -86,23 +118,50 @@ input,button,select,.button{padding:7px 10px}
 </section>
 <section id="patterns" hidden></section>
 </main>
-<script src="study-format.js"></script>
+<script src="vendor/katex-0.16.27.min.js"></script>
+<script src="study-format.js?v=mathml2"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const fmt=s=>window.StudyFormat?StudyFormat.renderExamHtml(s,{split:false,boxEquations:false}):esc(s);
-const short=y=>y==='2022b'?'2022 补考':y;
-function rich(s){
- const lines=s.replaceAll('\r','').split('\n');let html='';
- for(let i=0;i<lines.length;){
-  if(!lines[i].trim().startsWith('|')){html+=fmt(lines[i++]);continue}
-  html+='<div class="scroll"><table>';let top=true;
-  while(i<lines.length&&lines[i].trim().startsWith('|')){
-   let a=lines[i++].trim().replace(/^\||\|$/g,'').split('|');
-   if(a.every(x=>/^:?-+:?$/.test(x.trim())))continue;
-   let t=top?'th':'td';html+='<tr>'+a.map(x=>'<'+t+'>'+fmt(x.trim())+'</'+t+'>').join('')+'</tr>';top=false;
-  }html+='</table></div>';
- }return html;
+/* Parse math before escaping prose. KaTeX produces MathML locally. */
+const maths=new Map(),issues=new Set()
+function equation(tex,block=false){
+ const key=(block?'D':'I')+tex
+ if(maths.has(key))return maths.get(key)
+ let s
+ try{
+  let source=tex.trim().replaceAll('<ft[','\\left[').replace(/\\text\{\s*([a-zA-Z]+)\/([a-zA-Z]+)\}\^(\d)/g,'\\,\\mathrm{$1}/\\mathrm{$2}^{$3}').replace(/\\text\{ +(?=[a-zA-Z])/g,'\\,\\text{')
+  s=katex.renderToString(source,{output:'mathml',displayMode:block,throwOnError:true,strict:'ignore',trust:false,maxExpand:500})
+  s=s.replace(/<annotation[\s\S]*?<\/annotation>/g,'')
+ }catch(e){issues.add(tex+' → '+e.message);s=esc(tex)}
+ const out='<span class="'+(block?'displayMath':'inlineMath')+'" tabindex="'+(block?0:-1)+'">'+s+'</span>'
+ maths.set(key,out);return out
 }
+function inline(s){
+ const tok=[]
+ const keep=html=>'\uE012'+(tok.push(html)-1)+'\uE013'
+ let text=String(s??'').replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g,(_,d,i)=>keep(equation(d||i,!!d)))
+ return esc(text).replace(/\*\*([\s\S]+?)\*\*/g,'<strong>$1</strong>').replace(/【([^【】]+)】/g,'<mark class="sf-key">$1</mark>').replace(/([A-Za-z0-9α-ω])\^(-?\d+)/g,'$1<sup>$2</sup>').replace(/([a-zA-Zα-ω])_([a-zA-Z0-9]{1,4})/g,'$1<sub>$2</sub>').replace(/\uE012(\d+)\uE013/g,(_,i)=>tok[i])
+}
+function rich(s){
+ let a=String(s??'').replaceAll('\r','').replace(/\$\$([^$]+?)\$\$/g,(_,v)=>'$'+v.replace(/\n/g,' ').trim()+'$').split('\n').map(t=>t.trim()).filter(Boolean),html=''
+ for(let i=0;i<a.length;){
+  if(a[i].startsWith('|')){
+   let top=true;html+='<div class="scroll"><table>'
+   while(i<a.length&&a[i].startsWith('|')){
+    let cols=a[i++].replace(/^\||\|$/g,'').split(/\|(?![^$]*\$[^$]*(?:\$[^$]*\$[^$]*)*$)/)
+    if(cols.every(x=>/^:?-+:?$/.test(x.trim())))continue
+    let t=top?'th':'td';html+='<tr>'+cols.map(x=>'<'+t+'>'+inline(x.trim())+'</'+t+'>').join('')+'</tr>';top=false
+   }
+   html+='</table></div>';continue
+  }
+  const raw=a[i++],l=raw.replace(/^#{1,5}\s*/,''),head=/^(\*\*)?第.{1,4}步|^#{1,5} /.test(raw)
+  html+='<div class="reading'+(head?' steplabel':'')+'">'+inline(l.replace(/^- /,'• '))+'</div>'
+ }
+ return html
+}
+const fmt=rich
+
+const short=y=>y==='2022b'?'2022 补考':y;
 document.addEventListener('DOMContentLoaded',()=>{if($('sf-zoom-bar'))document.querySelector('.tabs').append($('sf-zoom-bar'))});
 const fields=['paper','half','theme','method','scope','query'];
 let db,all=[],list=[],idx=0,open=false,pick='',seen={},chunk=0;
@@ -128,23 +187,119 @@ function jump(i,scroll=true){
  if(list[i])history.replaceState(null,'','#'+list[i].id);
  if(scroll)$('work').scrollIntoView({block:'start'});
 }
+const cylinderId='gt_case_2024_am_07'
+function drawing(){return `<div class="readBox">
+<h3>先看剖面，认准计量起点</h3>
+<svg class="geometry" viewBox="0 0 380 275" role="img" aria-label="筒壁上薄下厚，两段各三十米，内径三米。筏板底为高度零点。右图表示倾斜后的重力作用线。">
+<g font-family="system-ui,sans-serif" font-size="11" fill="#23473f">
+<g stroke="#287766" fill="#abd9c7" stroke-width="1.2">
+<path d="M69 28H76V216H56V122H69Z M132 28H125V216H145V122H132Z"/>
+<path fill="#cddfda" d="M31 216H170V239H31Z"/></g>
+<g stroke="#5b857a" stroke-dasharray="4 3" fill="none"><path d="M100 15V251 M51 122H152 M20 239H186"/></g>
+<g stroke="#67837e" fill="none"><path d="M44 28H54M49 28V216M44 216H54M44 122H54 M76 39H125 M76 36V42M125 36V42 M60 21L72 30M150 159L135 168"/></g>
+<g text-anchor="middle"><text x="100" y="55">内径 3</text><text x="100" y="89">上段</text><text x="100" y="181">下段</text><text x="100" y="232">筏板厚 1.5</text><text x="100" y="258">基底中心 O</text></g>
+<text x="8" y="78">30 m</text><text x="8" y="173">30 m</text><text x="15" y="18">厚 0.2</text><text x="148" y="157">厚 0.5</text>
+<g stroke="#377265" stroke-width="1.2" fill="none"><path d="M252 239V27" stroke-dasharray="4 3"/><path d="M199 239H358"/><path d="M252 239L327 26" stroke-width="4"/><path d="M273 24H359L352 20M359 24L352 28"/></g>
+<text x="273" y="16">向北</text><text x="241" y="66" text-anchor="end">原竖线</text>
+<g stroke="#b66920" stroke-width="2"><circle cx="277" cy="168" r="4" fill="#b66920"/><path d="M277 168V238 M273 228L277 237L281 228" fill="none"/><path d="M252 250H277 M252 246V254 M277 246V254"/></g>
+<text x="285" y="172">总重心</text><text x="285" y="200" fill="#97530f">重力作用线</text><text x="239" y="235">O</text><text x="264" y="265" text-anchor="middle" fill="#97530f">e</text><text x="313" y="103">倾斜轴线</text></g></svg>
+<p class="hint">按题设重绘，尺寸单位为 m，横向尺寸和倾角均放大示意。右图的 e 是两条竖线的水平间距。</p></div>`}
+function cylinder(r){return `
+<h2 class="blocktitle">为什么给上下两种壁厚，还特意说基础也倾斜？</h2>
+<p>先想一个反例。筒顶挂一块重物和筏板上放同样的重物，塔顶偏移量都不变，但前者对基底产生的力矩大得多。所以要找的是<strong>全部自重的合力从哪里穿过基底</strong>。上薄下厚让重心下移，低处的筏板又把它往下拉了一次。</p>
+<div class="readBox"><h3>读题时圈出三个词</h3>
+<p><b>“总竖向力”</b>　上筒、下筒、筏板三项都计入。题目允许忽略的是土重和周围土的水平抗力。</p>
+<p><b>“整体倾斜”</b>　三段沿同一条轴线转动。以基底中心为原点 O，重心离基底越高，向北移得越远。原来同心，初始偏心为零。</p>
+<p><b>“2%”</b>　每升高 1 m，水平移约 0.02 m。若用倾斜前的长度 h，严格水平位移为 h sin θ；这里 tan θ＝0.02，取 sin θ≈0.02 足够选项判别。</p></div>
+<h2 class="blocktitle">① 先把空心筒还原成混凝土体积</h2>
+<p>把上筒横切一刀，留下一个圆环。内半径 r＝3÷2＝1.5 m，外半径 R＝r＋壁厚。外圆面积扣掉内孔，得到 A＝π(R²−r²)。两段的高度都是 30 m。</p>
+<div class="proof">
+<h3>上筒</h3><p>R＝1.5＋0.2＝1.7 m<br>R²−r²＝2.89−2.25＝<b>0.64 m²</b><br>V＝0.64π×30＝60.319 m³</p>
+<h3>下筒</h3><p>R＝1.5＋0.5＝2.0 m<br>R²−r²＝4.00−2.25＝<b>1.75 m²</b><br>V＝1.75π×30＝164.934 m³</p>
+<h3>筏板</h3><p>实心方板直接按长、宽、厚相乘。<br>V＝6×6×1.5＝54 m³</p></div>
+<h2 class="blocktitle">② 三个重心必须从同一位置量起</h2>
+<p>把基底标成 0。走到筏板顶已升高 1.5 m，再走 30 m 才到上下筒交界面。每一段内部材料均匀，段重心在该段中点。</p>
+<div class="scroll"><table><thead><tr><th>部位</th><th>重心高度 h（m）</th><th>北移 0.02h（m）</th></tr></thead>
+<tbody><tr><td>筏板</td><td>1.5÷2＝0.75</td><td>0.015</td></tr><tr><td>下筒</td><td>1.5＋15＝16.5</td><td>0.330</td></tr><tr><td>上筒</td><td>1.5＋30＋15＝46.5</td><td>0.930</td></tr></tbody></table></div>
+<h2 class="blocktitle">③ 用力矩把三条重力作用线合为一条</h2>
+<p>设合力为 N，距 O 为 e。用合力替代三段自重后，对 O 的力矩必须相同，所以 <strong>N×e＝Σ(Gᵢ×水平偏移量)</strong>。每段重量 Gᵢ＝25Vᵢ。</p>
+<div class="scroll"><table><thead><tr><th>部位</th><th>自重（kN）</th><th>力矩（kN·m）</th></tr></thead>
+<tbody><tr><td>上筒</td><td>1 507.96</td><td>1 507.96 × 0.93 ≈ 1 402.41</td></tr><tr><td>下筒</td><td>4 123.34</td><td>4 123.34 × 0.33 ≈ 1 360.70</td></tr><tr><td>筏板</td><td>1 350.00</td><td>1 350 × 0.015 ＝ 20.25</td></tr><tr><th>合计</th><th>6 981.30</th><th>2 783.36</th></tr></tbody></table></div>
+<p class="hint">表中展示值取两位小数，计算用未舍入数。上筒只有下筒约 37% 的重量，却凭更长的力臂产生了略大的力矩。</p>
+<div class="accent">e＝2 783.36÷6 981.30 ≈ <b>0.3987 m，向北，选 B</b>。</div>
+<div class="proof"><h3>考场省时算法</h3>
+<p>三部分的重度相等，分子和分母都含 25，可以约去。先算整体重心高度。</p>
+<p>分子＝60.319×46.5＋164.934×16.5＋54×0.75<br>分母＝60.319＋164.934＋54<br>两者相除约为 19.934 m，乘 0.02 即得 0.399 m。</p>
+<p>若题目换成钢筒和混凝土筏板，就必须分别乘各自重度再加权。</p></div>
+<h2 class="blocktitle">四个数怎么来的？</h2>
+<p class="hint">下面用试算解释选项。错误算法只是可能的误选路径，不能据此认定命题人实际怎样设选项。</p>
+${['只算下筒与筏板，漏掉上筒，得到 1 380.95÷5 473.34≈0.252 m，四项中离 0.3 最近。上筒虽然薄，却贡献了约一半力矩。','三部分一起对基底中心取矩。合力在下筒重心投影以北约 0.069 m，符合上筒长力臂的作用。','只算两段筒，(1 402.41＋1 360.70)÷(1 507.96＋4 123.34)≈0.491 m。这个结果回答的是筒身自重的偏心距，漏了筏板。','把整筒当成均匀直杆，取 60÷2×0.02＝0.60 m。既没体现壁厚差，又把起点移到了筏板顶。'].map((s,j)=>'<div class="choiceLine '+(j===1?'good ':'')+(pick==='ABCD'[j]?'mine':'')+'"><b>'+'ABCD'[j]+'<br>0.'+(j+3)+' m</b><span>'+s+'</span></div>').join('')}
+<div class="lab"><h3>换一个条件，答案会从 B 变成什么？</h3>
+<p>上筒壁厚从 0.20 m 增到 0.30 m，内径保持不变。先想重量加在总重心上方还是下方，再按按钮验算。</p>
+<div class="flex"><button data-tower="0.30">试算上筒 0.30 m</button><button data-tower="reset">恢复原题</button></div>
+<label class="knob">上筒壁厚　<output id="topLabel"></output><input id="topWidth" type="range" min="0.10" max="0.50" value="0.20" step="0.01"></label>
+<label class="knob">倾斜率　<output id="tiltLabel"></output><input id="towerTilt" type="range" min="0" max="4" step="0.1" value="2"></label>
+<label class="flex"><input type="checkbox" id="baseMass" checked>计入筏板自重</label>
+<div class="stats"><span>重心高（m）<b id="zbar"></b></span><span>偏心距（m）<b id="ecc"></b></span><span>附加矩（kN·m）<b id="moment"></b></span></div>
+<p id="towerMath" aria-live="polite"></p>
+<details><summary>展开 0.30 m 变式的完整验算</summary><p>外半径变成 1.8 m，环面积系数为 1.8²−1.5²＝0.99。上筒自重变为 25×30×0.99π＝2 332.63 kN，重心高度仍为 46.5 m。</p>
+<p>其余两项不变。新总力矩＝2 169.35＋1 360.70＋20.25＝3 550.30 kN·m。新总重约 7 805.97 kN，e≈0.4548 m，跨过 0.45 m 分界，原选项中改选 C。</p></details></div>
+<div class="annot"><h3>这题要查哪条依据？</h3>主计算用静力学合力矩相等。题库核读记录对应 GB 50007—2011 第 5.2.2 条（PDF 第 35–36 页），用于衔接偏心受压验算。本题到 e 就结束，无须继续算基底最大、最小压力。</div>`}
+function tower(){
+ if(!$('topWidth'))return
+ const t=+$('topWidth').value,i=+$('towerTilt').value/100,b=$('baseMass').checked?1350:0
+ const g=750*Math.PI*((1.5+t)**2-2.25),d=750*Math.PI*1.75,N=g+d+b,z=(46.5*g+16.5*d+.75*b)/N,e=z*i
+ const put=(k,v)=>$(k).textContent=v
+ put('topLabel',t.toFixed(2)+' m');put('tiltLabel',(100*i).toFixed(1)+'%');put('zbar',z.toFixed(3));put('ecc',e.toFixed(4));put('moment',(N*e).toFixed(2))
+ const dist=[.3,.4,.5,.6].map(y=>Math.abs(e-y)),hit='ABCD'[dist.indexOf(Math.min(...dist))]
+ put('towerMath','上筒重 '+g.toFixed(2)+' kN，总重 '+N.toFixed(2)+' kN。'+z.toFixed(3)+' × '+i.toFixed(3)+' ≈ '+e.toFixed(4)+' m。'+(e<.25||e>.65?'已超出原选项的常规取值范围。':'沿用原选项最接近 '+hit+'。')+(!b?'此时只算筒身，基准仍为基底。':''))
+}
+document.addEventListener('input',e=>{if(['topWidth','towerTilt','baseMass'].includes(e.target.id))tower()})
+document.addEventListener('click',e=>{
+ const v=e.target.closest('[data-tower]')?.dataset.tower
+ if(!v)return
+ $('topWidth').value=v==='reset'?0.2:v;$('towerTilt').value=2;$('baseMass').checked=true;tower()
+})
+
+function proof(r){
+ const q=r.q,parts=q.ai_analysis.trim().split(/\n\s*\n/),core=parts.shift().replace('**独立复算**','').trim()
+ const refs=[],steps=[]
+ for(const p of parts){
+  if(/^\*\*(规范原页核对|条件参考|复算选项|核对依据)/.test(p))refs.push(p.replace(/^\*\*(规范原页核对|核对依据)\*\*\s*/,''))
+  else steps.push(p)
+ }
+ const dup=(a,b)=>a&&b&&b.replace(/\s+/g,'').includes(a.replace(/\s+/g,''))
+ const block=(t,v,cls='readBox')=>v?'<section class="'+cls+'"><h3>'+t+'</h3>'+rich(v)+'</section>':''
+ const extra=r.extra||{},risk=r.hold||r.id==='gt_case_2022_am_08'
+ let h='<section class="annot"><h3>命题思路推演</h3><h2>'+esc(r.focus)+'</h2>'+rich(r.why)+'</section>'
+ const bounds=refs.join('\n'),long=steps.join('\n\n')
+ if(risk)h+=block('条件改变会影响结论',bounds,'warn')
+ const qual=q.qualitative_break,hid=q.hidden_conditions,trap=q.calc_pitfalls
+ const cues=[qual,hid].filter((t,j)=>t&&!dup(t,core)&&!dup(t,bounds)&&!dup(t,long)&&(!j||!dup(t,qual)))
+ if(cues.length&&!risk)h+=block('从题干提取解题条件',cues.join('\n'))
+ if(extra.setup)h+=block('先把题目翻译成算式',extra.setup,'proof')
+ if(long&&!risk)h+=block('逐步推导',long,'proof')
+ h+=block(long||extra.setup?'复算核对':'计算过程与判断',core,'readBox')
+ if(!risk)h+=block('规范依据与适用范围',bounds||q.std_chain,'annot')
+ const mistakes=(!risk&&!dup(trap,bounds)&&!dup(trap,core)&&!dup(trap,long)&&!dup(trap,hid)&&!dup(trap,r.trap))?trap:''
+ h+=block('容易在哪一步走错',[r.trap,mistakes].filter(Boolean).join('\n'),'annot mist')
+ if(extra.options)h+=block('对照选项',extra.options,'proof')
+ if(extra.try)h+='<div class="lab"><h3>只换一个条件</h3>'+rich(extra.try)+'<details><summary>看变式验算</summary>'+rich(extra.result)+'</details></div>'
+ else h+=block('换个条件再想一步',r.change)
+ if(risk)h+='<p class="warn">按题设分情况练习，暂不把本题当作唯一答案的模拟题。'+(r.hold?'<a href="pending.html#'+r.id+'">争议记录 ↗</a>':'')+'</p>'
+ return h
+}
 function analysis(r){
- const q=r.q;
- const steps=q.ai_analysis.split(/\n\s*\n/)[0].replace('**独立复算**','').trim();
- const focus=r.hold?'<div class="warn"><b>待核条件</b>'+fmt(q.calc_pitfalls)+'<a href="pending.html#'+r.id+'">查看争议记录</a></div>':'';
- const theme=r.themes.includes($('theme').value)?$('theme').value:r.themes[0];
- const peers=all.filter(a=>a.id!==r.id&&a.themes.includes(theme)).sort((a,b)=>Number(b.year!==r.year)-Number(a.year!==r.year));
- const links=[...new Map(peers.map(a=>a.year).filter(y=>y!==r.year).map(y=>[y,peers.find(t=>t.year===y)])).values()];
- for(const a of peers)if(!links.includes(a))links.push(a);
- return '<div class="accent"><b>'+(r.hold?'条件参考 ':'参考选项 ')+esc(q.answer)+'</b>　'+(pick?'我的选择 '+pick:'未选答案')+'　·　'+esc(r.method)+'</div>'+
- '<div class="annot"><h3>为什么这样考 · 命题意图推断</h3><h2>'+esc(r.focus)+'</h2>'+esc(r.why)+'</div>'+
- '<div class="pad"><h3>关键推导</h3>'+fmt(steps)+'<div class="line"></div><h3>题用规范与原页线索</h3>'+fmt(q.std_chain)+'</div>'+focus+
- '<div class="annot mist"><h3>哪一步容易误选</h3>'+esc(r.trap)+'</div>'+
- '<div class="pad"><h3>换个条件怎么考</h3>'+esc(r.change)+'<small style="display:block">'+(r.hold?'存在条件争议，暂不用于模拟卷单一答案题。':'变式方向供后续命题使用，改变条件后需要重新计算和校核选项。')+'</small></div>'+
- '<details><summary>展开题库原有解析与复算记录</summary>'+rich(q.ai_analysis.replaceAll('**',''))+'</details>'+
+ const q=r.q,theme=r.themes.includes($('theme').value)?$('theme').value:r.themes[0]
+ const peers=all.filter(a=>a.id!==r.id&&a.themes.includes(theme)).sort((a,b)=>Number(b.year!==r.year)-Number(a.year!==r.year))
+ const links=[...new Map(peers.map(a=>a.year).filter(y=>y!==r.year).map(y=>[y,peers.find(t=>t.year===y)])).values()]
+ for(const a of peers)if(!links.includes(a))links.push(a)
+ const button=a=>'<button data-jump="'+a.id+'"><small>'+itemTitle(a)+' · '+a.method+(a.hold?' · 待核':'')+'</small>'+esc(a.focus)+'</button>'
+ return '<div class="accent"><b>'+(r.hold||r.id==='gt_case_2022_am_08'?'条件参考 ':'参考选项 ')+esc(q.answer)+'</b>　'+(pick?'我的选择 '+pick:'未选答案')+'　·　'+esc(r.method)+'</div>'+
+ (r.id===cylinderId?cylinder(r):proof(r))+
  '<div class="line"></div><h3>同类题对照 · '+esc(theme)+'</h3><p class="meta">'+esc(db.themes[theme])+'</p>'+
- '<div id="peers">'+links.slice(0,5).map(a=>'<button data-jump="'+a.id+'"><small>'+itemTitle(a)+' · '+a.method+(a.hold?' · 待核':'')+'</small>'+esc(a.focus)+'</button>').join('')+'</div>'+
- '<div class="actions"><button data-family="'+esc(theme)+'">查看本专题 '+(peers.length+1)+' 题</button>'+r.themes.filter(s=>s!==theme).map(s=>'<button data-family="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div>';
+ '<div id="peers">'+links.slice(0,5).map(button).join('')+'</div>'+
+ '<div class="actions"><button data-family="'+esc(theme)+'">查看本专题 '+(peers.length+1)+' 题</button>'+r.themes.filter(s=>s!==theme).map(s=>'<button data-family="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div>'
 }
 function render(){
  const r=list[idx],w=$('work');
@@ -152,8 +307,8 @@ function render(){
  let q=r.q;
  w.innerHTML='<div class="flex split"><strong>'+itemTitle(r)+'</strong><button id="star">'+(seen[r.id]?.star?'★ 已收藏':'☆ 收藏')+'</button></div>'+
  '<div class="flex"><span class="tag">'+esc(r.topic)+'</span>'+(r.hold?'<span class="warn">待核 · 不计分</span>':'')+'</div>'+
- '<h2>'+esc(r.title)+'</h2>'+(/图/.test(q.question)?'<p class="warn">题干涉及图示，请同步查看本场原卷第 '+r.num+' 题，核对尺寸、箭头和图例。</p>':'')+
- '<div id="prompt">'+rich(q.question)+'</div>'+
+ '<h2>'+esc(r.title)+'</h2>'+(r.id!==cylinderId&&/图/.test(q.question)?'<p class="warn">题干涉及图示，请同步查看本场原卷第 '+r.num+' 题，核对尺寸、箭头和图例。</p>':'')+
+ '<div id="prompt">'+(r.id===cylinderId?rich(q.question.split('【')[0]+'【剖面补充】上下筒各高 30 m。')+drawing():rich(q.question))+'</div>'+
  '<div class="options">'+q.options.map((s,i)=>'<button data-pick="'+'ABCD'[i]+'" aria-pressed="'+(pick==='ABCD'[i])+'">'+fmt(s)+'</button>').join('')+'</div>'+
  '<div class="actions"><button id="reveal" class="primary">'+(open?'收起拆解':'查看整题拆解')+'</button><small>先选再看或直接展开 · 不写入错题本</small></div>'+
  '<div id="detail">'+(open?analysis(r):'')+'</div>'+
@@ -203,7 +358,7 @@ document.addEventListener('click',e=>{
  if(d.pick){
   pick=d.pick===pick?'':d.pick;
   document.querySelectorAll('[data-pick]').forEach(a=>a.setAttribute('aria-pressed',a.dataset.pick===pick));
-  if(open)$('detail').innerHTML=analysis(r);
+  if(open){$('detail').innerHTML=analysis(r);tower()}
  }
  if(b.id==='star'){
   const m=seen[r.id]??={};m.star=!m.star;save();progress();b.textContent=m.star?'★ 已收藏':'☆ 收藏';
@@ -213,11 +368,11 @@ document.addEventListener('click',e=>{
   open=!open;
   if(open){(seen[r.id]??={}).read=true;save();nav()}
   $('detail').innerHTML=open?analysis(r):'';b.textContent=open?'收起拆解':'查看整题拆解';
-  if(open)b.scrollIntoView({block:'start'});
+  if(open){tower();b.scrollIntoView({block:'start'})}
  }
 });
 async function get(file){
- const r=await fetch('data/geotech_pro/'+file+'.json',{cache:'no-cache'});
+ const r=await fetch('data/geotech_pro/'+file+'.json?v=geo-rich3',{cache:'no-cache'});
  if(!r.ok)throw Error(file);return r.json();
 }
 async function boot(){
@@ -226,8 +381,8 @@ async function boot(){
  for(const pack of packs)for(const q of pack.quizzes){
   let id=q.quiz_key,[,,year,half,n]=id.split('_'),num=Number(n),e=db.items[id],title=q.title.split(' · ').slice(1).join(' · ').replace('【待核】','').replace('（千枚岩）','');
   if(!e||q.options.length!==4||!title||!q.ai_analysis||e.hold!==q.title.includes('【待核】'))throw Error(id);
-  const r={...e,q,id,year,half,num,title};
-  r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
+  const r={...e,q,id,year,half,num,title};if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
+  r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
  if(new Set(all.map(a=>a.id)).size!==300||all.length!==300)throw Error('题号');
  for(let y of db.years)$('paper').add(new Option(short(y),y));
