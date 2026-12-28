@@ -933,7 +933,8 @@
       ],
       "card_type": "课堂讲义",
       "gene": "case",
-      "textbook_key": "tlm3_05_041"
+      "textbook_key": "tlm3_05_041",
+      "std_ref": "土工试验方法标准 GBT50123-2019 PDF第128页"
     },
     {
       "course": "土力学 · 清华讲义（2023）",
@@ -1370,7 +1371,8 @@
       ],
       "card_type": "课堂讲义",
       "gene": "case",
-      "textbook_key": "tlm3_08_062"
+      "textbook_key": "tlm3_08_062",
+      "std_ref": "建筑地基基础设计规范 GB50007-2011 PDF第38页"
     },
     {
       "course": "土力学 · 清华讲义（2023）",

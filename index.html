@@ -4446,10 +4446,10 @@ progress{width:100%;height:7px;accent-color:#16745b}
     if (prof==='geotech_pro') html+=renderGeoCardReviewBox(n);
     if(flaggedGeo)html+='<details><summary>查看原卡提示与出处（含待修订内容，请先看上方勘误）</summary>';
     // 岩土（基础/专业）与考研数学：排雷区高亮置顶
-    if ((prof === "geotech_pro" || prof === "geotech_basic" || prof === "grad_math") && n.pitfalls) {
+    if ((prof === "geotech_pro" || prof === "geotech_basic" || prof === "grad_math") && n.pitfalls && n.pitfalls!==revGeo?.text) {
       html += `<div class="pitfall-top-box"><b>⚠️ 易错点</b>${renderClozeHtml(n.pitfalls, enableMask)}</div>`;
     }
-    if ((prof === "geotech_pro" || prof === "geotech_basic") && n.std_ref) {
+    if ((prof === "geotech_pro" || prof === "geotech_basic") && n.std_ref && n.std_ref!==revGeo?.basis) {
       html += `<div class="notice"><b>📜 规范出处</b>${field(n.std_ref)}</div>`;
     }
     if(flaggedGeo)html+='</details>';
@@ -6829,7 +6829,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   function ensureGeoFusion() {
     if (geoFusion.data || geoFusion.loading) return;
     geoFusion.loading = true;
-    fetch("data/geotech_pro/fusion_review.json")
+    fetch("data/geotech_pro/fusion_review.json",{cache:"no-cache"})
       .then(r => r.ok ? r.json() : null)
       .then(d => {
         geoFusion.data = d || { stats: {}, modules: {}, card_reviews: {}, quiz_reviews: {} };
