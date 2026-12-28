@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机电与安装 · 五年真题拆解</title>
+<link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body #sf-zoom-bar{position:static;margin-left:auto;box-shadow:none}body #sf-zoom-bar button{min-height:30px}body{margin:0;background:#f1f5f1;color:#183b35;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1190px;margin:0 auto;padding:24px 20px 100px}
+header{background:#123e38;color:#fff;border-radius:18px;padding:19px 26px}
+header a{color:#daf0e7;text-underline-offset:4px}
+.flex,nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.split{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:1px;margin:10px 0 3px}
+h2{font-size:21px;line-height:1.45;margin:10px 0}h3{font-size:16px}
+header p{color:#d4e8e2;font-size:14px}nav{font-size:14px;gap:18px}
+button,input,select,.button{font:inherit;color:inherit;padding:8px 13px;border-radius:10px;min-height:41px;background:white;border:1px solid #ccdad3;max-width:100%}
+button,.button,summary,select{cursor:pointer}.button{display:inline-block;text-decoration:none}
+button:disabled{opacity:.45;cursor:default}
+button:not(:disabled):hover,.button:hover{border-color:#248675;background:#edf7f3;color:#114d43}
+button[aria-pressed=true],.primary{background:#166658;color:white;border-color:#166658}
+:focus-visible{outline:3px solid #eda641;outline-offset:2px}
+.tabs{margin:16px 0}.tabs button{font-weight:600}
+aside,article,#patterns{background:white;border-radius:15px;border:1px solid #dbe4de;min-width:0}
+aside{padding:15px;position:sticky;top:12px;max-height:calc(100vh - 32px);overflow:auto}
+article,#patterns{padding:23px 26px;overflow-wrap:anywhere}
+#practice{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+[hidden]{display:none!important}
+small,.meta,#count{color:#526e68;font-size:14px}
+#count{margin:8px 0}.form{display:grid;gap:8px}.form>*{min-width:0;width:100%}
+#nums{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:9px 0}
+#nums button{position:relative;padding:4px 0;font-variant-numeric:tabular-nums}
+#nums button.read:after,#nums button.hold:before{content:'';display:block;position:absolute;width:6px;height:6px;border-radius:50%;bottom:4px;right:5px;background:#49ac97}
+#nums button.hold:before{background:#ea981a;right:auto;left:5px}
+#nums button[aria-pressed=true]:after{background:#fff}
+.line{border-top:1px solid #dfebe4;margin:16px 0 12px}
+.tag{display:inline-block;background:#eaf5ef;color:#226553;padding:3px 9px;border-radius:6px;font-size:14px}
+.warn{color:#894b09;background:#fff2da;padding:7px 10px;border-radius:8px;font-size:14px;margin:9px 0}
+.options,.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
+.options button{text-align:left;line-height:1.55;font-weight:500;overflow-wrap:anywhere}
+.options button[aria-pressed=true]{background:#e3f5ee;border:2px solid #126556;color:#154439}
+.actions{margin:14px 0}
+details{margin-top:12px}summary{font-weight:600;color:#116754}
+.pad{border-radius:12px;background:#f2f7f4;padding:14px 16px;margin-top:12px}
+.pad h3,.annot h3{margin-bottom:4px;color:#146756}
+.annot{padding:0 0 0 15px;border-left:3px solid #449480;margin:19px 0}
+.mist{border-color:#df983e}.mist h3{color:#95550d}
+.accent{background:#15584e;color:white;margin:20px 0 0;padding:11px 15px;border-radius:10px}
+#work{scroll-margin-top:12px}#work .sf-block{max-width:100%;overflow-x:auto}
+.scroll{max-width:100%;overflow:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px;border:1px solid #d7e3de;text-align:center}th{background:#edf5f0}
+#patterns table{min-width:610px}#patterns td:first-child{text-align:left}#patterns button{min-height:35px;font-size:14px;padding:4px 10px}
+#patterns .tile{padding:4px 7px;min-width:32px}
+#patterns .row{margin:16px 0}.soft{background:#e5f3ed;color:#125846}
+#peers{display:grid;gap:6px;margin-top:12px}#peers button{text-align:left}
+#peers small{display:block}#navline{margin-top:20px}
+@media(max-width:780px){
+main{padding:10px 10px 100px}header,article,#patterns{padding:14px}h1{font-size:23px}
+#practice{grid-template-columns:minmax(0,1fr);gap:10px}aside{position:static;max-height:none;padding:12px}
+.form{grid-template-columns:repeat(2,minmax(0,1fr))}.form input{grid-column:1/-1}
+input,button,select,.button{padding:7px 10px}
+.options,.pair{grid-template-columns:1fr}
+#nums{grid-template-columns:repeat(6,1fr)}.tabs{margin:10px 1px}.tabs button{font-size:14px}
+#work h2{font-size:19px}#work .meta{font-size:13px}
+}
+#work .step{border:1px solid #d8e4df;padding:12px 14px;border-radius:12px;margin:12px 0}#work .step summary{font-weight:500}#work .step p{margin:10px 0;white-space:pre-line}.key{color:#146756;font-weight:bold}.option{padding:9px 0;border-bottom:1px solid #e4ece9;display:flex;gap:12px}.option b{flex:0 0 23px}.tip{font-size:14px;color:#5d716d}#stem{white-space:pre-line}.tabs{gap:8px}button{touch-action:manipulation}nav button{background:transparent;color:white;border-color:#8caea5;padding:4px 12px;font-size:15px}nav button[aria-pressed=true]{color:#14483c;background:#fff}aside .flex{gap:5px}#query{width:100%}#patterns td:first-child{min-width:150px}
+</style></head><body><main>
+<header><nav><a href="./">← 学习工作台</a><button id="jd">一建机电</button><button id="az">造价安装</button><a href="geo-five.html">岩土五年</a></nav><h1 id="title">五年真题拆解</h1><p id="desc"></p><p>命题意图与变式均为学习推演。按原卷题号对照，图表和选项原文请看个人资料包。</p></header>
+<div class="flex tabs"><button id="train">逐题拆解</button><button id="cases">只看案例</button><button id="overview">跨年对照与组卷</button><span class="meta" id="progress"></span></div>
+<div id="status" role="status">正在读取逐题拆解…</div>
+<section id="practice" hidden><aside><div class="form">
+<select aria-label="年份" id="yr"></select><select aria-label="题型" id="typ"></select>
+<select aria-label="专题" id="topic"></select><select aria-label="命题方式" id="kind"></select>
+<select aria-label="进度或提醒" id="flag"><option value="">全部状态</option><option value="read">已拆解</option><option value="new">尚未拆解</option><option value="star">收藏</option><option value="warn">有提醒</option><option value="safe">无提醒</option></select>
+<button id="clear">重置筛选</button><input type="search" id="query" placeholder="搜题眼、算式、易错点…" aria-label="搜索拆解">
+</div><div id="count"></div><div id="nums"></div><div class="flex split"><button id="prevpage">上一组</button><small id="pg"></small><button id="nextpage">下一组</button></div>
+<p class="tip">橙点有提醒，绿点已拆解。进度只保存在本机。</p></aside>
+<article id="work"></article></section>
+<section id="patterns" hidden></section>
+</main><script>
+'use strict';
+const $=s=>document.getElementById(s),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const packed=null,raw={},names={jd:'一建机电',az:'造价安装'},year=y=>y.replace('b',' 补考'),label=x=>year(x.y)+' · '+x.typ+' '+x.n
+let rows=[],index={},pool=[],hits=[],course='',current='',page=0,view=false,marks={},batch=15
+try{marks=JSON.parse(localStorage.getItem('pro-five-progress')||'{}')||{}}catch{}
+const save=()=>{try{localStorage.setItem('pro-five-progress',JSON.stringify(marks))}catch{$('status').textContent='浏览器未允许保存进度，本次可继续练习。'}}
+const push=(id,v)=>$(id).setAttribute('aria-pressed',String(v))
+function reset(){for(let id of ['yr','typ','topic','kind','flag','query'])$(id).value=''}
+function enter(c,k=''){
+ course=c;pool=rows.filter(x=>x.course===course);current=k||pool[0].id;page=0;view=false
+ $('title').textContent=document.title=names[c]+' · 五年真题拆解'
+ $('desc').textContent=c==='jd'?'2022—2026 年（含 2022 补考）　180 道选择题 ＋ 30 道案例 · 132 问':'2022—2026 年　460 道计量题 ＋ 20 道通用案例 · 109 个拆解单元。未纳入案例第三章识图算量。'
+ for(let id of ['jd','az'])push(id,c===id)
+ for(let [id,col,title] of [['yr','y','全部试卷'],['typ','typ','全部题型'],['topic','topic','全部专题'],['kind','kind','命题方式']]){
+  $(id).innerHTML='<option value="">'+title+'</option>'+[...new Set(pool.map(x=>x[col]))].map(t=>'<option value="'+esc(t)+'">'+esc(year(t))+'</option>').join('')
+ }
+ reset();filter(true)
+}
+function filter(keep=false){
+ const q=$('query').value.trim().toLowerCase(),f=$('flag').value
+ hits=pool.filter(x=>['yr','typ','topic','kind'].every(id=>!$(id).value||x[id==='yr'?'y':id]===$(id).value)&&(!f||({new:!marks[x.id]?.read,read:marks[x.id]?.read,star:marks[x.id]?.star,warn:!!x.flag,safe:!x.flag})[f])&&(!q||x.search.includes(q)))
+ show(keep&&hits.some(x=>x.id===current)?current:hits[0]?.id)
+}
+function bar(){
+ $('progress').textContent='已拆解 '+pool.filter(x=>marks[x.id]?.read).length+' / '+pool.length+'　收藏 '+pool.filter(x=>marks[x.id]?.star).length
+ $('practice').hidden=view;$('patterns').hidden=!view;push('overview',view);push('train',!view&&$('typ').value!=='案例');push('cases',!view&&$('typ').value==='案例')
+}
+function grid(){
+ let pages=Math.ceil(hits.length/batch);$('count').textContent=hits.length+' 题 · '+(hits.length?'第 '+(page*batch+1)+'–'+Math.min(hits.length,(page+1)*batch)+' 题':'请调整筛选')
+ $('nums').innerHTML=hits.slice(page*batch,(page+1)*batch).map(x=>'<button data-id="'+x.id+'" title="'+label(x)+'" aria-label="'+label(x)+'" aria-pressed="'+(x.id===current)+'" class="'+(marks[x.id]?.read?'read ':'')+(x.flag?'hold':'')+'"><small style="color:inherit;display:block;font-size:11px">'+x.y.slice(2).replace('b','补')+(x.sub?'案':'')+'</small>'+x.n+'</button>').join('')
+ $('prevpage').disabled=!page;$('nextpage').disabled=page>=pages-1;$('pg').textContent=pages?page+1+'/'+pages:''
+}
+function peer(x,l){
+ const buttons=l.map(t=>'<button data-jump="'+t.id+'">'+label(t)+' · '+esc(t.title)+'<small>'+esc(t.ask)+'</small></button>').join('')
+ return '<div id="peers">'+buttons+'</div>'
+}
+function show(id,scroll=false){
+ current=id;view=false;bar()
+ let i=hits.findIndex(t=>t.id===id),x=hits[i];page=Math.max(0,Math.floor(i/batch));grid()
+ if(!x){$('work').innerHTML='<h2>没有匹配的题目</h2><button data-action="clear">查看全部</button>';return}
+ try{history.replaceState(null,'',location.pathname+(location.protocol==='file:'?'':'?course='+course)+'#'+id)}catch{}
+ let h='<div class="flex split"><span class="tag">'+label(x)+'　'+x.kind+'</span><button data-action="star" aria-pressed="'+!!marks[id]?.star+'">'+(marks[id]?.star?'★ 已收藏':'☆ 收藏')+'</button></div><h2>'+esc(x.title)+'</h2>'+(x.sub?'':'<div class="tip">'+esc(x.topic)+'</div>')
+ if(x.flag)h+='<div class="warn">'+esc(x.flag)+' · '+(id==='jd_past_2024_32'?'第 4 问原图 A 点未确认':id==='jd_past_2026_34'?'第 1 问缺图 4，无法确认排列顺序':id==='case-261'?'第 5、10、12 问保留分歧':'结合下方资料说明复习')+'，不自动判分。</div>'
+ h+='<div class="meta">'+esc(x.ref)+'</div>'
+ if(!packed)h+='<div class="meta" style="margin:8px 0"><a target="_blank" rel="noopener" style="color:#116754" href="'+(course==='jd'?'./#jd-papers':x.sub?'case-review.html#q'+id.slice(5):'./#az-past')+'">'+(course==='az'&&x.sub?'本题原卷入口与逐问复算':'回真题练习区对照原卷')+' ↗</a></div>'
+ if(raw[id])h+='<details><summary>本地题面转录 · 图表和识别缺字以原卷为准</summary><p id="stem" class="pad">'+esc(raw[id])+'</p></details>'
+ if(!x.sub){
+ if(x.reverse)h+='<p class="warn">反向设问 · 先圈出否定词，分清要找的例外。</p>'
+ if(x.context)h+='<div class="annot"><h3>原题关键条件</h3>'+esc(x.context)+'</div>'
+ h+='<div class="pad"><h3>这道题想考什么</h3><strong>'+esc(x.ask)+'</strong></div><div class="actions"><button data-action="reveal" class="primary" aria-expanded="false">展开思路与选项</button></div><div id="solution" hidden><section class="annot"><h3>判断依据</h3>'+esc(x.why)+'</section><div class="line"></div><h3>'+(x.flag?'对照选项':'复核参考')+'　'+esc(x.answer)+(x.source&&x.source!==x.answer?'　<small>资料原标 '+esc(x.source)+'</small>':'')+'</h3>'
+ h+=x.opts.map((v,j)=>'<div class="option"><b>'+String.fromCharCode(65+j)+'</b><span>'+esc(v)+'</span></div>').join('')
+ }else{
+ h+='<div class="pad"><h3>整题为什么这样串问</h3>'+esc(x.why)+'</div><p class="tip" style="margin-top:12px">'+esc(x.topic)+(x.second?' · 同时考查 '+esc(x.second):'')+'</p><div class="actions"><button data-action="expand">全部展开</button><small>先答题，再点开每一问核对</small></div>'
+ h+=x.sub.map(([a,b,d,v],j)=>'<div class="step"><h3>'+(j+1)+'　'+esc(a)+'</h3><p>'+esc(b)+'</p><details class="unit"><summary>看推理与得分点</summary><p>'+esc(d)+'</p>'+(v?'<p class="annot mist"><b>换个条件</b>　'+esc(v)+'</p>':'')+'</details></div>').join('')
+ }
+ if(x.extra)h+='<div class="annot mist"><h3>资料对照与易错点</h3>'+esc(x.extra)+'</div>'
+ if(x.vary)h+='<div class="accent"><b>如果换个条件</b>　'+esc(x.vary)+'</div>'
+ if(!x.sub)h+='</div>'
+ if(x.cards.length)h+='<details><summary>教材定位 · '+x.cards.length+' 张卡</summary>'+x.cards.map(t=>'<div class="pad">'+esc(t)+'</div>').join('')+'</details>'
+ const related=pool.filter(t=>t.id!==id&&t.y!==x.y&&((x.also||[]).includes(t.id)||(t.also||[]).includes(id)))
+ const group=pool.filter(t=>t.y!==x.y&&t.topic===x.topic&&!related.includes(t))
+ if(related.length||group.length)h+='<details><summary>跨年对照 · '+(related.length?'相关考法':'同专题')+'</summary>'+peer(x,related.length?related:group.slice(0,6))+'</details>'
+ h+='<div id="navline" class="flex split"><button data-action="prev" '+(!i?'disabled':'')+'>上一题</button><button data-action="read" aria-pressed="'+!!marks[id]?.read+'">'+(marks[id]?.read?'✓ 已拆解':'标记已拆解')+'</button><button class="primary" data-action="next" '+(i===hits.length-1?'disabled':'')+'>下一题</button></div><div class="meta">'+(i+1)+' / '+hits.length+'　'+(x.sub?(course==='jd'?'分问按卷内顺序排列':'按计算与判断单元拆分，序号可能与原卷不同'):'选项字母按本站题序，使用其他版本请按内容对照。')+'</div>'
+ $('work').innerHTML=h
+ if(scroll)$('work').scrollIntoView({block:'start'})
+}
+function overview(){
+ view=true;bar()
+ let papers=[...new Set(pool.map(x=>x.y))],topics=[...new Set(pool.map(x=>x.topic))].sort((a,b)=>pool.filter(t=>t.topic===b).length-pool.filter(t=>t.topic===a).length)
+ const tile=(t,y)=>{let n=pool.filter(x=>x.topic===t&&(!y||x.y===y)).length;return n?'<button class="tile" data-topic="'+esc(t)+'" data-y="'+y+'">'+n+'</button>':'–'}
+ $('patterns').innerHTML='<h2>哪些考法反复出现</h2><p>按主专题统计全卷，案例按整题计。点击数字查看对应题目。组卷先看无提醒题，再选同考点不同条件的变式。</p><div class="actions"><button data-action="safe">仅看无提醒题 · '+pool.filter(x=>!x.flag).length+'</button><button data-action="warn">单看有提醒题 · '+pool.filter(x=>x.flag).length+'</button></div>'+
+ ['案例','选择题'].map((v,j)=>'<h3>'+v+'</h3><div class="scroll"><table><thead><tr><th>主专题</th>'+papers.map(y=>'<th>'+year(y)+'</th>').join('')+'<th>合计</th></tr></thead><tbody>'+topics.filter(t=>!!pool.find(x=>x.topic===t).sub===!j).map(t=>'<tr><td>'+esc(t)+'</td>'+[...papers,''].map(y=>'<td>'+tile(t,y)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>').join('')+'<p class="tip">频次反映所收试卷，不预测下一年分值。造价旧卷的选做题按全题库计入。</p>'
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return
+ const d=b.dataset,a=d.action||b.id,i=hits.findIndex(t=>t.id===current)
+ if(d.id)return show(d.id,true)
+ if(d.jump){reset();current=d.jump;filter(true);$('work').scrollIntoView();return}
+ if(d.topic){reset();$('topic').value=d.topic;$('yr').value=d.y;return filter()}
+ if(a==='jd'||a==='az')return enter(a)
+ if(a==='overview')return overview()
+ if(['clear','cases','train','safe','warn'].includes(a)){reset();if(a==='cases')$('typ').value='案例';if(a==='warn'||a==='safe')$('flag').value=a;return filter(a==='train')}
+ if(a==='prevpage'||a==='nextpage'){page+=a==='prevpage'?-1:1;return grid()}
+ if(a==='next'||a==='prev')return show(hits[i+(a==='next'?1:-1)].id,true)
+ if(a==='reveal'){let s=$('solution');s.hidden=!s.hidden;b.setAttribute('aria-expanded',!s.hidden);b.textContent=s.hidden?'展开思路与选项':'收起思路与选项'}
+ if(a==='expand'){let v=b.textContent==='全部展开';document.querySelectorAll('.unit').forEach(el=>el.open=v);b.textContent=v?'全部收起':'全部展开'}
+ if(a==='star'||a==='read'){let m=marks[current]??={};m[a]=!m[a];save();b.textContent=a==='star'?(m.star?'★ 已收藏':'☆ 收藏'):(m.read?'✓ 已拆解':'标记已拆解');b.setAttribute('aria-pressed',m[a]);bar();grid();if(['read','star','new'].includes($('flag').value))filter(true)}
+})
+for(let id of ['yr','typ','topic','kind','flag','query'])$(id).addEventListener(id==='query'?'input':'change',()=>filter())
+function route(){let x=index[location.hash.slice(1)];enter(x?.course||(new URLSearchParams(location.search).get('course')==='az'?'az':'jd'),x?.id)}
+async function start(){
+ rows=packed||await (await fetch('data/professional-five.json?v=690c')).json()
+ if(rows.length!==690||new Set(rows.map(x=>x.id)).size!==690)throw Error('题量不完整')
+ for(let x of rows){index[x.id]=x;x.search=(label(x)+' '+JSON.stringify(x)).toLowerCase()}
+ $('status').textContent='';route();window.addEventListener('hashchange',route)
+}
+start().catch(e=>$('status').textContent='未能加载拆解，请刷新重试。'+e.message)
+</script></body></html>
