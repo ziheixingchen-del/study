@@ -61,6 +61,19 @@ input,button,select,.button{padding:7px 10px}
 #work h2{font-size:19px}#work .meta{font-size:13px}
 }
 #work .step{border:1px solid #d8e4df;padding:12px 14px;border-radius:12px;margin:12px 0}#work .step summary{font-weight:500}#work .step p{margin:10px 0;white-space:pre-line}.key{color:#146756;font-weight:bold}.option{padding:9px 0;border-bottom:1px solid #e4ece9;display:flex;gap:12px}.option b{flex:0 0 23px}.tip{font-size:14px;color:#5d716d}#stem{white-space:pre-line}.tabs{gap:8px}button{touch-action:manipulation}nav button{background:transparent;color:white;border-color:#8caea5;padding:4px 12px;font-size:15px}nav button[aria-pressed=true]{color:#14483c;background:#fff}aside .flex{gap:5px}#query{width:100%}#patterns td:first-child{min-width:150px}
+#work .trial{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#work .trial button{display:flex;gap:10px;align-items:baseline;text-align:left}
+#work .trial button[aria-pressed=true]{color:white;background:#166658}
+#solution .option{border-radius:10px;padding:12px;margin:8px 0;background:#f2f5f4;align-items:baseline}
+#solution .option.hit{background:#e6f5ee}
+#solution .option.chosen{box-shadow:inset 0 0 0 2px #c88927}
+#solution .option.hit.chosen{box-shadow:inset 0 0 0 2px #248675}
+#solution .option p{margin-top:4px;line-height:1.8}
+#solution .option>div{min-width:0}
+#solution .try{background:#edf7f2;border-radius:12px;padding:15px;margin-top:18px}
+#solution .try summary{font-weight:bold;color:#126553}
+#solution .try p{line-height:1.85;margin:6px 0}
+@media(max-width:560px){#work .trial{grid-template-columns:1fr}}
 </style></head><body><main>
 <header><nav><a href="./">← 学习工作台</a><button id="jd">一建机电</button><button id="az">造价安装</button><a href="geo-five.html">岩土五年</a></nav><h1 id="title">五年真题拆解</h1><p id="desc"></p><p>命题意图与变式均为学习推演。按原卷题号对照，图表和选项原文请看个人资料包。</p></header>
 <div class="flex tabs"><button id="train">逐题拆解</button><button id="cases">只看案例</button><button id="overview">跨年对照与组卷</button><span class="meta" id="progress"></span></div>
@@ -111,6 +124,32 @@ function peer(x,l){
  const buttons=l.map(t=>'<button data-jump="'+t.id+'">'+label(t)+' · '+esc(t.title)+'<small>'+esc(t.ask)+'</small></button>').join('')
  return '<div id="peers">'+buttons+'</div>'
 }
+function lesson(x){
+ const letter=i=>String.fromCharCode(65+i)
+ const opts=x.choices.map((s,i)=>'<button type="button" data-letter="'+letter(i)+'" aria-pressed="false"><b>'+letter(i)+'</b><span>'+esc(s)+'</span></button>').join('')
+ const lines=x.opts.map((v,i)=>{
+  const key=letter(i),hit=!x.flag&&x.answer.includes(key)
+  return '<div data-explain="'+key+'" class="option'+(hit?' hit':'')+'"><b>'+key+'</b><div><strong>'+esc(x.choices[i])+'</strong><small>'+(hit?'　应选':'')+'<span></span></small><p>'+esc(v)+'</p></div></div>'
+ }).join('')
+ return '<div class="pad"><h3>按题意改写 · '+esc(x.typ)+'</h3><strong>'+esc(x.ask)+'</strong></div><div class="trial">'+opts+'</div>'+
+ '<div class="actions"><button class="primary" data-action="reveal" aria-controls="solution" aria-expanded="false">展开思路与选项</button><small>可先试选，不写入错题本</small></div>'+
+ '<div id="solution" hidden><div class="accent"><b>参考选项 '+esc(x.answer)+'</b>'+(x.source&&x.source!==x.answer?'　资料原标 '+esc(x.source):'')+'<div id="myPick" aria-live="polite"></div></div>'+
+ '<section class="annot"><h3>命题思路推断</h3>'+esc(x.focus)+'</section>'+
+ '<section class="pad"><h3>从条件推到结论</h3>'+esc(x.why)+'</section>'+
+ '<h3>逐项核对</h3>'+lines+
+ (x.extra?'<div class="annot mist"><h3>原卷与资料差异</h3>'+esc(x.extra)+'</div>':'')+
+ '<div class="try"><h3>换个条件再做一次</h3><p>'+esc(x.vary)+'</p><details><summary>查看变式结论和理由</summary><p>'+esc(x.worked)+'</p></details></div>'+
+ '<p class="meta" style="margin:14px 0">'+(x.course==='jd'?'2026 版机电教材 · 第 ':'安装教材 · 第 ')+esc(x.book).replace(/，/,' 页，')+(x.book.includes('，')?'':' 页')+'（纸书页码）</p></div>'
+}
+function updatePicks(){
+ const picks=[...document.querySelectorAll('#work [data-letter][aria-pressed="true"]')].map(b=>b.dataset.letter)
+ $('myPick').textContent=picks.length?'我的选择 '+picks.join(''):''
+ for(const v of document.querySelectorAll('#solution [data-explain]')){
+  const on=picks.includes(v.dataset.explain)
+  v.classList.toggle('chosen',on)
+  v.querySelector('small span').textContent=on?'　已选':''
+ }
+}
 function show(id,scroll=false){
  current=id;view=false;bar()
  let i=hits.findIndex(t=>t.id===id),x=hits[i];page=Math.max(0,Math.floor(i/batch));grid()
@@ -121,7 +160,8 @@ function show(id,scroll=false){
  h+='<div class="meta">'+esc(x.ref)+'</div>'
  if(!packed)h+='<div class="meta" style="margin:8px 0"><a target="_blank" rel="noopener" style="color:#116754" href="'+(course==='jd'?'./#jd-papers':x.sub?'case-review.html#q'+id.slice(5):'./#az-past')+'">'+(course==='az'&&x.sub?'本题原卷入口与逐问复算':'回真题练习区对照原卷')+' ↗</a></div>'
  if(raw[id])h+='<details><summary>本地题面转录 · 图表和识别缺字以原卷为准</summary><p id="stem" class="pad">'+esc(raw[id])+'</p></details>'
- if(!x.sub){
+ if(x.choices)h+=lesson(x)
+ else if(!x.sub){
  if(x.reverse)h+='<p class="warn">反向设问 · 先圈出否定词，分清要找的例外。</p>'
  if(x.context)h+='<div class="annot"><h3>原题关键条件</h3>'+esc(x.context)+'</div>'
  h+='<div class="pad"><h3>这道题想考什么</h3><strong>'+esc(x.ask)+'</strong></div><div class="actions"><button data-action="reveal" class="primary" aria-expanded="false">展开思路与选项</button></div><div id="solution" hidden><section class="annot"><h3>判断依据</h3>'+esc(x.why)+'</section><div class="line"></div><h3>'+(x.flag?'对照选项':'复核参考')+'　'+esc(x.answer)+(x.source&&x.source!==x.answer?'　<small>资料原标 '+esc(x.source)+'</small>':'')+'</h3>'
@@ -130,9 +170,9 @@ function show(id,scroll=false){
  h+='<div class="pad"><h3>整题为什么这样串问</h3>'+esc(x.why)+'</div><p class="tip" style="margin-top:12px">'+esc(x.topic)+(x.second?' · 同时考查 '+esc(x.second):'')+'</p><div class="actions"><button data-action="expand">全部展开</button><small>先答题，再点开每一问核对</small></div>'
  h+=x.sub.map(([a,b,d,v],j)=>'<div class="step"><h3>'+(j+1)+'　'+esc(a)+'</h3><p>'+esc(b)+'</p><details class="unit"><summary>看推理与得分点</summary><p>'+esc(d)+'</p>'+(v?'<p class="annot mist"><b>换个条件</b>　'+esc(v)+'</p>':'')+'</details></div>').join('')
  }
- if(x.extra)h+='<div class="annot mist"><h3>资料对照与易错点</h3>'+esc(x.extra)+'</div>'
- if(x.vary)h+='<div class="accent"><b>如果换个条件</b>　'+esc(x.vary)+'</div>'
- if(!x.sub)h+='</div>'
+ if(!x.choices&&x.extra)h+='<div class="annot mist"><h3>资料对照与易错点</h3>'+esc(x.extra)+'</div>'
+ if(!x.choices&&x.vary)h+='<div class="accent"><b>如果换个条件</b>　'+esc(x.vary)+'</div>'
+ if(!x.choices&&!x.sub)h+='</div>'
  if(x.cards.length)h+='<details><summary>教材定位 · '+x.cards.length+' 张卡</summary>'+x.cards.map(t=>'<div class="pad">'+esc(t)+'</div>').join('')+'</details>'
  const related=pool.filter(t=>t.id!==id&&t.y!==x.y&&((x.also||[]).includes(t.id)||(t.also||[]).includes(id)))
  const group=pool.filter(t=>t.y!==x.y&&t.topic===x.topic&&!related.includes(t))
@@ -159,6 +199,11 @@ document.addEventListener('click',e=>{
  if(['clear','cases','train','safe','warn'].includes(a)){reset();if(a==='cases')$('typ').value='案例';if(a==='warn'||a==='safe')$('flag').value=a;return filter(a==='train')}
  if(a==='prevpage'||a==='nextpage'){page+=a==='prevpage'?-1:1;return grid()}
  if(a==='next'||a==='prev')return show(hits[i+(a==='next'?1:-1)].id,true)
+ if(d.letter){
+  const on=b.getAttribute('aria-pressed')!=='true'
+  if(index[current].typ==='单选')for(const o of document.querySelectorAll('#work [data-letter]'))o.setAttribute('aria-pressed','false')
+  b.setAttribute('aria-pressed',String(on));updatePicks();return
+ }
  if(a==='reveal'){let s=$('solution');s.hidden=!s.hidden;b.setAttribute('aria-expanded',!s.hidden);b.textContent=s.hidden?'展开思路与选项':'收起思路与选项'}
  if(a==='expand'){let v=b.textContent==='全部展开';document.querySelectorAll('.unit').forEach(el=>el.open=v);b.textContent=v?'全部收起':'全部展开'}
  if(a==='star'||a==='read'){let m=marks[current]??={};m[a]=!m[a];save();b.textContent=a==='star'?(m.star?'★ 已收藏':'☆ 收藏'):(m.read?'✓ 已拆解':'标记已拆解');b.setAttribute('aria-pressed',m[a]);bar();grid();if(['read','star','new'].includes($('flag').value))filter(true)}
@@ -166,7 +211,7 @@ document.addEventListener('click',e=>{
 for(let id of ['yr','typ','topic','kind','flag','query'])$(id).addEventListener(id==='query'?'input':'change',()=>filter())
 function route(){let x=index[location.hash.slice(1)];enter(x?.course||(new URLSearchParams(location.search).get('course')==='az'?'az':'jd'),x?.id)}
 async function start(){
- rows=packed||await (await fetch('data/professional-five.json?v=690c')).json()
+ rows=packed||await (await fetch('data/professional-five.json?v=690deep1')).json()
  if(rows.length!==690||new Set(rows.map(x=>x.id)).size!==690)throw Error('题量不完整')
  for(let x of rows){index[x.id]=x;x.search=(label(x)+' '+JSON.stringify(x)).toLowerCase()}
  $('status').textContent='';route();window.addEventListener('hashchange',route)
