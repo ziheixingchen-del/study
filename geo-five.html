@@ -294,6 +294,70 @@ function caseFigure(id){
  const rust='#ad4514',blue='#24659a'
  let h='',title=''
  switch(id){
+ case 'gt_case_2024_pm_03': {
+  title='东西向测线横穿十组直立节理，半径为条数'
+  const pt=(a,v)=>[164+6*v*Math.sin(a*Math.PI/180),155-6*v*Math.cos(a*Math.PI/180)]
+  for(let n=4;n<=20;n+=4) h+='<path d="M'+(164-6*n)+' 155a'+6*n+' '+6*n+' 0 0 1 '+12*n+' 0" fill="none" stroke="#adcac3"/>'
+  h+=line(22,155,306,155)+line(164,23,164,155,'#669e91','3 4')+label(164,17,'北 0°')+label(27,173,'西')+label(292,173,'东')
+  for(const [i,n] of [8,20,16,8,4,0,20,12,16,8,4].entries()){
+   if(!n)continue
+   const a=(i-5)*10,[X,Y]=pt(a,n)
+   h+=line(164,155,X,Y,a<0?blue:rust)+mark(X,Y)+label(...(i===10?[213,136]:i===4?[158,121]:pt(a,n+2)),n)
+  }
+  h+=label(164,181,'向西偏 10° ↔ 向东偏 10°')
+  break
+ }
+ case 'gt_case_2024_pm_04':
+  title='先将两个孔的砂岩底连起来，再从中孔口向下量'
+  h=line(38,32,164,40)+line(164,40,290,39)+line(38,159,290,78,blue)+line(38,32,38,177)+line(290,39,290,175)+arrow(164,40,119)+mark(38,159)+mark(290,78)+mark(164,119)
+  h+=label(38,22,'A 45.1')+label(164,28,'D 44.0')+label(290,26,'B 44.2')+label(201,78,'12.7 m',rust)+label(72,175,'24.6',blue)+label(261,73,'38.0',blue)+label(170,141,'标高 31.3 m',rust)
+  break
+ case 'gt_case_2024_pm_07':
+  title='平面分四块查角点，剖面用完整筏宽'
+  h=poly('12,55 156,55 156,127 12,127')+line(84,55,84,127)+line(12,91,156,91)+mark(84,91)+label(84,44,'32 m')+label(48,78,'16×8')+label(84,150,'中心拼四角')
+  h+=line(181,29,314,29)+poly('191,58 305,58 305,66 191,66')+line(187,113,311,113)+line(187,160,311,160,blue)+label(247,46,'埋深 6 m')+label(247,83,'8 m · 10 MPa')+label(247,134,'8 m · 15 MPa')+label(247,178,'相对硬层',blue)
+  break
+ case 'gt_case_2024_pm_08':
+  title='沿墙截取一米，取右侧悬挑板验算'
+  h=poly('28,88 146,88 146,30 182,30 182,88 300,88 300,125 28,125')+line(182,81,182,157,rust,'3 3')+line(182,64,300,64)+label(241,54,'挑长 1.3 m')
+  for(let x=188;x<=300;x+=14) h+=arrow(x,153,129)
+  h+=label(242,173,'72 kPa',rust)+label(164,20,'墙厚 0.4 m')+label(97,112,'底板厚 0.5 m')+label(136,148,'控制截面',rust)
+  break
+ case 'gt_case_2024_pm_09':
+  title='算荷载、扣摩阻、算压力分别用三个直径'
+  h=poly('49,25 279,25 279,37 49,37')+label(164,17,'承台 21 m')+line(55,109,273,109)+line(55,109,38,158,blue)+line(273,109,290,158,blue)+line(17,158,311,158,blue)
+  for(let i=0;i<9;i++)h+=poly((55+26.25*i)+',37 '+(63+26.25*i)+',37 '+(63+26.25*i)+',109 '+(55+26.25*i)+',109')
+  h+=label(164,126,'外缘 20 m')+label(164,145,'向下扩散 6 m',blue)+label(164,177,'软层顶 22.77 m',blue)
+  break
+ case 'gt_case_2024_pm_10':
+  title='从桩端倒量十二米，增强段切开第二层'
+  h=poly('123,14 160,14 160,164 123,164')+line(17,14,180,14)+line(17,86,180,86)+line(17,134,180,134)+label(66,52,'淤泥质黏土')+label(66,72,'12 m')+label(66,114,'黏土 8 m')+label(66,156,'粉砂 5 m')
+  h+=line(123,92,287,92,rust,'3 3')+arrow(195,164,92)+label(211,75,'未增强 13 m')+label(211,117,'增强 7 m',rust,'start')+label(211,147,'增强 5 m',rust,'start')+label(141,183,'桩端')
+  break
+ case 'gt_case_2024_pm_14':
+  title='左边画土水压力，右边把墙身按形心拆开'
+  h=poly('173,20 240,20 280,165 173,165')+line(240,20,240,165,'#51957f','3 4')+line(10,68,173,68,blue,'5 3')+line(173,20,148,68)+line(148,68,148,165)+line(148,68,116,165)+line(116,165,173,165)
+  h+=line(173,68,81,165,blue)+line(81,165,116,165,blue)+mark(280,165)+arrow(207,71,138)+arrow(252,109,149)+label(207,14,'B')+label(63,56,'水位深 2 m',blue)+label(51,118,'静水压力',blue)+label(280,182,'墙趾',rust)+label(204,50,'矩形')
+  break
+ case 'gt_case_2024_pm_15':
+  title='左小右大，两部分自重对桩轴转向相反'
+  h=poly('72,130 144,18 216,18 216,130')+poly('48,130 240,130 240,155 48,155')+line(144,9,144,180,blue,'3 3')+arrow(120,75,120)+arrow(180,48,120)+label(72,66,'1/3 m',rust)+label(180,42,'0.5 m',rust)+label(184,148,'托梁')+label(144,188,'桩轴',blue)+label(264,86,'填土')+line(280,104,216,104,rust)+line(216,104,224,99,rust)+line(216,104,224,109,rust)
+  break
+ case 'gt_case_2024_pm_16':
+  title='把第三米的分担带沿折线拆成两半'
+  h=poly('68,15 228,96 228,177 68,177')+line(68,83,202,83,rust)+line(68,96,228,96,rust,'3 3')+line(68,109,228,109,rust)+label(248,76,'28.06 kPa',rust)+label(274,100,'33.67 kPa',rust)+label(141,148,'下半墙恒压')
+  for(const [y,t] of [[15,'0'],[83,'2.5'],[96,'3'],[109,'3.5'],[177,'6 m']])h+=label(49,y+4,t)
+  break
+ case 'gt_case_2024_pm_23':
+  title='实测为斜距，截断层位看校正后的走时'
+  h=line(26,23,300,23)+line(26,79,300,79)+line(26,121,300,121,rust)+line(26,163,300,163)+line(125,23,169,163,blue)+line(169,23,169,163,blue,'3 3')+mark(125,23)+mark(169,163)
+  h+=label(147,16,'3.15 m')+label(67,59,'4 m')+label(67,104,'3 m')+label(67,145,'3 m')+label(239,59,'120 m/s')+label(239,104,'180 m/s')+label(239,145,'478 m/s',rust)+label(170,183,'孔深 10 m · 检波点',blue)
+  break
+ case 'gt_case_2024_pm_25':
+  title='先找施工首层，再在该层内找环刀位置'
+  h=poly('24,19 111,19 111,171 24,171')+label(68,14,'基底')+line(24,145,111,145,blue)+label(67,88,'上部 3 m')+label(67,160,'下部',blue)+line(24,164,111,164,rust)+line(111,164,197,40,rust,'3 3')+line(111,171,197,171,rust,'3 3')+poly('197,40 304,40 304,171 197,171')+label(251,26,'首层放大')
+  for(const [y,t] of [[84,'a · h/3'],[106,'b · h/2'],[127,'c · 2h/3']])h+=mark(214,y)+label(260,y+4,t,y===127?rust:blue)
+  break
  case 'gt_case_2024_am_01':
   title='从地面往下数，开挖在样点上方停止'
   h=poly('90,19 158,19 158,124 90,124')+line(90,124,90,175)+line(158,124,158,175)
@@ -350,7 +414,7 @@ function deepProof(r){
  '<h2 class="blocktitle">逐项核对</h2><p class="hint">错误路径由题中数据试算，不能据此确定命题人原意。</p>'+options+
  '<div class="lab"><h3>换个条件再做一次</h3>'+rich(d.ask)+'<details><summary>展开变式推导与结论</summary>'+rich(d.result)+'</details>'+lab+'</div>'+
  '<section class="annot"><h3>回到原卷和依据</h3>'+rich(d.ref)+'</section>'+
- (r.hold?'<p class="warn">保留争议，不计分。<a href="pending.html#'+r.id+'">核对记录 ↗</a></p>':'')
+ (r.caution?'<p class="warn">'+esc(r.caution)+'</p>':r.hold?'<p class="warn">保留争议，不计分。<a href="pending.html#'+r.id+'">核对记录 ↗</a></p>':'')
 }
 function experimentValue(el){
  const v=experiments[list[idx].id]
@@ -366,6 +430,88 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2024_pm_01:['试件高度（mm），其余实测量固定',108,180,120,1,H=>{
+  const f=615000/(Math.PI*36**2)*Math.min(1,8/(7+144/H))
+  return '高径比 '+(H/72).toFixed(3)+'，'+(H<144?'经修正':'不作短柱修正')+'后为 '+f.toFixed(2)+' MPa，按原波速、磨蚀性判为Ⅱ'+(f>=150?'C':'B')+'。'
+ }],
+ gt_case_2024_pm_02:['稳定注水量（L/min）',1,25,16,.5,q=>{
+  const k=q*1.44/2.75
+  return '渗透系数 '+k.toFixed(3)+' m/d，'+(k>=10?'强':k>=1?'中等':'弱')+'透水。'
+ }],
+ gt_case_2024_pm_03:['非成组节理（条/m³）',0,15,0,.1,n=>{
+  const v=[24,20,32,28,12].reduce((s,t,i)=>s+t/20/Math.cos((i+1)*Math.PI/18),n)
+  return '计入后共 '+v.toFixed(3)+' 条/m³，岩体'+(v<10?'较完整':v<20?'较破碎':'破碎')+'。'
+ }],
+ gt_case_2024_pm_04:['自 A 向 B 移动的距离占比（%），孔口仍为 44 m',0,100,50,1,x=>'界面标高 '+(24.6+.134*x).toFixed(2)+' m，预计深度 '+(19.4-.134*x).toFixed(2)+' m。'],
+ gt_case_2024_pm_05:['内圈脱空半径（m），保持法向总力',0,.9,0,.05,r=>{
+  const l=2*(1-r**3)/3/(1-r*r)
+  return '等效力臂 '+l.toFixed(3)+' m，抗扭矩 '+(.30*(805+30*Math.PI)*l).toFixed(2)+' kN·m。'
+ }],
+ gt_case_2024_pm_06:['表土上下水头差（m）',2,5,3.5,.05,h=>{
+  const t=1.5*h*1.7/1.72-4.5
+  return '出口坡降 '+(h/4.5).toFixed(3)+(t<=0?'，本项校核无须另加盖重。':'，所需盖重厚度约 '+t.toFixed(3)+' m。')
+ }],
+ gt_case_2024_pm_07:['附加压力（kPa），保持各层模量',120,260,210,5,p=>{
+  const s=7.488/10+5.0432/15,t=(12.5312/s-7)/8,k=.4+(1-t)*(.3+.3*Math.min(1,Math.max(0,(p-135)/45)))
+  return '经验系数 '+k.toFixed(4)+'，硬层修正前 '+(p*s*k).toFixed(2)+' mm，修正后 '+(1.17*p*s*k).toFixed(2)+' mm。'
+ }],
+ gt_case_2024_pm_08:['基底总竖力标准值（kN/m）',200,420,250,5,F=>{
+  const a=1.35*(F/3-30)*1.3**2/2*1e6/(.9*300*450)
+  return '按弯矩需 '+a.toFixed(1)+' mm²/m。按汇编下限取 '+Math.max(675,a).toFixed(1)+'，按全截面下限取 '+Math.max(750,a).toFixed(1)+' mm²/m。'
+ }],
+ gt_case_2024_pm_09:['题设压力扩散角（°）',0,25,13,.5,x=>{
+  const D=20+12*Math.tan(x*Math.PI/180),p=282+92400/D**2,a=[425,440,465,480].find(v=>v>=p)
+  return '扩散直径 '+D.toFixed(3)+' m，要求至少约 '+p.toFixed(2)+' kPa。'+(a?'最小可选值为 '+a+' kPa。':'四个选项都不足。')
+ }],
+ gt_case_2024_pm_10:['仅改变端阻增强系数（试算）',2,3,2.5,.1,x=>{
+  const z=.36*Math.PI*(2/3)**(1/3)*3500*x
+  return '端阻 '+z.toFixed(1)+' kN，侧阻仍为 4 082.61 kN。单桩极限标准值约 '+(4082.609+z).toFixed(1)+' kN。'
+ }],
+ gt_case_2024_pm_11:['路堤上超载（kPa）',0,40,20,1,q=>'堤底设计应力 '+(1.3*(120.75+q)).toFixed(3)+' kPa，按摩擦桩推算帽顶应力 '+(1.3*(120.75+q)*(9.68/6.5)**2).toFixed(2)+' kPa。'],
+ gt_case_2024_pm_12:['浸水前后沉降差（mm）',10,20,14.5,.1,d=>'相对沉降 '+(d/900).toFixed(5)+(d<15.3?'，小于界值，不具有湿陷性。':d===15.3?'，恰等于界值，未满足严格小于的条件。':'，超过界值，具有湿陷性。')+'承载力试验的加载要求不随此读数改变。'],
+ gt_case_2024_pm_13:['双面排水经历的时间（月）',1,20,5,.5,m=>{
+  const U=1-8/Math.PI**2*Math.exp(-(Math.PI**2)*.6148506122*m/20)
+  return '固结度 '+(100*U).toFixed(2)+'%，已压缩 '+(U*600/2.2).toFixed(2)+' mm，余下 '+((1-U)*600/2.2).toFixed(2)+' mm。'
+ }],
+ gt_case_2024_pm_14:['墙后水位埋深（m），墙底不透水',0,6,2,.25,d=>{
+  const a=6*Math.tan(Math.PI/12),M=216+(10+10/3-6)*(6-d)**3/6
+  return '倾覆矩 '+M.toFixed(2)+' kN·m/m，顶宽计算下限 '+(Math.sqrt(a*a/3+1.6*M/72)-a).toFixed(4)+' m。'
+ }],
+ gt_case_2024_pm_15:['托梁厚度（m），对称加厚',.65,1.55,.95,.05,h=>'水平力不变。单桩弯矩约 '+(356.49895+(h-.95)*293.3352).toFixed(2)+' kN·m。'],
+ gt_case_2024_pm_16:['土压力修正系数',1.2,1.4,1.4,.02,f=>'平台压力 '+(33.66769*f/1.4).toFixed(2)+' kPa，跨折点的内排杆承担约 '+(64.52973*f/1.4).toFixed(2)+' kN。'],
+ gt_case_2024_pm_17:['隧道净距（m），开挖宽度仍为 12 m',3,15,8,.5,x=>'净距比 '+(x/12).toFixed(3)+'。'+(x===4.5||x===9?'恰在表列分界，核对界限与实际条件后取值。':x<4.5?'严重影响，喷层增厚 3～8 cm，二衬增厚 0～5 cm。':x<9?'中等影响，喷层增厚 2～5 cm，二衬不加强。':'轻微影响，喷层增厚 2～5 cm，二衬不加强。')],
+ gt_case_2024_pm_18:['一级验收实际加载级次',1,7,4,1,i=>{
+  const f=[0,40,160,240,320,400,480,560][i],s=f*(6000/112000+4000/(200*560+20*(Math.PI*75**2-560)))
+  return '本级荷载 '+f+' kN，自零力起算位移约 '+s.toFixed(2)+' mm，相对 40 kN 初始级约 '+(s*(1-40/f)).toFixed(2)+' mm。'
+ }],
+ gt_case_2024_pm_19:['均布荷载（kPa），按剖面图首段 16°',0,25,10.5,.5,q=>{
+  const E=226.020484+(239.387548-226.020484)*q/10.5
+  return '第三块余力 '+E.toFixed(3)+' kN/m，单桩水平力 '+(E*3*Math.cos(19*Math.PI/180)).toFixed(2)+' kN。'
+ }],
+ gt_case_2024_pm_20:['地面下起算深度（m），按详勘指定基底试算',0,4.5,1.5,1.5,d=>{
+  const a=[8.52,7.28,5.36,3.58].slice(d/1.5),s=2.1*a.reduce((a,b)=>a+b,0)
+  return '计入 '+(a.length*1.5)+' m，总量 '+s.toFixed(3)+' cm，查表得'+(s>30?(a.length>2?'Ⅱ':'Ⅲ'):(a.length>2?'Ⅰ':'Ⅱ'))+'级。'
+ }],
+ gt_case_2024_pm_21:['融化补水后称量（g）',3530,3620,3570,5,m=>{
+  const dry=(m-2950)*2.7/1.7
+  return '原样体积仍为 570 cm³。干土质量 '+dry.toFixed(2)+' g，干密度 '+(dry/570).toFixed(3)+' g/cm³，含水率 '+(100*(1100/dry-1)).toFixed(1)+'%。'
+ }],
+ gt_case_2024_pm_22:['采空区沿路线的净跨（m）',60,130,90,5,L=>{
+  const W=70+65/Math.tan(58*Math.PI/180)
+  return '净跨法 '+(W*L).toFixed(1)+' m²。若采空区较厚，长度另加 '+(W-50).toFixed(2)+' m，得 '+(W*(L+W-50)).toFixed(1)+' m²。'
+ }],
+ gt_case_2024_pm_23:['孔深 10 m 的实测走时（ms）',58,62,59,.1,t=>{
+  const tau=t*10/Math.hypot(10,3.15),v=3000/(tau-50)
+  return '砾砂 '+v.toFixed(1)+' m/s。'+(v>450?'可截在 7 m，等效波速 140 m/s。':'需计至 10 m，等效波速 '+(10000/tau).toFixed(2)+' m/s。')
+ }],
+ gt_case_2024_pm_24:['结构自振周期（s），按 70 年参考范围',.1,2,.5,.05,t=>{
+  const a=.9*Math.min(1,(.4/t)**.9)
+  return (t<=.4?'水平段':'曲线下降段')+'，基准 '+a.toFixed(5)+'，按参考区间调整后约 '+(a*1.15).toFixed(4)+'～'+(a*1.2).toFixed(4)+'。'
+ }],
+ gt_case_2024_pm_25:['c 点湿密度（g/cm³），含水率仍为 19.1%',1.68,1.82,1.74,.005,r=>{
+  const v=r/1.191*1.21/1.86
+  return '未提前舍入的压实系数约 '+v.toFixed(5)+'。'+(v>=.97?'同时达到上下段要求。':v>=.95?'满足下部 0.95，未达到上部 0.97。':'两段要求均未达到。')
+ }],
  gt_case_2024_am_01:['开挖深度（m）',20,28,25,0.5,d=>{
   const u=234.5+9.5*(d-20)
   return '样点不动，初压 360.5 kPa。卸去 '+u.toFixed(2)+' kPa，剩余 '+(360.5-u).toFixed(2)+' kPa。'
@@ -488,7 +634,7 @@ function analysis(r){
  const links=[...new Map(peers.map(a=>a.year).filter(y=>y!==r.year).map(y=>[y,peers.find(t=>t.year===y)])).values()]
  for(const a of peers)if(!links.includes(a))links.push(a)
  const button=a=>'<button data-jump="'+a.id+'"><small>'+itemTitle(a)+' · '+a.method+(a.hold?' · 待核':'')+'</small>'+esc(a.focus)+'</button>'
- return '<div class="accent"><b>'+(r.hold||r.id==='gt_case_2022_am_08'?'条件参考 ':'参考选项 ')+esc(q.answer)+'</b>　'+(pick?'我的选择 '+pick:'未选答案')+'　·　'+esc(r.method)+'</div>'+
+ return '<div class="accent"><b>'+(r.hold||r.id==='gt_case_2022_am_08'?'条件参考 ':'参考选项 ')+esc(r.id==='gt_case_2024_pm_22'?'B / D':q.answer)+'</b>　'+(pick?'我的选择 '+pick:'未选答案')+'　·　'+esc(r.method)+'</div>'+
  (r.id===cylinderId?cylinder(r):proof(r))+
  '<div class="line"></div><h3>同类题对照 · '+esc(theme)+'</h3><p class="meta">'+esc(db.themes[theme])+'</p>'+
  '<div id="peers">'+links.slice(0,5).map(button).join('')+'</div>'+
@@ -501,7 +647,7 @@ function render(){
  w.innerHTML='<div class="flex split"><strong>'+itemTitle(r)+'</strong><button id="star">'+(seen[r.id]?.star?'★ 已收藏':'☆ 收藏')+'</button></div>'+
  '<div class="flex"><span class="tag">'+esc(r.topic)+'</span>'+(r.hold?'<span class="warn">待核 · 不计分</span>':'')+'</div>'+
  '<h2>'+esc(r.title)+'</h2>'+(r.id!==cylinderId&&!r.deep&&/图/.test(q.question)?'<p class="warn">题干涉及图示，请同步查看本场原卷第 '+r.num+' 题，核对尺寸、箭头和图例。</p>':'')+
- (r.deep?'<small>题目来源 · '+esc(r.deep.ref.split(' · ')[0])+'。</small>':'')+'<div id="prompt">'+(r.id===cylinderId?rich(q.question.split('【')[0]+'【剖面补充】上下筒各高 30 m。')+drawing():rich(q.question))+'</div>'+
+ (r.deep?'<small>题目来源 · '+esc(r.deep.ref.split(/ · |。/)[0])+'。</small>':'')+'<div id="prompt">'+(r.id===cylinderId?rich(q.question.split('【')[0]+'【剖面补充】上下筒各高 30 m。')+drawing():rich(q.question))+'</div>'+
  '<div class="options">'+q.options.map((s,i)=>'<button data-pick="'+'ABCD'[i]+'" aria-pressed="'+(pick==='ABCD'[i])+'">'+fmt(s)+'</button>').join('')+'</div>'+
  '<div class="actions"><button id="reveal" class="primary">'+(open?'收起拆解':'查看整题拆解')+'</button><small>先选再看或直接展开 · 不写入错题本</small></div>'+
  '<div id="detail">'+(open?analysis(r):'')+'</div>'+
@@ -574,8 +720,13 @@ async function boot(){
  for(const pack of packs)for(const q of pack.quizzes){
   let id=q.quiz_key,[,,year,half,n]=id.split('_'),num=Number(n),e=db.items[id],title=q.title.split(' · ').slice(1).join(' · ').replace('【待核】','').replace('（千枚岩）','');
   if(!e||q.options.length!==4||!title||!q.ai_analysis||e.hold!==q.title.includes('【待核】'))throw Error(id);
-  const r={...e,q,id,year,half,num,title,deep:deep[id]};if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
-  r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
+  const r={...e,q,id,year,half,num,title,deep:deep[id]};
+  if(id==='gt_case_2024_pm_22'||id==='gt_case_2024_pm_19'){
+   r.hold=true
+   r.caution=id.endsWith('22')?'缺采空区厚度，分净跨、加长两种条件讨论。':'第一块底角在图、表中不一致，参考项按图示 16°。'
+  }
+  if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
+  r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
  if(new Set(all.map(a=>a.id)).size!==300||all.length!==300)throw Error('题号');
  for(let y of db.years)$('paper').add(new Option(short(y),y));
