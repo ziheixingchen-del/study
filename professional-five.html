@@ -138,13 +138,13 @@ function lesson(x){
  }).join('')
  return '<div class="pad"><h3>按题意改写 · '+esc(x.typ)+'</h3><strong>'+esc(x.ask)+'</strong>'+caseAid(x.id,0)+'</div><div class="trial">'+opts+'</div>'+
  '<div class="actions"><button class="primary" data-action="reveal" aria-controls="solution" aria-expanded="false">展开思路与选项</button><small>可先试选，不写入错题本</small></div>'+
- '<div id="solution" hidden><div class="accent"><b>参考选项 '+esc(x.answer)+'</b>'+(x.source&&x.source!==x.answer?'　资料原标 '+esc(x.source):'')+'<div id="myPick" aria-live="polite"></div></div>'+
+ '<div id="solution" hidden><div class="accent"><b>'+(x.id==='jd_past_2024_3'?'教材参考 B · 实施细则下无合适选项':'参考选项 '+esc(x.answer))+'</b>'+(x.source&&x.source!==x.answer?'　资料原标 '+esc(x.source):'')+'<div id="myPick" aria-live="polite"></div></div>'+
  '<section class="annot"><h3>命题思路推断</h3>'+esc(x.focus)+'</section>'+
  '<section class="pad"><h3>从条件推到结论</h3>'+esc(x.why)+'</section>'+
  '<h3>逐项核对</h3>'+lines+
  (x.extra?'<div class="annot mist"><h3>原卷与资料差异</h3>'+esc(x.extra)+'</div>':'')+
  '<div class="try"><h3>换个条件再做一次</h3><p>'+esc(x.vary)+'</p><details><summary>查看变式结论和理由</summary><p>'+esc(x.worked)+'</p></details>'+rehearsal(x.id,0)+'</div>'+
- '<p class="meta" style="margin:14px 0">'+(x.course==='jd'?'2026 版机电教材 · 第 ':'2025 版安装计量教材 · 第 ')+esc(x.book).replace(/，/,' 页，')+(x.book.includes('，')?'':' 页')+'（纸书页码）'+(x.id==='az-2026-74'&&!packed?'<a rel="noreferrer" target="_blank" href="https://www.syswgw.com/ueditor/php/upload/file/20240428/1714271178524121.pdf#page=6">电机代号表 3 ↗</a>':'')+'</p></div>'
+ '<p class="meta" style="margin:14px 0">'+(x.course==='jd'?'2026 版机电教材 · 第 ':'2025 版安装计量教材 · 第 ')+esc(x.book).replace(/，/,' 页，')+(x.book.includes('，')?'':' 页')+'（纸书页码）'+verifyLink(x,0,'')+(x.id==='az-2026-74'&&!packed?'<a rel="noreferrer" target="_blank" href="https://www.syswgw.com/ueditor/php/upload/file/20240428/1714271178524121.pdf#page=6">电机代号表 3 ↗</a>':'')+'</p></div>'
 }
 function updatePicks(){
  const picks=[...document.querySelectorAll('#work [data-letter][aria-pressed="true"]')].map(b=>b.dataset.letter)
@@ -161,6 +161,15 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='jd_past_2024_3/0')return frame('识别量距起点 · 图中水平距离从基础外缘量取',
+  line('M8 81H315 M20 81V101H98V81 M27 81L55 9H65L90 81 M41 43H79L27 81 M41 43L90 81')+line('M98 81V125 M259 24V125 M98 112H259 M105 108L98 112L105 116 M252 108L259 112L252 116','#bc5823')+
+  txt(59,122,'基础')+txt(260,16,'拟取土位置')+txt(177,133,'选项给定距离'))
+ if(key==='jd_past_2024_7/0')return frame('变式中的双肢吊索 · 夹角相对水平量取',
+  line('M162 13L100 119H224L162 13 M100 119V134H224V119')+line('M120 119Q120 106 110 102 M204 119Q204 106 214 102','#c86531')+dot(162,13)+txt(135,112,'60°')+txt(189,112,'60°')+txt(162,80,'100 kN')+txt(61,71,'左肢')+txt(265,71,'右肢'))
+ if(key==='jd_past_2024_12/0')return frame('闭式冲洗回路 · 两只压力表分别在过滤器前后',
+  line('M43 54H133 M191 54H284V111H43V54 M92 49L99 54L92 59 M216 106L209 111L216 116 M133 38H191V70H133Z M114 54V32 M210 54V32')+dot(114,32)+dot(210,32)+txt(114,21,'表 1')+txt(210,21,'表 2')+txt(162,59,'过滤器')+txt(44,40,'泵')+txt(160,131,'待冲洗管段'))
+ if(key==='jd_past_2024_21/0')return frame('罐底边缘板对接 · 比较间隙时先定内外',
+  line('M30 43Q162 -4 294 43L263 106Q162 70 61 106Z M157 20V88 M167 20V88')+txt(162,14,'外缘')+txt(162,110,'内缘')+txt(113,60,'边缘板')+txt(211,60,'边缘板')+txt(162,135,'未按实际间隙比例绘制'))
  if(key==='case-251/8')return frame('11 月 · 原计划与实际能工作的日期',txt(45,41,'原计划')+txt(45,95,'推迟后')+
   line('M80 37H310 M118 91H310','#167d66',12)+line('M80 91H118','#c8682b',12)+txt(86,19,'1 日')+txt(290,19,'30 日')+txt(122,73,'6 日')+txt(98,119,'失去 5 天')+txt(231,119,'可用 25 天'))
  if(key==='case-252/1')return frame('先区分需要出资的时点，再判断利息与折旧',
@@ -324,6 +333,14 @@ function rehearsal(id,number){
  'jd_past_2025_34/2':['单股有效长度，保持 8 股均载','m',4,6,.05,5],
  'jd_past_2025_34/4':['假定每台允许量，保持均分','t',100,155,1,125],
  'jd_past_2025_35/2':['低压侧最大值，另两相为 1.33、1.31','mΩ',1.33,1.39,.001,1.35],
+ 'jd_past_2024_6/0':['实测标高，设计 8.500 m，允许 ±5 mm','m',8.49,8.51,.001,8.506],
+ 'jd_past_2024_7/0':['两肢与水平的夹角，100 kN 对称静载','°',60,85,1,60],
+ 'jd_past_2024_9/0':['运输时压力','kPa',1,50,1,18],
+ 'jd_past_2024_10/0':['标准表基本误差绝对值，被校表 6 kPa','kPa',.5,4,.1,2],
+ 'jd_past_2024_15/0':['每一类系统各有','套',1,20,1,6],
+ 'jd_past_2024_16/0':['380 V 动力电路实测绝缘电阻','MΩ',.2,.8,.01,.4],
+ 'jd_past_2024_27/0':['平均资金占用，本期利润固定为 30 万元','万元',200,600,10,300],
+ 'jd_past_2024_29/0':['累计实付，总额 1 020 万，另留 30 万','万元',840,990,5,900],
  'jd_past_2025_6/0':['锅炉本体工作压力','MPa',.6,2,.01,.9],
  'jd_past_2025_13/0':['向右的热位移','mm',0,100,2,60],
  'jd_past_2025_24/0':['三相负荷合计','kW',15,90,3,30],
@@ -402,6 +419,14 @@ function recalc(input){
  }
  if(key==='jd_past_2025_6/0')s='2025 旧题表 '+(v<=1.18?v+.3:1.25*v).toFixed(4)+' MPa，2026 教材表 '+(v<.8?1.5*v:v<=1.6?v+.4:1.25*v).toFixed(4)+' MPa。仅作表格对照。'
  if(key==='jd_past_2025_13/0')s=v?'设计未另定时，冷态向左偏 '+v/2+' mm，热态到中心右方 '+v/2+' mm。':'无热位移，不需要为热位移预偏。'
+ if(key==='jd_past_2024_6/0'){const mm=Math.round((v-8.5)*1000);s='偏差 '+mm+' mm。'+(Math.abs(mm)<=5?'在题设允许范围内。':'超出题设范围 '+(Math.abs(mm)-5)+' mm。')}
+ if(key==='jd_past_2024_7/0'){const T=50/Math.sin(v*Math.PI/180);s='每肢受力 '+T.toFixed(2)+' kN，按捆绑绳扣 6 倍简算 '+(6*T).toFixed(2)+' kN。'}
+ if(key==='jd_past_2024_9/0')s=(v/1000).toFixed(3)+' MPa。'+(v<10?'低于下限。':v>30?'超过上限。':'在 0.01～0.03 MPa 之间。')
+ if(key==='jd_past_2024_10/0')s='误差比 '+(v/6*100).toFixed(2)+'%，'+(v<=2?'不超过':'超过')+'被校表误差的三分之一。'
+ if(key==='jd_past_2024_15/0')s='给水、中水各检 '+v+' 套。排水至少检 '+Math.min(v,Math.max(Math.ceil(v/2),5))+' 套。'
+ if(key==='jd_past_2024_16/0')s=v<=.38?'未超过 0.38 MΩ，且低于动力下限。':v<.5?'满足按电压计算值，未达到 0.5 MΩ 固定下限。':'同时满足两项电阻要求。'
+ if(key==='jd_past_2024_27/0')s='资金利用率 '+(3000/v).toFixed(2)+'%，其余两个指标仍缺数据。'
+ if(key==='jd_past_2024_29/0')s='预留现金时应付 '+(990-v)+' 万元。已另行提供质量保证且不再预留时应付 '+(1020-v)+' 万元。'
  if(key==='jd_past_2025_24/0')s='平均每相 '+v/3+' kW，建议每相在 '+(v*.85/3).toFixed(2)+'～'+(v*1.15/3).toFixed(2)+' kW 之间。'
  if(key==='jd_past_2025_28/0')s='数量影响 '+(v-10)*800+' 元，单价影响 −'+v*50+' 元，实际减计划为 '+(750*v-8000)+' 元。'
  if(key==='case-261/8')s='一、二、三方案分别为 '+[420+6*v,500+5*v,600+3*v].join('、')+' 万元。'+(v===60?'一、三并列最低。':v<60?'方案一最低。':'方案三最低。')
@@ -418,6 +443,8 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='jd_past_2024_3')links.push(['国家发展改革委 · 实施细则第十二条','https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20319'])
+ if(x.id==='jd_past_2024_14')links.push(['市场监管总局 · 特种设备安全法第二十二条','https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html'])
  if(x.id==='jd_past_2025_33'&&n===2)links.push(['节能验收第 10.2.2 条对照','https://www.qingdao.gov.cn/zwgk/xxgk/cxjs/gkml/gwfg/202010/t20201018_449041.shtml'])
  if(x.id==='jd_past_2025_34'&&n===1)links.push(['能源监管答复 · 附录 B','https://ynb.nea.gov.cn/hdhy/lyxd/202511/t20251120_290804.html'])
  if(x.id==='jd_past_2025_34'&&n===3)links.push(['特种设备安全法','https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html'],['起重机械安全技术规程 · 改造','https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20239/1cbb91448dc144e9aa36e3a4fe30869d.pdf#page=26'])
