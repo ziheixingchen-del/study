@@ -162,6 +162,18 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='jd_past_2023_4/solve')return frame('按变式绘制 · 最高温度保持 4 h，下降段比上升段平缓',
+ line('M37 12V111H306 M30 25H37 M30 62H37 M30 99H37 M149 111V117 M205 111V117 M289 111V117','#69958e')+line('M37 99L149 25H205L289 62','#c46a23',3)+txt(17,15,'℃')+txt(16,30,'140')+txt(16,67,'80')+txt(16,104,'20')+txt(37,131,'0')+txt(149,131,'8')+txt(205,131,'12')+txt(289,131,'18 h')+txt(177,18,'恒温')+txt(122,94,'升 15 ℃/h')+txt(250,85,'降 10 ℃/h'))
+ if(key==='jd_past_2023_6/solve')return frame('同一块边缘板 · 俯视看缝宽，剖面看反变形。示意不按比例',
+ txt(78,17,'俯视 · 靠罐壁')+line('M12 46Q42 30 75 30L66 104H12 M143 46Q113 30 81 30L90 104H143 M160 8V134')+txt(40,62,'外小')+txt(78,125,'内大')+txt(242,17,'局部剖面')+line('M174 85H309 M175 82L296 55','#187a68',4)+line('M214 82L295 82L295 58Z','#c46a23',3)+txt(237,47,'边缘板')+txt(255,109,'楔铁'))
+ if(key==='jd_past_2023_11/solve')return frame('从相同工序向后读 · 上方为曳引式，下方为液压式',
+ txt(39,75,'导轨')+line('M61 70H82V34H113M82 70V106H113M105 28L113 34L105 40M105 100L113 106L105 112 M184 34H228M220 28L228 34L220 40M184 106H228M220 100L228 106L220 112')+txt(148,39,'曳引机')+txt(270,39,'限速器')+txt(148,111,'千斤顶')+txt(270,111,'液压配管')+dot(82,70))
+ if(key==='jd_past_2023_19/solve')return frame('许可覆盖关系 · 箭头指向可覆盖的级别，不可反读',
+ txt(49,28,'长输')+txt(49,61,'GA1')+line('M49 69V103 M42 95L49 103L56 95 M103 11V131')+txt(49,123,'GA2')+txt(213,28,'工业管道')+txt(153,61,'GC1')+txt(268,61,'GCD')+line('M153 69L200 102L197 91 M200 102L187 102 M268 69L221 102L224 91 M221 102L234 102')+txt(210,123,'GC2'))
+ if(key==='jd_past_2023_24/solve')return frame('几何高差 · 两侧竖线分别为仪器高和视标高，竖向放大',
+ line('M22 122H86M54 122V87L255 22V61M222 61H289')+line('M54 87H255M255 83V91 M111 87Q110 76 108 70','#c46a23')+dot(54,87)+dot(255,22)+txt(35,108,'i')+txt(275,43,'v')+txt(129,79,'α')+txt(163,107,'水平距 d')+txt(151,27,'瞄准线')+txt(51,138,'起点')+txt(285,78,'终点'))
+ if(key==='jd_past_2023_25/solve')return frame('变式 · 标高从地面量，H₄ 已包含螺栓露出段，图中单位为 m',
+ line('M7 129H159 M24 129V112H141V129 M42 112V97H48V112M117 112V97H123V112 M24 80H141V39H24Z M24 39L82 12L141 39')+dot(82,12)+txt(82,63,'设备')+txt(82,125,'基础')+line('M157 12H177V129H157 M157 39H177 M157 80H177 M157 97H177','#c46a23')+txt(242,30,'H₂ 索具 2.00')+txt(242,64,'H₁ 设备 6.00')+txt(242,94,'H₃ 净空 0.50')+txt(242,119,'H₄ 顶高 1.50'))
  if(key==='case-241/1')return frame('项目年和运营年错开一列 · 上方是建设或运营阶段，下方是项目年',
  line('M15 64H310 M301 58L310 64L301 70 M41 58V70 M111 58V70 M191 58V70 M276 58V70')+['建设','运营 1','运营 2～7','运营 8'].map((t,i)=>txt([41,111,191,276][i],37,t)).join('')+txt(41,94,'1')+txt(111,94,'2')+txt(191,94,'3～8')+txt(276,94,'9')+txt(111,120,'垫流资')+txt(276,120,'期末收回'))
  if(key==='case-242/2'){
@@ -378,6 +390,17 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'jd_past_2023_1/0':['间隙初值 0.12 mm，补偿片减薄量','mm',0,.16,.01,.10],
+ 'jd_past_2023_2/0':['直流参考电压','kV',20,80,2,40],
+ 'jd_past_2023_4/0':['其他条件同变式，升温速度','℃/h',5,30,1,15],
+ 'jd_past_2023_7/0':['包体长 120 mm，下端入液深度','mm',50,180,5,110],
+ 'jd_past_2023_9/0':['邻近主体保冷层厚度','mm',40,160,5,60],
+ 'jd_past_2023_10/0':['集水器工作压力','MPa',.2,1,.05,.6],
+ 'jd_past_2023_12/0':['接设备的柔性导管长度','m',.4,1.5,.05,1],
+ 'jd_past_2023_16/0':['按变式费用函数，使用时间','h',10,200,5,150],
+ 'jd_past_2023_24/0':['其余如变式，记录的目标高','m',1.4,2.2,.05,1.6],
+ 'jd_past_2023_25/0':['可用高度 10 m，螺栓露出','m',.1,.6,.05,.3],
+ 'jd_past_2023_29/0':['本月加工数量','件',50,300,10,150],
  'case-241/1':['投产垫付、末年全收的流动资金','万元',100,400,10,200],
  'case-241/3':['单位贡献 1500 元，实际销量','件',1800,3500,5,3000],
  'case-242/2':['G 工期，H 尚未迟开','天',0,65,1,40],
@@ -482,6 +505,17 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='jd_past_2023_1/0')s='复测间隙 '+(.12+v).toFixed(2)+' mm，'+(v<.08?'偏小':v>.12?'偏大':'在允许范围内')+'。'
+ if(key==='jd_past_2023_2/0')s='泄漏电流对应的直流电压为 '+(.75*v).toFixed(1)+' kV。'
+ if(key==='jd_past_2023_4/0')s='升温需 '+(120/v).toFixed(2)+' h，加上恒温和降温后共 '+(120/v+10).toFixed(2)+' h。'
+ if(key==='jd_past_2023_7/0')s=v<120?'露出 '+(120-v)+' mm，未全浸。':'上端在液面下 '+(v-120)+' mm。'+(v===120?'恰在液面，无波动余量。':'已全浸。')
+ if(key==='jd_past_2023_9/0')s='折半得 '+v/2+' mm，与下限比较后取 '+Math.max(40,v/2)+' mm。'
+ if(key==='jd_past_2023_10/0'){const p=Math.max(1.5*v,.6);s='计算值 '+(1.5*v).toFixed(3)+' MPa，取 '+p.toFixed(3)+' MPa，约为工作压力的 '+(p/v).toFixed(2)+' 倍。'}
+ if(key==='jd_past_2023_12/0')s='动力'+(v>.8?'超出 '+(v-.8).toFixed(2)+' m':'符合推荐值')+'，照明'+(v>1.2?'超出 '+(v-1.2).toFixed(2)+' m':'符合推荐值')+'。'
+ if(key==='jd_past_2023_16/0')s='甲 '+(6000+80*v)+' 元，乙 '+(2000+120*v)+' 元。'+(v===100?'两者费用相等。':v<100?'选乙。':'选甲。')
+ if(key==='jd_past_2023_24/0')s='高差 '+(5.5-v).toFixed(2)+' m。相对 3.70 m，'+(v===1.8?'无偏差':(v>1.8?'偏小 ':'偏大 ')+Math.abs(1.8-v).toFixed(2)+' m')+'。'
+ if(key==='jd_past_2023_25/0')s='顶面高 '+(1.2+v).toFixed(2)+' m，需大于 '+(9.7+v).toFixed(2)+' m。'+(v<.3?'高度满足。':v===.3?'恰好相等，仍不满足。':'高度不足。')
+ if(key==='jd_past_2023_29/0')s='机械费 '+(6000+12*v)+' 元，每件分摊 '+(6000/v+12).toFixed(2)+' 元。包月检验费仍为 1500 元。'
  if(key==='case-241/1')s='运营首年净流量 '+(669.76-v).toFixed(2)+' 万元，末年 '+(723.16+v).toFixed(2)+' 万元。'
  if(key==='case-241/3')s=(v<2345?'距保本尚差 ':'超出保本量 ')+Math.abs(v-2345)+' 件，息税前利润 '+((v-2345)*.15).toFixed(2)+' 万元。'
  if(key==='case-242/2'){const i=Math.max(230,220+v),d=Math.max(0,i-250);s='I 从 '+i+' 开始。新增闲置 '+(i-230)+' 天，补 '+((i-230)*.0654).toFixed(3)+' 万元。工期 '+(320+d)+' 天，顺延 '+d+' 天。'}
@@ -612,6 +646,10 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='jd_past_2023_15')links.push(['自动喷水规范第 4.1.2 条及附录 B','https://js.119.gov.cn/group1/M00/00/2B/ZYS-ZGGB7OKActKaAOuilAV3aEs642.pdf'])
+ if(x.id==='jd_past_2023_19')links.push(['市场监管总局许可公告附件 1','https://www.samr.gov.cn/tzsbj/dtzb/gzdt/art/2021/art_ab36c6d55fde4d7daf8264578997607e.html'])
+ if(x.id==='jd_past_2023_20')links.push(['建筑工程施工质量验收统一标准','https://zjw.sh.gov.cn/cmsres/34/349cab456a80498091dd53105c3b6109/7573fa552919c7dbb9ddd603afc4eea0.pdf#page=14'])
+ if(x.id==='jd_past_2023_30')links.push(['清单计价规范 2013 年版','https://www.kzzq.gov.cn/zwgk/bmgg/202103/t20210316_566192.html'])
  if((x.id==='case-242'&&n===1)||(x.id==='case-243'&&n>=3))links.push(['招标投标法实施条例','https://scjgj.beijing.gov.cn/cxfw/flfgcxfw/swl/202006/t20200619_1929151.html'])
  if(x.id==='case-242'&&n===1)links.push(['必须招标的工程项目规定','https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=18461'])
  if(x.id==='case-242'&&n===4)links.push(['2013 计价规范第 9.8.3 条','https://www.kzzq.gov.cn/zwgk/bmgg/202103/t20210316_566192.html'])
