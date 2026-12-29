@@ -161,6 +161,39 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='case-251/8')return frame('11 月 · 原计划与实际能工作的日期',txt(45,41,'原计划')+txt(45,95,'推迟后')+
+  line('M80 37H310 M118 91H310','#167d66',12)+line('M80 91H118','#c8682b',12)+txt(86,19,'1 日')+txt(290,19,'30 日')+txt(122,73,'6 日')+txt(98,119,'失去 5 天')+txt(231,119,'可用 25 天'))
+ if(key==='case-252/1')return frame('先区分需要出资的时点，再判断利息与折旧',
+  txt(64,25,'建设期 · 1 年')+txt(236,25,'运营期 · 10 年')+
+  line('M12 61H311l-7 -5m7 5l-7 5 M134 41V77')+
+  line('M20 46H126','#bd642c',5)+txt(68,86,'均衡投入')+txt(213,86,'期初周转 310')+txt(73,119,'3000 另加 190')+txt(233,119,'使用期末回收'))
+ if(key==='case-253/1'){
+  const pts=[[16,71],[71,71],[101,126],[126,71],[183,71],[183,126],[183,16],[254,71],[309,71]]
+  return frame('依题图重绘 · 虚箭线仅表达依赖，另加 B 先 E 后的机械约束',
+   line('M16 71H183 M16 71V126H183 M71 71V16H183 M183 16H254V71 M183 126H254V71 M183 71H309')+
+   '<path d="M183 71V16 M183 71V126" stroke="#ad5726" stroke-width="2" stroke-dasharray="4 3"/>'+
+   line('M55 67l7 4l-7 4 M110 67l7 4l-7 4 M167 67l7 4l-7 4 M238 67l7 4l-7 4 M293 67l7 4l-7 4 M85 122l7 4l-7 4M167 122l7 4l-7 4 M167 12l7 4l-7 4 M250 55l4 7l4 -7M250 87l4 -7l4 7')+
+   line('M179 32l4 -7l4 7 M179 110l4 7l4 -7','#ad5726')+
+   pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="9" fill="white" stroke="#187a68"/>'+txt(x,y+4,i+1)).join('')+
+   [[44,57,'A20'],[55,119,'B50'],[98,57,'C20'],[126,33,'D60'],[154,57,'E30'],[143,119,'F20'],[218,119,'G30'],[218,57,'H20'],[219,33,'I50'],[282,57,'J40']].map(p=>txt(...p)).join(''))
+ }
+ if(key==='case-253/5'){
+  let bars=''
+  for(const [i,name,a,b,c] of [[0,'E',60,80,100],[1,'I',90,110,140],[2,'J',130,150,170]]){
+   let y=37+i*36,X=t=>36+2.48*(t-60)
+   bars+=txt(14,y+4,name)+line('M'+X(a)+' '+y+'H'+X(b),'#187a68',11)+line('M'+X(b)+' '+y+'H'+X(c),'#bd642c',11)+txt(X(a),y+22,a)+txt(X(b),y+22,b)+txt(X(c),y+22,c)
+  }
+  return frame('复算对照 · 绿为一段，橙为二段。D 限制 I，G 限制 J。',bars+txt(98,16,'D 到 90')+txt(231,16,'G 到 130'))
+ }
+ if(key==='case-254/1'){
+  let chart=txt(88,13,'首年')+txt(251,13,'次年')+line('M178 0V140','#d3b9a0',1)
+  ;['6','7','8','9','10','11','12','2','3','4','5','6'].forEach((m,i)=>chart+=txt(31+23*i,31,m))
+  ;['A','B','C','D','E'].forEach((m,i)=>chart+=txt(10,50+i*21,m))
+  for(const [i,a,b] of [[0,0,3],[1,1,6],[1,8,11],[2,2.5,6.5],[3,3.5,6.5],[3,7.5,10.5],[4,8,12]]){
+   chart+=line('M'+(19.5+a*23)+' '+(46+i*21)+'H'+(19.5+b*23),a<7?'#187a68':'#b65820',9)
+  }
+  return frame('表 4-1 计划横道 · 横轴为月份，12 月中旬至次年 2 月中旬冬歇，1 月省略',chart)
+ }
  if(key==='az-2025-42/0'){
   let joints=''
   for(let i=0;i<4;i++)joints+=line('M'+(14+74*i)+' 12h74v34h-74z')+txt(51+74*i,34,'管段 '+(i+1))
@@ -267,6 +300,13 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'case-251/9':['开工推迟天数','天',0,10,1,5],
+ 'case-251/15':['分包日违约金','元/天',500,6000,100,3500],
+ 'case-252/3':['首年实际现金股利','万元',0,30,.1,20],
+ 'case-252/4':['第二年末一次支付股利','万元',0,140,.01,125],
+ 'case-253/5':['仅改变 G 持续时间，批准工期 190 天','天',10,50,1,30],
+ 'case-254/2':['第一年采购单价','元/m²',70,130,1,120],
+ 'case-254/4':['年度结算累计支付比例','%',80,100,1,95],
  'az-2025-42/0':['管外径（四段顺接）','mm',400,800,1,600],
  'az-2025-44/0':['球罐设计压力（教材一般情形）','MPa',.8,3,.1,1.6],
  'az-2025-48/0':['变式电缆计取基数','m',20,200,5,80],
@@ -306,6 +346,25 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='case-251/9'){
+  const d=30-v,h=10*v/d
+  s='可用 '+d+' 天，需补 '+100*v+' m²，平均每人每日延时 '+h.toFixed(3)+' 小时。'+(h>4?'超过卷设 4 小时上限。':'未超过卷设上限。')
+ }
+ if(key==='case-251/15')s='不赶工新增 '+(5*v)+' 元，丙新增 10000 元。'+(v===2000?'两者同价。':v<2000?'只看费用，不赶工更低。':'只看费用，丙更低。')
+ if(key==='case-252/3')s='实付后首年余额 '+(13.1-v).toFixed(2)+' 万元。'+(v>13.1?'需要额外现金来源。':'尚能平衡。')
+ if(key==='case-252/4'){
+  const arr=[12921,12778,12013].map(k=>k-Math.round(v*100)),idx=arr.findIndex(x=>x<0)
+  s='第 2～4 年末累计分别 '+arr.map(y=>(y/100).toFixed(2)).join('、')+' 万。'+(idx<0?'均不为负。':'第 '+(idx+2)+' 年首次出现缺口。')
+ }
+ if(key==='case-253/5'){
+  const j=Math.max(120,100+v),end=j+40
+  s='G 在 '+(100+v)+' 完成，J 从 '+j+' 至 '+end+'。E 到 J 跨 '+(end-60)+' 天，提前奖 '+Math.max(0,190-end)+' 万元。'
+ }
+ if(key==='case-254/2'){
+  const d=v-Math.min(105,Math.max(95,v))
+  s='超出风险带的单价差为 '+d+' 元/m²，首年调差 '+(d*1127.5/10000).toFixed(3)+' 万元。'
+ }
+ if(key==='case-254/4')s='首年补付 '+(352.241*(v-80)/100).toFixed(3)+' 万元，扣留 '+(352.241*(100-v)/100).toFixed(3)+' 万元。'
  if(key==='az-2025-42/0'){
   const n=Math.ceil(v*314/31000),m=Math.ceil(v*314/30000)
   s='周长按 3.14 得 '+(v*3.14).toFixed(2)+' mm。按题干每边 20 mm，'+n+' 张/口，共 '+(3*n)+' 张。若误用每边 25 mm 则共 '+(3*m)+' 张。'+(n===m?'本次取整后相同。':'已出现张数差。')
@@ -364,6 +423,10 @@ function verifyLink(x,n,source){
  if(x.id==='jd_past_2025_34'&&n===3)links.push(['特种设备安全法','https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html'],['起重机械安全技术规程 · 改造','https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20239/1cbb91448dc144e9aa36e3a4fe30869d.pdf#page=26'])
  const pdf=source.match(/案例教材 PDF 第 (\d+)/)
  if(pdf)links.push(['教材原页','case-reader.html#p'+(Number(pdf[1])-1)])
+ if(x.id==='case-251'&&[1,2,3,5,6,7].includes(n))links.push(['招标投标法实施条例','https://xzfg.moj.gov.cn/law/download?LawID=1154&t=1777638725528&type=pdf#page='+({1:5,2:8,3:7,5:17,6:12,7:18}[n])])
+ if(x.id==='case-251'&&n===2)links.push(['保证金管理办法','https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2017/art_17339_232511.html'])
+ if(x.id==='case-251'&&n===6)links.push(['低价说明规则第 21 条','https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=18516'])
+ if(x.id==='case-253'&&[2,3,4].includes(n))links.push(['示范文本通用条款对照','https://pdsbfx.zfcg.henan.gov.cn/cmsweb81e27e/xysxx/rootfiles/2025/12/09/9f064a0e2a044cc180c336e957f09d53.pdf#page='+({2:25,3:42,4:29}[n])])
  if(x.id==='case-261'&&n===10)links.push(['第 10 号令第六条','https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=18519'])
  if(x.id==='case-261'&&n>10)links.push(['实施条例第五十七条','https://www.ccgp.gov.cn/zcfg/gjfg/202309/t20230907_20661132.htm'])
  if((x.id==='case-263'&&[2,3].includes(n))||(x.id==='case-261'&&[7,9].includes(n)))links.push(['计价标准条文与应用','https://zjt.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202508/P020250812302407873020.pdf'])
