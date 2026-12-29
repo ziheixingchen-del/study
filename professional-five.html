@@ -140,7 +140,7 @@ function lesson(x){
  '<div class="actions"><button class="primary" data-action="reveal" aria-controls="solution" aria-expanded="false">展开思路与选项</button><small>可先试选，不写入错题本</small></div>'+
  '<div id="solution" hidden><div class="accent"><b>'+(x.id==='jd_past_2024_3'?'教材参考 B · 实施细则下无合适选项':'参考选项 '+esc(x.answer))+'</b>'+(x.source&&x.source!==x.answer?'　资料原标 '+esc(x.source):'')+'<div id="myPick" aria-live="polite"></div></div>'+
  '<section class="annot"><h3>命题思路推断</h3>'+esc(x.focus)+'</section>'+
- '<section class="pad"><h3>从条件推到结论</h3>'+esc(x.why)+'</section>'+
+ '<section class="pad"><h3>从条件推到结论</h3>'+esc(x.why)+caseAid(x.id,'solve')+'</section>'+
  '<h3>逐项核对</h3>'+lines+
  (x.extra?'<div class="annot mist"><h3>原卷与资料差异</h3>'+esc(x.extra)+'</div>':'')+
  '<div class="try"><h3>换个条件再做一次</h3><p>'+esc(x.vary)+'</p><details><summary>查看变式结论和理由</summary><p>'+esc(x.worked)+'</p></details>'+rehearsal(x.id,0)+'</div>'+
@@ -161,6 +161,18 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='az-2024-9/solve')return frame('两处转角配合 · 中间管段转动，两端管道仍然平行',
+  line('M15 39H310','#aec7c2')+line('M15 39H82L228 101H310','#207868',5)+dot(82,39,8)+dot(228,101,8)+line('M284 39V101 M279 46L284 39L289 46 M279 94L284 101L289 94 M113 39Q114 47 111 51 M198 101Q197 94 201 89','#ba5523')+txt(82,22,'转入')+txt(228,124,'转出')+txt(248,68,'错高')+txt(83,97,'沉降前后示意'))
+ if(key==='az-2024-13/solve')return frame('管壁截面示意 · 50 mm 量在同一侧的内外表面之间，钝边在根部',
+  line('M12 24H90L98 73Q102 100 148 100V111H12Z M312 24H230L222 73Q218 100 176 100V111H312Z')+line('M33 24V111 M27 31L33 24L39 31 M27 104L33 111L39 104 M148 106L190 127H213','#b35d2d')+txt(64,70,'50 mm')+txt(162,37,'U 形')+txt(258,132,'钝边约 2 mm'))
+ if(key==='az-2024-16/0')return frame('直管横截面 · 同一长度下，圆环面积和最外圈周长分别决定哪项用量？',
+  '<circle cx="78" cy="70" r="46" stroke="#9ecebd" stroke-width="27" fill="#fff"/>'+line('M78 10a60 60 0 1 0 .1 0 M78 37.5a32.5 32.5 0 1 0 .1 0 M46 70H110 M51 66L46 70L51 74 M105 66L110 70L105 74')+txt(78,61,'D')+line('M107 35L160 31H177 M120 112H177','#bd5026')+txt(232,35,'绝热层实体')+txt(232,117,'外包保护层')+txt(228,77,'D 为管外径'))
+ if(key==='az-2024-19/solve')return frame('管道液压试验 · 只比较两个稳压段的时间，升降压过程不按比例',
+  line('M86 10V121H313 M80 30H86 M80 76H86')+line('M86 116L106 30H151L169 76H304','#197658',3)+txt(42,34,'试验压力')+txt(42,80,'设计压力')+txt(130,21,'10 min')+txt(236,67,'30 min')+txt(239,99,'查压降、渗漏')+txt(287,137,'时间'))
+ if(key==='az-2024-30/solve')return frame('同在尾部烟道 · 对照流入汽包和流入炉膛的两条路线',
+  line('M80 17H231V61H80Z M80 83H231V127H80Z M10 39H80 M231 39H307 M300 34L307 39L300 44 M10 105H80 M231 105H307 M300 100L307 105L300 110')+txt(44,30,'给水')+txt(156,44,'省煤器')+txt(270,30,'汽包')+txt(44,96,'冷空气')+txt(156,110,'空气预热器')+txt(270,96,'炉膛'))
+ if(key==='az-2024-39/0')return frame('先辨认量距位置 · 左端至第一只卡与直线段两卡间距要分开查',
+  line('M19 35V100H52V35Z M52 60H305 M52 70H305 M87 52H96V78H87Z M189 52H198V78H189Z M291 52H300V78H291Z')+line('M52 48V19 M92 48V19 M52 28H92 M92 84V116 M193 84V116 M92 109H193','#bf5623')+txt(36,71,'盒')+txt(72,16,'端距')+txt(142,131,'中间直线段')+txt(193,42,'管卡'))
  if(key==='jd_past_2024_31/2')return frame('机房辨识 · 先看哪只轮与主机相联，再找独立的超速保护装置',
   line('M10 100H314 M23 100V85H158V100 M36 85V32H82V85 M72 58H111 M111 30a28 28 0 1 0 .1 0 M224 100V72H256V100 M240 47a14 14 0 1 0 .1 0')+line('M79 105V58a32 32 0 0 1 64 0V105 M223 106V61a17 17 0 0 1 34 0V106','#c65b21')+txt(53,22,'主机')+txt(111,63,'①')+txt(240,66,'②')+txt(111,126,'曳引轮')+txt(240,126,'限速器'))
  if(key==='jd_past_2024_32/3')return frame('塔顶俯视 · 测点一不动，将第二条观测线转到垂直方向',
@@ -319,6 +331,16 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'az-2024-2/0':['Q355B 热轧钢板厚度','mm',5,100,1,50],
+ 'az-2024-16/0':['外径 200 mm、长 10 m，绝热厚度','mm',10,90,5,40],
+ 'az-2024-19/0':['第二段设计压力下稳压','min',0,50,1,30],
+ 'az-2024-21/0':['旧表比较用操作高度','m',3,12,.1,6],
+ 'az-2024-26/0':['理想串联级数，每级扬程 25 m','级',1,8,1,4],
+ 'az-2024-29/0':['乙炉每小时输入 120 GJ，有效利用','GJ',60,114,1,90],
+ 'az-2024-31/0':['一般锅炉锅筒工作压力','MPa',.1,3,.05,1.2],
+ 'az-2024-38/0':['管外径，电缆要求 180 mm','mm',12,60,1,25],
+ 'az-2024-39/0':['既有端部管卡间距离','m',1,9,.1,4.2],
+ 'az-2024-40/0':['每根 2.5 mm²，改变穿管根数','根',2,10,1,4],
  'jd_past_2024_31/3':['200 mm 厚墙内埋深','mm',50,170,5,90],
  'jd_past_2024_32/2':['实测孔中心圆直径减设计值','mm',-5,5,.5,2],
  'jd_past_2024_32/3':['71 m 塔垂直偏差','mm',20,75,1,55],
@@ -381,6 +403,16 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='az-2024-2/0')s='表 7 的上屈服强度下限 '+(v<=16?355:v<=40?345:v<=63?335:v<=80?325:315)+' MPa。牌号仍为 Q355B。'
+ if(key==='az-2024-16/0'){const t=v*.001*1.03;s='按新表计算，绝热 '+(10*Math.PI*(.2+t)*t).toFixed(4)+' m³，保护层 '+(10*Math.PI*(.2+.0021*v)).toFixed(4)+' m²。'}
+ if(key==='az-2024-19/0')s='试验压力已稳 10 min。第二段记录 '+v+' min，'+(v<30?'尚差 '+(30-v)+' min。':'已达 30 min，还要查压降与渗漏。')
+ if(key==='az-2024-21/0')s='按原卷超过基准的专业有 '+[3.6,5,6,10].filter(t=>v>t).length+' 个。等于基准不算超过。'
+ if(key==='az-2024-26/0')s='相同流量下合计扬程 '+(25*v)+' m。'
+ if(key==='az-2024-29/0')s='乙炉热效率 '+(100*v/120).toFixed(2)+'%，'+(v===96?'与甲相同。':v>96?'高于甲炉的 80%。':'低于甲炉的 80%。')
+ if(key==='az-2024-31/0')s='按本体表取 '+(v<.8?'1.5 倍且至少 0.20 MPa':v<=1.6?'工作压力加 0.40 MPa':'1.25 倍')+'，试验压力 '+(v<.8?Math.max(.2,1.5*v):v<=1.6?v+.4:v*1.25).toFixed(4)+' MPa。'
+ if(key==='az-2024-38/0')s='与电缆要求比较取严，明配一弯、混凝土内、地下直埋分别为 '+[4,6,10].map(t=>Math.max(t*v,180)).join('、')+' mm。'
+ if(key==='az-2024-39/0')s='分成 '+Math.ceil(v)+' 段，再加 '+(Math.ceil(v)-1)+' 只管卡，均分每段 '+(v/Math.ceil(v)).toFixed(3)+' m。'
+ if(key==='az-2024-40/0')s='左表焊接钢管选 DN'+(v<=3?15:v<=6?20:25)+'，右表电线管选 '+(v<=3?20:v<=6?25:32)+' mm。'
  if(key==='jd_past_2024_31/3')s=(v<75?'未达到 75 mm 下限。':'达到 75 mm 下限。')+(v<120?'距越过墙中心 20 mm 的目标还差 '+(120-v)+' mm。':'已达 120 mm，仍需报验。')
  if(key==='jd_past_2024_32/2')s='偏差绝对值 '+Math.abs(v)+' mm，'+(Math.abs(v)<=2?'本项合格。':'超限 '+(Math.abs(v)-2)+' mm。')
  if(key==='jd_past_2024_32/3')s='限值取 71 和 50 mm 中较小值。'+(v<=50?'尚余 '+(50-v)+' mm。':'超出 '+(v-50)+' mm。')
@@ -469,6 +501,14 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='az-2024-2')links.push(['GB/T 1591 表 7','https://www.narsei.com/wp-content/uploads/2022/03/GB-T-1591-2018.pdf#page=14'])
+ if(['az-2024-16','az-2024-21','az-2024-22'].includes(x.id))links.push(['住建部 · 新版计量标准','https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_d4d841f262b5415dae61fc9aa11da9d4.html'])
+ if(x.id==='az-2024-19')links.push(['GB 50235 第 8.6.4 条','https://gf.cabr-fire.com/article-51101.htm'])
+ if(x.id==='az-2024-31')links.push(['GB 50273 表 5.0.4','https://gf.cabr-fire.com/article-42978.htm'])
+ if(x.id==='az-2024-33')links.push(['GB 50974 第 8.1.5 条','https://gf.cabr-fire.com/m/article-1221.htm'])
+ if(x.id==='az-2024-35')links.push(['GB 50261 表 5.1.11','https://pro5323b5d3-pic11.ysjianzhan.cn/upload/17GB50261-2017ZDPSMHXTSGJYSGF.pdf#page=14'])
+ if(x.id==='az-2024-37')links.push(['GB 55024 第 8.5.4 条','https://gf.cabr-fire.com/m/article-40999.htm'])
+ if(['az-2024-38','az-2024-39'].includes(x.id))links.push(['GB 50303 第 12.2 节','https://gf.cabr-fire.com/article-19502.htm'])
  if(x.id==='jd_past_2024_32'&&n===1)links.push(['电子招标投标办法 · 第 26～27 条','https://www.miit.gov.cn/cms_files/filemanager/oldfile/miit/n1146285/n1146352/n3054355/n3057254/n3057264/c3554767/part/3554768.pdf#page=7'])
  if(x.id==='jd_past_2024_33'&&n===3)links.push(['天津地方标准 · 同类保护对照','https://jtys.tj.gov.cn/ZWXX2900/TZGG2982/202101/W020210111437932834446.pdf#page=24'])
  if(x.id==='jd_past_2024_34'&&n===1)links.push(['新疆住建厅 · 业绩表','https://zjt.xinjiang.gov.cn/xjzjt/uploads/20221219120238qm4mkrk1li0.pdf#page=9'])
@@ -504,7 +544,7 @@ function show(id,scroll=false){
  let i=hits.findIndex(t=>t.id===id),x=hits[i];page=Math.max(0,Math.floor(i/batch));grid()
  if(!x){$('work').innerHTML='<h2>没有匹配的题目</h2><button data-action="clear">查看全部</button>';return}
  try{history.replaceState(null,'',location.pathname+(location.protocol==='file:'?'':'?course='+course)+'#'+id)}catch{}
- let h='<div class="flex split"><span class="tag">'+label(x)+'　'+x.kind+'</span><button data-action="star" aria-pressed="'+!!marks[id]?.star+'">'+(marks[id]?.star?'★ 已收藏':'☆ 收藏')+'</button></div><h2>'+esc(x.title)+'</h2>'+(x.sub?'':'<div class="tip">'+esc(x.topic)+'</div>')
+ let h='<div class="flex split"><span class="tag">'+label(x)+'　'+x.kind+'</span><button data-action="star" aria-pressed="'+!!marks[id]?.star+'">'+(marks[id]?.star?'★ 已收藏':'☆ 收藏')+'</button></div><h2>'+esc(x.choices?x.topic:x.title)+'</h2>'+(x.sub||x.choices?'':'<div class="tip">'+esc(x.topic)+'</div>')
  if(x.flag)h+='<div class="warn">'+esc(x.flag)+' · '+(id==='jd_past_2024_32'?'第 4 问原图 A 点未确认':id==='jd_past_2026_34'?'第 1 问缺图 4，无法确认排列顺序':id==='case-261'?'第 5、10、12 问保留分歧':'结合下方资料说明复习')+'，不自动判分。</div>'
  h+='<div class="meta">'+esc(x.ref)+'</div>'
  if(!packed)h+='<div class="meta" style="margin:8px 0"><a target="_blank" rel="noopener" style="color:#116754" href="'+(course==='jd'?'./#jd-papers':x.sub?'case-review.html#q'+id.slice(5):'./#az-past')+'">'+(course==='az'&&x.sub?'本题原卷入口与逐问复算':'回真题练习区对照原卷')+' ↗</a></div>'
@@ -555,7 +595,7 @@ document.addEventListener('click',e=>{
   if(index[current].typ==='单选')for(const o of document.querySelectorAll('#work [data-letter]'))o.setAttribute('aria-pressed','false')
   b.setAttribute('aria-pressed',String(on));updatePicks();return
  }
- if(a==='reveal'){let s=$('solution');s.hidden=!s.hidden;b.setAttribute('aria-expanded',!s.hidden);b.textContent=s.hidden?'展开思路与选项':'收起思路与选项'}
+ if(a==='reveal'){let s=$('solution');s.hidden=!s.hidden;const task=index[current];if(task.choices)$('work').querySelector('h2').textContent=s.hidden?task.topic:task.title;b.setAttribute('aria-expanded',!s.hidden);b.textContent=s.hidden?'展开思路与选项':'收起思路与选项'}
  if(a==='expand'){let v=b.textContent==='全部展开';document.querySelectorAll('.unit, .changed').forEach(el=>el.open=v);b.textContent=v?'全部收起':'全部展开'}
  if(a==='star'||a==='read'){let m=marks[current]??={};m[a]=!m[a];save();b.textContent=a==='star'?(m.star?'★ 已收藏':'☆ 收藏'):(m.read?'✓ 已拆解':'标记已拆解');b.setAttribute('aria-pressed',m[a]);bar();grid();if(['read','star','new'].includes($('flag').value))filter(true)}
 })
