@@ -161,6 +161,17 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='az-2025-17/0')return frame('理想对称吊点示意 · 索吊具重量标在所属吊机下方',
+  txt(65,18,'甲机')+txt(259,18,'乙机')+line('M65 28v47M259 28v47 M24 75h276v35H24z')+dot(65,50)+dot(259,50)+txt(100,54,'2 t')+txt(224,54,'2 t')+txt(162,97,'设备 600 t')+line('M162 111v24l-5 -7m5 7l5 -7','#b65920')+txt(194,130,'重心'))
+ if(key==='az-2025-23/0')return frame('垫铁伸入量从底座外缘量起 · 对照变式判断是否越过中心线',
+  line('M90 38h210v42H90z M15 97h296v37H15z M55 81h148v15H55z')+line('M194 30h18v90h-18z M185 27h36v10h-36z')+line('M203 8v123 M90 10v100 M90 17h113','#ac5723',1.5)+txt(145,14,'65 mm')+txt(133,65,'设备底座')+txt(47,67,'外露')+txt(131,126,'基础')+txt(262,19,'地脚螺栓'))
+ if(key==='az-2025-35/0')return frame('直线管段示意 · 中间井数待定，端井已设',
+  line('M22 68H302 M22 49v38 M302 49v38 M22 105H302 M22 100v10 M302 100v10')+dot(22,68,8)+dot(302,68,8)+txt(41,36,'起点井')+txt(282,36,'终点井')+txt(162,56,'中间加井？')+txt(162,129,'变式全长 92 m'))
+ if(key==='az-2025-40/0'){
+  let ring=''
+  for(let i=0;i<26;i++)ring+='<path transform="rotate('+(360*i/26)+' 162 71)" d="M158 15l7 14" stroke="#277567" stroke-width="4"/>'
+  return frame('沿橙色流线数叶片穿越次数 · 叶轮端面示意',ring+line('M37 45Q122 45 162 83T292 88l-11 -4m11 4l-9 8','#b65920',3)+txt(47,31,'进风')+txt(273,73,'出风'))
+ }
  if(key==='jd_past_2025_31/2'){
   let h=''
   for(let j=0;j<4;j++)for(let i=0;i<5-j;i++)h+='<circle cx="'+(20+26*i+13*j)+'" cy="'+(96-23*j)+'" r="13" fill="#e0efe9" stroke="#1b7665"/>'
@@ -241,6 +252,13 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'az-2025-17/0':['甲机分担设备重量的比例','%',40,60,1,50],
+ 'az-2025-19/0':['内压钢管设计压力（题内换算）','MPa',.1,2,.1,1],
+ 'az-2025-23/0':['垫铁总长（外露 20 mm）','mm',65,115,1,85],
+ 'az-2025-25/0':['题设整定处工作压力','MPa',.4,3.82,.01,1],
+ 'az-2025-35/0':['直管长度（两端已有井）','m',1,180,1,92],
+ 'az-2025-37/0':['按旧表比较的单层面积','m²',300,3000,10,1300],
+ 'az-2025-38/0':['最高工作压力','MPa',.2,2,.05,.8],
  'jd_past_2025_31/4':['指定试验压力','MPa',4,8,.2,6],
  'jd_past_2025_32/3':['终点表压（保持原题温度）','MPa',1.17,1.235,.001,1.2],
  'jd_past_2025_33/4':['风口 2 实测风量','m³/h',240,360,1,252],
@@ -269,6 +287,19 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='az-2025-17/0'){
+  const a=6*v+2,b=604-a
+  s='甲、乙含索具分别为 '+a+'、'+b+' t。各乘 1.21 得 '+(a*1.21).toFixed(2)+'、'+(b*1.21).toFixed(2)+' t。计算载荷之和保持 730.84 t。'
+ }
+ if(key==='az-2025-19/0')s='试验压力 '+(v*1.15).toFixed(3)+' MPa，按其 1.1 倍算出的设定上限 '+(v*1.265).toFixed(4)+' MPa。'
+ if(key==='az-2025-23/0')s='内伸 '+(v-20)+' mm，'+(v===85?'恰好到中心，仍未超过。':v>85?'超过中心 '+(v-85)+' mm。':'距中心还差 '+(85-v)+' mm。')
+ if(key==='az-2025-25/0')s=v<=.8?'低档用加法，较低值 '+(v+.03).toFixed(3)+' MPa，较高值 '+(v+.05).toFixed(3)+' MPa。':'本档用乘法，较低值 '+(v*1.04).toFixed(4)+' MPa，较高值 '+(v*1.06).toFixed(4)+' MPa。'
+ if(key==='az-2025-35/0'){
+  const n=Math.ceil(v/30)
+  s='至少 '+n+' 段，需增 '+(n-1)+' 座井。若等分，每段约 '+(v/n).toFixed(2)+' m。'
+ }
+ if(key==='az-2025-37/0')s='按 '+v+' m² 仅核面积下限，三级至少 '+Math.ceil(v/1200)+' 区，四级至少 '+Math.ceil(v/600)+' 区。'
+ if(key==='az-2025-38/0')s='教材水压区间 '+(v*1.25).toFixed(4)+'～'+(v*1.5).toFixed(4)+' MPa。仅用于题内复算。'
  if(key==='jd_past_2025_31/4')s='表量程应在 '+(v*1.5).toFixed(2)+'～'+(v*3).toFixed(2)+' MPa 范围。仅试算指定的试验值。'
  if(key==='jd_past_2025_32/3'){
   const q=100*(1-(v+.1)*263.15/(1.6*220.15))
