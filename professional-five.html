@@ -161,6 +161,28 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='jd_past_2025_31/2'){
+  let h=''
+  for(let j=0;j<4;j++)for(let i=0;i<5-j;i++)h+='<circle cx="'+(20+26*i+13*j)+'" cy="'+(96-23*j)+'" r="13" fill="#e0efe9" stroke="#1b7665"/>'
+  for(let j=0;j<=4;j++)h+=line('M167 '+(17+23*j)+'h140')
+  return frame('原堆放示意 · 查层数、支承位置、离地高度',h+line('M167 17V109 M307 17V109')+line('M8 120H143M156 120H317 M23 114H119M183 114h16M273 114h16','#ac5723',4)+txt(78,138,'端视 · DN600')+txt(237,138,'侧视 · 垫木 0.10 m'))
+ }
+ if(key==='jd_past_2025_32/1')return frame('按箭头识别介质的来路与去向',
+  txt(45,23,'原料空气')+txt(161,23,'①')+txt(275,23,'空分塔')+
+  txt(45,60,'压缩、预冷')+txt(161,60,'？')+txt(275,60,'低温分离')+
+  line('M87 54H133l-6 -5m6 5l-6 5 M186 54H231l-6 -5m6 5l-6 5 M275 67V95l-5 -6m5 6l5 -6')+
+  line('M231 110H186l6 -5m-6 5l6 5 M133 110H87l6 -5m-6 5l6 5')+txt(275,115,'储罐、泵')+txt(161,115,'②')+txt(45,115,'气体充装'))
+ if(key==='jd_past_2025_33/1')return frame('题图位置关系 · 结合题干核对人员和洞口',
+  line('M7 125H317 M77 124V54H153V124M77 84H153 M77 54L153 124 M77 124L153 54 M222 125V36H307V125 M9 8H208V21H9Z')+
+  dot(114,31,6)+line('M114 37V46L103 54M114 46L125 54 M114 42L93 55','#ac5723')+txt(169,46,'A')+txt(113,113,'2.5 m')+
+  dot(34,92,6)+line('M34 98V112L25 125 M34 112L43 125 M34 102L12 108M10 113L52 123','#ac5723')+txt(34,80,'B 打磨')+
+  dot(192,91,6)+line('M192 97V110L186 125 M192 110L199 125 M192 101L205 96','#ac5723')+txt(192,79,'C')+txt(265,71,'井口'))
+ if(key==='jd_past_2025_34/2')return frame('左图看吊耳平面投影，右图看一股吊索的竖向分力',
+  line('M17 37H141V119H17Z M17 37L141 119M17 119L141 37')+dot(79,78)+txt(79,25,'3.790 m')+txt(81,136,'短边 2.516 m')+txt(92,74,'O')+txt(150,127,'C')+
+  line('M195 15V119H300Z')+line('M195 107H207V119 M277 119Q277 109 284 103','#ae5626')+
+  txt(250,135,'OC = r')+txt(183,75,'h')+txt(267,66,'5 m')+txt(264,109,'α')+txt(211,19,'吊点'))
+ if(key==='jd_past_2025_35/4')return frame('T21 高压侧主回路简图 · 只比较 QS 和 QF',
+  line('M32 18H292M162 18V38 M162 38L187 56 M162 62V77M162 92V112 M154 77H170V92H154Z')+dot(162,38,3)+dot(162,62,3)+txt(65,38,'10 kV 母线')+txt(211,53,'QS')+txt(211,91,'QF')+txt(162,130,'至 T21'))
  if(key==='jd_past_2025_2/0')return frame('一次系统简图 · 顺着主回路辨认①所在单元',
   line('M38 37H85V112H38Z M85 48H223M85 101H223M223 37H273V112H223Z M153 48V69M141 69H165M141 77H165M153 77V101')+
   line('M235 64V86M244 58V92M244 69L259 58V49M244 80L259 91V100M252 91H259V84','#b65b20')+
@@ -219,6 +241,12 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'jd_past_2025_31/4':['指定试验压力','MPa',4,8,.2,6],
+ 'jd_past_2025_32/3':['终点表压（保持原题温度）','MPa',1.17,1.235,.001,1.2],
+ 'jd_past_2025_33/4':['风口 2 实测风量','m³/h',240,360,1,252],
+ 'jd_past_2025_34/2':['单股有效长度，保持 8 股均载','m',4,6,.05,5],
+ 'jd_past_2025_34/4':['假定每台允许量，保持均分','t',100,155,1,125],
+ 'jd_past_2025_35/2':['低压侧最大值，另两相为 1.33、1.31','mΩ',1.33,1.39,.001,1.35],
  'jd_past_2025_6/0':['锅炉本体工作压力','MPa',.6,2,.01,.9],
  'jd_past_2025_13/0':['向右的热位移','mm',0,100,2,60],
  'jd_past_2025_24/0':['三相负荷合计','kW',15,90,3,30],
@@ -241,6 +269,21 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='jd_past_2025_31/4')s='表量程应在 '+(v*1.5).toFixed(2)+'～'+(v*3).toFixed(2)+' MPa 范围。仅试算指定的试验值。'
+ if(key==='jd_past_2025_32/3'){
+  const q=100*(1-(v+.1)*263.15/(1.6*220.15))
+  s='按卷内两端温度，12 h 泄漏率 '+q.toFixed(4)+'%，'+(q>2.5?'超过 2.5% 线。':'未超 2.5% 线。')
+ }
+ if(key==='jd_past_2025_33/4')s='偏差 '+((v-300)/3).toFixed(2)+'%。'+(v>=255&&v<=345?'在 ±15% 内。':'超出 ±15% 界限。')+'新风量仍需单查。'
+ if(key==='jd_past_2025_34/2'){
+  const T=1960*1.1/(8*Math.sqrt(1-(Math.hypot(3.790,2.516)/(2*v))**2))
+  s='按题解计动载得 '+T.toFixed(2)+' kN，K＝'+(2390/T).toFixed(2)+'。若另计不均衡，K＝'+(2390/(1.2*T)).toFixed(2)+'。'
+ }
+ if(key==='jd_past_2025_34/4')s='每台 80% 为 '+(.8*v).toFixed(1)+' t，'+(v*.8<107?'低于':'达到或超过')+' 107 t。合计 75% 为 '+(v*1.5).toFixed(1)+' t，'+(v*1.5<214?'低于':'达到或超过')+' 214 t。仅对照教材两项限值。'
+ if(key==='jd_past_2025_35/2'){
+  const d=300*(v-1.31)/(v+2.64)
+  s='均值 '+((v+2.64)/3).toFixed(4)+' mΩ，最大差别 '+d.toFixed(3)+'%，'+(d>4?'超过':'不超过')+'相绕组 4% 限值。'
+ }
  if(key==='jd_past_2025_6/0')s='2025 旧题表 '+(v<=1.18?v+.3:1.25*v).toFixed(4)+' MPa，2026 教材表 '+(v<.8?1.5*v:v<=1.6?v+.4:1.25*v).toFixed(4)+' MPa。仅作表格对照。'
  if(key==='jd_past_2025_13/0')s=v?'设计未另定时，冷态向左偏 '+v/2+' mm，热态到中心右方 '+v/2+' mm。':'无热位移，不需要为热位移预偏。'
  if(key==='jd_past_2025_24/0')s='平均每相 '+v/3+' kW，建议每相在 '+(v*.85/3).toFixed(2)+'～'+(v*1.15/3).toFixed(2)+' kW 之间。'
@@ -259,6 +302,9 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='jd_past_2025_33'&&n===2)links.push(['节能验收第 10.2.2 条对照','https://www.qingdao.gov.cn/zwgk/xxgk/cxjs/gkml/gwfg/202010/t20201018_449041.shtml'])
+ if(x.id==='jd_past_2025_34'&&n===1)links.push(['能源监管答复 · 附录 B','https://ynb.nea.gov.cn/hdhy/lyxd/202511/t20251120_290804.html'])
+ if(x.id==='jd_past_2025_34'&&n===3)links.push(['特种设备安全法','https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html'],['起重机械安全技术规程 · 改造','https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20239/1cbb91448dc144e9aa36e3a4fe30869d.pdf#page=26'])
  const pdf=source.match(/案例教材 PDF 第 (\d+)/)
  if(pdf)links.push(['教材原页','case-reader.html#p'+(Number(pdf[1])-1)])
  if(x.id==='case-261'&&n===10)links.push(['第 10 号令第六条','https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=18519'])
