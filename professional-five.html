@@ -144,7 +144,7 @@ function lesson(x){
  '<h3>逐项核对</h3>'+lines+
  (x.extra?'<div class="annot mist"><h3>原卷与资料差异</h3>'+esc(x.extra)+'</div>':'')+
  '<div class="try"><h3>换个条件再做一次</h3><p>'+esc(x.vary)+'</p><details><summary>查看变式结论和理由</summary><p>'+esc(x.worked)+'</p></details>'+rehearsal(x.id,0)+'</div>'+
- '<p class="meta" style="margin:14px 0">'+(x.course==='jd'?'2026 版机电教材 · 第 ':'2025 版安装计量教材 · 第 ')+esc(x.book).replace(/，/,' 页，')+(x.book.includes('，')?'':' 页')+'（纸书页码）'+verifyLink(x,0,'')+(x.id==='az-2026-74'&&!packed?'<a rel="noreferrer" target="_blank" href="https://www.syswgw.com/ueditor/php/upload/file/20240428/1714271178524121.pdf#page=6">电机代号表 3 ↗</a>':'')+'</p></div>'
+ '<p class="meta" style="margin:14px 0">'+(x.book?(x.course==='jd'?'2026 版机电教材 · 第 ':'2025 版安装计量教材 · 第 ')+esc(x.book).replace(/，/,' 页，')+(x.book.includes('，')?'':' 页')+'（纸书页码）':'本题未定位到同版教材原页')+verifyLink(x,0,'')+(x.id==='az-2026-74'&&!packed?'<a rel="noreferrer" target="_blank" href="https://www.syswgw.com/ueditor/php/upload/file/20240428/1714271178524121.pdf#page=6">电机代号表 3 ↗</a>':'')+'</p></div>'
 }
 function updatePicks(){
  const picks=[...document.querySelectorAll('#work [data-letter][aria-pressed="true"]')].map(b=>b.dataset.letter)
@@ -161,6 +161,13 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='az-2024-47/solve')return frame('渗透检测 · 只有贯通至表面的缺陷才有进液通道',
+ line('M13 49H82L88 92L96 49H310V121H13Z M196 84Q211 63 232 84Q212 105 196 84Z')+line('M34 45H143 M84 45L88 76L94 45 M154 45H275','#c16b2b',4)+txt(88,27,'表面开口')+txt(219,27,'表面完整')+txt(162,139,'左侧可进液，右侧为内部缺陷'))
+ if(key==='az-2024-55/solve')return frame('同一时刻看不同区，或同一位置看不同时刻 · 变式的三个设定值',
+  [400,750,950].map((v,i)=>'<rect x="'+(14+99*i)+'" y="28" width="97" height="52" rx="4" fill="'+['#d5ebe5','#fce9c5','#f7c4a2'][i]+'"/>'+txt(62+i*99,59,v+' ℃')).join('')+
+  line('M18 98H306 M296 92L306 98L296 104')+txt(162,18,'稳态连续炉 · 炉内温区')+txt(162,128,'工件移动方向'))
+ if(key==='az-2024-57/solve')return frame('变式 · 量距从外墙向外，先找入口阀，再定计量界线，示意未按比例',
+ line('M24 45V92H76V45 M17 45H83 M50 66H309 M282 9V107 M290 9V107 M223 54L246 78V54L223 78Z')+line('M178 38V100 M178 97H282 M235 36H282 M50 114H282 M50 108V120 M282 108V120','#bd5727')+txt(50,32,'碰头井')+txt(215,27,'阀距墙 0.8 m')+txt(124,88,'无阀时 1.5 m')+txt(166,134,'12 m'))
  if(key==='az-2024-9/solve')return frame('两处转角配合 · 中间管段转动，两端管道仍然平行',
   line('M15 39H310','#aec7c2')+line('M15 39H82L228 101H310','#207868',5)+dot(82,39,8)+dot(228,101,8)+line('M284 39V101 M279 46L284 39L289 46 M279 94L284 101L289 94 M113 39Q114 47 111 51 M198 101Q197 94 201 89','#ba5523')+txt(82,22,'转入')+txt(228,124,'转出')+txt(248,68,'错高')+txt(83,97,'沉降前后示意'))
  if(key==='az-2024-13/solve')return frame('管壁截面示意 · 50 mm 量在同一侧的内外表面之间，钝边在根部',
@@ -331,6 +338,13 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'az-2024-44/0':['转过 90°，执行器匀速','°/s',10,60,5,30],
+ 'az-2024-45/0':['变式设计电流','A',100,170,5,140],
+ 'az-2024-49/0':['题设规定试验压力','MPa',.1,1.6,.1,.8],
+ 'az-2024-53/0':['三块平垫铁中最薄一块的厚度','mm',.5,4,.5,2],
+ 'az-2024-57/0':['从入口阀到外墙的距离','m',.3,2.5,.1,.8],
+ 'az-2024-59/0':['6 kV 电机定子实测绝缘电阻','MΩ',3,9,.1,5.4],
+ 'az-2024-60/0':['教材试算，额定电流','A',10,100,5,40],
  'az-2024-2/0':['Q355B 热轧钢板厚度','mm',5,100,1,50],
  'az-2024-16/0':['外径 200 mm、长 10 m，绝热厚度','mm',10,90,5,40],
  'az-2024-19/0':['第二段设计压力下稳压','min',0,50,1,30],
@@ -403,6 +417,13 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='az-2024-44/0')s='单程 '+(90/v).toFixed(2)+' s，往返 '+(180/v).toFixed(2)+' s，未计动作延迟。'
+ if(key==='az-2024-45/0')s='按变式假设的载流量，PVC '+(v<=125?'余 '+(125-v):'差 '+(v-125))+' A，XLPE '+(v<=150?'余 '+(150-v):'差 '+(v-150))+' A。'
+ if(key==='az-2024-49/0')s='10% 为 '+(v/10).toFixed(2)+' MPa。按题表取小，初检 '+Math.min(.05,v/10).toFixed(2)+' MPa。'
+ if(key==='az-2024-53/0')s='最薄件 '+v+' mm，'+(v<2?'距 2 mm 还差 '+(2-v)+' mm':'达到 2 mm 推荐下限')+'，按厚下薄中放置。'
+ if(key==='az-2024-57/0')s='井至入口阀 '+(12-v).toFixed(1)+' m，与无阀相比相差 '+Math.abs(v-1.5).toFixed(1)+' m。'
+ if(key==='az-2024-59/0')s='定子 '+(v/6).toFixed(3)+' MΩ/kV，'+(v<6?'未到下限。':'达到下限，还需核转子与吸收比。')
+ if(key==='az-2024-60/0')s='热元件 '+(v*1.1).toFixed(2)+'～'+(v*1.25).toFixed(2)+' A，熔丝 '+(v*1.5)+'～'+(v*2.5)+' A。'
  if(key==='az-2024-2/0')s='表 7 的上屈服强度下限 '+(v<=16?355:v<=40?345:v<=63?335:v<=80?325:315)+' MPa。牌号仍为 Q355B。'
  if(key==='az-2024-16/0'){const t=v*.001*1.03;s='按新表计算，绝热 '+(10*Math.PI*(.2+t)*t).toFixed(4)+' m³，保护层 '+(10*Math.PI*(.2+.0021*v)).toFixed(4)+' m²。'}
  if(key==='az-2024-19/0')s='试验压力已稳 10 min。第二段记录 '+v+' min，'+(v<30?'尚差 '+(30-v)+' min。':'已达 30 min，还要查压降与渗漏。')
@@ -501,6 +522,9 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='az-2024-47')links.push(['中科院 · 中子成像原理','https://csns.ihep.cas.cn/syzd/ys/nlfbcxpy/'])
+ if(x.id==='az-2024-53')links.push(['GB 50231 第 4.2.3 条','https://gf.cabr-fire.com/article-56760.htm'])
+ if(['az-2024-55','az-2024-58'].includes(x.id))links.push(['233 网校 · 同题版本','https://m.233.com/zaojia/azgc/zhenti/202509/15112335767164.html'])
  if(x.id==='az-2024-2')links.push(['GB/T 1591 表 7','https://www.narsei.com/wp-content/uploads/2022/03/GB-T-1591-2018.pdf#page=14'])
  if(['az-2024-16','az-2024-21','az-2024-22'].includes(x.id))links.push(['住建部 · 新版计量标准','https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_d4d841f262b5415dae61fc9aa11da9d4.html'])
  if(x.id==='az-2024-19')links.push(['GB 50235 第 8.6.4 条','https://gf.cabr-fire.com/article-51101.htm'])
