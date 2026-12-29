@@ -79,6 +79,7 @@ input,button,select,.button{padding:7px 10px}
 .explore{display:block;padding:14px 16px;background:#eaf5f1;border-radius:12px;margin:12px 0}
 .explore input{display:block;width:100%;margin:10px 0;accent-color:#107765;padding:0;height:30px}.explore output{display:block}
 #work .step .meta{font-size:13px}#work .unit[open]>summary{margin-bottom:16px}
+.cashFlow{overflow:auto;max-width:100%}.cashFlow table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}.cashFlow caption{text-align:left;color:#40635b;padding:9px 0}.cashFlow th,.cashFlow td{padding:6px 9px;text-align:right;border-bottom:1px solid #d4e5de}.cashFlow th:first-child{text-align:left;position:sticky;left:0;background:white}.cashFlow tr:nth-child(5)>*,.cashFlow tr:nth-child(n+13)>*,.cashFlow thead tr th{background:#eaf5f1!important;font-weight:700;color:#136457}
 </style></head><body><main>
 <header><nav><a href="./">← 学习工作台</a><button id="jd">一建机电</button><button id="az">造价安装</button><a href="geo-five.html">岩土五年</a></nav><h1 id="title">五年真题拆解</h1><p id="desc"></p><p>命题意图与变式均为学习推演。按原卷题号对照，图表和选项原文请看个人资料包。</p></header>
 <div class="flex tabs"><button id="train">逐题拆解</button><button id="cases">只看案例</button><button id="overview">跨年对照与组卷</button><span class="meta" id="progress"></span></div>
@@ -161,6 +162,21 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='case-241/1')return frame('项目年和运营年错开一列 · 上方是建设或运营阶段，下方是项目年',
+ line('M15 64H310 M301 58L310 64L301 70 M41 58V70 M111 58V70 M191 58V70 M276 58V70')+['建设','运营 1','运营 2～7','运营 8'].map((t,i)=>txt([41,111,191,276][i],37,t)).join('')+txt(41,94,'1')+txt(111,94,'2')+txt(191,94,'3～8')+txt(276,94,'9')+txt(111,120,'垫流资')+txt(276,120,'期末收回'))
+ if(key==='case-242/2'){
+  const nodes=[[12,73],[60,73],[128,22],[128,73],[199,73],[199,22],[199,125],[263,73],[313,73]]
+  return frame('据图 2-1 重绘原计划 · 从左到右，虚线按箭头传递约束。请自行加上 G，再判断哪条线路控制完工。',line('M12 73H199 M263 73H313 M60 73V22H263V73 M128 73V125H263V73 M296 68L304 73L296 78 M257 55L263 62L269 55 M257 91L263 84L269 91')+
+  line('M199 64V31 M194 38L199 31L204 38 M199 82V116 M194 109L199 116L204 109','#b54e10').replace('fill="none"','fill="none" stroke-dasharray="4 2"')+
+  nodes.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="9" stroke="#107765" fill="white"/>'+txt(x,y+4,i+1)).join('')+txt(36,59,'A70')+txt(94,59,'B50')+txt(93,15,'C30')+txt(164,15,'D20')+txt(163,59,'E100')+txt(164,113,'F110')+txt(231,15,'H60')+txt(231,113,'I30')+txt(289,59,'J40'))
+ }
+ if(key==='case-242/3')return frame('加入 G 后再看交图 · 刻度表示从开工起算的天数，J 须等两路都结束',
+ line('M66 26H204 M158 66H227','#187a68',7)+line('M158 106H296','#b54e10',7)+line('M227 18V117','#6e8883',1)+txt(35,30,'原 H')+txt(35,70,'新 I')+txt(35,110,'迟交图')+txt(66,16,'220')+txt(202,16,'280')+txt(258,70,'290')+txt(158,94,'260')+txt(296,130,'320'))
+ if(key==='case-243/1')return frame('同一评价基准 · 年初投一次，年末运维十次，期末没有单独的残值回收',
+ line('M28 53H306 M28 53V123 M22 116L28 123L34 116','#b54e10')+
+ Array.from({length:10},(_,i)=>{const x=54+i*27;return line('M'+x+' 53v28m-4 -5l4 5l4 -5')+txt(x,41,i+1)}).join('')+txt(28,41,'0')+txt(158,15,'年末时点')+txt(150,104,'每年支出 5 或 3 万元')+txt(152,129,'初始支出 120 或 150 万元'))
+ if(key==='case-244/2')return frame('B 分项工程量 · 上排计划，下排实际。橙色只标受影响的开工月，单位 m³',
+ [2,3,4,5].map((m,i)=>txt(92+i*62,20,m+' 月')+txt(92+i*62,57,[320,320,320,0][i])+txt(92+i*62,106,[200,320,320,120][i])).join('')+txt(32,57,'计划')+txt(32,106,'实际')+line('M62 31H308 M62 76H308 M62 121H308')+line('M64 77H121V120H64Z','#b54e10'))
  if(key==='az-2024-81/solve')return frame('实线为传送电能的路径，橙线表示控制室的监测联系',
  line('M15 32H309 M300 26L309 32L300 38 M262 32V74 M242 74H282 M242 81H282')+line('M54 32V80H154V32 M104 80V109 M262 32V57H154','#bf601c',1.3)+
  dot(54,32)+dot(154,32)+dot(262,32)+txt(54,19,'高压受电')+txt(154,19,'变压器降压')+txt(262,19,'低压分配')+txt(104,128,'控制室监测与报警')+txt(262,105,'电容补偿'))
@@ -362,6 +378,14 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'case-241/1':['投产垫付、末年全收的流动资金','万元',100,400,10,200],
+ 'case-241/3':['单位贡献 1500 元，实际销量','件',1800,3500,5,3000],
+ 'case-242/2':['G 工期，H 尚未迟开','天',0,65,1,40],
+ 'case-242/3':['G 保持 40 天，H 推迟开工','天',0,55,1,40],
+ 'case-243/1':['乙方案 F3 评分','分',1,10,1,10],
+ 'case-243/2':['乙的期望单价','元/m²',9,13,.01,10.8],
+ 'case-244/2':['B 首月完成量，后续月份补足余量','m³',100,400,10,200],
+ 'case-244/3':['C1 实际替换面积','m²',500,1210,10,1210],
  'az-2024-81/0':['有功 80 kW、原无功 60 kvar，补偿量','kvar',0,60,5,30],
  'az-2024-84/0':['工地临时供电，两端有杆，线路长','m',35,350,1,140],
  'az-2024-85/0':['外径 40 mm，要求半径 12 倍，图示直径','mm',640,1280,10,900],
@@ -458,6 +482,14 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='case-241/1')s='运营首年净流量 '+(669.76-v).toFixed(2)+' 万元，末年 '+(723.16+v).toFixed(2)+' 万元。'
+ if(key==='case-241/3')s=(v<2345?'距保本尚差 ':'超出保本量 ')+Math.abs(v-2345)+' 件，息税前利润 '+((v-2345)*.15).toFixed(2)+' 万元。'
+ if(key==='case-242/2'){const i=Math.max(230,220+v),d=Math.max(0,i-250);s='I 从 '+i+' 开始。新增闲置 '+(i-230)+' 天，补 '+((i-230)*.0654).toFixed(3)+' 万元。工期 '+(320+d)+' 天，顺延 '+d+' 天。'}
+ if(key==='case-242/3'){const d=Math.max(0,v-10);s='H 完于 '+(280+v)+'，I 完于 290。本次顺延 '+d+' 天，按 1.582 万元/天补 '+(1.582*d).toFixed(3)+' 万元。'}
+ if(key==='case-243/1'){const a=120/7.36+5,b=150/7.36+3,f=6.06+.26*v,g=(a+b)/(7.16+f);s='未提前舍入。甲价值指数 '+(g*7.16/a).toFixed(4)+'，乙 '+(g*f/b).toFixed(4)+'，选'+(7.16*b>f*a?'甲':'乙')+'。'}
+ if(key==='case-243/2'){const a=31.8-120/7.36-5,b=3*v-150/7.36-3;s='甲净年值 '+a.toFixed(3)+' 万元，乙 '+b.toFixed(3)+' 万元，按未舍入值选'+(a>b?'甲':'乙')+'。'}
+ if(key==='case-244/2'){const d=v*46.8/10000;s='超支 '+(d*1.16).toFixed(3)+' 万元，进度偏差 '+((v-320)*410*1.16/10000).toFixed(3)+' 万元。本月支付 '+((12.8+v*.041+d+2.65622)*1.16*.9-39.935/4).toFixed(3)+' 万元。'}
+ if(key==='case-244/3')s='材料价差 '+(51.5*v).toFixed(2)+' 元，分项费用增加 '+(60.255*v).toFixed(2)+' 元。'
  if(key==='az-2024-81/0'){const q=60-v,a=Math.hypot(80,q);s='剩余无功 '+q+' kvar，视在功率 '+a.toFixed(2)+' kVA，功率因数 '+(80/a).toFixed(3)+'。'}
  if(key==='az-2024-84/0'){const n=Math.ceil(v/35);s='至少 '+n+' 档，新增 '+(n-1)+' 根。均分后每档约 '+(v/n).toFixed(2)+' m。'}
  if(key==='az-2024-85/0')s='半径 '+v/2+' mm。'+(v<960?'距下限还差 '+(480-v/2)+' mm。':'达到半径要求。')
@@ -580,6 +612,10 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if((x.id==='case-242'&&n===1)||(x.id==='case-243'&&n>=3))links.push(['招标投标法实施条例','https://scjgj.beijing.gov.cn/cxfw/flfgcxfw/swl/202006/t20200619_1929151.html'])
+ if(x.id==='case-242'&&n===1)links.push(['必须招标的工程项目规定','https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=18461'])
+ if(x.id==='case-242'&&n===4)links.push(['2013 计价规范第 9.8.3 条','https://www.kzzq.gov.cn/zwgk/bmgg/202103/t20210316_566192.html'])
+ if(x.id==='case-243'&&n===4)links.push(['招标投标法第 31 条','https://sjt.ln.gov.cn/sjt/sjzc/flfg/2026092410004978668/index.shtml'])
  if(['az-2024-98','az-2024-99'].includes(x.id))links.push(['综合布线设计规范 '+(x.n===98?'3.1.3':'3.6.4'),'https://cqca.miit.gov.cn/cms_files/filemanager/1208995546/attach/20225/4b5ab3b707de465aa9ad0f1d882f5081.pdf'])
  if(x.id==='az-2024-61')links.push(['GB 50242 第 9.2.1 条','https://gf.cabr-fire.com/m/article-16348.htm'])
  if(x.id==='az-2024-65')links.push(['住建部 · 通用规范发布公告','https://wlt.fujian.gov.cn/zwgk/zcfg/zxwj/202603/P020260330570847904678.pdf#page=2'])
@@ -619,11 +655,19 @@ function verifyLink(x,n,source){
  if(x.id==='jd_past_2026_35'&&[3,5].includes(n))links.push(['大型设备吊装安全规程','https://pyso.newswz.cn/upload/202403/202403171129007790.pdf#page=11'])
  return links.map(([name,href])=>'　<a href="'+esc(href)+'" rel="noreferrer" target="_blank">'+esc(name)+' ↗</a>').join('')
 }
+function showDerivation(id,n,answer){
+ if(id!=='case-241'||n!==1)return '<p>'+esc(answer)+'</p>'
+ const rows=answer.split('\n'),body=rows.slice(3).map(row=>{
+  const [name,nums]=row.split(' ')
+  return '<tr><th scope="row">'+esc(name)+'</th>'+nums.split('。')[0].split('｜').map(num=>'<td>'+esc(num)+'</td>').join('')+'</tr>'
+ }).join('')
+ return '<p>'+esc(rows.slice(0,3).join('\n'))+'</p><div class="cashFlow" tabindex="0" role="region" aria-label="项目现金流量表，窄屏可左右滑动"><table><caption>表 1-1 · 万元，窄屏可左右滑动</caption><thead><tr><th>项目年</th><th>1</th><th>2</th><th>3～8 每年</th><th>9</th></tr></thead><tbody>'+body+'</tbody></table></div><p>'+esc(rows.at(-1).split('。').slice(1).join('。'))+'</p>'
+}
 function caseStep(x,row,i){
  const [title,ask,answer,vary,logic,trap,result,source]=row,n=i+1
  return '<div class="step"><h3>'+n+'　'+esc(title)+'</h3><p>'+esc(ask)+'</p>'+caseAid(x.id,n)+
  '<details class="unit"><summary>看推理与得分点</summary><div class="annot"><strong>命题思路推断</strong><p>'+esc(logic)+'</p></div>'+
- '<h3>作答与推导</h3><p>'+esc(answer)+'</p><div class="annot mist"><strong>容易失分的地方</strong><p>'+esc(trap)+'</p></div>'+
+ '<h3>作答与推导</h3>'+showDerivation(x.id,n,answer)+'<div class="annot mist"><strong>容易失分的地方</strong><p>'+esc(trap)+'</p></div>'+
  '<div class="try"><h3>换个条件再做一次</h3><p>'+esc(vary)+'</p><details class="changed"><summary>查看变式答案与推导</summary><p>'+esc(result)+'</p></details></div>'+
  rehearsal(x.id,n)+'<p class="meta">'+esc(source)+verifyLink(x,n,source)+'</p></details></div>'
 }
