@@ -136,14 +136,14 @@ function lesson(x){
   const key=letter(i),hit=!x.flag&&x.answer.includes(key)
   return '<div data-explain="'+key+'" class="option'+(hit?' hit':'')+'"><b>'+key+'</b><div><strong>'+esc(x.choices[i])+'</strong><small>'+(hit?'　应选':'')+'<span></span></small><p>'+esc(v)+'</p></div></div>'
  }).join('')
- return '<div class="pad"><h3>按题意改写 · '+esc(x.typ)+'</h3><strong>'+esc(x.ask)+'</strong></div><div class="trial">'+opts+'</div>'+
+ return '<div class="pad"><h3>按题意改写 · '+esc(x.typ)+'</h3><strong>'+esc(x.ask)+'</strong>'+caseAid(x.id,0)+'</div><div class="trial">'+opts+'</div>'+
  '<div class="actions"><button class="primary" data-action="reveal" aria-controls="solution" aria-expanded="false">展开思路与选项</button><small>可先试选，不写入错题本</small></div>'+
  '<div id="solution" hidden><div class="accent"><b>参考选项 '+esc(x.answer)+'</b>'+(x.source&&x.source!==x.answer?'　资料原标 '+esc(x.source):'')+'<div id="myPick" aria-live="polite"></div></div>'+
  '<section class="annot"><h3>命题思路推断</h3>'+esc(x.focus)+'</section>'+
  '<section class="pad"><h3>从条件推到结论</h3>'+esc(x.why)+'</section>'+
  '<h3>逐项核对</h3>'+lines+
  (x.extra?'<div class="annot mist"><h3>原卷与资料差异</h3>'+esc(x.extra)+'</div>':'')+
- '<div class="try"><h3>换个条件再做一次</h3><p>'+esc(x.vary)+'</p><details><summary>查看变式结论和理由</summary><p>'+esc(x.worked)+'</p></details></div>'+
+ '<div class="try"><h3>换个条件再做一次</h3><p>'+esc(x.vary)+'</p><details><summary>查看变式结论和理由</summary><p>'+esc(x.worked)+'</p></details>'+rehearsal(x.id,0)+'</div>'+
  '<p class="meta" style="margin:14px 0">'+(x.course==='jd'?'2026 版机电教材 · 第 ':'2025 版安装计量教材 · 第 ')+esc(x.book).replace(/，/,' 页，')+(x.book.includes('，')?'':' 页')+'（纸书页码）'+(x.id==='az-2026-74'&&!packed?'<a rel="noreferrer" target="_blank" href="https://www.syswgw.com/ueditor/php/upload/file/20240428/1714271178524121.pdf#page=6">电机代号表 3 ↗</a>':'')+'</p></div>'
 }
 function updatePicks(){
@@ -161,6 +161,11 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='jd_past_2025_2/0')return frame('一次系统简图 · 顺着主回路辨认①所在单元',
+  line('M38 37H85V112H38Z M85 48H223M85 101H223M223 37H273V112H223Z M153 48V69M141 69H165M141 77H165M153 77V101')+
+  line('M235 64V86M244 58V92M244 69L259 58V49M244 80L259 91V100M252 91H259V84','#b65b20')+
+  [54,74,94].map((y,i)=>line('M22 '+y+'H38 M273 '+y+'H298')+txt(13,y+5,['L₁','L₂','L₃'][i])+txt(309,y+5,'UVW'[i])).join('')+
+  txt(60,80,'～ / ＝')+txt(151,34,'直流母线')+txt(252,23,'①')+line('M251 27L240 57','#b65b20')+txt(61,133,'输入侧')+txt(249,133,'电机侧'))
  if(key==='case-261/1'||key==='case-261/2'){
   const a=step===1
   const points=a?[[24,'0',-500],[172,'8',-25],[299,'15',10]]:[[24,'0',-735],[134,'10',-45],[244,'20',-45],[299,'25',22]]
@@ -214,6 +219,10 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'jd_past_2025_6/0':['锅炉本体工作压力','MPa',.6,2,.01,.9],
+ 'jd_past_2025_13/0':['向右的热位移','mm',0,100,2,60],
+ 'jd_past_2025_24/0':['三相负荷合计','kW',15,90,3,30],
+ 'jd_past_2025_28/0':['实际台班数（单价 750 元）','台班',8,16,1,12],
  'case-261/8':['目标工期','周',35,95,1,60],
  'case-262/4':['最低还本比例','%',65,100,1,80],
  'case-263/3':['E 中可归属设计变更的延长时间','天',0,10,1,6],
@@ -232,14 +241,18 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='jd_past_2025_6/0')s='2025 旧题表 '+(v<=1.18?v+.3:1.25*v).toFixed(4)+' MPa，2026 教材表 '+(v<.8?1.5*v:v<=1.6?v+.4:1.25*v).toFixed(4)+' MPa。仅作表格对照。'
+ if(key==='jd_past_2025_13/0')s=v?'设计未另定时，冷态向左偏 '+v/2+' mm，热态到中心右方 '+v/2+' mm。':'无热位移，不需要为热位移预偏。'
+ if(key==='jd_past_2025_24/0')s='平均每相 '+v/3+' kW，建议每相在 '+(v*.85/3).toFixed(2)+'～'+(v*1.15/3).toFixed(2)+' kW 之间。'
+ if(key==='jd_past_2025_28/0')s='数量影响 '+(v-10)*800+' 元，单价影响 −'+v*50+' 元，实际减计划为 '+(750*v-8000)+' 元。'
  if(key==='case-261/8')s='一、二、三方案分别为 '+[420+6*v,500+5*v,600+3*v].join('、')+' 万元。'+(v===60?'一、三并列最低。':v<60?'方案一最低。':'方案三最低。')
  if(key==='case-262/4')s='最低应还 '+(587.2*v/100).toFixed(2)+' 万元。现有 494.53 万元，'+(587.2*v/100>494.53?'尚差 '+(587.2*v/100-494.53).toFixed(2)+' 万元。':'达到最低线，仍应按最大能力还款。')
  if(key==='case-263/3')s='暴雨顺延后为 196 天。节点 5 在第 '+Math.max(86,81+v)+' 天到达，新增顺延 '+Math.max(v-5,0)+' 天。调整后共 '+(196+Math.max(v-5,0))+' 天。'
  if(key==='case-264/4')s='按结算价 228.098 万元，扣留 '+(228.098*v/100).toFixed(3)+' 万元，尾款 '+(228.098*(1-v/100)-181.721504).toFixed(3)+' 万元。'
- if(key.endsWith('31/2'))s='按 1.5 倍得 '+(v*1.5).toFixed(3)+' MPa，核下限后取 '+Math.max(.8,v*1.5).toFixed(3)+' MPa。'
- if(key.endsWith('33/3'))s='G 在第 '+(97+v)+' 天结束。'+(v<45?'H 控制，G 还可推迟 '+(45-v)+' 天。':v===45?'H、G 同时控制，出现两条关键线路。':'G 控制，H 提前 '+(v-45)+' 天完成。')+'总工期 '+(Math.max(142,97+v)+33)+' 天。'
- if(key.endsWith('34/4'))s='总漏风量保持 14.4 m³/h。面积 '+(v*2.4).toFixed(2)+' m²，单位面积漏风量 '+(6/v).toFixed(3)+' m³/(h·m²)，'+(6/v<=.0352*Math.pow(940,.65)?'满足':'超过')+' 940 Pa 中压限值。'
- if(key.endsWith('35/2'))s='按卷内 364.288 t 静载，'+(v>364.288?'剩余 ':'超过额定值 ')+Math.abs(v-364.288).toFixed(2)+' t。此处只比较主吊单独承重阶段。'
+ if(key==='jd_past_2026_31/2')s='按 1.5 倍得 '+(v*1.5).toFixed(3)+' MPa，核下限后取 '+Math.max(.8,v*1.5).toFixed(3)+' MPa。'
+ if(key==='jd_past_2026_33/3')s='G 在第 '+(97+v)+' 天结束。'+(v<45?'H 控制，G 还可推迟 '+(45-v)+' 天。':v===45?'H、G 同时控制，出现两条关键线路。':'G 控制，H 提前 '+(v-45)+' 天完成。')+'总工期 '+(Math.max(142,97+v)+33)+' 天。'
+ if(key==='jd_past_2026_34/4')s='总漏风量保持 14.4 m³/h。面积 '+(v*2.4).toFixed(2)+' m²，单位面积漏风量 '+(6/v).toFixed(3)+' m³/(h·m²)，'+(6/v<=.0352*Math.pow(940,.65)?'满足':'超过')+' 940 Pa 中压限值。'
+ if(key==='jd_past_2026_35/2')s='按卷内 364.288 t 静载，'+(v>364.288?'剩余 ':'超过额定值 ')+Math.abs(v-364.288).toFixed(2)+' t。此处只比较主吊单独承重阶段。'
  parent.querySelector('output').textContent=s
 }
 document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment]'))recalc(e.target)})
