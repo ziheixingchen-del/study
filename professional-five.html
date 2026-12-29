@@ -161,6 +161,19 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='az-2024-61/0')return frame('从地面量到管顶 · 中心埋深中还包含一个外半径',
+  line('M14 21H310 M166 53a39 39 0 1 0 .1 0 M89 53H166 M166 92H261 M68 21V53 M62 28L68 21L74 28 M62 46L68 53L74 46 M250 21V92 M244 28L250 21L256 28 M244 85L250 92L256 85')+dot(166,92)+txt(164,16,'地面')+txt(40,43,'覆土')+txt(287,63,'至中心')+txt(166,111,'管内'))
+ if(key==='az-2024-63/solve')return frame('变式 · 两端已有井，121 m 的第五段不能省略',
+  line('M24 38H300 M24 101H300')+[0,1,2,3,4].map(i=>dot(24+69*i,38,5)).join('')+[0,1,2,3,4,5].map(i=>dot(24+55.2*i,101,5)).join('')+
+  txt(162,24,'120 m · 四段各 30 m')+txt(162,87,'121 m · 五段各 24.2 m')+txt(162,128,'端点不计入新增井数'))
+ if(key==='az-2024-66/solve')return frame('同一风口在两套条件下的判读 · 只画超出设计值的一侧',
+  txt(86,18,'设计 800 m³/h')+txt(237,18,'实测 896 m³/h')+line('M95 47H227 M95 93H293','#187a68',10)+line('M253.4 28V120','#c5511e',3)+txt(50,52,'题表 10%')+txt(47,98,'条文 15%')+txt(216,66,'880')+txt(293,113,'920')+txt(154,137,'橙线为实测值'))
+ if(key==='az-2024-74/solve')return frame('通行地沟概念剖面 · 通道净宽、净高和一侧管排宽分开量',
+  line('M13 11H310V121H13Z M16 58H152 M16 98H152 M161 19V113 M156 26L161 19L166 26 M156 106L161 113L166 106 M181 104H298 M188 99L181 104L188 109 M291 99L298 104L291 109')+
+  [39,79].map(y=>[37,80,123].map(x=>line('M'+x+' '+(y-15)+'a15 15 0 1 0 .1 0')).join('')).join('')+txt(81,137,'一侧管排')+txt(236,56,'净高 ≥ 1.8 m')+txt(236,91,'净宽 ≥ 0.7 m'))
+ if(key==='az-2024-75/solve')return frame('管段尽头留出检测和拆装位置 · 变式假设外管居中',
+  line('M14 52H310V83H14Z M59 52V24H265V52 M59 83V111H265V83 M14 93V129 M59 111V129 M14 124H59 M265 111V129 M310 93V129 M265 124H310')+
+  txt(162,18,'外管 4 720 mm')+txt(162,73,'内管 4 800 mm')+txt(37,139,'40')+txt(287,139,'40')+txt(162,134,'两端合计 80 mm'))
  if(key==='az-2024-47/solve')return frame('渗透检测 · 只有贯通至表面的缺陷才有进液通道',
  line('M13 49H82L88 92L96 49H310V121H13Z M196 84Q211 63 232 84Q212 105 196 84Z')+line('M34 45H143 M84 45L88 76L94 45 M154 45H275','#c16b2b',4)+txt(88,27,'表面开口')+txt(219,27,'表面完整')+txt(162,139,'左侧可进液，右侧为内部缺陷'))
  if(key==='az-2024-55/solve')return frame('同一时刻看不同区，或同一位置看不同时刻 · 变式的三个设定值',
@@ -338,6 +351,16 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'az-2024-61/0':['管外径 240 mm，地面至中心','mm',400,1000,10,620],
+ 'az-2024-63/0':['污水管两端已有井，直线长度','m',30,240,1,121],
+ 'az-2024-65/0':['题定历史基础表，单层待分面积','m²',1000,8000,100,4600],
+ 'az-2024-66/0':['设计 800 m³/h，实测风量','m³/h',640,960,4,896],
+ 'az-2024-69/0':['室内端标高 12.480 m，水平距离','m',4,40,1,18],
+ 'az-2024-73/0':['系统最高工作压力','MPa',.1,1.2,.01,.6],
+ 'az-2024-75/0':['内管 4 800 mm，外管长度','mm',4650,4800,10,4720],
+ 'az-2024-76/0':['题表工作压力','MPa',.1,1.5,.05,.6],
+ 'az-2024-78/0':['同批高压阀门数量','只',10,100,10,30],
+ 'az-2024-79/0':['已到最高液位后的持续时间','h',0,72,1,36],
  'az-2024-44/0':['转过 90°，执行器匀速','°/s',10,60,5,30],
  'az-2024-45/0':['变式设计电流','A',100,170,5,140],
  'az-2024-49/0':['题设规定试验压力','MPa',.1,1.6,.1,.8],
@@ -417,6 +440,16 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='az-2024-61/0')s='管顶覆土 '+(v-120)+' mm。'+(v<620?'普通地段还差 '+(620-v)+' mm。':v<820?'普通地段达到下限，道路处还差 '+(820-v)+' mm。':'两种地段均达到本题最低值。')
+ if(key==='az-2024-63/0'){const n=Math.ceil(v/30);s=n+' 段，新增 '+(n-1)+' 座。均分 '+(v/n).toFixed(2)+' m。'}
+ if(key==='az-2024-65/0')s='只比较题表面积下界，高层至少 '+Math.ceil(v/1500)+' 个，单、多层至少 '+Math.ceil(v/2500)+' 个。'
+ if(key==='az-2024-66/0'){const r=Math.abs(v-800)/8;s='偏差绝对值 '+r+'%。'+(r<=10?'两项均未超。':r<=15?'超过教材 10%，未超第 11.3.2 条 15%。':'两项均超。')}
+ if(key==='az-2024-69/0')s='向外至少降 '+(v*3)+' mm，室外端标高最高 '+(12.48-v*.003).toFixed(3)+' m。'
+ if(key==='az-2024-73/0')s='1.5 倍是 '+(v*1.5).toFixed(3)+' MPa。按较大值取 '+Math.max(v*1.5,.4).toFixed(3)+' MPa。'
+ if(key==='az-2024-75/0')s='总差 '+(4800-v)+' mm，居中每端 '+(4800-v)/2+' mm。'+(v>=4700&&v<=4750?'长度差在范围内。':'总差超出规定范围。')
+ if(key==='az-2024-76/0')s='题表强度试验 '+(v<.5?Math.max(.2,v*1.5):Math.max(v+.3,v*1.25)).toFixed(4)+' MPa，气密性试验 '+(1.05*v).toFixed(4)+' MPa。'
+ if(key==='az-2024-78/0')s='逐个试压共 '+v+' 只，初抽解体 '+v/10+' 只，发现不合格后尚需查 '+(v-v/10)+' 只。'
+ if(key==='az-2024-79/0')s=v<48?'到 48 h 还差 '+(48-v)+' h。':'已满 48 h，仍须同时检查渗漏与变形。'
  if(key==='az-2024-44/0')s='单程 '+(90/v).toFixed(2)+' s，往返 '+(180/v).toFixed(2)+' s，未计动作延迟。'
  if(key==='az-2024-45/0')s='按变式假设的载流量，PVC '+(v<=125?'余 '+(125-v):'差 '+(v-125))+' A，XLPE '+(v<=150?'余 '+(150-v):'差 '+(v-150))+' A。'
  if(key==='az-2024-49/0')s='10% 为 '+(v/10).toFixed(2)+' MPa。按题表取小，初检 '+Math.min(.05,v/10).toFixed(2)+' MPa。'
@@ -522,6 +555,12 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='az-2024-61')links.push(['GB 50242 第 9.2.1 条','https://gf.cabr-fire.com/m/article-16348.htm'])
+ if(x.id==='az-2024-65')links.push(['住建部 · 通用规范发布公告','https://wlt.fujian.gov.cn/zwgk/zcfg/zxwj/202603/P020260330570847904678.pdf#page=2'])
+ if(x.id==='az-2024-66')links.push(['GB 50243 第 11.3.2 条','https://www.hzcinda.com/upload/at/file/20221014/1665715228338342FYV4.pdf#page=102'])
+ if(x.id==='az-2024-67')links.push(['TSG 21 分类原表','https://sj.als.gov.cn/attach/0/fdd82f1684dc420790fed0dde9480cb5.pdf#page=108'])
+ if(x.id==='az-2024-78')links.push(['233 网校 · 螺纹检查原题解','https://www.233.com/zaojia/azgc/zhenti/202509/17112719407596.html'])
+ if(x.id==='az-2024-79')links.push(['GB 50128 第 7.4 节','https://pro5323b5d3-pic11.ysjianzhan.cn/upload/10GB50128-2014LSYTXGZHJCGSGGF.pdf#page=48'])
  if(x.id==='az-2024-47')links.push(['中科院 · 中子成像原理','https://csns.ihep.cas.cn/syzd/ys/nlfbcxpy/'])
  if(x.id==='az-2024-53')links.push(['GB 50231 第 4.2.3 条','https://gf.cabr-fire.com/article-56760.htm'])
  if(['az-2024-55','az-2024-58'].includes(x.id))links.push(['233 网校 · 同题版本','https://m.233.com/zaojia/azgc/zhenti/202509/15112335767164.html'])
