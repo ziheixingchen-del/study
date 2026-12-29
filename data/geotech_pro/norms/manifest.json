@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.29.d",
+  "version": "2026.12.29.e",
   "norms": {
     "1": {
       "file": "norm_01.json",
@@ -24,6 +24,14 @@
       "formulas": 93,
       "mandatory": 0,
       "updated": "2026-12-27"
+    },
+    "7": {
+      "file": "norm_07.json",
+      "chapters": 7,
+      "tables": 69,
+      "formulas": 44,
+      "mandatory": 0,
+      "updated": "2026-12-29"
     },
     "14": {
       "file": "norm_14.json",
