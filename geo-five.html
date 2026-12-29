@@ -294,6 +294,106 @@ function caseFigure(id){
  const rust='#ad4514',blue='#24659a'
  let h='',title=''
  switch(id){
+ case 'gt_case_2023_am_01': {
+  title='挡水结构下方流网 · 河床为高程零点'
+  const curve=(d,c)=>'<path fill="none" stroke="'+c+'" stroke-width="1.5" d="'+d+'"/>'
+  h=line(12,52,316,52)+line(13,164,315,164)+line(164,9,164,108,'#17313a')+line(164,108,164,164,blue)
+  h+=line(23,15,164,15,blue)+line(164,41,290,41,blue)+label(83,34,'上游 9 m',blue)+label(246,33,'下游 1 m',blue)
+  for(const side of [1,-1]){
+   h+='<g transform="translate(164 52) scale('+side+' 1)">'+curve('M0 17 C53 17 110 49 130 112 M0 41 C29 41 48 71 55 112 M0 52 C16 52 25 78 27 112',blue)
+   h+=curve('M0 96 C55 96 112 52 130 0 M0 72 C28 72 54 34 55 0 M0 60 C18 60 28 24 27 0','#348876')+'</g>'
+  }
+  h+=mark(190,72)+label(201,65,'a',rust)+mark(156,108)+label(145,111,'b',rust)+label(164,183,'不透水层')+label(27,94,'河床')+label(306,106,'18 m')
+  break
+ }
+ case 'gt_case_2023_am_03': {
+  title='压力与沉降 · 纵轴向下，前四级增量相等'
+  h=line(34,34,309,34)+line(34,33,34,176)+label(38,13,'压力 kPa')+label(92,170,'沉降 mm')
+  let prev=[34,34]
+  for(const [i,s] of [1.5,3,4.5,6,7.8,10,14,33].entries()){
+   const pt=[34+32*(1+i),34+4*s]
+   h+=line(...prev,...pt,i<4?blue:rust)+label(pt[0],28,30*(i+1))+mark(...pt)+label(pt[0]-(i===6?12:0),pt[1]+17,s)
+   prev=pt
+  }
+  break
+ }
+ case 'gt_case_2023_am_05':
+  title='偏心与边压 · 两道验算各自允许的最大弯矩'
+  h=label(164,19,'同一个弯矩，沿横轴向右增大')+line(24,145,304,145)
+  for(const [x,y,t] of [[117,57,'偏心 480'],[201,91,'本题 520'],[268,125,'边压 552']])h+=line(22,y,x,y,x===201?rust:blue)+line(x,y,x,145,x===201?rust:blue,'3 3')+label(x,y-9,t,x===201?rust:blue)+mark(x,y)
+  h+=label(164,173,'弯矩 M（kN·m）')
+  break
+ case 'gt_case_2023_am_06':
+  title='过内凹角 A 分块 · 各区数字为附加压力 kPa'
+  h=poly('60,105 270,105 270,175 60,175')+poly('217,12 270,12 270,105 217,105')+line(217,105,217,175,rust,'5 3')+mark(217,105)
+  h+=label(201,100,'A',rust)+label(132,96,'18 m')+label(244,96,'6 m')+label(137,145,'90')+label(244,145,'90')+label(244,57,'60')+label(293,61,'12 m')+label(293,145,'9 m')+label(129,53,'无荷载')
+  break
+ case 'gt_case_2023_am_07':
+  title='取矩点在基底 · 三角形重心靠近大端'
+  h=poly('76,17 153,17 153,129')+line(153,17,153,148)+line(15,129,310,129)+poly('105,148 201,148 201,163 105,163')
+  h+=line(107,54,222,54,rust)+line(107,54,118,49,rust)+line(107,54,118,59,rust)+label(61,59,'30 kN',rust)
+  h+=label(177,35,'8 m')+label(183,99,'16 m')+label(57,121,'地面')+label(231,145,'3 m')+arrow(275,55,163)+label(252,101,'19 m',rust)+label(153,181,'基底中心')+mark(153,163)
+  break
+ case 'gt_case_2023_am_08':
+  title='沿柱轴读竖向尺寸 · 左右杯壁厚不计入高度'
+  h=poly('38,39 75,39 75,125 155,125 155,39 192,39 192,165 38,165')+poly('88,9 142,9 142,111 88,111')+line(103,9,103,100,rust)+line(103,100,134,100,rust)
+  for(const y of [39,111,125,165])h+=line(142,y,216,y,blue,'4 3')
+  h+=label(261,74,'插入 600 mm')+label(263,122,'间隙 50 mm')+label(262,151,'杯底 200 mm')+label(113,184,'柱底保护层 40 mm',rust)
+  break
+ case 'gt_case_2023_am_10':
+  title='圆形面积算自重，方形外缘算侧阻和扩散'
+  h='<circle cx="89" cy="91" r="73" stroke="'+blue+'" fill="none" stroke-width="2"/>'+poly('41,43 137,43 137,139 41,139')
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)h+='<circle cx="'+(89+41*i)+'" cy="'+(91+41*j)+'" r="7" fill="white" stroke="#157467"/>'
+  h+=label(89,184,'承台直径 5.3 m',blue)+label(89,36,'3.5 m')+poly('196,23 278,23 278,95 196,95')+line(178,52,306,52)+line(196,95,171,149,rust)+line(278,95,303,149,rust)+line(163,149,318,149)
+  h+=label(237,44,'桩群')+label(237,78,'入砂 3 m')+label(237,124,'余 2.5 m',rust)+label(237,172,'软弱层顶面')
+  break
+ case 'gt_case_2023_am_13':
+  title='总孔压逐点扣静水压力 · 余下的才会消散'
+  h=line(38,25,38,159)+line(38,25,302,25)+line(38,25,168,155,blue,'5 4')+label(28,17,'0')+label(168,17,'100')+label(278,17,'200 kPa')
+  for(const [i,u] of [50,96,132,166,192].entries()){
+   const y=51+26*i,x=38+u*1.3,pre=[0,50,96,132,166][i]
+   h+=line(38+1.3*pre,y-26,x,y)+line(38+26*(i+1),y,x,y,rust)+label(19,y+4,(i+1)*2+' m')+label(x+17,y+4,u)+label((38+26*(i+1)+x)/2,y+(i<2?14:-5),u-(i+1)*20,rust)
+  }
+  h+=label(90,182,'蓝虚线 · 静水压力',blue)+label(239,182,'橙线 · 超孔压',rust)
+  break
+ case 'gt_case_2023_am_14':
+  title='垫层底面的受荷范围 · 俯视图'
+  h=poly('17,26 148,26 148,157 17,157')+poly('50,59 115,59 115,124 50,124')+line(187,26,187,157)+line(310,26,310,157)+line(214,26,214,157,rust)+line(283,26,283,157,rust)
+  h+=label(82,94,'方板')+label(247,94,'条基',rust)+label(82,47,'↑')+label(82,146,'↓')+label(32,94,'←')+label(131,94,'→')+label(200,94,'←')+label(296,94,'→')+label(82,180,'两个方向扩散')+label(248,180,'仅宽度方向扩散')
+  break
+ case 'gt_case_2023_am_15':
+  title='先隔离三角土楔，再画三力平衡图'
+  h=poly('43,24 123,24 43,163')+line(43,163,154,163)+label(81,153,'60°')+arrow(69,39,82)+label(84,66,'G',rust)
+  h+=line(204,35,204,150,rust)+line(204,150,270,150,blue)+line(270,150,204,35)+line(204,35,204,46)+line(204,35,214,41)+line(270,150,260,145,blue)+line(270,150,260,155,blue)+arrow(204,35,150)
+  h+=label(192,99,'G',rust)+label(239,170,'E',blue)+label(258,93,'R')+label(219,87,'30°')+label(72,182,'滑裂面')
+  break
+ case 'gt_case_2023_am_16':
+  title='同一滑面，两种索角 · 文字与配图分开核算'
+  h=poly('30,164 90,28 166,28')+line(30,164,205,164)+line(55,106,228,106,blue,'4 4')+line(55,106,215,164,rust)+line(55,106,155,164,blue)+label(135,19,'结构面 AC')+label(73,154,'45°')
+  h+=label(252,144,'文字 20°',rust)+label(124,183,'图示 30°',blue)+label(286,111,'水平')
+  break
+ case 'gt_case_2023_am_17':
+  title='刚性筋破裂面 · 从墙脚量斜段，从墙顶量覆土'
+  h=line(95,15,95,167)+line(95,15,302,15)+line(95,167,302,167)+line(95,167,141,87,blue)+line(141,87,141,15,blue)+line(95,139,278,139,rust)+mark(111,139)
+  h+=arrow(65,15,139)+label(34,84,'6.5 m')+label(58,159,'1.5 m')+label(226,133,'有效段',rust)+label(206,60,'距墙 0.3H',blue)+label(166,109,'60°',blue)+label(192,185,'交点距墙 0.866 m')
+  break
+ case 'gt_case_2023_am_19':
+  title='新增压力在坑底上下产生方向相反的力矩'
+  h=line(120,13,120,171)+line(46,132,309,132,blue,'6 3')+poly('120,72 175,72 175,152 120,152')
+  for(let i=0;i<4;i++){const y=82+i*20,c=y>132?rust:blue;h+=line(120,y,175,y,c)+line(120,y,126,y-3,c)+line(120,y,126,y+3,c)}
+  h+=label(89,77,'6 m')+label(88,117,'10 m')+label(84,156,'14 m')+label(240,128,'坑底 12 m',blue)+label(234,92,'＋108',blue)+label(234,151,'−12',rust)+label(148,62,'5 kPa')+mark(120,112)+label(163,186,'每根桩合矩 96 kN·m')
+  break
+ case 'gt_case_2023_am_21':
+  title='有效应力增量图 · 深度向下，横轴为 kPa'
+  h=poly('72,25 180,55 180,65 220,112 220,174 72,174')+line(72,15,72,174)
+  for(const [z,y,x] of [[2,25,72],[8,55,180],[10,65,180],[20,112,220],[40,174,220]])h+=line(72,y,x,y,blue,'4 3')+mark(x,y)+label(47,y+(z===8?0:6),z+' m')
+  h+=label(95,23,'0')+label(200,60,'54')+label(240,114,'74')+label(240,180,'74')+label(266,39,'细砂')+label(271,91,'粉质黏土')+label(271,148,'中砂')
+  break
+ case 'gt_case_2023_am_25':
+  title='先算中心高差，再把水平边缩至管外壁净距'
+  h=poly('27,24 55,24 55,147 27,147')+poly('253,24 281,24 281,147 253,147')+line(41,53,267,114,blue)+line(55,53,253,114,rust,'5 3')+line(41,53,296,53,blue,'4 3')+arrow(295,53,114)+mark(41,53)+mark(267,114)
+  h+=label(155,17,'中心距 1 000 mm',blue)+label(157,44,'15°',blue)+label(155,120,'高差 267.95 mm',rust)+line(55,152,253,152,rust)+label(154,174,'水平净距 950 mm',rust)
+  break
  case 'gt_case_2024_pm_03': {
   title='东西向测线横穿十组直立节理，半径为条数'
   const pt=(a,v)=>[164+6*v*Math.sin(a*Math.PI/180),155-6*v*Math.cos(a*Math.PI/180)]
@@ -410,7 +510,7 @@ function deepProof(r){
  }).join('')
  const v=experiments[r.id]
  const lab=v?'<label class="knob">'+esc(v[0])+'　<output id="variable">'+v[3]+'</output><input type="range" id="experiment" min="'+v[1]+'" max="'+v[2]+'" value="'+v[3]+'" step="'+v[4]+'"></label><div class="proof" id="effect" aria-live="polite">'+esc(v[5](v[3]))+'</div><button data-original>恢复原题</button>':''
- return '<section class="annot"><h3>命题思路推断</h3><h2>'+esc(d.title)+'</h2>'+rich(d.intro)+'</section>'+caseFigure(r.id)+steps+
+ return '<section class="annot"><h3>命题思路推断</h3><h2>'+esc(d.title)+'</h2>'+rich(d.intro)+'</section>'+(r.id==='gt_case_2023_am_01'?'':caseFigure(r.id))+steps+
  '<h2 class="blocktitle">逐项核对</h2><p class="hint">错误路径由题中数据试算，不能据此确定命题人原意。</p>'+options+
  '<div class="lab"><h3>换个条件再做一次</h3>'+rich(d.ask)+'<details><summary>展开变式推导与结论</summary>'+rich(d.result)+'</details>'+lab+'</div>'+
  '<section class="annot"><h3>回到原卷和依据</h3>'+rich(d.ref)+'</section>'+
@@ -430,6 +530,101 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2023_am_01:['下游水面高出河床（m），流网形状不变',0,9,1,.5,h=>{
+  const dh=(9-h)/8
+  return '每段势降 '+dh.toFixed(3)+' m。a 点 '+(10*(h+dh+3)).toFixed(2)+' kPa，b 点 '+(10*(18-3*dh)).toFixed(2)+' kPa。'+(h===9?'此时水头相同，已无渗流。':'')
+ }],
+ gt_case_2023_am_02:['甲的饱和度（%），只加水或排水，骨架不变',55,100,92,1,s=>{
+  const e=.258*2.71/.92
+  return '孔隙率仍为 43.18%。甲含水量 '+(s*e/2.71).toFixed(2)+'%，重度 '+(10*(2.71+s*e/100)/(1+e)).toFixed(2)+' kN/m³。乙为 21.22 kN/m³。'
+ }],
+ gt_case_2023_am_03:['选取的荷载级次（kPa），观察过原点割线',30,240,120,30,p=>{
+  const s=[0,1.5,3,4.5,6,7.8,10,14,33][p/30]
+  return '沉降 '+s+' mm。浅层圆板式试算 '+(.785*.91*.8*p/s).toFixed(2)+' MPa。'+(p>120?'该点已偏离初始直线，不应用于本题取值。':'尚在初始直线上。')
+ }],
+ gt_case_2023_am_04:['压实度（%），无损耗，取 g≈10',90,100,100,1,x=>{
+  const v=160*1.72*x/100*10*1.205/18
+  return '设计天然方 '+v.toFixed(2)+' 万 m³。初查至少 '+(v*3).toFixed(2)+' 万 m³，详查至少 '+(v*2).toFixed(2)+' 万 m³。'
+ }],
+ gt_case_2023_am_05:['基底弯矩（kN·m），竖向力 900 kN',400,600,520,4,M=>'e＝'+(M/900).toFixed(4)+' m，最大边压 '+(112.5+M*3/16).toFixed(2)+' kPa。'+(M<=480?'均满足，480 是偏心上限。':M<=552?'偏心超限，边压仍满足。':'两项均超限。')],
+ gt_case_2023_am_06:['右上矩形附加压力（kPa）',0,120,60,5,x=>'右上贡献 '+(.91*9*.2152*x/4.8).toFixed(2)+' mm，合计 '+(.91*9*(.4448*90+.2152*x)/4.8).toFixed(2)+' mm。按原题平均系数内插。'],
+ gt_case_2023_am_07:['圆底直径（m）',3,6,4.6,.05,d=>{
+  const p=60-32*570/(Math.PI*d**3)
+  return '全截面试算最小边压 '+p.toFixed(2)+' kPa。'+(p<0?'出现脱空，负值不代表土能承受拉力。':'仍能保持全底面受压。')
+ }],
+ gt_case_2023_am_08:['普通带肋主筋直径（mm），按弯折方案比较竖向空间',18,32,28,2,d=>{
+  const t=.14*360/1.71*d*(d>25?1.1:1),h=Math.max(500,20*d+40)
+  return '要求总锚长 '+t.toFixed(1)+' mm。柱插入至少 '+h+' mm，基础竖向下限 '+(h+250)+' mm。弯折段仍须满足总长和 150 mm 下限，另核排筋空间。'
+ }],
+ gt_case_2023_am_09:['粉土层与桩长一起变化（m），桩尖仍在界面',18,34,26,1,L=>{
+  const a=Math.PI*.55*L*5.067*50**.55,b=Math.PI*.55**2*3.975*5500**.75/4
+  return '侧阻 '+a.toFixed(2)+' kN，端阻 '+b.toFixed(2)+' kN，容许值 '+((a+b)/2).toFixed(2)+' kN。'
+ }],
+ gt_case_2023_am_10:['承台顶竖向力（kN），扩散角 25°',6800,9000,7800,20,f=>{
+  const n=f+Math.PI*5.3**2/4*50-10.5*722
+  return '传至桩端平面 '+n.toFixed(2)+' kN，扩散后软层顶附加应力 '+(n/(3.5+5*Math.tan(25*Math.PI/180))**2).toFixed(2)+' kPa。'
+ }],
+ gt_case_2023_am_11:['桩身配筋率（%），仅在小于 0.65% 的区间试算',.3,.64,.5,.01,R=>{
+  const r=R/100,W=Math.PI*.6/32*(.36+2*(200/31.5-1)*r*.25),b=.75*.45*2*1570*W*(1.25+22*r)/.768
+  return '换算抵抗矩 '+W.toFixed(6)+' m³，基准值 '+b.toFixed(2)+' kN，永久荷载控制时 '+(.8*b).toFixed(2)+' kN。'
+ }],
+ gt_case_2023_am_12:['7 月 16 日起经过的整天数（d），按图中拟合式',70,250,168,1,d=>{
+  const s=512.6+d/(d*.001+.0127)
+  return '预测累计 '+s.toFixed(2)+' mm，余量 '+(1512.6-s).toFixed(2)+' mm，全程固结度 '+(100*s/1512.6).toFixed(2)+'%。'
+ }],
+ gt_case_2023_am_13:['第 85 天起继续预压（d）',0,200,133,1,d=>{
+  const u=58*Math.exp(-Math.log(8*170/(Math.PI**2*58))*d/85)
+  return '平均超孔压 '+u.toFixed(2)+' kPa，剩余沉降 '+(u*2).toFixed(3)+' mm。'+(u<=15?'达到 30 mm 要求。':'尚未达到 30 mm 要求。')
+ }],
+ gt_case_2023_am_14:['实际条基宽度（m），埋深仍为 1 m',1,3,1.5,.1,b=>{
+  const w=2*Math.tan(28*Math.PI/180),p=330/(1+w)**2
+  return '同宽条基约 '+(p*(1+w/b)+8).toFixed(2)+' kPa，方基约 '+(p*(1+w/b)**2+8).toFixed(2)+' kPa。均按下卧层控制反算。'
+ }],
+ gt_case_2023_am_15:['砂土内摩擦角（°）',10,45,30,1,x=>{
+  const r=Math.tan((45-x/2)*Math.PI/180)
+  return '滑面倾角 '+(45+x/2)+'°，推力与当前楔重之比 '+r.toFixed(4)+'，主动系数 '+(r*r).toFixed(4)+'。'
+ }],
+ gt_case_2023_am_16:['索与水平的夹角（°），文字 20°，图示 30°',10,30,20,1,x=>{
+  const t=(x+45)*Math.PI/180,c=Math.cos(t)+.36*Math.sin(t)
+  return '沿面分量系数 '+Math.cos(t).toFixed(4)+'，压紧增阻系数 '+(.36*Math.sin(t)).toFixed(4)+'。每根至少 '+((900*.64/Math.SQRT2-320)*3.3/c).toFixed(2)+' kN。'
+ }],
+ gt_case_2023_am_17:['筋土摩擦系数，按包裹端最小 1.2 m',.06,.4,.28,.005,f=>{
+  const a=.125/f
+  return '抗拔计算长度 '+a.toFixed(3)+' m，计入 1 m 下限后，有效段 '+Math.max(1,a).toFixed(3)+' m。三段总长 '+(1.5/Math.sqrt(3)+1.2+Math.max(1,a)).toFixed(3)+' m。'
+ }],
+ gt_case_2023_am_18:['Ⅳ级围岩基本质量指标 BQ',260,350,270,10,b=>{
+  const s=4+(300-b)/100
+  return '修正级别 '+s.toFixed(1)+'，垂直均布压力 '+(22*.45*1.7*2**(s-1)).toFixed(2)+' kPa。'
+ }],
+ gt_case_2023_am_19:['桩与条基中心距（m），假定支护覆盖影响段、水压不变',3.5,5.5,4.5,.1,l=>{
+  const a=l-1.5,c=3+a,d=5+3*a
+  return '作用深度 '+c.toFixed(1)+'～'+d.toFixed(1)+' m，形心深度 '+((c+d)/2).toFixed(1)+' m。合力仍为 48 kN，力矩 '+(48*(12-(c+d)/2)).toFixed(2)+' kN·m。'
+ }],
+ gt_case_2023_am_20:['自地面至取样点深度（m），基压仍为 300 kPa',10,30,21,.5,z=>{
+  const p=z*15/1.19*(1+.85*1.142/2.7)
+  return '折算上覆自重压力 '+p.toFixed(2)+' kPa。试验压力按较大者取 '+Math.max(300,p).toFixed(2)+' kPa。'
+ }],
+ gt_case_2023_am_21:['开采后承压水头在地面下（m），潜水位固定在 8 m',8,14,10,.5,d=>{
+  const s=(d-2)*10-6
+  return '黏土底有效应力增加 '+s+' kPa，总沉降 '+(270/8+10*(54+s)/11+20*s/10).toFixed(2)+' mm。'
+ }],
+ gt_case_2023_am_22:['试件高度（mm），保持破坏荷载 135 kN',100,150,130,1,h=>{
+  const a=135000/(Math.PI*625)*(h>125?8/(7+100/h):1),r=62.5/a
+  return (h>125?'长试件修正后':'高径比合格，直接取')+a.toFixed(3)+' MPa，应力比 '+r.toFixed(4)+'，为'+(r>=.9?'Ⅳ':'Ⅲ')+'级。'
+ }],
+ gt_case_2023_am_23:['卵石层波速（m/s），假定下伏基岩连续满足要求',440,500,480,1,v=>{
+  const z=v>475?16:19,e=z/(3/110+4.5/130+5.5/140+3/190+(z-16)/v)
+  return (v>475?'满足':'不满足')+'严格大于 475。覆盖层 '+z+' m，等效波速 '+e.toFixed(2)+' m/s，第三组'+(e<=150?'Ⅲ类 0.65 s。':'Ⅱ类 0.45 s。')
+ }],
+ gt_case_2023_am_24:['自振周期（s），罕遇地震且阻尼比 0.35',.5,6,2.35,.05,t=>{
+  const a=t<=2.5 ? .77*(.5/t)**.775:.77*.2**.775-1.4*(.02-.30/15.2)*(t-2.5)
+  return (t===.5?'平台末端':t===2.5?'曲线与直线的交点':t<2.5?'曲线下降段':'直线下降段')+'，水平地震影响系数 '+a.toFixed(5)+'。'
+ }],
+ gt_case_2023_am_25:['换能器中心连线倾角（°），固定实测声时比较几何影响',0,30,15,1,a=>{
+  const h=1000*Math.tan(a*Math.PI/180),s=Math.hypot(950,h)
+  return '高差 '+h.toFixed(2)+' mm，净斜距 '+s.toFixed(2)+' mm，声速 '+(1000*s/(225-1.56-4/5.48-20/1.47)).toFixed(1)+' m/s。'
+ }],
+
  gt_case_2024_pm_01:['试件高度（mm），其余实测量固定',108,180,120,1,H=>{
   const f=615000/(Math.PI*36**2)*Math.min(1,8/(7+144/H))
   return '高径比 '+(H/72).toFixed(3)+'，'+(H<144?'经修正':'不作短柱修正')+'后为 '+f.toFixed(2)+' MPa，按原波速、磨蚀性判为Ⅱ'+(f>=150?'C':'B')+'。'
@@ -647,7 +842,7 @@ function render(){
  w.innerHTML='<div class="flex split"><strong>'+itemTitle(r)+'</strong><button id="star">'+(seen[r.id]?.star?'★ 已收藏':'☆ 收藏')+'</button></div>'+
  '<div class="flex"><span class="tag">'+esc(r.topic)+'</span>'+(r.hold?'<span class="warn">待核 · 不计分</span>':'')+'</div>'+
  '<h2>'+esc(r.title)+'</h2>'+(r.id!==cylinderId&&!r.deep&&/图/.test(q.question)?'<p class="warn">题干涉及图示，请同步查看本场原卷第 '+r.num+' 题，核对尺寸、箭头和图例。</p>':'')+
- (r.deep?'<small>题目来源 · '+esc(r.deep.ref.split(/ · |。/)[0])+'。</small>':'')+'<div id="prompt">'+(r.id===cylinderId?rich(q.question.split('【')[0]+'【剖面补充】上下筒各高 30 m。')+drawing():rich(q.question))+'</div>'+
+ (r.deep?'<small>题目来源 · '+esc(r.deep.ref.split(/ · |。/)[0])+'。</small>':'')+'<div id="prompt">'+(r.id===cylinderId?rich(q.question.split('【')[0]+'【剖面补充】上下筒各高 30 m。')+drawing():r.id==='gt_case_2023_am_01'?rich(q.question.split('【')[0])+caseFigure(r.id)+'<details><summary>展开流网读图提示</summary>'+rich('【'+q.question.split('【')[1])+'</details>':rich(q.question))+'</div>'+
  '<div class="options">'+q.options.map((s,i)=>'<button data-pick="'+'ABCD'[i]+'" aria-pressed="'+(pick==='ABCD'[i])+'">'+fmt(s)+'</button>').join('')+'</div>'+
  '<div class="actions"><button id="reveal" class="primary">'+(open?'收起拆解':'查看整题拆解')+'</button><small>先选再看或直接展开 · 不写入错题本</small></div>'+
  '<div id="detail">'+(open?analysis(r):'')+'</div>'+
@@ -724,6 +919,10 @@ async function boot(){
   if(id==='gt_case_2024_pm_22'||id==='gt_case_2024_pm_19'){
    r.hold=true
    r.caution=id.endsWith('22')?'缺采空区厚度，分净跨、加长两种条件讨论。':'第一块底角在图、表中不一致，参考项按图示 16°。'
+  }
+  if(id==='gt_case_2023_am_16'||id==='gt_case_2023_am_17'){
+   r.hold=true
+   r.caution=id.endsWith('16')?'文字与图的角度冲突，按文字选 C。':'墙面连接形式缺失，按包裹端取下限才选 B。'
   }
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
