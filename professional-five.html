@@ -162,6 +162,18 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='az-2023-25/solve')return frame('变式 · 先扣外露，再与从底座外缘到螺栓中心的距离相比',
+ line('M73 32H308V76H73Z M240 12V108 M73 19V91')+line('M40 78H240V90H40Z M40 98V110H240V98M73 98V110','#c46a23')+txt(239,127,'中心')+txt(148,127,'伸入 100')+txt(48,127,'露 20')+txt(135,57,'设备底座')+txt(170,20,'100 mm'))
+ if(key==='az-2023-27/solve')return frame('一般流量范围 · 两条有色线的重叠段为 450～720 m³/h',
+ line('M18 61H307 M18 102H307','#aac9bf')+line('M19 61H157 M105 102H307','#187a68',5)+txt(89,21,'分段式')+txt(208,87,'中开式')+txt(19,49,'5')+txt(157,49,'720')+txt(104,127,'450')+txt(295,127,'1500')+line('M105 54V112M157 54V112','#cb7022',1))
+ if(key==='az-2023-29/solve')return frame('三个炉墙类型 · 第二列先看单位，最后一列为后期烟温上限',
+ line('M87 9V130 M241 9V130 M12 39H312','#8dafa7',1)+txt(46,27,'炉墙')+txt(164,27,'温升')+txt(278,27,'后期')+txt(46,63,'重型')+txt(164,63,'首日 50，后 20 ℃/d')+txt(278,63,'220 ℃')+txt(46,93,'砖砌轻型')+txt(164,93,'80 ℃/d')+txt(278,93,'160 ℃')+txt(46,123,'浇注料')+txt(164,123,'10 ℃/h')+txt(278,123,'160 ℃'))
+ if(key==='az-2023-33/solve')return frame('30 m 走道 · 仅核变式的纵向间距和端墙距离',
+ line('M12 16V65M312 16V65M12 88V135M312 88V135 M12 42H312 M12 112H312','#74a797')+dot(62,42,5)+dot(162,42,5)+dot(262,42,5)+dot(87,112,5)+dot(237,112,5)+txt(162,22,'感温 · 3 只')+txt(162,92,'感烟 · 2 只')+txt(36,62,'5')+txt(112,62,'10 m')+txt(212,62,'10 m')+txt(288,62,'5')+txt(50,133,'7.5')+txt(162,133,'15 m')+txt(274,133,'7.5'))
+ if(key==='az-2023-34/solve')return frame('查交点 · 主管固定看同列，接头不变看同行，数值均为 DN',
+ line('M110 11V133 M10 42H314 M10 88H314','#87afa3')+txt(59,28,'主管')+txt(59,70,'机械三通')+txt(59,116,'机械四通')+[80,100,125].map((d,i)=>txt(143+67*i,28,d)+txt(143+67*i,70,[40,65,80][i])+txt(143+67*i,116,[40,50,65][i])).join('')+line('M188 49H232V82H188Z','#c26d20'))
+ if(key==='az-2023-37/solve')return frame('面对插座的观察方向 · 左图三孔，右图两孔竖排',
+ line('M34 27H142V127H34Z M201 27H286V127H201Z')+line('M88 44V61 M54 91L64 106M122 91L112 106 M233 57H252M233 98H252','#175e57',5)+txt(88,19,'单相三孔')+txt(243,19,'单相两孔')+txt(112,57,'PE')+txt(60,82,'N')+txt(118,82,'L')+txt(268,61,'L')+txt(268,104,'N'))
  if(key==='az-2023-1/solve')return frame('Q235AF · 注意末尾字母的位置',
  [39,122,202,278].map((x,i)=>txt(x,37,['Q','235','A','F'][i])+line('M'+x+' 48v24')+txt(x,93,['屈服强度','强度值','质量等级','脱氧方式'][i])+txt(x,119,['标志','MPa','A 级','沸腾钢'][i])).join(''))
  if(key==='az-2023-5/solve')return frame('按教材材料举例交叉查找，产品允许温度另查',
@@ -423,6 +435,17 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'az-2023-23/0':['换算表面粗糙度 Ra','mm',.01,.08,.001,.05],
+ 'az-2023-25/0':['总长 120 mm，螺栓中心距外缘 100 mm，平垫铁外露','mm',5,36,1,20],
+ 'az-2023-27/0':['流量 600 m³/h，所需扬程','m',100,700,10,400],
+ 'az-2023-28/0':['有效输出 72 GJ，水管锅炉效率','%',72,96,1,90],
+ 'az-2023-29/0':['砖砌轻型，昨天 105 ℃，今天后期烟温','℃',110,200,1,165],
+ 'az-2023-30/0':['出口蒸汽压力，按 2025 年教材','MPa',1,5,.01,4.5],
+ 'az-2023-31/0':['铸铁省煤器工作压力','MPa',.5,2,.1,1.6],
+ 'az-2023-32/0':['仅按普通液体闪点分档','℃',25,65,.1,28],
+ 'az-2023-33/0':['走道宽 2.5 m，单排对称布置，走道长','m',15,60,1,30],
+ 'az-2023-35/0':['地下两层，建筑面积','m²',9990,10010,1,10000],
+ 'az-2023-40/0':['地下公共活动场所面积','m²',80,120,1,100],
  'az-2023-1/0':['练习单位换算，屈服强度','N/mm²',195,460,5,235],
  'az-2023-5/0':['按书中分组，热体温度','℃',200,950,10,750],
  'az-2023-12/0':['同一任务，手工焊成本','万元',1,6,.5,2],
@@ -553,6 +576,17 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='az-2023-23/0'){const r=Math.round(v*1000);s=r+' μm，按表查 '+(r>50?'大于 50':'6.3～50')+' 这一行。'}
+ if(key==='az-2023-25/0')s='外露'+(v<10||v>30?'超出':'符合')+'建议范围。向内 '+(120-v)+' mm，'+(v<20?'越过中心 '+(20-v)+' mm。':v===20?'恰到中心，未超过。':'未到中心。')
+ if(key==='az-2023-27/0')s=v+' m 水柱，按两组典型区间，'+(v<=500?'两者都在范围内。':v<=650?'仅落在分段式一组。':'两个范围都未覆盖。')
+ if(key==='az-2023-28/0')s='水管输入 '+(7200/v).toFixed(2)+' GJ，比输入 90 GJ 的火管'+(v<80?'多 ':v===80?'相差 ':'少 ')+Math.abs(90-7200/v).toFixed(2)+' GJ。'
+ if(key==='az-2023-29/0')s='升温 '+(v-105)+' ℃/d，'+(v>185?'超过日上限':'日升温未超')+'。烟温'+(v>160?'超出 '+(v-160)+' ℃。':'未超过后期上限。')
+ if(key==='az-2023-30/0')s=v.toFixed(2)+' MPa，'+(v<=2.45?'属低压。':v>=2.94&&v<=4.9?'属中压。':'不在第 168 页所列范围内，不补划分界。')
+ if(key==='az-2023-31/0')s='按表 4.2.6 计算 '+(v*1.5).toFixed(2)+' MPa。'
+ if(key==='az-2023-32/0')s=v.toFixed(1)+' ℃，按液体闪点一项归'+(v<28?'甲':v<60?'乙':'丙')+'类。'
+ if(key==='az-2023-33/0'){const a=Math.ceil(v/10),b=Math.ceil(v/15);s='仅按纵向间距，感温至少 '+a+' 只，距端墙约 '+(v/(2*a)).toFixed(2)+' m。感烟至少 '+b+' 只，距端墙约 '+(v/(2*b)).toFixed(2)+' m。'}
+ if(key==='az-2023-35/0')s=v+' m²，'+(v>10000?'面积触发此项。':'层数、面积都不触发此项，须另查其他条件。')
+ if(key==='az-2023-40/0')s=v+' m²，'+(v>100?'应按本面积条款设置疏散照明。':'面积不触发该项，其他条款另核。')
  if(key==='az-2023-1/0')s=v+' N/mm²＝'+v+' MPa＝'+(v*1000000).toLocaleString('zh-CN')+' Pa。'
  if(key==='az-2023-5/0')s=v+' ℃ 属教材的'+(v>700?'高温组，纤维质举例为硅酸铝纤维。':'中温组，纤维质举例为矿渣棉。')
  if(key==='az-2023-12/0')s='按教材比例，成本 '+(.4*v).toFixed(2)+'～'+(.5*v).toFixed(2)+' 万元，节约 '+(.5*v).toFixed(2)+'～'+(.6*v).toFixed(2)+' 万元。'
@@ -713,6 +747,15 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='az-2023-25')links.push(['GB 50231 第 4.2 节','https://gf.cabr-fire.com/m/article-56760.htm'])
+ if(x.id==='az-2023-29')links.push(['GB 50273 第 9.2 节','https://gf.cabr-fire.com/m/article-43003.htm'])
+ if(x.id==='az-2023-31')links.push(['GB 50273 第 4.4 节','https://gf.cabr-fire.com/article-42972.htm'],['锅炉水压试验表','https://gf.cabr-fire.com/article-42978.htm'])
+ if(x.id==='az-2023-32')links.push(['GB 50016 表 3.1.1','https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/zcwj/qtwj/202409/P020240914543944866457.pdf#page=30'])
+ if(x.id==='az-2023-33')links.push(['GB 50116 第 6.2.4、6.2.6 条','https://sjw.nanjing.gov.cn/tzgg/202112/P020211223643961453228.pdf#page=179'])
+ if(x.id==='az-2023-34')links.push(['GB 50261 表 5.1.11','https://pyso.newswz.cn/upload/202403/202403171045566847.pdf#page=14'])
+ if(x.id==='az-2023-35')links.push(['GB 50974 第 5.4 节','https://gf.cabr-fire.com/m/article-1172.htm'])
+ if(x.id==='az-2023-37')links.push(['GB 50303 第 20.1 节','https://gf.cabr-fire.com/m/article-19525.htm'])
+ if(x.id==='az-2023-40')links.push(['GB 55037 第 10.1.9 条对照','https://zfcxjw.cq.gov.cn/zwxx_166/gsgg/202511/P020251111333057747861.pdf#page=27'])
  if(x.id==='jd_past_2023_31'&&n===2)links.push(['跨缝做法 · 公开设计实例','https://zfjsj.quanzhou.gov.cn/xygl/wjtz_48385/202004/W020200507631015049825.pdf#page=43'])
  if(x.id==='jd_past_2023_32'&&n===1)links.push(['国家能源局答复','https://ynb.nea.gov.cn/hdhy/lyxd/202511/t20251120_290804.html'],['住建部通知','https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_236168.html'])
  if(x.id==='jd_past_2023_32'&&n===4)links.push(['锅炉机组标准替代记录','https://std.samr.gov.cn/hb/search/stdHBDetailed?id=AC7E22E625F3A201E05397BE0A0A53F2'])
