@@ -161,6 +161,16 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='jd_past_2024_31/2')return frame('机房辨识 · 先看哪只轮与主机相联，再找独立的超速保护装置',
+  line('M10 100H314 M23 100V85H158V100 M36 85V32H82V85 M72 58H111 M111 30a28 28 0 1 0 .1 0 M224 100V72H256V100 M240 47a14 14 0 1 0 .1 0')+line('M79 105V58a32 32 0 0 1 64 0V105 M223 106V61a17 17 0 0 1 34 0V106','#c65b21')+txt(53,22,'主机')+txt(111,63,'①')+txt(240,66,'②')+txt(111,126,'曳引轮')+txt(240,126,'限速器'))
+ if(key==='jd_past_2024_32/3')return frame('塔顶俯视 · 测点一不动，将第二条观测线转到垂直方向',
+  line('M102 17V110H274 M102 93H119V110')+line('M102 110L151 25 M158 110Q158 77 130 62','#b95e24')+dot(102,17)+dot(102,110)+dot(274,110)+txt(53,21,'调整后')+txt(201,31,'原测点二')+txt(181,88,'60°')+txt(67,97,'90°')+txt(102,132,'塔心')+txt(275,132,'测点一'))
+ if(key==='jd_past_2024_33/1')return frame('俯视单侧履带 · 短边沿行进方向累计，五块只够 11 m',
+  Array.from({length:7},(_,i)=>line('M'+(30+i*44)+' 25v92')).join('')+line('M30 25H294 M30 117H294 M12 71H312 M304 66L312 71L304 76')+line('M42 56H281.5V86H42Z','#ba5523',3)+txt(161,17,'6 块 × 2.2 m ＝ 13.2 m')+txt(162,136,'履带长 11.975 m，中心线重合'))
+ if(key==='jd_past_2024_34/4')return frame('沿动力传递路径读图 · 在齿轮座内检查两齿啮合间隙',
+  line('M10 56H68V106H10Z M68 81H124 M124 36H192V122H124Z M192 59H276 M192 99H276 M276 40H312V116H276Z')+line('M158 39a20 20 0 1 0 .1 0 M158 79a20 20 0 1 0 .1 0','#c36423')+txt(39,86,'电机')+txt(96,73,'①')+txt(158,24,'② 齿轮座')+txt(234,48,'③ 传动轴')+txt(294,83,'轧辊')+txt(158,64,'上')+txt(158,104,'下'))
+ if(key==='jd_past_2024_35/4')return frame('按人数复核 · 即使生产人员离开，四名检测人员仍超过三人',
+  line('M13 28H311V116H13Z M226 28V116')+Array.from({length:5},(_,i)=>{const x=42+49*i+(i===4?30:0);return dot(x,51,7)+line('M'+x+' 61v20l-9 12m9 -12l9 12m-23 -24h28',i===4?'#bf6426':'#187a68',3)}).join('')+txt(117,19,'检测组')+txt(268,19,'生产岗')+txt(162,135,'另核生产状态及每人的着装'))
  if(key==='jd_past_2024_3/0')return frame('识别量距起点 · 图中水平距离从基础外缘量取',
   line('M8 81H315 M20 81V101H98V81 M27 81L55 9H65L90 81 M41 43H79L27 81 M41 43L90 81')+line('M98 81V125 M259 24V125 M98 112H259 M105 108L98 112L105 116 M252 108L259 112L252 116','#bc5823')+
   txt(59,122,'基础')+txt(260,16,'拟取土位置')+txt(177,133,'选项给定距离'))
@@ -309,6 +319,14 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'jd_past_2024_31/3':['200 mm 厚墙内埋深','mm',50,170,5,90],
+ 'jd_past_2024_32/2':['实测孔中心圆直径减设计值','mm',-5,5,.5,2],
+ 'jd_past_2024_32/3':['71 m 塔垂直偏差','mm',20,75,1,55],
+ 'jd_past_2024_33/1':['单条履带接地长度','mm',8800,15400,25,11975],
+ 'jd_past_2024_33/2':['工况表额定起重量','t',150,250,5,225],
+ 'jd_past_2024_34/5':['75% 转速档运行时间','h',1,3,.25,2],
+ 'jd_past_2024_35/4':['240 m³ 房间送风量','m³/h',2400,9600,240,7200],
+ 'jd_past_2024_35/5':['末端年用电','万 kWh',0,24,1,8],
  'case-251/9':['开工推迟天数','天',0,10,1,5],
  'case-251/15':['分包日违约金','元/天',500,6000,100,3500],
  'case-252/3':['首年实际现金股利','万元',0,30,.1,20],
@@ -363,6 +381,14 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='jd_past_2024_31/3')s=(v<75?'未达到 75 mm 下限。':'达到 75 mm 下限。')+(v<120?'距越过墙中心 20 mm 的目标还差 '+(120-v)+' mm。':'已达 120 mm，仍需报验。')
+ if(key==='jd_past_2024_32/2')s='偏差绝对值 '+Math.abs(v)+' mm，'+(Math.abs(v)<=2?'本项合格。':'超限 '+(Math.abs(v)-2)+' mm。')
+ if(key==='jd_past_2024_32/3')s='限值取 71 和 50 mm 中较小值。'+(v<=50?'尚余 '+(50-v)+' mm。':'超出 '+(v-50)+' mm。')
+ if(key==='jd_past_2024_33/1')s='单侧至少 '+Math.ceil(v/2200)+' 块，两侧共 '+(2*Math.ceil(v/2200))+' 块。单侧总长比接地长度多 '+(Math.ceil(v/2200)*2200-v)+' mm。仅核覆盖长度。'
+ if(key==='jd_past_2024_33/2')s='同口径 180 t 负荷率为 '+(18000/v).toFixed(2)+'%。'+(v<180?'超出表列能力。':'继续核对工作半径、净距及专项限值。')
+ if(key==='jd_past_2024_34/5')s='另三档各 2 h，合计 '+(6+v)+' h。'+(v<2?'本档缺 '+(2-v)+' h。':'本档达到最低时长。')
+ if(key==='jd_past_2024_35/4')s='送风换气次数为 '+v/240+' 次/h。压差仍需单测。'
+ if(key==='jd_past_2024_35/5')s='补入输配和末端后共 '+(92+v)+' 万 kWh，漏计部分占完整值 '+(100*(12+v)/(92+v)).toFixed(2)+'%。'
  if(key==='case-251/9'){
   const d=30-v,h=10*v/d
   s='可用 '+d+' 天，需补 '+100*v+' m²，平均每人每日延时 '+h.toFixed(3)+' 小时。'+(h>4?'超过卷设 4 小时上限。':'未超过卷设上限。')
@@ -443,6 +469,9 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='jd_past_2024_32'&&n===1)links.push(['电子招标投标办法 · 第 26～27 条','https://www.miit.gov.cn/cms_files/filemanager/oldfile/miit/n1146285/n1146352/n3054355/n3057254/n3057264/c3554767/part/3554768.pdf#page=7'])
+ if(x.id==='jd_past_2024_33'&&n===3)links.push(['天津地方标准 · 同类保护对照','https://jtys.tj.gov.cn/ZWXX2900/TZGG2982/202101/W020210111437932834446.pdf#page=24'])
+ if(x.id==='jd_past_2024_34'&&n===1)links.push(['新疆住建厅 · 业绩表','https://zjt.xinjiang.gov.cn/xjzjt/uploads/20221219120238qm4mkrk1li0.pdf#page=9'])
  if(x.id==='jd_past_2024_3')links.push(['国家发展改革委 · 实施细则第十二条','https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20319'])
  if(x.id==='jd_past_2024_14')links.push(['市场监管总局 · 特种设备安全法第二十二条','https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html'])
  if(x.id==='jd_past_2025_33'&&n===2)links.push(['节能验收第 10.2.2 条对照','https://www.qingdao.gov.cn/zwgk/xxgk/cxjs/gkml/gwfg/202010/t20201018_449041.shtml'])
