@@ -162,6 +162,14 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='jd_past_2022b_1/solve')return frame('两端偏低量不同。橙线为目标标高，斜度仅示意，数字单位 mm。',line('M15 42H309','#b75e22')+line('M34 77L288 53M34 77V105H288V53M16 105H308')+txt(46,27,'左低 3')+txt(270,27,'右低 1')+txt(161,91,'刚性底座')+txt(162,130,'同升 1 后仍差 2'))
+ if(key==='jd_past_2022b_2/solve')return frame('达标时点早于同温稳定时点，能计入观察期的是后一段。',line('M23 67H300','#76928e')+line('M100 67H290','#b46124',6)+[24,100,214,290].map((a,i)=>dot(a,67)+txt(a,93,[8,10,13,15][i]+' 时')).join('')+txt(39,52,'达标')+txt(102,52,'同温')+txt(218,52,'已稳 3 h')+txt(198,126,'10 时至 15 时满 5 h'))
+ if(key==='jd_past_2022b_6/solve')return frame('塔式光热的能量路径。左侧两组定日镜把光送向塔顶，右侧从工质换热进入做功环节。',line('M24 94l28 -12M118 82l28 12M78 114V39H94V114M60 114H111M73 24h26v15H73z')+line('M16 30L38 88L74 34M154 30L132 88L98 34','#ba652c')+txt(85,16,'吸热器')+txt(85,134,'两侧定日镜')+line('M103 31H187l-7 -5m7 5l-7 5M235 45V91l-5 -7m5 7l5 -7')+txt(235,35,'换热器')+txt(268,74,'蒸汽')+txt(235,113,'汽轮发电机'))
+ if(key==='jd_past_2022b_11/solve')return frame('两条取压线跨过滤网，开关比较的是上游减下游。',line('M21 74H302M21 114H302M154 74V114M166 74V114M91 87V31H126M232 87V31H198M126 14H198V48H126z')+dot(91,87)+dot(232,87)+line('M30 94H61l-6 -4m6 4l-6 4M274 94H302l-6 -4m6 4l-6 4','#b76224')+txt(162,36,'差压开关')+txt(107,106,'420 Pa')+txt(220,106,'260 Pa')+txt(161,134,'过滤网'))
+ if(key==='jd_past_2022b_13/solve')return frame('这里只核对端灯之间的间距。4 跨共 5 盏灯，两端已有，故补 3 盏。',line('M25 68H299M25 48V98M299 48V98')+Array.from({length:5},(_,i)=>dot(25+i*68.5,68,5)+(i<4?txt(59+i*68.5,53,'5.5 m'):'')).join('')+txt(160,22,'两端灯相距 22 m')+txt(27,119,'端灯')+txt(296,119,'端灯')+txt(162,101,'中间补 3 盏'))
+ if(key==='jd_past_2022b_18/solve')return frame('现场管理人员在两次交底中身份不同。题问下半行的第三方签字。',txt(70,25,'编制人或技术负责人')+line('M139 21H180l-6 -4m6 4l-6 4M247 35V53H70V73l-5 -6m5 6l5 -6')+txt(248,25,'现场管理人员')+txt(70,92,'现场管理人员')+line('M135 88H186l-6 -4m6 4l-6 4','#b76224')+txt(248,92,'作业人员')+txt(162,125,'双方＋项目专职安全生产管理人员'))
+ if(key==='jd_past_2022b_23/solve')return frame('横向放大示意。两个方向的偏移量应分别观察，图中只画一个方向。',line('M34 119H185M92 119V23H140M85 23H35V119','#8caaa0')+line('M92 119L140 23','#b46229',3)+dot(92,119)+dot(140,23)+txt(115,15,'4 mm')+txt(61,74,'8 m')+txt(153,74,'柱轴')+txt(239,58,'偏移 ÷ 高度')+txt(239,84,'4 ÷ 8000')+txt(239,110,'＝ 0.5‰'))
+ if(key==='jd_past_2022b_28/solve')return frame('同一用电工程，不同阶段回答的问题不同。下行为新版规则第 21 条高压用户申请资料之一。',txt(162,20,'旧题 · 立项意向')+line('M9 34H315V66H9zM110 34V66M211 34V66')+txt(60,55,'供电可能性')+txt(160,55,'用电容量')+txt(263,55,'供电条件')+line('M160 73V97l-5 -6m5 6l5 -6','#ba6320')+txt(162,123,'新装或增容申请 · 用电设备清单'))
  if(key==='case-221/2')return frame('运营年对照。第 6 年按整年折旧，第 7 年才增产，第 8 年起无补贴。金额为万元。',
  line('M8 33H315M94 9V133M164 9V133M234 9V133','#9aaea9',1)+[['运营年','6','7','8～10'],['年折旧','425.60','425.60','425.60'],['营业收入','920','1104','1104'],['购置进项','60','0','0'],['专项补贴','0','100','0']].map((arr,i)=>arr.map((c,k)=>txt([48,129,199,273][k],23+26*i,c)).join('')).join(''))
  if(key==='case-222/2')return frame('按降本金额排序，单位万元。E 的当前成本虽小于 C，降本潜力却更大。',
@@ -592,6 +600,15 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'jd_past_2022b_1/0':['两端共同抬高','mm',0,5,.5,1],
+ 'jd_past_2022b_2/0':['同温稳定开始','时',8,15,1,10],
+ 'jd_past_2022b_4/0':['一般气压题设计压力','MPa',.1,1,.05,.6],
+ 'jd_past_2022b_5/0':['另有外露 4 扣','个',0,10,1,5],
+ 'jd_past_2022b_8/0':['硬质保温设计温度','℃',300,400,1,350],
+ 'jd_past_2022b_10/0':['单盏质量','kg',5,120,1,100],
+ 'jd_past_2022b_11/0':['网前表压','Pa',300,550,5,420],
+ 'jd_past_2022b_13/0':['两端灯距离','m',7,42,1,22],
+ 'jd_past_2022b_23/0':['8 m 柱顶单向偏移','mm',0,16,1,4],
  'case-221/2':['第 7 年应税补贴','万元',0,200,10,100],
  'case-221/3':['五年内补贴总额','万元',0,200,10,100],
  'case-221/4':['流动资金降幅','%',0,50,1,30],
@@ -844,6 +861,15 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='jd_past_2022b_1/0')s='相对目标标高，左 '+(v-3)+' mm，右 '+(v-1)+' mm。两端始终差 2 mm。'
+ if(key==='jd_past_2022b_2/0')s='同温稳定开始于 '+v+' 时，最早 '+(v+5)+' 时满 5 h。'
+ if(key==='jd_past_2022b_4/0')s='已指定一般气压试验，按教材倍数算 '+v+'×1.15＝'+(v*1.15).toFixed(4)+' MPa。'
+ if(key==='jd_past_2022b_5/0')s='另有 6 个露 1 扣，共占 '+(6+v)+'%，'+(6+v>10?'超过限额。':'没有超过该限额。')
+ if(key==='jd_past_2022b_8/0')s=v+' ℃ 时，按本页建议宽度取 '+(v>=350?25:20)+' mm。'
+ if(key==='jd_past_2022b_10/0')s=v+' kg，'+(v<=10?'不触发本款质量条件。':'五倍重量相当于 '+(5*v)+' kg 的重力，约 '+(v*5*.00981).toFixed(3)+' kN。')
+ if(key==='jd_past_2022b_11/0')s='网后 260 Pa，压差 '+(v-260)+' Pa，'+(v-260>=180?'达到':'尚未达到')+'示例报警值。'
+ if(key==='jd_past_2022b_13/0')s='间距条件下至少 '+Math.ceil(v/7)+' 跨，补 '+(Math.ceil(v/7)-1)+' 盏，均分每跨 '+(v/Math.ceil(v/7)).toFixed(2)+' m。'
+ if(key==='jd_past_2022b_23/0')s='偏移 '+v+' mm，该方向偏差比 '+(v/8).toFixed(3)+'‰。'
  if(key==='case-221/2')s='补贴 '+v+' 万元，第 7 年增值税仍为 121.92 万元，所得税 '+(98.44+.25*v).toFixed(2)+' 万元。'
  if(key==='case-221/3')s='两税增收 '+(82.17+.25*v).toFixed(2)+' 万元，扣补贴后财政净变化 '+(82.17-.75*v).toFixed(2)+' 万元。'
  if(key==='case-221/4')s='释放 '+(2*v)+' 万元，增量投资 '+(800-2*v)+' 万元，收益率 '+(7024/(800-2*v)).toFixed(2)+'%。'
@@ -1134,6 +1160,16 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='jd_past_2022b_3')links.push(['识别色标准替代信息','https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D792C4D3A7E05397BE0A0AB82A'],['GB 2894 表 2','https://www.bstcgw.com/wp-content/uploads/2025/11/GB2894-2025%E3%80%8A%E5%AE%89%E5%85%A8%E8%89%B2%E5%92%8C%E5%AE%89%E5%85%A8%E6%A0%87%E5%BF%97%E3%80%8B.pdf#page=14'])
+ if(x.id==='jd_past_2022b_4')links.push(['GB 50093 第 8.7 节','https://gf.cabr-fire.com/m/article-61544.htm'])
+ if(x.id==='jd_past_2022b_5')links.push(['GB 50205 组装条款','https://jjc.imau.edu.cn/__local/4/D3/3F/2C16000E43694B83F01AD995C53_97DA1A26_815ADE.pdf#page=60'])
+ if(x.id==='jd_past_2022b_10')links.push(['GB 50303 题用原文','https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&bookID=61065&isEnterprise=Y'])
+ if(x.id==='jd_past_2022b_14')links.push(['GB 50084 第 2.1 节','https://gf.cabr-fire.com/article-25856.htm'])
+ if(x.id==='jd_past_2022b_18')links.push(['危大工程规定第 15 条','https://www.mohurd.gov.cn/gongkai/zhengce/gzk/art/2022/art_17337_763794.html'])
+ if(x.id==='jd_past_2022b_24')links.push(['重要地锚试拉条文摘录','https://sjw.nanjing.gov.cn/gdzsj/zcfg/bmgz/202310/P020231026588202682282.pdf#page=50'])
+ if(x.id==='jd_past_2022b_28')links.push(['旧第 18 条','https://zfxxgk.ndrc.gov.cn/upload/images/20231/20231231504827.pdf#page=7'],['2024 年新规','https://www.ndrc.gov.cn/xxgk/zcfb/fzggwl/202403/P020240315319888305936.pdf'])
+ if(x.id==='jd_past_2022b_29')links.push(['特种设备安全法','https://www.samr.gov.cn/tzsbj/zcfg/flfg/art/2019/art_39715c5a62f64e32aa522fcc2afd6298.html'],['目录参数','https://www.als.gov.cn/attach/0/ce7a012f69a74cb79567cd4020c8ca9f.pdf#page=1'])
+ if(x.id==='jd_past_2022b_30')for(let p of [19,22])links.push([p===19?'GB/T 50252 第 6 章':'分部工程表 C','https://pro5323b5d3-pic11.ysjianzhan.cn/upload/1GB-T50252-2018GYAZGCSGZLYSTYBZ.pdf#page='+p])
  if(x.id==='case-223'&&n<=3)links.push(['招标投标法实施条例','https://scjgj.beijing.gov.cn/cxfw/flfgcxfw/swl/202006/t20200619_1929151.html'])
  if(x.id==='case-223'&&n===3)links.push(['招标投标法第 46 条','https://jsj.xlgl.gov.cn/jsj/zwgk/tzgg/2024091915575288065/2024091915541989847.pdf#page=6'])
  if(x.id==='case-223'&&n===4)links.push(['建标〔2013〕44 号','https://jsj.yueyang.gov.cn/54027/54028/54044/54179/content_1405999.html'])
