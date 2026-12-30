@@ -162,6 +162,15 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='jd_past_2022b_31/3')return frame('横轴为安全系数。左线 5 是系挂下限，右线 6 是捆绑下限。判断须按实际使用方式。',line('M68 111H296M123 18V115M178 18V115','#91aaa5',1)+[5.44,5.56,7.79].map((v,i)=>{let a=68+55*(v-4),y=29+i*32;return txt(33,y+4,['Φ136','Φ90','Φ60'][i])+line('M68 '+y+'H'+a,v<6?'#bb6023':'#167d6d',6)+txt(a+23,y+4,v.toFixed(2))}).join('')+txt(123,132,'5')+txt(178,132,'6'))
+ if(key==='jd_past_2022b_31/5')return frame('俯视简图。左座受热向左移动，锚栓固定在基础上，故相对长孔向右移动。原图右侧行程不足。',line('M22 35H133V113H22zM206 35H296V113H206zM133 75H206')+[55,92].map(y=>line('M48 '+(y-7)+'h59a7 7 0 0 1 0 14H48a7 7 0 0 1 0 -14z')+dot(105,y,5)+dot(250,y,5)).join('')+line('M100 74H41l7 -5m-7 5l7 5','#bb6124',3)+txt(78,22,'滑动座')+txt(248,22,'固定座')+txt(164,132,'圆点代表地脚螺栓'))
+ if(key==='jd_past_2022b_32/2')return frame('按 233 卷表 1 编号。灰色轮廓表示 200 m 上限，第二盘实购 170 m 即可。',[[[2,100],[4,100]],[[1,60],[3,60],[5,50]]].map((row,i)=>{let a=12,y=28+63*i;return line('M12 '+y+'h300v34H12z','#789e96',1)+txt(74,y-9,i?'第二盘 170 m':'第一盘 200 m')+row.map(([k,n])=>{let l=a;a+=n*1.5;return line('M'+l+' '+(y+31)+'h'+(1.5*n-2),k%2?'#bd6932':'#187c6a',4)+txt((l+a)/2,y+21,'①②③④⑤'[k-1]+' '+n+' m')+(l===12?'':line('M'+l+' '+y+'v34','#80a19c',1))}).join('')}).join(''))
+ if(key==='jd_past_2022b_33/3')return frame('按原题简化标出三处支承。中部应允许轴向移动并落实导向，右支架的着力点应与减振台座协调。',line('M10 54H61l5 -9 7 18 7 -18 7 18 7 -18 6 9H254M34 54V91h-14h28M135 54V91h-14h28M218 54V91h-14h28M254 34h57v40h-57zM247 75h69v9h-69zM198 91h118v9H198z')+txt(80,29,'波纹补偿器')+txt(283,59,'泵')+txt(35,115,'固定')+txt(135,115,'原固定')+txt(256,118,'下部基础')+line('M119 74H151l-6 -4m6 4l-6 4M119 74l6 -4m-6 4l6 4M218 87V81H246l-6 -4m6 4l-6 4','#b9581c'))
+ if(key==='jd_past_2022b_34/1')return frame('局部放大短边两侧的余量。居中时两侧只有 425 mm，按题解各需 500 mm。',line('M12 32H312V101H12zM44 44H280V89H44z')+txt(162,21,'洞口宽 4000 mm')+txt(162,71,'蓄水槽宽 3150 mm')+line('M14 68H42M282 68H310M28 69V113M296 69V113','#bd6527',2)+txt(37,132,'425 mm')+txt(287,132,'425 mm'))
+ if(key==='jd_past_2022b_34/2')return frame('5 月 6～13 日，按一台吊车、整天连续作业。先让蓄水槽通过，锅炉最后就位。',Array.from({length:8},(_,i)=>txt(71+33*i,24,6+i)).join('')+[['原排',[[2,'干变'],[2,'冷机'],[1,'炉'],[3,'蓄水槽']]],['调整',[[2,'干变'],[3,'蓄水槽'],[2,'冷机'],[1,'炉']]]].map(([label,r],i)=>{let a=55,y=52+53*i;return txt(27,y+4,label)+r.map(([d,n])=>{let l=a;a+=33*d;return line('M'+l+' '+(y-15)+'h'+(33*d-2)+'v30H'+l+'z',n==='炉'?'#b75e23':'#528c83',1.5)+txt((l+a)/2,y+5,n)}).join('')}).join(''))
+ if(key==='jd_past_2022b_34/5')return frame('仅示意对上游端子的依赖。上图中间端子故障会影响下游，下图各点不互相转供。',txt(43,33,'原图')+txt(43,98,'分支')+line('M77 28H185M207 28H288M77 86H288M105 86V112M196 86V112M288 86V112')+line('M190 22l12 12m0 -12l-12 12','#bd6025',3)+[105,196,288].map((x,i)=>dot(x,86)+dot(x,112,5)+txt(x,55,'插座'+(i+1))+(i===1?'':dot(x,28,5))).join(''))
+ if(key==='jd_past_2022b_35/1')return frame('图 3 示意。来水从右到左，橙线对应图中朝向球体的突出端。上部的限位杆与法兰紧固件要分开检查。',line('M18 68H87V41H99V119H87V97H18M306 68H237V41H225V119H237V97H306M99 68Q162 39 225 68M99 97Q162 143 225 97M71 47H253M80 40h7v14h-7zM237 40h7v14h-7z')+txt(162,27,'限位杆')+txt(162,87,'橡胶体')+line('M250 59H203m47 48H203M301 83H256l7 -5m-7 5l7 5','#b95c21',3)+txt(271,132,'上游'))
+ if(key==='jd_past_2022b_35/3')return frame('将三笔金额都换成万元，分别从已完预算向计划预算、实际费用作比较。',line('M30 71H291M30 50V92M187 50V92M291 50V92')+txt(32,41,'EV 9')+txt(185,41,'PV 10.8')+txt(285,41,'AC 12')+line('M30 60H187M30 82H291','#bf692a',3)+txt(113,19,'差 1.8')+txt(160,112,'差 3.0'))
  if(key==='jd_past_2022b_1/solve')return frame('两端偏低量不同。橙线为目标标高，斜度仅示意，数字单位 mm。',line('M15 42H309','#b75e22')+line('M34 77L288 53M34 77V105H288V53M16 105H308')+txt(46,27,'左低 3')+txt(270,27,'右低 1')+txt(161,91,'刚性底座')+txt(162,130,'同升 1 后仍差 2'))
  if(key==='jd_past_2022b_2/solve')return frame('达标时点早于同温稳定时点，能计入观察期的是后一段。',line('M23 67H300','#76928e')+line('M100 67H290','#b46124',6)+[24,100,214,290].map((a,i)=>dot(a,67)+txt(a,93,[8,10,13,15][i]+' 时')).join('')+txt(39,52,'达标')+txt(102,52,'同温')+txt(218,52,'已稳 3 h')+txt(198,126,'10 时至 15 时满 5 h'))
  if(key==='jd_past_2022b_6/solve')return frame('塔式光热的能量路径。左侧两组定日镜把光送向塔顶，右侧从工质换热进入做功环节。',line('M24 94l28 -12M118 82l28 12M78 114V39H94V114M60 114H111M73 24h26v15H73z')+line('M16 30L38 88L74 34M154 30L132 88L98 34','#ba652c')+txt(85,16,'吸热器')+txt(85,134,'两侧定日镜')+line('M103 31H187l-7 -5m7 5l-7 5M235 45V91l-5 -7m5 7l5 -7')+txt(235,35,'换热器')+txt(268,74,'蒸汽')+txt(235,113,'汽轮发电机'))
@@ -600,6 +609,12 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'jd_past_2022b_31/3':['某绳扣安全系数','',4,8,.01,5.56],
+ 'jd_past_2022b_32/2':['单盘长度上限','m',150,220,5,200],
+ 'jd_past_2022b_33/4':['重新稳定的时点','时',8,18,.5,11],
+ 'jd_past_2022b_34/1':['每侧要求净距','mm',250,600,25,500],
+ 'jd_past_2022b_34/2':['可开始吊槽日','日',7,13,1,8],
+ 'jd_past_2022b_35/3':['支付中未计入已完成本的预付','万元',0,6,.5,2],
  'jd_past_2022b_1/0':['两端共同抬高','mm',0,5,.5,1],
  'jd_past_2022b_2/0':['同温稳定开始','时',8,15,1,10],
  'jd_past_2022b_4/0':['一般气压题设计压力','MPa',.1,1,.05,.6],
@@ -861,6 +876,12 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='jd_past_2022b_31/3')s='系数 '+v.toFixed(2)+'，按题设系挂门槛'+(v>=5?'达到':'不足')+'，捆绑门槛'+(v>=6?'达到':'不足')+'。'
+ if(key==='jd_past_2022b_32/2')s='长度上限 '+v+' m，'+(v>=200?'最少 2 盘，200＋170。':v>=160?'最少 3 盘，160＋160＋50。':'最少 3 盘，150＋120＋100。')
+ if(key==='jd_past_2022b_33/4')s='若水质一直稳定，最早 '+Math.floor(v+2)+' 时'+(v%1?' 30 分':'整')+'满足连续 2 h 条件。'
+ if(key==='jd_past_2022b_34/1')s='需要净宽 '+(3150+2*v)+' mm。短边'+(v>425?'欠 '+(2*v-850):'剩 '+(850-2*v))+' mm。'
+ if(key==='jd_past_2022b_34/2'){let a=Math.max(8,v);s='拟从 '+v+' 日起，受干变结束时间约束，实际 '+a+' 日起吊槽，'+(a+5)+' 日吊锅炉，'+(a+6)+' 日退场。'}
+ if(key==='jd_past_2022b_35/3')s='AC＝'+(12-v)+' 万元，CV＝'+(v-3)+' 万元，CPI＝'+(9/(12-v)).toFixed(2)+'，SV 仍为 −1.8 万元。'
  if(key==='jd_past_2022b_1/0')s='相对目标标高，左 '+(v-3)+' mm，右 '+(v-1)+' mm。两端始终差 2 mm。'
  if(key==='jd_past_2022b_2/0')s='同温稳定开始于 '+v+' 时，最早 '+(v+5)+' 时满 5 h。'
  if(key==='jd_past_2022b_4/0')s='已指定一般气压试验，按教材倍数算 '+v+'×1.15＝'+(v*1.15).toFixed(4)+' MPa。'
@@ -1160,6 +1181,12 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='jd_past_2022b_31'&&n===1)links.push(['市场监管总局公告注八','https://www.samr.gov.cn/tzsbj/dtzb/gzdt/art/2021/art_ab36c6d55fde4d7daf8264578997607e.html'])
+ if(x.id==='jd_past_2022b_31'&&n===2)links.push(['危大工程管理规定','https://www.mohurd.gov.cn/gongkai/zhengce/gzk/art/2022/art_17337_763794.html'],['意见反馈','https://zfcj.gz.gov.cn/attachment/7/7327/7327267/2579523.pdf#page=197'])
+ if(x.id==='jd_past_2022b_32'&&n===4)links.push(['危险废物名录','https://www.mee.gov.cn/gzk/gz/202411/P020241129561743755927.pdf#page=9'])
+ if(x.id==='jd_past_2022b_33'&&n===4)links.push(['GB 50243 第 9.2 节','https://www.jianbiaoku.com/webarbs/book/117/3120276.shtml'])
+ if(x.id==='jd_past_2022b_34'&&n===5)links.push(['GB 50303 第 20.1.3 条','https://gf.cabr-fire.com/m/article-19525.htm'])
+ if(x.id==='jd_past_2022b_35'&&n===4)links.push(['工程建设工法管理办法','https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201407/t20140716_781396.html'])
  if(x.id==='jd_past_2022b_3')links.push(['识别色标准替代信息','https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D792C4D3A7E05397BE0A0AB82A'],['GB 2894 表 2','https://www.bstcgw.com/wp-content/uploads/2025/11/GB2894-2025%E3%80%8A%E5%AE%89%E5%85%A8%E8%89%B2%E5%92%8C%E5%AE%89%E5%85%A8%E6%A0%87%E5%BF%97%E3%80%8B.pdf#page=14'])
  if(x.id==='jd_past_2022b_4')links.push(['GB 50093 第 8.7 节','https://gf.cabr-fire.com/m/article-61544.htm'])
  if(x.id==='jd_past_2022b_5')links.push(['GB 50205 组装条款','https://jjc.imau.edu.cn/__local/4/D3/3F/2C16000E43694B83F01AD995C53_97DA1A26_815ADE.pdf#page=60'])
