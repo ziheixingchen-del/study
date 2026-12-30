@@ -162,6 +162,15 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='az-2022-81/solve')return frame('只选同时具备两项能力的单体。图中断路器按配有相应保护考虑。',
+ line('M13 37H310M107 10V132M209 10V132','#98acaa',1)+txt(58,26,'元件')+txt(158,26,'通断负荷')+txt(259,26,'开断短路')+['隔离开关','负荷开关','熔断器','断路器'].map((s,i)=>txt(58,55+i*24,s)+txt(158,55+i*24,i%2?'能':'—')+txt(259,55+i*24,i>1?'能':'—')).join(''))
+ if(key==='az-2022-83/solve')return frame('两条支路并在同一对端点上。按等截面纯电阻模型，短支路承担更多电流。',
+ line('M6 71H50V34H274V71H318M50 71V105H274V71')+dot(50,71)+dot(274,71)+line('M137 29l8 5 -8 5M137 100l8 5 -8 5','#bd642c')+txt(161,22,'40 m · 60 A')+txt(161,128,'60 m · 40 A')+txt(162,76,'合计 100 A'))
+ if(key==='az-2022-88/solve')return frame('百分率部分单列。只观察一次进楼、两个终端的节点预留合计。',line('M33 70H290M114 34V110','#6c9087')+dot(33,70)+dot(114,70)+dot(290,70)+txt(34,55,'终端')+txt(114,23,'进楼')+txt(288,55,'终端')+txt(34,93,'1.5 m')+txt(144,93,'2 m')+txt(286,93,'1.5 m')+txt(164,130,'节点合计 5 m'))
+ if(key==='az-2022-89/solve')return frame('沿下支路返回的 77 cm 是反馈。经过比较点的向右箭头才表示偏差。',
+ line('M15 52H85M76 47l9 5 -9 5M112 52H182M173 47l9 5 -9 5M182 30H265V73H182zM265 52H307')+line('M285 52V109H98V66M93 74l5 -8 5 8','#b45f21')+dot(285,52)+line('M98 39a13 13 0 1 0 .1 0')+txt(98,57,'差')+txt(48,35,'给定 80')+txt(148,35,'偏差 3')+txt(224,57,'控制与对象')+txt(186,131,'反馈 77 cm'))
+ if(key==='az-2022-93/solve')return frame('以终端为观察点。最容易记反的是两档音频口数量。',line('M126 10H198V132H126zM72 41H126l-7 -5m7 5l-7 5M198 41H253l-7 -5m7 5l-7 5M72 103H126l-7 -5m7 5l-7 5M198 103H253l-7 -5m7 5l-7 5')+txt(162,77,'终端')+txt(39,45,'摄像机')+txt(39,107,'话筒')+txt(285,45,'显示器')+txt(285,107,'扬声器')+txt(95,29,'3～5')+txt(226,29,'3～5')+txt(95,91,'2～4')+txt(226,91,'1～2'))
+ if(key==='az-2022-96/solve')return frame('左侧四路同时汇入一屏，右侧将同一内容送往四屏。字母代表画面内容。',[0,1].map(i=>{let a=i?183:23,b=a+60;return [0,1,2,3].map(n=>{let y=19+26*n;return txt(i?b+58:a,y+5,i?'甲':'甲乙丙丁'[n])+line(i?'M'+(a+13)+' 58L'+(b+45)+' '+y:'M'+(a+13)+' '+y+'L'+b+' 58')}).join('')+(i?txt(a,63,'甲'):line('M83 30h60v56H83zM113 30V86M83 58h60')+txt(98,49,'甲')+txt(128,49,'乙')+txt(98,78,'丙')+txt(128,78,'丁'))+txt(a+58,130,i?'一路分配':'多画面合成')}).join(''))
  if(key==='az-2022-61/solve')return frame('先提到同一个屋顶箱，再送分区减压箱。低区用水也绕经最高点。',
  line('M22 114H54V22H111M111 7H215V37H111zM215 22H266V59h-52m52 0v54h-52M108 45H214V73H108zM108 99H214V127H108z')+line('M49 78l5 -7 5 7M228 54l-7 5 7 5M228 108l-7 5 7 5','#b65820')+txt(162,27,'屋顶总水箱')+txt(161,64,'上区减压箱')+txt(161,118,'下区减压箱')+txt(52,133,'底层泵'))
  if(key==='az-2022-62/solve')return frame('仅限题述车间。适宜栏的列表上限与某个实际温度能否使用要分开判断。',
@@ -574,6 +583,14 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'az-2022-82/0':['N 线回流','mA',1910,2000,5,1980],
+ 'az-2022-83/0':['第一支路长度','m',10,100,5,40],
+ 'az-2022-85/0':['半分钟脉冲数','个',300,1800,30,900],
+ 'az-2022-88/0':['终端头','个',1,6,1,2],
+ 'az-2022-89/0':['反馈液位','cm',60,100,1,77],
+ 'az-2022-91/0':['30 秒液位升高','cm',0,24,1,6],
+ 'az-2022-95/0':['允许张力','N',1200,2000,25,1500],
+ 'az-2022-99/0':['原功率因数','',0.5,1,0.05,0.8],
  'az-2022-61/0':['水量 10 m³，屋顶高 80 m，低区提升高度','m',5,75,5,20],
  'az-2022-62/0':['热水给定温度','℃',70,140,1,90],
  'az-2022-63/0':['只按原表面积条件，楼层面积','m²',1000,6000,100,3200],
@@ -806,6 +823,14 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='az-2022-82/0')s='流出 2000 mA，测得差值 '+(2000-v)+' mA。漏算中性线始终会误读为 2000 mA。'
+ if(key==='az-2022-83/0')s='另一支路 60 m。第一支路 '+(6000/(v+60)).toFixed(1)+' A，第二支路 '+(100*v/(v+60)).toFixed(1)+' A。'
+ if(key==='az-2022-85/0')s='累计 '+(v/600).toFixed(2)+' m³，平均 '+(v/5).toFixed(1)+' m³/h。'
+ if(key==='az-2022-88/0')s='给定弛度和进楼各 2 m，共增 '+(4+1.5*v)+' m。若把两个节点数值对调会得 '+(3.5+2*v)+' m。'
+ if(key==='az-2022-89/0')s='偏差 80−'+v+'＝'+(80-v)+' cm，'+(v===80?'已到目标。':v<80?'低于目标。':'高于目标。')
+ if(key==='az-2022-91/0')s='增加 '+(v*.02).toFixed(2)+' m³，净流量 '+(v*2/3).toFixed(2)+' L/s。'
+ if(key==='az-2022-95/0')s='常态限 '+(.8*v)+' N，1250 N '+(1250>v*.8?'超限':'未超限')+'。峰值限 '+v+' N，1400 N '+(1400>v?'超限':'未超限')+'。'
+ if(key==='az-2022-99/0')s='视在功率 '+(80/v).toFixed(2)+' kVA，理想全补偿需 '+(80*Math.sqrt(1/v/v-1)).toFixed(2)+' kvar。'
  if(key==='az-2022-61/0')s='额外提升 '+(80-v)+' m，理想功增加 '+((80-v)*.02725).toFixed(4)+' kWh。'
  if(key==='az-2022-62/0')s=v+' ℃，'+(v<=110?'在适宜栏范围。':v<=130?'超过适宜栏上限，仍在允许栏范围。':'已超过允许栏上限。')
  if(key==='az-2022-63/0')s='原表基数 1500 m² 时至少 '+Math.ceil(v/1500)+' 区，按原题变式 3000 m² 时至少 '+Math.ceil(v/3000)+' 区。'
@@ -1076,13 +1101,14 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='az-2022-83')links.push(['GB 50303—2015 第 13.1 节','https://www.cdapm.com.cn/upload/%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B%E6%96%BD%E5%B7%A5%E8%B4%A8%E9%87%8F%E9%AA%8C%E6%94%B6%E8%A7%84%E8%8C%83GB%2050303-2015%20.pdf#page=70'])
  if(x.id==='az-2022-63')links.push(['旧表 5.3.1','https://gf.cabr-fire.com/m/article-27249.htm'],['废止条文清单','https://js.119.gov.cn/202111/715323810e37465891fc6a5f66b9589d_c_3d35986ea8ea4ce781db.html'],['GB 55037 第 4.1.2 条','https://gf.cabr-fire.com/m/article-41874.htm'])
  if(x.id==='az-2022-67')links.push(['GB 55009 第 5.1.12 条','https://gf.cabr-fire.com/m/article-39031.htm'])
  if(x.id==='az-2022-70')links.push(['GB 50242 采暖支管','https://gf.cabr-fire.com/m/article-16334.htm'])
  if(x.id==='az-2022-74')links.push(['市场监管总局 · 许可分级','https://www.samr.gov.cn/tzsbj/dtzb/gzdt/art/2021/art_ab36c6d55fde4d7daf8264578997607e.html'])
  if(x.id==='az-2022-79')links.push(['GB 50242 室内排水','https://gf.cabr-fire.com/m/article-16296.htm'])
  if(x.id==='az-2022-49')links.push(['GB 50184 第 9.4.1 条','https://gf.cabr-fire.com/m/article-57098.htm'])
- if([50,51,52,58].some(k=>x.id==='az-2022-'+k))links.push(['GB/T 50856 新版','https://jncc.jinan.gov.cn/cms_files/jcms1/web19/site/attach/0/d4fe28664fb14746a3cac1c0b26709f6.pdf?fileName=d4fe28664fb14746a3cac1c0b26709f6.pdf#page='+({50:17,51:16,52:193,58:148}[x.n])])
+ if([50,51,52,58,88].some(k=>x.id==='az-2022-'+k))links.push(['GB/T 50856 新版','https://jncc.jinan.gov.cn/cms_files/jcms1/web19/site/attach/0/d4fe28664fb14746a3cac1c0b26709f6.pdf?fileName=d4fe28664fb14746a3cac1c0b26709f6.pdf#page='+({50:17,51:16,52:193,58:148,88:89}[x.n])])
  if(x.id==='az-2022-54')links.push(['GB 50310 第 4.10 节','https://gf.cabr-fire.com/article-9522.htm'],['第 4.11 节','https://gf.cabr-fire.com/article-9525.htm'])
  if(x.id==='az-2022-57')links.push(['GB 50084 第 2.1 节','https://gf.cabr-fire.com/article-25856.htm'])
  if(x.id==='az-2022-59')links.push(['太阳能灯具主控项目','https://www.cdapm.com.cn/upload/%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B%E6%96%BD%E5%B7%A5%E8%B4%A8%E9%87%8F%E9%AA%8C%E6%94%B6%E8%A7%84%E8%8C%83GB%2050303-2015%20.pdf#page=93'],['一般项目','https://gf.cabr-fire.com/article-19523.htm'])
