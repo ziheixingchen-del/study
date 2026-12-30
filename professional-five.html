@@ -162,6 +162,27 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='case-231/1')return frame('建设投入、运营负荷和还款期共用一条时间轴。横轴标运营年。',
+ line('M15 76H309 M54 70V82M88 70V82M174 70V82M307 70V82')+txt(36,59,'建设')+txt(71,59,'1')+txt(102,59,'2')+txt(134,59,'3')+txt(162,59,'4')+txt(238,59,'5～8')+line('M56 37V27H174V37','#b76a24')+txt(116,19,'四次年末还款')+txt(65,110,'80%')+line('M88 93H307','#b76a24')+txt(209,113,'第 2 年起满产')+txt(162,135,'投产首年另有自有流资 300'))
+ if(key==='case-231/4')return frame('横轴是价格变化，纵轴是净现值。橙线为向下外推部分，找它与横轴的交点。',
+ line('M14 111H312M152 11V130','#a0bfb6')+line('M152 67L275 22')+line('M152 67L28 112','#b76a24')+dot(152,67)+dot(275,22)+txt(181,82,'610')+txt(243,17,'1235')+txt(151,129,'0')+txt(277,129,'＋10%')+txt(35,129,'－10%')+txt(86,54,'向低价外推'))
+ if(key==='case-232/4'){
+ const nodes=[[13,72],[65,72],[143,29],[143,113],[244,72],[308,72]]
+ return frame('图 2-1 重绘 · 上支 B→D，下支 C→E，虚箭线使 E 还要等 B。标注为正常天数。',
+ line('M13 72H65V29H244V113H65V72 M244 72H308M108 24L116 29L108 34M201 24L209 29L201 34M108 108L116 113L108 118M201 108L209 113L201 118 M275 67L283 72L275 77 M35 67L43 72L35 77')+line('M143 39V103M137 90L143 98L149 90','#ba5922').replace('fill="none"','fill="none" stroke-dasharray="4 2"')+nodes.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="10" stroke="#107765" fill="white"/>'+txt(x,y+4,i+1)).join('')+txt(37,58,'A 4')+txt(105,19,'B 6')+txt(196,19,'D 20')+txt(104,134,'C 10')+txt(193,134,'E 24')+txt(277,58,'F 25'))
+ }
+ if(key==='case-233/3'){
+ const nodes=[[11,71],[55,71],[116,25],[116,118],[116,71],[196,25],[196,71],[196,118],[266,71],[312,71]]
+ return frame('图 3-1 原顺序网络 · 数字是原持续天数，虚箭线只传递先后约束。事件发生后把 A1 改为 55、C2 改为 25。',
+ line('M11 71H312M55 71V25H266V118H55V71M116 71L196 25M153 44L162 44L157 52M237 20L243 25L237 30M237 113L243 118L237 123M288 66L294 71L288 76')+line('M116 36V60 M111 48L116 56L121 48 M116 108V81 M111 96L116 88L121 96 M196 36V61M191 48L196 56L201 48 M196 81V108 M191 96L196 104L201 96','#b65a19').replace('fill="none"','fill="none" stroke-dasharray="4 2"')+nodes.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="10" stroke="#107765" fill="white"/>'+txt(x,y+4,i+1)).join('')+txt(30,57,'A₁25')+txt(85,16,'C₁35')+txt(85,59,'A₂15')+txt(85,137,'A₃25')+txt(156,16,'B₁20')+txt(150,39,'C₂10')+txt(157,90,'A₄60')+txt(157,137,'A₅25')+txt(232,16,'B₂40')+txt(231,59,'A₆20')+txt(231,137,'A₇60')+txt(292,57,'A₈30'))
+ }
+ if(key==='case-233/5')return frame('表 3-1 的节拍 · 每行从左至右为三个施工段，下面的时间均为单段用时。',
+ [20,20,10].map((d,i)=>{const y=i*43+29;return txt(21,y+4,['A₄','A₇','A₈'][i])+Array.from({length:3},(_,k)=>{const x=45+k*d*4.4;return line('M'+x+' '+(y+13)+'h'+(d*4.4-3),'#187a68',4)+txt(x+d*2.2,y+2,d+' 天')}).join('')}).join(''))
+ if(key==='case-234/2'){
+ const bars=[[1,2],[2,4],[3,5],[5,6],[2,5]]
+ return frame('表 4-1 计划与 B 实际 · 列为第 1～6 月，橙色行是实际完成量，单位 m³。',
+ Array.from({length:6},(_,i)=>txt(67+i*45,17,(i+1)+'月')).join('')+bars.map(([a,b],i)=>{let y=36+i*23;return txt(21,y+4,['A','B','C','D','B实'][i])+line('M'+(46+(a-1)*45)+' '+y+'h'+((b-a+1)*45-4),i===4?'#eaa043':'#187a68',i===4?18:7)}).join('')+[180,300,300,220].map((v,i)=>txt(112+i*45,133,v)).join(''))
+ }
  if(key==='az-2023-82/solve')return frame('PT 的二次电压线圈为高阻负载。双线表示铁芯，仅示变压原理。',
  line('M20 19H123V30q-32 5 0 11q-32 5 0 11q-32 5 0 11q-32 5 0 11q-32 5 0 11q-32 5 0 11V114H20 M189 19H274V42H266V93H282V42H274 M274 93V114H189V84q32 -8 0 -16q32 -8 0 -16V19 M150 22V113 M159 22V113')+txt(57,67,'10 kV')+txt(222,38,'100 V')+txt(226,102,'20 kΩ')+txt(97,135,'一次多匝')+txt(211,135,'二次少匝'))
  if(key==='az-2023-84/solve')return frame('等径电缆 · 水平净距为两圆最靠近的外缘之间的距离。',
@@ -475,6 +496,18 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'case-231/1':['可抵扣的建设进项','万元',0,310,5,150],
+ 'case-231/2':['年金偿还年数','年',2,8,1,4],
+ 'case-231/4':['不含税单价降幅','%',0,12,.01,9.76],
+ 'case-232/2':['书面通知距原截止的时间','日',1,20,1,5],
+ 'case-232/4':['整天压缩，指定总工期','天',56,63,1,60],
+ 'case-232/5':['以 60 天为基准，每日提前奖','万元',0,4,.1,1],
+ 'case-233/2':['减少桩机台班数','台班',0,40,1,25],
+ 'case-233/3':['返工后 C2 总耗时','天',10,50,1,25],
+ 'case-233/5':['保留 C2 为 25 天，调整 A6 工期','天',1,40,1,20],
+ 'case-234/2':['B 第 2 月完成量','m³',100,400,5,180],
+ 'case-234/3':['C1 含税材料价，税率 13%','元/m²',120,220,.1,176.8],
+ 'case-234/4':['第 4 月专业工程实际价，另取服务费','万元',15,26,.5,21],
  'az-2023-82/0':['二次电压 100 V，等效负载阻抗','kΩ',5,50,1,20],
  'az-2023-83/0':['母线直线段长 16 m，实测全长偏差','mm',0,30,1,22],
  'az-2023-84/0':['两根等径电缆中心距 80 mm，外径','mm',20,60,1,42],
@@ -647,6 +680,26 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='case-231/1'){const b=Math.max(0,v-123.2);s='首年缴 '+Math.max(0,123.2-v).toFixed(2)+'，留抵 '+b.toFixed(2)+'。次年缴 '+Math.max(0,154-b).toFixed(2)+'，余留抵 '+Math.max(0,b-154).toFixed(2)+' 万元。'}
+ if(key==='case-231/2'){const a=Math.round(1537.5*.05/(1-Math.pow(1.05,-v))*100);s='年额 '+(a/100).toFixed(2)+' 万元，其中首年利息 76.88，首年归还本金 '+((a-7688)/100).toFixed(2)+' 万元。'}
+ if(key==='case-231/4'){const z=61000-6250*v;s='按未取整单价 '+(360-3.6*v).toFixed(4)+' 元/件，估计净现值 '+(z/100).toFixed(3)+' 万元，'+(Math.abs(z)<1e-6?'恰为临界点。':z>0?'仍可行。':'已低于零。')}
+ if(key==='case-232/2')s=v+' 日前通知，按 15 日要求'+(v>=15?'无须另延。':'至少顺延 '+(15-v)+' 日。')
+ if(key==='case-232/4'||key==='case-232/5'){
+ const opts=new Map()
+ for(let a=0;a<=1;a++)for(let b=0;b<=1;b++)for(let c=0;c<=3;c++)for(let d=0;d<=4;d++)for(let e=0;e<=2;e++)for(let f=0;f<=1;f++){
+ const t=4-a+Math.max(6-b+20-d,Math.max(6-b,10-c)+24-e)+25-f
+ const z=1270+5*a+14*b+12*c+21*d+35*e+24*f-3*(63-t)
+ if(!opts.has(t)||opts.get(t).z>z)opts.set(t,{z,plan:[a,b,c,d,e,f].map((n,i)=>n?'ABCDEF'[i]+' 压 '+n+' 天':'').filter(Boolean).join('、')||'不压缩'})
+ }
+ if(key.endsWith('/4')){let o=opts.get(v);s=o.plan+'。最低总费 '+(o.z/10).toFixed(2)+' 万元。'}else{
+ const pairs=[60,59,58,57,56].map(t=>[t,opts.get(t).z-(60-t)*Math.round(v*10)]),m=Math.min(...pairs.map(p=>p[1]));s='最优 '+pairs.filter(p=>p[1]===m).map(p=>p[0]).join('、')+' 天，扣奖净成本 '+(m/10).toFixed(2)+' 万元。'}
+ }
+ if(key==='case-233/2'){const a=22-(4+.12*v)*1.12*1.05;s='分项增 '+a.toFixed(3)+'，规费增 1.305，造价增 '+((a+16.305)*1.09).toFixed(3)+' 万元。'}
+ if(key==='case-233/3'){const e=Math.max(20,v)-20;s='B2 于 '+(110+e)+' 开始。等待 '+e+' 天，按卷解台班全价计 '+(e*.218).toFixed(3)+' 万元。'}
+ if(key==='case-233/5'){const a=Math.max(155,150+v),d=210-a-30;s='A8 于 '+a+' 开始，总工期 '+(a+30)+' 天，'+(d<0?'罚':'奖')+Math.abs(d*2).toFixed(3)+' 万元。'}
+ if(key==='case-234/2')s='累计 '+((25.2+.045*v)*1.1663).toFixed(3)+' 万元，进度偏差 '+((v*.045-15)*1.1663).toFixed(3)+' 万元。'
+ if(key==='case-234/3'){let u=Math.round((95+45.3+23.47+.71*v/1.13+.34*158.6)*116);s='综合单价 '+(u/100).toFixed(2)+' 元/m²，费用 '+(Math.round(u*13/10)/1000).toFixed(3)+' 万元。'}
+ if(key==='case-234/4')s='专业及服务费 '+(1.05*v).toFixed(3)+' 万元，实付 '+((30.027+2.7132+1.05*v)*1.1663*.85-10.625).toFixed(3)+' 万元。'
  if(key==='az-2023-82/0')s='负载电流 '+(100/v).toFixed(2)+' mA，按理想电压计算。'
  if(key==='az-2023-83/0')s='相对偏差 '+(v/16).toFixed(4)+'‰，'+(v<=20?'两项均未超。':v<=24?'比例未超，但全长超过 20 mm。':'两项均超。')
  if(key==='az-2023-84/0')s='净距 '+(80-v)+' mm，下限 '+Math.max(v,35)+' mm，'+(80-v>=Math.max(v,35)?'符合。':'尚差 '+(Math.max(v,35)+v-80)+' mm。')
@@ -849,6 +902,10 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='case-232'&&n<=3)links.push(['招标投标法实施条例','https://scjgj.beijing.gov.cn/cxfw/flfgcxfw/swl/202006/t20200619_1929151.html'])
+ if(x.id==='case-232'&&n<=2)links.push(['招标投标法','https://sjj.beijing.gov.cn/zwxx/zcwj/xflfg/202611/t20261103_4930572.html'])
+ if(x.id==='case-232'&&n===3)links.push(['施工招标投标办法第 29 条','https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=18473'])
+ if(x.id==='case-233'&&n===1)links.push(['2013 计价规范第 9.9.4 条','https://www.kzzq.gov.cn/zwgk/bmgg/202103/t20210316_566192.html'])
  if(x.id==='az-2023-70')links.push(['GB 50243 第 11.3.2 条','https://www.hzcinda.com/upload/at/file/20221014/1665715228338342FYV4.pdf#page=102'])
  if(x.id==='az-2023-78')links.push(['GB 50128 第 7.4 节','https://zlglpt.com/book/book_view.aspx?id=670'])
  if(x.id==='az-2023-25')links.push(['GB 50231 第 4.2 节','https://gf.cabr-fire.com/m/article-56760.htm'])
