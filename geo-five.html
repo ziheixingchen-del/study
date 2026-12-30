@@ -813,6 +813,34 @@ function caseFigure(id){
   title='上段拖桩下沉 · 下段才提供正侧阻'
   h=poly('77,22 104,22 104,177 77,177')+line(16,22,309,22)+line(16,71,309,71)+line(16,121,309,121,blue,'4 3')+arrow(57,30,62)+arrow(57,78,111)+arrow(57,173,132)+label(220,17,'桩顶深 2 m')+label(211,52,'② 黄土 20 m')+label(211,97,'③ 黄土 20 m')+label(216,138,'中性点深 42 m',blue)+label(213,171,'④ 正侧阻段 L')
   break
+ case 'gt_case_2025_pm_10':
+  title='绕 y 轴转动 · 读横向距离'
+  h=poly('26,33 298,33 298,144 26,144')+line(162,18,162,79,blue,'5 4')+line(162,102,162,152,blue,'5 4')+label(162,15,'y',blue)+[50,162,274].map((x,i)=>mark(x,55)+mark(x,122)+label(x,96,['−1.8','0','＋1.8'][i],rust)).join('')+label(162,177,'各列相对轴线的横坐标（m）')
+  break
+ case 'gt_case_2025_pm_11':
+  title='数一数边界上的桩该分给几家'
+  h=poly('30,27 160,27 160,157 30,157')+[30,160].map(x=>[27,157].map(y=>mark(x,y)).join('')).join('')+[62.5,127.5].map(x=>[59.5,124.5].map(y=>'<circle cx="'+x+'" cy="'+y+'" r="7" stroke="#24659a" fill="white"/>').join('')).join('')+label(96,179,'3 m')+label(242,61,'实点为长桩',rust)+label(242,96,'空圈为短桩',blue)+label(242,132,'方格边长 3 m')
+  break
+ case 'gt_case_2025_pm_12':
+  title='同一基础下的两段压缩'
+  h=poly('20,24 156,24 156,44 20,44')+[41,88,135].map(x=>line(x,44,x,113)).join('')+line(14,113,308,113,blue,'4 3')+label(225,65,'处理层，模量可变')+label(225,92,'积分 2.6736',rust)+label(84,153,'桩端以下')+label(223,153,'积分 0.2011',blue)
+  break
+ case 'gt_case_2025_pm_13':
+  title='加载及满载各有一段时间'
+  h=line(26,15,26,143)+line(26,143,304,143)+line(26,143,99,41,rust)+line(99,41,291,41,rust)+line(99,41,99,151,blue,'4 3')+label(70,23,'100 kPa')+label(201,89,'满载持续时间',rust)+label(26,171,'0')+label(99,171,'30 d')+label(270,171,'达标时刻')
+  break
+ case 'gt_case_2025_pm_14':
+  title='沿钻孔量距 · 分清两端'
+  h=poly('18,28 68,28 68,141 18,141')+line(18,62,285,134)+line(163,101,285,134,rust)+line(285,134,310,141,blue,'4 3')+mark(68,75)+mark(163,101)+mark(285,134)+label(42,20,'梁')+label(74,164,'迎土面起算')+label(140,63,'自由段')+label(235,100,'锚固段',rust)+label(251,169,'孔底再延伸',blue)
+  break
+ case 'gt_case_2025_pm_15':
+  title='滑面与坡面共用同一个坡脚'
+  h=poly('25,160 105,22 190,22')+line(25,160,190,22,rust)+line(25,160,303,160)+line(25,143,45,143,blue)+arrow(107,49,109)+line(107,49,55,49,blue)+label(38,52,'← Q',blue)+label(125,105,'G')+label(224,81,'滑面倾角 40°',rust)+label(239,124,'坡面倾角 60°')+label(83,181,'坡脚出水',blue)
+  break
+ case 'gt_case_2025_pm_16':
+  title='只取层界以下的两块面积'
+  h=line(18,28,302,28,blue,'5 4')+label(157,20,'水位深 2 m',blue)+poly('32,62 76,62 107,148 32,148')+poly('181,62 209,62 293,148 181,148')+line(16,62,302,62,rust,'4 3')+label(144,54,'砂顶 3 m',rust)+label(81,174,'有效土压力')+label(235,174,'静水压力',blue)
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -1122,6 +1150,13 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2025_pm_10:['弯矩（kN·m）',0,3600,2500,50,m=>{let a=(1215.2+m/7.2)/1.2,r=Math.max(a,1215.2);return (a>1215.2?'边桩':'平均桩力')+'控制，至少 '+r.toFixed(2)+' kN，桩长下限 '+(20+(2*r/Math.PI-690)/48).toFixed(3)+' m。'}],
+ gt_case_2025_pm_11:['试块强度（MPa）',20,35,25,.1,x=>{let r=Math.min(648,x*22.5)*Math.PI;return (x<28.8?'材料控制':x>28.8?'地层控制':'两者相等')+'，长桩 '+r.toFixed(2)+' kN，复合承载力 '+((r+300)/9+68*(1-.34*Math.PI/9)).toFixed(2)+' kPa。'}],
+ gt_case_2025_pm_12:['布桩根数',6,12,9,1,n=>{let f=18.75+731.25*n*Math.PI/144;return '承载力 '+f.toFixed(2)+' kPa，沉降 '+(20.11/3+267.36*25/f).toFixed(2)+' mm。'}],
+ gt_case_2025_pm_13:['匀速加载天数',5,90,30,1,d=>{let b=Math.PI**2*.02592/64,t=Math.log(8/Math.PI**2*(1-Math.exp(-b*d))/(b*d)/(1-.15/Math.tan(14.6*Math.PI/180)))/b;return '满载等待 '+t.toFixed(2)+' 天，总历时 '+(t+d).toFixed(2)+' 天。'}],
+ gt_case_2025_pm_14:['土体粘结强度（kPa）',55,150,65,1,x=>{let a=Math.max(4,312/Math.cos(Math.PI/12)/(.2*Math.PI*x));return '锚固段 '+a.toFixed(2)+' m，按扣梁厚 0.7 m 算，钻深 '+(a+5.8).toFixed(2)+' m。'}],
+ gt_case_2025_pm_15:['水平地震作用系数，按畅排简化',0,.1,.05,.005,k=>{let a=40*Math.PI/180,g=11305.021,T=g*(Math.sin(a)+k*Math.cos(a)),N=g*(Math.cos(a)-k*Math.sin(a));return '下滑力 '+T.toFixed(1)+' kN/m，稳定系数 '+((N/Math.sqrt(3)+2400/Math.sin(a))/T).toFixed(3)+'。'}],
+ gt_case_2025_pm_16:['水位深度（m）',0,3,2,.1,z=>'土 '+(46.5+8.5*z).toFixed(1)+'，水 '+(135-30*z).toFixed(1)+'，合计 '+(181.5-21.5*z).toFixed(1)+' kN/m。'],
  gt_case_2025_pm_01:['岩体纵波速度（m/s），下限取值',3000,4500,3800,10,t=>{let k=(t/4900)**2,a=k>.75?.5:k>.55?.2:.1;return '完整性指数 '+k.toFixed(4)+'，折减系数 '+a+'，承载力约 '+(25342.696*a).toFixed(1)+' kPa。'}],
  gt_case_2025_pm_02:['地下水硫酸根（mg/L），比较Ⅰ类的强档门槛',1100,2500,1912,1,t=>'仅看硫酸根，干湿交替时为'+(t>1500?'强':'中等')+'，无干湿交替时为'+(t>1950?'强':'中等')+'。'],
  gt_case_2025_pm_03:['两组仪器读数同样偏高（kPa）',0,40,0,1,t=>'校正后圆心分别为 '+(285+t)+' 和 '+(426+t)+' kPa，间距仍是 141 kPa，公切线角度 23.84°。'],
@@ -1756,6 +1791,7 @@ async function boot(){
   if(id==='gt_case_2025_am_20'){r.hold=true;r.caution='条件参考，不计分。按对照讲义以 10 MPa 代用选 C，若两层均按侧限压缩模量则选 A。'}
   if(id==='gt_case_2025_pm_02'){r.hold=true;r.caution='四项均未完整对应混凝土本身的判级。B 为对照讲义结果，钢筋应另列，暂不判分。'}
   if(id==='gt_case_2025_pm_07')q.question=q.question.split('- 叠合后总截面高度')[0]
+  if(id==='gt_case_2025_pm_11')q.question=q.question.split('，即每个')[0]+'。'
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
