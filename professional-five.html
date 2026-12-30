@@ -162,6 +162,20 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='az-2022-21/solve')return frame('横轴是设计压力，纵轴为液压试验压力，单位 MPa。折点两式相等。',
+ line('M41 10V115H303M171 114V53H41','#96aaa7',1)+line('M41 115L171 53L293 24')+dot(171,53)+dot(145,65)+txt(20,57,'1.0')+txt(171,134,'0.5')+txt(82,37,'2p')+txt(238,19,'p＋0.5')+txt(211,85,'0.4 → 0.8'))
+ if(key==='az-2022-22/solve')return frame('都出现 12。颜色标出第二级编码的位置。末三位顺序码仅作演示。',
+ [0,1].map(i=>{let y=23+i*66;return txt(162,y,i?'配管 · 电气设备安装':'管道刷油 · 刷油、防腐蚀、绝热')+line('M78 '+(y+8)+'h49v26H78z','#af5e24')+(i?['03','04','12','001','001']:['03','12','01','001','002']).map((l,j)=>txt(46+57*j,y+26,l)).join('')}).join(''))
+ if(key==='az-2022-23/solve')return frame('同为观光电梯 030107004，比较特征栏。未列不等于该工作不用做。',
+ line('M7 36H317M7 82H317M162 5V134M235 5V134')+[['项目特征','旧表','新表'],['配线材质、规格','列入','未列'],['载重、人数','未列','列入']].map((r,i)=>r.map((t,k)=>txt([82,199,276][k],24+i*45,t)).join('')).join(''))
+ if(key==='az-2022-28/solve')return frame('变式功率平衡示意。驱动水头与提水高度均从装置所在高程起算。',
+ line('M8 81H88V109H132M5 74H85M167 109H202V27H307M208 34H309M132 93H167V125H132z')+line('M149 93V54l-6 8M149 54l6 8','#ae5822')+txt(53,65,'30 L/s')+txt(53,101,'2 m')+txt(263,20,'提升 3 L/s')+txt(245,72,'12 m')+txt(149,39,'效率 60%')+txt(149,114,'泵'))
+ if(key==='az-2022-30/solve')return frame('现场组装锅炉。最后一格是运行时间，不能当作严密性试验保压时间。',
+ line('M41 14V127')+[18,53,88,123].map((y,i)=>dot(41,y)+txt(178,y+5,['烘炉和煮炉后进入严密性试验','0.3～0.4 MPa · 热态紧固','额定工作压力 · 查泄漏和膨胀','安全阀终调后 · 带负荷 48 h'][i])).join(''))
+ if(key==='az-2022-36/solve')return frame('旁路原理简图。绿色是晶闸管支路，橙色是旁路接触器触点。只表示两个状态。',
+ [0,1].map(i=>{let x=15+i*161;return txt(x+65,21,i?'正常旁路期':'软启动阶段')+line('M'+x+' 83h35v-36h14m31 0h15v36h35M'+(x+35)+' 83h60')+line('M'+(x+49)+' 47l31 '+(i?0:-17),'#b65820',3)+dot(x+49,47,3)+dot(x+80,47,3)+txt(x+65,104,'晶闸管')+txt(x+65,130,i?'旁路闭合':'旁路断开')}).join(''))
+ if(key==='az-2022-38/solve')return frame('第 239 页表 4.4.2 的 4 mm² 一行。这里将两边根数都改为递增，便于比较。',
+ line('M5 36H318M5 80H318M80 10V126')+line('M105 40h106v36H105z','#b65820')+['根数','焊接钢管','电线管'].map((q,i)=>txt(42,25+44*i,q)+Array.from({length:9},(_,k)=>txt(94+26*k,25+44*i,[k+2,[15,20,20,20,20,25,25,32,32][k],[20,20,25,25,32,32,32,32,32][k]][i])).join('')).join(''))
  if(key==='az-2022-6/solve')return frame('沿管径剖开，去掉两层壁厚才得到内径。式中的 102 mm 是两条壁厚中线的间距。',
  line('M36 32H288M36 24V115M288 24V115M60 45V115M264 45V115M60 75H264M36 45H60M264 45H288M36 115H60M264 115H288')+line('M48 45V110M276 45V110M48 105H276','#b65820')+txt(162,23,'外径 108')+txt(162,67,'内径 96')+txt(162,98,'平均直径 102')+txt(162,132,'两侧各 6 mm · 壁厚放大'))
  if(key==='az-2022-8/solve')return frame('沿密封环径向示意。两者都有侧向约束，比较橙色垫片宽度。',
@@ -534,6 +548,12 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'az-2022-21/0':['埋地铸铁管设计压力','MPa',.2,1.2,.01,.4],
+ 'az-2022-28/0':['驱动 30 L/s，落差 2 m，效率 60%，提升水头','m',3,24,1,12],
+ 'az-2022-30/0':['锅炉额定工作压力','MPa',.8,2.5,.1,1.6],
+ 'az-2022-32/0':['普通 DN65 栓阀杆上升距离','mm',18,26,.1,21],
+ 'az-2022-38/0':['4 mm² 单芯导线根数','根',2,10,1,6],
+ 'az-2022-39/0':['外径 25 mm，实测明配导管弯曲半径','mm',75,200,5,110],
  'az-2022-6/0':['外径 108 mm，壁厚','mm',3,12,.5,6],
  'az-2022-8/0':['基准宽 4 mm，调整后宽度','mm',2,12,1,8],
  'az-2022-19/0':['设备 100 t，索吊具总重','t',0,20,1,10],
@@ -744,6 +764,12 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='az-2022-21/0')s=(v<=.5?'乘 2':'加 0.50 MPa')+'，试验压力 '+(v<=.5?2*v:v+.5).toFixed(2)+' MPa。'
+ if(key==='az-2022-28/0')s='提升流量 36÷'+v+'＝'+(36/v).toFixed(2)+' L/s，占总来水 '+(120/v).toFixed(1)+'%。'
+ if(key==='az-2022-30/0')s='过热器吹洗宜按 '+v+'×0.75＝'+(.75*v).toFixed(3)+' MPa，时间至少 15 min。'
+ if(key==='az-2022-32/0')s='3×'+v+'＝'+(3*v).toFixed(1)+' mm，'+(3*v>=65?'达到':'未达到')+'普通 DN65 栓的开启高度要求。'
+ if(key==='az-2022-38/0')s=v+' 根时，表列焊接钢管 '+[15,20,20,20,20,25,25,32,32][v-2]+'，电线管 '+[20,20,25,25,32,32,32,32,32][v-2]+'。'
+ if(key==='az-2022-39/0')s='半径 '+v+' mm。两盒间单弯按 100 mm '+(v>=100?'达到':'不足')+'，通常明配按 150 mm '+(v>=150?'达到。':'不足。')
  if(key==='az-2022-6/0'){const m=.0246615*(108-v)*v;s='内径 '+(108-2*v)+' mm，平均直径 '+(108-v)+' mm。每米 '+m.toFixed(4)+' kg，12 m 为 '+(12*m).toFixed(2)+' kg。'}
  if(key==='az-2022-8/0')s='宽度 '+v+' mm，在平均直径和所需压应力不变时，压紧力为基准的 '+v/4+' 倍。'
  if(key==='az-2022-19/0')s='Q＝'+(100+v)+' t，计动载 '+((100+v)*1.1).toFixed(2)+' t，再乘 1.15 得 '+((100+v)*1.265).toFixed(3)+' t。'
@@ -992,6 +1018,12 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='az-2022-21')links.push(['GB 50235 第 8.6.4 条','https://gf.cabr-fire.com/article-51101.htm'])
+ if(['az-2022-22','az-2022-23','az-2022-24','az-2022-40'].includes(x.id))links.push(['GB/T 50856 新版原表','https://jncc.jinan.gov.cn/cms_files/jcms1/web19/site/attach/0/d4fe28664fb14746a3cac1c0b26709f6.pdf?fileName=d4fe28664fb14746a3cac1c0b26709f6.pdf#page='+({22:178,23:24,24:193,40:57}[x.n])])
+ if(x.id==='az-2022-30')links.push(['GB 50273 第 9.4 节','https://gf.cabr-fire.com/m/article-43005.htm'])
+ if(x.id==='az-2022-32')links.push(['室内消火栓 · 产品标准','https://www.fjsec.com/upload/content/file/2025/20250903231421_6210.pdf#page=9'])
+ if(x.id==='az-2022-33')links.push(['GB 50347 第 1.0.4 条','https://gf.cabr-fire.com/m/article-824.htm'])
+ if(x.id==='az-2022-39')links.push(['GB 50303 导管连接','https://gf.cabr-fire.com/article-19501.htm'],['导管敷设','https://gf.cabr-fire.com/article-19502.htm'])
  if(x.id==='az-2022-15')links.push(['NIST · 中子成像示例','https://www.nist.gov/ncnr/research-and-science/neutron-beam-instruments/bt2-nif'])
  if(x.id==='az-2022-20')links.push(['GB 50184 表 9.6.1','https://www.sxsei.com/__local/5/8D/E1/F13935D5CEFED3594ED3EE9C506_A6C4E387_CC342.pdf?e=.pdf#page=51'])
  if(x.id==='jd_past_2022_31'&&n===1)links.push(['特种设备目录范围','https://scjgj.wuhan.gov.cn/zwgk_65/zcfgyjd/zcwd/202412/t20241206_2494914.shtml'],['特种设备安全法','https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html'])
