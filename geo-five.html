@@ -553,6 +553,30 @@ function caseFigure(id){
   title='坑底向下取 3 m · 测点在水位下 1 m'
   h=poly('92,22 109,22 109,177 92,177')+line(109,22,310,22)+line(13,84,92,84)+line(13,116,310,116,blue,'4 3')+mark(92,134)+line(95,134,158,134,rust)+label(207,16,'原地面')+label(50,77,'坑底')+label(212,78,'坑底深 5 m')+label(236,109,'水位深 7 m',blue)+label(239,139,'测点深 8 m',rust)+label(202,174,'桩尖深 11 m')
   break
+ case 'gt_case_2022b_am_20':
+  title='逐层收缩量 · 四层均厚 1 m'
+  h=[15.795,13.703,14.231,15.413].map((v,i)=>label(44,32+i*36,i+'～'+(i+1)+' m')+'<rect x="78" y="'+(18+i*36)+'" width="'+(v*9)+'" height="19" fill="#227968"/>'+label(269,33+i*36,v+'')).join('')+label(170,177,'单位 mm　四层相加后再分级')
+  break
+ case 'gt_case_2022b_am_21':
+  title='地面上抬，水位标高暂按不动 · 高差示意'
+  h=line(10,26,310,26)+line(10,63,310,63,rust,'4 3')+line(10,111,310,111,blue)+line(10,171,310,171)+label(119,19,'冻后地表')+label(198,55,'冻前地表',rust)+label(119,104,'水位',blue)+label(116,164,'冻结锋面')+label(65,52,'0.2 m',rust)+label(246,100,'原距 0.9 m',blue)+label(235,147,'原厚 3.2 m')
+  break
+ case 'gt_case_2022b_am_22':
+  title='两张水压图 · 竖缝为三角形，滑面为梯形'
+  h=poly('41,25 108,113 41,113')+line(41,25,41,113)+line(41,113,108,113)+line(41,25,108,113)+label(77,16,'缝顶 0')+label(75,133,'底 90 kPa')+label(75,159,'水平推力 V',rust)+poly('150,51 290,88 283,113 131,124')+label(151,42,'90')+label(289,77,'30')+label(215,149,'总扬力 U',rust)+label(210,174,'滑面长 21 m')
+  break
+ case 'gt_case_2022b_am_23':
+  title='两个水平距离 · 坡面投影与建筑退距'
+  h=poly('28,19 93,19 93,95 28,95')+line(12,95,184,95)+line(184,95,297,140)+line(297,140,316,140)+line(184,95,184,140,blue,'4 3')+line(184,140,297,140,blue,'4 3')+line(93,60,184,60,rust)+label(139,50,'20 m',rust)+label(238,161,'25 m',blue)+label(141,126,'高 10 m',blue)+label(62,69,'丙类')
+  break
+ case 'gt_case_2022b_am_24':
+  title='205 kPa 在两个相邻修正系数之间'
+  h=line(46,43,279,126)+line(46,43,46,147,blue,'4 3')+line(104,64,104,147,rust,'4 3')+line(279,126,279,147,blue,'4 3')+line(19,147,306,147)+mark(104,64)+label(43,29,'0.72')+label(138,49,'0.7125',rust)+label(283,117,'0.69')+label(46,164,'200')+label(104,164,'205',rust)+label(279,164,'220')+label(178,185,'总上覆压力 kPa')
+  break
+ case 'gt_case_2022b_am_25':
+  title='位移向下为正 · 先横读 6 mm，再找末段陡降起点'
+  h=line(43,25,299,25)+line(43,25,43,172)+'<polyline points="43,25 115,35 163,46 187,57 211,73 235,96 259,121 265,169" stroke="#14665e" fill="none" stroke-width="2"/>'+line(43,73,211,73,blue,'4 3')+line(211,73,211,25,blue,'4 3')+line(43,121,259,121,rust,'4 3')+line(259,121,259,25,rust,'4 3')+mark(211,73)+mark(259,121)+label(211,17,'140',blue)+label(259,17,'180',rust)+label(84,17,'荷载 kN')+label(26,77,'6',blue)+label(26,125,'12',rust)+label(99,165,'位移 mm')
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -862,6 +886,12 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2022b_am_20:['四层含水率变化均按原值的百分之几计算',20,200,100,5,t=>{let v=.591416949*t;return '变形 '+v.toFixed(2)+' mm，'+(v<15?'Ⅴ级，可不处理':v<40?'Ⅳ级，宜至少 0.5 m':v<100?'Ⅲ级，宜至少 1.0 m':'Ⅱ级，宜至少 1.5 m')+'。'}],
+ gt_case_2022b_am_21:['冻胀量（mm），3.4 m 从冻后地表量，仅按率判',80,410,200,10,t=>{let v=100*t/(3400-t);return '原冻层厚 '+(3400-t)+' mm，冻胀率 '+v.toFixed(2)+'%，按率 '+(v<=3.5?'Ⅱ':v<=6?'Ⅲ':v<=12?'Ⅳ':'Ⅴ')+'级。'}],
+ gt_case_2022b_am_22:['A 点出口水压（kPa），后缘水深不变',0,90,30,1,t=>{let u=10.5*(90+t);return '扬力 '+u.toFixed(1)+' kN/m，系数 '+(((4145.25192-u)*Math.tan(Math.PI/9)+735)/1530.00376).toFixed(4)+'。'}],
+ gt_case_2022b_am_23:['建筑距坡边距离（m），按说明表估算',5,49,20,1,t=>{let f=t<25?1:.6;return '附加调整系数 '+f+'，水平地震影响系数 '+(1.2*(1+f*.2)).toFixed(3)+'。'}],
+ gt_case_2022b_am_24:['11 m 处实测标贯击数',4,13,9,1,t=>{let r=.7125*t/8.27964746;return '修正后比值 '+r.toFixed(4)+'，'+(r>1?'已高于临界，按本点不液化考虑。':'侧摩阻折减系数 '+(r<=.6?'1/3':r<=.8?'2/3':'1')+'。')}],
+ gt_case_2022b_am_25:['假定极限荷载仍为 180 kN，改起点位移（mm）',9,16,12,.5,t=>'地基比例系数 '+((2.441*180000/t)**(5/3)/(1.125*5e5**(2/3))).toFixed(1)+' kN/m⁴。'],
  gt_case_2022b_am_09:['隔室方案（1 敞口，2 二室，3 四室，4 九室）',1,4,4,1,t=>{let n=[0,1,2,4,9][t],e=.8/Math.sqrt(n),l=Math.min(.8,.48/e);return '等效直径 '+e.toFixed(3)+' m，系数 '+l.toFixed(2)+'，特征值 '+(Math.PI*(516+640*l)/2).toFixed(2)+' kN。'}],
  gt_case_2022b_am_10:['均摊的抗拔桩根数',120,180,147,1,t=>{let x=41000/t/((.7*36*.6/2+15*.09)*Math.PI);return '至少 '+x.toFixed(3)+' m，向上取整 '+Math.ceil(x)+' m。'}],
  gt_case_2022b_am_11:['桩端埋深（m），修正系数保持 0.85',15.1,40,20,.1,t=>{let v=.85*(1200+120*(t-3));return '未封顶 '+v.toFixed(1)+' kPa，采用 '+Math.min(v,2750).toFixed(1)+' kPa。'}],
@@ -1419,6 +1449,11 @@ async function boot(){
   if(id==='gt_case_2022_pm_24')r.caution='原题未明列排数。按规则满布且计入打入挤密选 D，仅按原状土查表选 C。'
   if(id==='gt_case_2022b_am_03')q.question=q.question.replace(/2[.] 从坑外地下水位面[^。]+。/,'2. 从坑外水面沿流线到坑内水面，途中穿过 10 条内部等势线。a 在坑内水面，b 在相邻等势线上，沿流线相距 1 m。')
   if(id==='gt_case_2022b_am_04')q.question=q.question.replace(/2[.] 阴影岩层露头[^。]+。?/,'2. 原图阴影带在剖面附近向东凸出，地形等高线向西凸出。西侧 A 高程 500 m，东侧 B 高程 550 m。').replace(/3[.] 沿东西向[^。]+。/,'')
+  if(id==='gt_case_2022b_am_21'){
+   r.hold=true
+   r.caution='冻前基准未注明。冻结期地面读数扣除抬升量选 C，若深度已折算至原地表则可选 B。'
+  }
+  if(id==='gt_case_2022b_am_25')q.question=q.question.split('（注：曲线')[0].replace('| 185 |','| 陡降尾端 |').replace('关键坐标数字化还原','关键坐标估读')
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
