@@ -777,6 +777,42 @@ function caseFigure(id){
   title='最后一次循环 · 从峰值里扣除残余'
   h=line(35,28,35,165)+line(35,165,308,165)+line(217,165,274,45,blue)+line(35,45,274,45,blue,'4 3')+mark(274,45)+mark(217,165)+label(108,37,'240 kPa')+label(258,26,'26.52 mm')+label(200,183,'23.78 mm')+label(123,109,'弹性恢复 2.74 mm',rust)+line(217,132,274,132,rust)+line(274,45,274,165,rust,'3 4')
   break
+ case 'gt_case_2025_pm_01':
+  title='六件强度 · 红线为组样的标准值（MPa）'
+  h=[25.9,36.6,28.9,22,33,31.5].map((v,i)=>line(43,26+24*i,43+12*(v-20),26+24*i,blue)+label(24,31+24*i,i+1)+label(274,31+24*i,v)).join('')+line(107,13,107,159,rust,'4 3')+label(153,181,'左端 20，红线 25.34',rust)
+  break
+ case 'gt_case_2025_pm_02':
+  title='同一份土样 · 不同材料各查一张表'
+  h=label(162,23,'水位以上粉砂，Ⅲ类环境')+line(162,31,162,46)+line(83,46,241,46)+line(83,46,83,59)+line(241,46,241,59)+label(83,77,'混凝土')+label(241,77,'其中的钢筋')+label(83,103,'硫酸根 1581')+label(241,103,'氯离子 3407')+label(83,136,'弱腐蚀',blue)+label(241,136,'中等腐蚀',rust)+label(162,176,'土样含量单位 mg/kg')
+  break
+ case 'gt_case_2025_pm_03':
+  title='有效应力莫尔圆 · 两圆与同一直线相切'
+  h=line(20,106,309,106)+line(20,106,250,4,rust)+'<circle cx="140" cy="106" r="48.3" stroke="#24659a" fill="none" stroke-width="2"/><circle cx="199" cy="106" r="72.24" stroke="#157467" fill="none" stroke-width="2"/>'+mark(140,106)+mark(199,106)+label(102,175,'285',blue)+line(140,109,106,159,blue,'3 3')+label(213,129,'426')+label(65,55,'公切线',rust)+label(52,181,'单位 kPa')
+  break
+ case 'gt_case_2025_pm_04':
+  title='沿掘进方向剖面 · 虚线为掌子面中心高程'
+  h=poly('36,14 36,30 266,176 290,176')+line(36,14,36,165)+line(18,136,305,136,blue,'4 4')+mark(203,136)+label(95,20,'煤顶 371 m')+label(84,90,'煤底 366 m')+label(105,129,'中心 325 m',blue)+label(169,158,'初遇',rust)+label(93,181,'当前钻孔 → 向前')
+  break
+ case 'gt_case_2025_pm_05':
+  title='平面内应力圆 · 包线未触及圆周'
+  h=line(17,105,305,105)+line(17,90,211,7.65,rust)+'<circle cx="172" cy="105" r="65" stroke="#24659a" fill="none" stroke-width="2"/>'+line(172,105,143,36.5,rust,'4 3')+mark(172,105)+label(172,124,'155')+label(87,123,'90')+label(258,123,'220')+label(83,45,'强度包线',rust)+label(254,38,'R = 65 kPa',blue)
+  break
+ case 'gt_case_2025_pm_06':
+  title='第 60 天 · 用超静孔压对深度积分'
+  h=poly('89,22 225,88 225,154 89,154')+line(89,88,225,88,blue,'4 4')+label(52,27,'C 顶')+label(52,92,'A 中')+label(52,158,'B 底')+label(120,23,'0')+label(270,92,'40 kPa')+label(270,158,'40 kPa')+label(127,77,'均值 20')+label(157,125,'均值 40')+label(161,183,'每段厚 1.8 m')
+  break
+ case 'gt_case_2025_pm_07':
+  title='左为板带竖向剖面 · 右为剪应力分布'
+  h=poly('13,70 173,70 173,122 13,122')+line(13,96,173,96,rust)+poly('21,20 33,20 33,70 21,70')+poly('153,20 165,20 165,70 153,70')+label(93,48,'净距 6 m')+label(94,88,'新 0.4 m')+label(94,115,'旧 0.4 m')+[25,59,93,127,161].map(x=>arrow(x,151,122)).join('')+line(197,29,197,163)+Array.from({length:20},(_,i)=>line(197+98*(1-((i-10)/10)**2),29+i*6.7,197+98*(1-((i-9)/10)**2),29+(i+1)*6.7,blue)).join('')+line(197,96,295,96,rust)+label(239,86,'峰值',rust)+label(92,177,'300 kPa')
+  break
+ case 'gt_case_2025_pm_08':
+  title='从基底扩散 5 m · 两个水位端点分别检查'
+  h=line(15,16,309,16)+poly('108,34 216,34 216,53 108,53')+line(16,53,308,53,blue,'4 4')+line(108,53,66,152)+line(216,53,258,152)+line(15,152,310,152,blue)+label(57,47,'水位深 2 m',blue)+label(162,86,'扩散角 23°')+label(162,130,'下卧层顶深 7 m')+label(165,175,'最低水位在层顶',blue)
+  break
+ case 'gt_case_2025_pm_09':
+  title='上段拖桩下沉 · 下段才提供正侧阻'
+  h=poly('77,22 104,22 104,177 77,177')+line(16,22,309,22)+line(16,71,309,71)+line(16,121,309,121,blue,'4 3')+arrow(57,30,62)+arrow(57,78,111)+arrow(57,173,132)+label(220,17,'桩顶深 2 m')+label(211,52,'② 黄土 20 m')+label(211,97,'③ 黄土 20 m')+label(216,138,'中性点深 42 m',blue)+label(213,171,'④ 正侧阻段 L')
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -1086,6 +1122,15 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2025_pm_01:['岩体纵波速度（m/s），下限取值',3000,4500,3800,10,t=>{let k=(t/4900)**2,a=k>.75?.5:k>.55?.2:.1;return '完整性指数 '+k.toFixed(4)+'，折减系数 '+a+'，承载力约 '+(25342.696*a).toFixed(1)+' kPa。'}],
+ gt_case_2025_pm_02:['地下水硫酸根（mg/L），比较Ⅰ类的强档门槛',1100,2500,1912,1,t=>'仅看硫酸根，干湿交替时为'+(t>1500?'强':'中等')+'，无干湿交替时为'+(t>1950?'强':'中等')+'。'],
+ gt_case_2025_pm_03:['两组仪器读数同样偏高（kPa）',0,40,0,1,t=>'校正后圆心分别为 '+(285+t)+' 和 '+(426+t)+' kPa，间距仍是 141 kPa，公切线角度 23.84°。'],
+ gt_case_2025_pm_04:['测距点相对隧道中心的高度（m）',-4,4,0,.1,t=>'测点高程 '+(325+t).toFixed(1)+' m，初遇煤底需推进 '+((41-t)/1.342020143).toFixed(2)+' m。'],
+ gt_case_2025_pm_05:['剪应力绝对值（kPa）',30,90,60,.1,t=>{let r=Math.hypot(25,t);return '大主应力 '+(155+r).toFixed(2)+' kPa，半径 '+r.toFixed(2)+' kPa，'+(r>=74.3708977?'已达或越过强度包线。':'尚未触及包线。')}],
+ gt_case_2025_pm_06:['监测时点（d），直接比较两个实测日',60,90,60,30,t=>t===60?'工后起算，剩余 32.40 mm。':'剩余 17.28 mm，工后已完成 15.12 mm。'],
+ gt_case_2025_pm_07:['新浇层厚度（m），总厚固定 0.8 m',.1,.7,.4,.01,t=>'界面静矩 '+(t*(.8-t)/2).toFixed(5)+' m³，支座界面剪应力 '+(1687.5*t*(.8-t)/.16).toFixed(2)+' kN/m²。'],
+ gt_case_2025_pm_08:['水位埋深（m）',2,7,7,.1,t=>{let g=9.3+1.3*t;return '平均有效重度 '+g.toFixed(2)+' kN/m³，本工况附加压力上限 '+((80-.5*g)/.20090028745).toFixed(2)+' kPa。'}],
+ gt_case_2025_pm_09:['假定实测平均负摩阻力（kPa）',0,20,15,.5,t=>{let b=12.3908465+.8*t;return '下拉力 '+(32*Math.PI*t).toFixed(1)+' kN，理论入层 '+b.toFixed(3)+' m，可选最短 '+[10,17,25,30].find(v=>v>=b)+' m。'}],
  gt_case_2025_am_16:['法向增阻折减系数',0,1,1,.01,t=>{let p=450/(.57357643635+.29814696146*t),n=1.5*p/184.8;return '单孔拉力 '+p.toFixed(2)+' kN，需 '+n.toFixed(4)+' 束，向上取 '+Math.ceil(n)+' 束。'}],
  gt_case_2025_am_17:['土钉孔口竖向深度（m）',1,6,3.2,.1,t=>{let k=Math.min(t,10/3)/3.2;return '压力 '+(60.817*k).toFixed(2)+' kPa，浆土段 '+(5.207287*k).toFixed(3)+' m，钢浆段 '+(1.084851*k).toFixed(3)+' m。'}],
  gt_case_2025_am_18:['开挖深度（m），原题渗透系数',3.5,6,5,.001,t=>{let i=(t-2)/(8.5001-t);return '粉质黏土梯度 '+i.toFixed(5)+'，砂层梯度 '+(i/40000).toFixed(7)+'。'+(i>=.86?'已达物理临界值。':'尚未达到物理临界值。')}],
@@ -1709,6 +1754,8 @@ async function boot(){
   if(id==='gt_case_2025_am_15')q.question=q.question.split('- 第 2 滑块传递给挡墙')[0]
   if(id==='gt_case_2025_am_16')q.question=q.question.split('，故锚索轴线')[0]+'。'
   if(id==='gt_case_2025_am_20'){r.hold=true;r.caution='条件参考，不计分。按对照讲义以 10 MPa 代用选 C，若两层均按侧限压缩模量则选 A。'}
+  if(id==='gt_case_2025_pm_02'){r.hold=true;r.caution='四项均未完整对应混凝土本身的判级。B 为对照讲义结果，钢筋应另列，暂不判分。'}
+  if(id==='gt_case_2025_pm_07')q.question=q.question.split('- 叠合后总截面高度')[0]
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
