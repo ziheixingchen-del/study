@@ -709,6 +709,34 @@ function caseFigure(id){
   title='左看单侧反力 · 右看过柱边的竖直截面'
   h=poly('43,16 105,16 105,172 43,172')+poly('66,82 82,82 82,106 66,106')+poly('43,16 105,16 105,82 43,82')+line(43,82,105,82,rust)+label(74,48,'1.7 m')+label(74,130,'平面')+label(74,187,'宽 1.6 m')+poly('146,90 196,45 256,45 306,90 306,115 146,115')+line(146,110,306,110,rust,'4 3')+label(226,34,'顶宽 0.6 m')+label(226,86,'斜坡高 0.45 m')+label(226,140,'底筋中心线',rust)+label(226,169,'底宽 1.6 m')
   break
+ case 'gt_case_2025_am_09':
+  title='从承台底量起 · 粉砂厚 12 m 但侧阻归零'
+  h=poly('29,11 135,11 135,31 29,31')+poly('73,31 91,31 91,177 73,177')+[31,54,108,140,177].map((y,i)=>line(13,y,310,y,i===1?rust:blue,'4 3')).join('')+label(218,25,'承台底深 4 m')+label(221,49,'上覆黏土仅 0.5 m',rust)+label(224,87,'可液化粉砂 12 m')+label(214,129,'粉质黏土 4 m')+label(211,164,'碎石土 5 m')
+  break
+ case 'gt_case_2025_am_10':
+  title='回代候选 m 值 · 竖线代表 120 kN'
+  h=[4,5,6.5,7.5].map((m,i)=>{let q=80*(m/2.5)**.6;return label(37,49+34*i,m)+line(65,45+34*i,65+2.6*(q-80),45+34*i,blue)+label(291,49+34*i,q.toFixed(1))}).join('')+line(169,26,169,161,rust,'4 3')+label(169,20,'目标 120',rust)+label(107,183,'左端从 80 kN 起')
+  break
+ case 'gt_case_2025_am_11':
+  title='红线以下换周长 · 扩底实形只占末端 2 m'
+  h=poly('59,12 101,12 101,144 112,166 48,166 59,144')+[12,67,111,122,166].map((y,i)=>line(15,y,309,y,i===2?rust:i===1?blue:undefined,'3 3')).join('')+label(214,42,'粉土 5 m')+label(210,62,'地下水位',blue)+label(210,88,'中砂 5 m')+label(214,106,'深 9 m 起换周长',rust)+label(218,148,'粉土 4 m')+label(131,184,'桩身直径 1 m，底径 1.5 m')
+  break
+ case 'gt_case_2025_am_12':
+  title='同样厚 5 m · 最远排水距离不同'
+  h=poly('12,41 146,41 146,158 12,158')+poly('178,41 312,41 312,158 178,158')+label(79,27,'双面排水')+label(245,27,'仅顶面排水')+arrow(53,99,41)+arrow(53,99,158)+arrow(217,158,41)+line(12,99,146,99,blue,'3 4')+line(178,158,312,158,rust)+label(101,74,'2.5 m')+label(101,135,'2.5 m')+label(268,105,'5 m')+label(245,181,'底面封闭',rust)
+  break
+ case 'gt_case_2025_am_13':
+  title='三条深度线 · 基底与施工面相差 1 m'
+  h=[17,43,111,136,171].map((y,i)=>line(13,y,308,y,i===2?rust:blue,'5 2')+label(205,y-4,['施工面深 1.5 m','基底深 2.5 m','处理至 11.5 m','③层底 12.5 m','④层底 22.5 m'][i])).join('')+line(48,17,48,111)+line(97,43,97,111,rust)+label(24,69,'10 m')+label(118,81,'9 m',rust)+label(59,130,'余 51 mm')+label(61,160,'余 249 mm')
+  break
+ case 'gt_case_2025_am_14':
+  title='按面积加权 · 一份桩和五份土'
+  h=Array.from({length:6},(_,i)=>poly((21+47*i)+',72 '+(68+47*i)+',72 '+(68+47*i)+',120 '+(21+47*i)+',120')+label(44+47*i,101,i?'土':'桩',i?blue:rust)+label(44+47*i,58,i?75:225,i?blue:rust)).join('')+label(162,23,'局部应力 kPa')+label(162,154,'(225 + 5 × 75) ÷ 6 = 100 kPa')
+  break
+ case 'gt_case_2025_am_15':
+  title='推力从右往左传 · 墙底另做抗滑验算'
+  h=poly('13,166 42,45 74,45 74,166')+poly('74,45 303,16 303,98 177,139 74,157')+line(177,32,177,139)+label(126,80,'② 820')+label(233,63,'① 1045')+label(132,125,'10°')+label(250,95,'18°')+label(127,169,'9.3 m')+label(250,141,'11.6 m')+line(163,89,74,105,rust)+line(74,105,82,96,rust)+line(74,105,85,109,rust)+label(52,138,'墙')
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -1018,6 +1046,13 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2025_am_09:['碎石土极限端阻（kPa），液化条件保持原题',2500,4500,3500,50,t=>{let a=Math.PI*(364.4+.08*t);return '特征值 '+a.toFixed(2)+' kN。偏心最大桩力分别为 '+(1.2*a).toFixed(1)+' 和 '+(1.5*a).toFixed(1)+' kN。'}],
+ gt_case_2025_am_10:['目标单桩水平力（kN）',80,150,120,1,t=>'加固后 m 至少为 '+(2.5*(t/80)**(5/3)).toFixed(3)+' MN/m⁴，换算深度 '+(7.6214*(t/80)**(1/3)).toFixed(2)+'，仍按 4 查表。'],
+ gt_case_2025_am_11:['地下水位深（m），给定侧阻不变',0,12,5,.5,t=>{let g=217.94799+2.5*Math.PI*(t-5);return '有效重 '+g.toFixed(2)+' kN，桩顶上拔限值 '+(966.03974+g).toFixed(2)+' kN。'}],
+ gt_case_2025_am_12:['目标沉降（mm），首项近似',55,160,100,1,t=>{let u=t*1.85/307.5,d=25*Math.log(8/(Math.PI**2*(1-u)))/(Math.PI**2*.01848816);return '固结度 '+(100*u).toFixed(2)+'%，双面 '+d.toFixed(1)+' 天，单面 '+(4*d).toFixed(1)+' 天。'}],
+ gt_case_2025_am_13:['施工隆起量（m）',0,.6,.4,.01,t=>'原土干质量不变，高度 '+(10+t).toFixed(2)+' m，直径 '+(1000*Math.sqrt(2*Math.sqrt(3)/Math.PI*(1-13.1/1.5996/(10+t)))).toFixed(2)+' mm。'],
+ gt_case_2025_am_14:['桩土应力比，沉降减幅保持 25%',2,4,3,.1,t=>'置换率 '+(100/(3*(t-1))).toFixed(2)+'%，土压 75 kPa，桩压 '+(75*t).toFixed(1)+' kPa。'],
+ gt_case_2025_am_15:['墙底摩擦系数，滑面参数不变',.3,.55,.4,.01,t=>'墙重应至少达到 '+(1.3*105.050359/t-18.523213).toFixed(2)+' kN/m。墙背推力仍为 106.67 kN/m。'],
  gt_case_2025_am_01:['初始压力（kPa），按港口试验式',32,64,40,1,t=>'土柱压力约 99.72 kPa，初压比 '+(t/(39+100.8/1.66)).toFixed(4)+'。'],
  gt_case_2025_am_02:['已售部分含水量（%），保持称重 30 万吨',0,25,10,1,t=>'干矿合计 '+(30/(1+t/100)+90/1.1).toFixed(3)+' 万吨，原位 '+((30/(1+t/100)+90/1.1)*1.05/2.3).toFixed(3)+' 万 m³。'],
  gt_case_2025_am_03:['地下水位上升量（m）',1.75,2.5,2,.01,t=>{let u=[194,223,188].map((b,i)=>Math.round(100*t)>b?i+1:0).filter(Boolean);return '新埋深 '+(5-t).toFixed(2)+' m，'+(u.length?'浸没地段 '+u.join('、'):'各段均未浸没')+'。'}],
@@ -1621,6 +1656,7 @@ async function boot(){
   if(id==='gt_case_2022b_am_25')q.question=q.question.split('（注：曲线')[0].replace('| 185 |','| 陡降尾端 |').replace('关键坐标数字化还原','关键坐标估读')
   if(id==='gt_case_2022b_pm_05'){r.hold=true;r.caution='外挑板按净排水体积配水下有效压重选 B，若按全底水压和全重作比会得到 D。'}
   if(id==='gt_case_2022b_pm_25'){r.hold=true;r.caution='四根未报破坏，以 900 kN 暂计得到 C。原表不足以确定四根的真实极限。'}
+  if(id==='gt_case_2025_am_15')q.question=q.question.split('- 第 2 滑块传递给挡墙')[0]
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
