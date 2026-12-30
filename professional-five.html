@@ -162,6 +162,18 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='az-2022-43/solve')return frame('固定电流 400 A，只比较圆截面，不用面积比替代熔深比。',
+ [82,241].map((x,i)=>'<circle cx="'+x+'" cy="52" r="'+(i?18:36)+'" fill="#d4ebe6" stroke="#167361" stroke-width="2"/>'+line('M'+(x-(i?18:36))+' 52h'+(i?36:72),'#b65e2a')+txt(x,108,i?'直径 2 mm':'直径 4 mm')+txt(x,130,i?'127.3 A/mm²':'31.8 A/mm²')).join(''))
+ if(key==='az-2022-47/solve')return frame('板边截面简图。橙色标出 Y 形根部保留的直边，双 V 从正反两面开口。',
+ line('M24 34H49L68 67V86H24zM118 34H93L74 67V86H118zM202 34H228L250 60L228 86H202zM298 34H272L250 60L272 86H298z')+line('M68 67V86M74 67V86','#ae5322',3)+txt(71,22,'Y 形')+txt(250,22,'双 V 形')+txt(71,111,'V 形下留钝边')+txt(250,111,'正反两面均开 V'))
+ if(key==='az-2022-48/solve')return frame('非保冷铝箔玻璃钢薄板。两种间距分开量，每板另查至少两道带。',
+ line('M18 28H306V110H18zM18 74H306M18 60H306')+line('M52 29V109M269 29V109','#ba5a25',7)+[31,94,157,220,283].map(x=>dot(x,67)).join('')+txt(161,19,'打包带间距 ≤ 500 mm')+txt(161,133,'带垫片抽芯铆钉间距 ≤ 150 mm'))
+ if(key==='az-2022-54/solve')return frame('左图每条支线独立接入 PE。右图若前一设备断开，后端可能随之失去保护。',
+ line('M19 41H145M49 41V76M115 41V76M183 41H304M213 41V76M235 91H257')+line('M241 82l11 18M252 82l-11 18','#b65820',3)+[49,115,213,279].map(x=>line('M'+(x-22)+' 76h44v30h-44z')+txt(x,96,'设备')).join('')+txt(82,24,'分接 PE')+txt(244,24,'串接错误')+dot(49,41)+dot(115,41)+dot(213,41))
+ if(key==='az-2022-56/solve')return frame('两股流体不混合。烟气放热后排出，给水吸热后进入汽包。',
+ line('M23 90H299l-8 -6M299 90l-8 6M160 84V55l-5 6M160 55l5 6','#ad5525')+line('M299 48H24l9 -6M24 48l9 6M85 34V109H243V34z')+txt(54,24,'去汽包')+txt(263,24,'给水')+txt(50,113,'烟气')+txt(271,113,'排烟')+txt(162,132,'省煤器')+txt(190,74,'热量'))
+ if(key==='az-2022-58/solve')return frame('变式核量。四个不重叠长度相加。设备按组或套另数，不把设备占长从主管扣掉。',
+ line('M17 70H307M94 70V32H170M229 70V101H274V125')+dot(94,70)+dot(229,70)+line('M136 63L158 77V63L136 77z','#ac5024')+txt(199,22,'警铃进水管 2 m')+txt(60,95,'主管 30 m')+txt(148,54,'阀')+txt(151,106,'试水连接管 1 m')+txt(228,134,'排水管 3 m'))
  if(key==='az-2022-21/solve')return frame('横轴是设计压力，纵轴为液压试验压力，单位 MPa。折点两式相等。',
  line('M41 10V115H303M171 114V53H41','#96aaa7',1)+line('M41 115L171 53L293 24')+dot(171,53)+dot(145,65)+txt(20,57,'1.0')+txt(171,134,'0.5')+txt(82,37,'2p')+txt(238,19,'p＋0.5')+txt(211,85,'0.4 → 0.8'))
  if(key==='az-2022-22/solve')return frame('都出现 12。颜色标出第二级编码的位置。末三位顺序码仅作演示。',
@@ -548,6 +560,13 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'az-2022-43/0':['固定 400 A，圆焊丝直径','mm',1.6,6,.2,4],
+ 'az-2022-49/0':['第 9.4.1 条第 4 款，油脂浓度','mg/L',330,370,1,351],
+ 'az-2022-51/0':['按原卷，实际安装高度','m',4,7,.1,5.8],
+ 'az-2022-54/0':['380 V 动力回路绝缘电阻','MΩ',.3,.7,.01,.45],
+ 'az-2022-56/0':['给水 2 kg/s，温升','℃',10,60,1,30],
+ 'az-2022-58/0':['主管 30 m，另有警铃进水管 2 m、试水连接管 1 m，排水管','m',1,10,.5,3],
+ 'az-2022-60/0':['普通电力槽盒内截面 1200 mm²，含外护套占用','mm²',400,600,1,486],
  'az-2022-21/0':['埋地铸铁管设计压力','MPa',.2,1.2,.01,.4],
  'az-2022-28/0':['驱动 30 L/s，落差 2 m，效率 60%，提升水头','m',3,24,1,12],
  'az-2022-30/0':['锅炉额定工作压力','MPa',.8,2.5,.1,1.6],
@@ -764,6 +783,13 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='az-2022-43/0')s='截面 '+(Math.PI*v*v/4).toFixed(2)+' mm²，电流密度 '+(1600/Math.PI/v/v).toFixed(1)+' A/mm²。'
+ if(key==='az-2022-49/0')s=v+' mg/L。'+(v>350?'超过限值 '+(v-350)+' mg/L。':'不大于 350 mg/L，按此项合格。')
+ if(key==='az-2022-51/0')s='旧题高度 '+v+' m。电气、消防超出 '+Math.max(0,v-5).toFixed(1)+' m，通风与刷油绝热超出 '+Math.max(0,v-6).toFixed(1)+' m。'
+ if(key==='az-2022-54/0')s=v+' MΩ。'+(v<=.38?'未超过 0.38，也未达到 0.50。':v<.5?'超过 0.38，仍低于 0.50。':'同时满足每伏要求和 0.50 MΩ 下限。')
+ if(key==='az-2022-56/0')s='回收功率 '+(v*8.4).toFixed(1)+' kW，每小时回收 '+(v*30.24).toFixed(2)+' MJ。'
+ if(key==='az-2022-58/0')s='不扣阀门，合计 33＋'+v+'＝'+(33+v)+' m。'
+ if(key==='az-2022-60/0')s='占用 '+(v/12).toFixed(2)+'%，'+(v>480?'超出 '+(v-480)+' mm²。':'距上限还有 '+(480-v)+' mm²。')
  if(key==='az-2022-21/0')s=(v<=.5?'乘 2':'加 0.50 MPa')+'，试验压力 '+(v<=.5?2*v:v+.5).toFixed(2)+' MPa。'
  if(key==='az-2022-28/0')s='提升流量 36÷'+v+'＝'+(36/v).toFixed(2)+' L/s，占总来水 '+(120/v).toFixed(1)+'%。'
  if(key==='az-2022-30/0')s='过热器吹洗宜按 '+v+'×0.75＝'+(.75*v).toFixed(3)+' MPa，时间至少 15 min。'
@@ -1018,6 +1044,12 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='az-2022-49')links.push(['GB 50184 第 9.4.1 条','https://gf.cabr-fire.com/m/article-57098.htm'])
+ if([50,51,52,58].some(k=>x.id==='az-2022-'+k))links.push(['GB/T 50856 新版','https://jncc.jinan.gov.cn/cms_files/jcms1/web19/site/attach/0/d4fe28664fb14746a3cac1c0b26709f6.pdf?fileName=d4fe28664fb14746a3cac1c0b26709f6.pdf#page='+({50:17,51:16,52:193,58:148}[x.n])])
+ if(x.id==='az-2022-54')links.push(['GB 50310 第 4.10 节','https://gf.cabr-fire.com/article-9522.htm'],['第 4.11 节','https://gf.cabr-fire.com/article-9525.htm'])
+ if(x.id==='az-2022-57')links.push(['GB 50084 第 2.1 节','https://gf.cabr-fire.com/article-25856.htm'])
+ if(x.id==='az-2022-59')links.push(['太阳能灯具主控项目','https://www.cdapm.com.cn/upload/%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B%E6%96%BD%E5%B7%A5%E8%B4%A8%E9%87%8F%E9%AA%8C%E6%94%B6%E8%A7%84%E8%8C%83GB%2050303-2015%20.pdf#page=93'],['一般项目','https://gf.cabr-fire.com/article-19523.htm'])
+ if(x.id==='az-2022-60')links.push(['GB 50303 第 14.2 节','https://gf.cabr-fire.com/m/article-19508.htm'])
  if(x.id==='az-2022-21')links.push(['GB 50235 第 8.6.4 条','https://gf.cabr-fire.com/article-51101.htm'])
  if(['az-2022-22','az-2022-23','az-2022-24','az-2022-40'].includes(x.id))links.push(['GB/T 50856 新版原表','https://jncc.jinan.gov.cn/cms_files/jcms1/web19/site/attach/0/d4fe28664fb14746a3cac1c0b26709f6.pdf?fileName=d4fe28664fb14746a3cac1c0b26709f6.pdf#page='+({22:178,23:24,24:193,40:57}[x.n])])
  if(x.id==='az-2022-30')links.push(['GB 50273 第 9.4 节','https://gf.cabr-fire.com/m/article-43005.htm'])
