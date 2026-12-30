@@ -162,6 +162,20 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='az-2022-61/solve')return frame('先提到同一个屋顶箱，再送分区减压箱。低区用水也绕经最高点。',
+ line('M22 114H54V22H111M111 7H215V37H111zM215 22H266V59h-52m52 0v54h-52M108 45H214V73H108zM108 99H214V127H108z')+line('M49 78l5 -7 5 7M228 54l-7 5 7 5M228 108l-7 5 7 5','#b65820')+txt(162,27,'屋顶总水箱')+txt(161,64,'上区减压箱')+txt(161,118,'下区减压箱')+txt(52,133,'底层泵'))
+ if(key==='az-2022-62/solve')return frame('仅限题述车间。适宜栏的列表上限与某个实际温度能否使用要分开判断。',
+ line('M25 43H238M25 89H289M188 27V111M238 27V111M289 72V111','#739992')+line('M25 43H238','#187a68',5)+line('M25 89H289','#a85424',5)+txt(89,32,'适宜栏 · 热水')+txt(89,78,'允许栏 · 热水')+txt(187,130,'90')+txt(238,130,'110')+txt(284,130,'130 ℃'))
+ if(key==='az-2022-69/solve')return frame('比较物料的起点与去向。线路只示意输送方向。',
+ [0,1].map(i=>{let a=i?298:24,b=i?181:141,c=i?239:82;return [28,62,96].map(y=>dot(a,y)+line('M'+a+' '+y+'L'+c+' 62')).join('')+dot(b,62)+line('M'+(i?181:82)+' 62h55l-8 -5m8 5l-8 5')}).join('')+txt(82,128,'吸送 · 多到一')+txt(241,128,'压送 · 一到多'))
+ if(key==='az-2022-70/solve')return frame('竖向夸张表示。1.8 m 支管在 1% 坡度下需 18 mm 高差。图中橙线表示原状。',
+ line('M29 44V117M28 103H269M269 103V44M29 44H269','#95afab',1)+line('M29 44L269 103')+line('M29 44L269 73','#b65820',3)+txt(144,29,'水平投影 1800 mm')+txt(299,62,'9 mm')+txt(299,94,'再加 9')+txt(151,128,'高差合计 18 mm'))
+ if(key==='az-2022-72/solve')return frame('两根管是一套供回水。两套独立的供回水共四根，图中未限定开式或闭式。',
+ [0,1].map(i=>{let x=13+i*162;return txt(x+68,20,i?'四管制':'双管制')+line('M'+x+' 30h136v96h-136z','#93aaa8',1)+(i?[45,64,93,112]:[67,86]).map((y,k)=>line('M'+(x+12)+' '+y+'h112m-58 0l'+(k%2?7:-7)+' -5m0 10l'+(k%2?-7:7)+' -5',k>1?'#b65820':'#187a68')).join('')}).join('')+txt(80,52,'冷热共用')+txt(242,83,'冷、热分设'))
+ if(key==='az-2022-73/solve')return frame('变式气流向左。橙线示意机房内出口侧的 3 m 风管，机房边界在左侧。',
+ line('M50 12V131M143 47H266V95H143zM203 47V95M266 59H316M266 82H316')+line('M50 59H143M50 82H143','#b65820',3)+line('M302 29H123l9 -6M123 29l9 6')+txt(235,23,'气流')+txt(174,76,'阻性段')+txt(235,76,'抗性段')+txt(96,76,'3 m')+txt(97,114,'出口侧')+txt(287,114,'入口侧'))
+ if(key==='az-2022-80/solve')return frame('同一教材段的三处配对。练习时遮住右侧，先说方法名，再映射到选项。',
+ line('M18 110V41Q77 -7 136 41V110zM18 41H136')+line('M79 17H159M79 73H159M79 110L159 122','#b65820')+txt(236,22,'顶 · 煤油或压缩空气')+txt(209,78,'壁 · 煤油')+txt(233,127,'底 · 真空箱或化学'))
  if(key==='az-2022-43/solve')return frame('固定电流 400 A，只比较圆截面，不用面积比替代熔深比。',
  [82,241].map((x,i)=>'<circle cx="'+x+'" cy="52" r="'+(i?18:36)+'" fill="#d4ebe6" stroke="#167361" stroke-width="2"/>'+line('M'+(x-(i?18:36))+' 52h'+(i?36:72),'#b65e2a')+txt(x,108,i?'直径 2 mm':'直径 4 mm')+txt(x,130,i?'127.3 A/mm²':'31.8 A/mm²')).join(''))
  if(key==='az-2022-47/solve')return frame('板边截面简图。橙色标出 Y 形根部保留的直边，双 V 从正反两面开口。',
@@ -560,6 +574,15 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'az-2022-61/0':['水量 10 m³，屋顶高 80 m，低区提升高度','m',5,75,5,20],
+ 'az-2022-62/0':['热水给定温度','℃',70,140,1,90],
+ 'az-2022-63/0':['只按原表面积条件，楼层面积','m²',1000,6000,100,3200],
+ 'az-2022-68/0':['40 m 管段，温度变化','℃',-40,40,1,35],
+ 'az-2022-70/0':['水平长度，坡度取 1%','m',1,2,.1,1.8],
+ 'az-2022-71/0':['总风量 3600，主支路风量','m³/h',600,3600,100,2100],
+ 'az-2022-75/0':['普通硬橡胶，介质温度','℃',50,90,1,70],
+ 'az-2022-78/0':['负荷 4.8 kW，单间面积','m²',20,150,5,30],
+ 'az-2022-79/0':['练习管道直径','mm',75,300,15,150],
  'az-2022-43/0':['固定 400 A，圆焊丝直径','mm',1.6,6,.2,4],
  'az-2022-49/0':['第 9.4.1 条第 4 款，油脂浓度','mg/L',330,370,1,351],
  'az-2022-51/0':['按原卷，实际安装高度','m',4,7,.1,5.8],
@@ -783,6 +806,15 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='az-2022-61/0')s='额外提升 '+(80-v)+' m，理想功增加 '+((80-v)*.02725).toFixed(4)+' kWh。'
+ if(key==='az-2022-62/0')s=v+' ℃，'+(v<=110?'在适宜栏范围。':v<=130?'超过适宜栏上限，仍在允许栏范围。':'已超过允许栏上限。')
+ if(key==='az-2022-63/0')s='原表基数 1500 m² 时至少 '+Math.ceil(v/1500)+' 区，按原题变式 3000 m² 时至少 '+Math.ceil(v/3000)+' 区。'
+ if(key==='az-2022-68/0')s='自由长度变化 '+(.48*v).toFixed(2)+' mm，'+(v>0?'伸长。':v<0?'收缩。':'无温差。')
+ if(key==='az-2022-70/0')s='高差 '+(10*v).toFixed(1)+' mm，'+(v>1.5?'超过 1.5 m，应设管卡。':'未超过 1.5 m，不由这条触发。')
+ if(key==='az-2022-71/0')s='旁通 '+(3600-v)+' m³/h，相对原旁通 900 的变化量为 '+(2700-v)+' m³/h。'
+ if(key==='az-2022-75/0')s=v+' ℃，'+(v<=65?'在普通硬橡胶长期温度范围内。':v<=80?'超过长期限值，仅在题述短时加热温度范围内。':'已超过短时加热限值。')
+ if(key==='az-2022-78/0')s='负荷密度 4800÷'+v+'＝'+(4800/v).toFixed(1)+' W/m²。'
+ if(key==='az-2022-79/0')s='试球直径不小于 '+(2*v/3)+' mm，要求通球率 100%。'
  if(key==='az-2022-43/0')s='截面 '+(Math.PI*v*v/4).toFixed(2)+' mm²，电流密度 '+(1600/Math.PI/v/v).toFixed(1)+' A/mm²。'
  if(key==='az-2022-49/0')s=v+' mg/L。'+(v>350?'超过限值 '+(v-350)+' mg/L。':'不大于 350 mg/L，按此项合格。')
  if(key==='az-2022-51/0')s='旧题高度 '+v+' m。电气、消防超出 '+Math.max(0,v-5).toFixed(1)+' m，通风与刷油绝热超出 '+Math.max(0,v-6).toFixed(1)+' m。'
@@ -1044,6 +1076,11 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='az-2022-63')links.push(['旧表 5.3.1','https://gf.cabr-fire.com/m/article-27249.htm'],['废止条文清单','https://js.119.gov.cn/202111/715323810e37465891fc6a5f66b9589d_c_3d35986ea8ea4ce781db.html'],['GB 55037 第 4.1.2 条','https://gf.cabr-fire.com/m/article-41874.htm'])
+ if(x.id==='az-2022-67')links.push(['GB 55009 第 5.1.12 条','https://gf.cabr-fire.com/m/article-39031.htm'])
+ if(x.id==='az-2022-70')links.push(['GB 50242 采暖支管','https://gf.cabr-fire.com/m/article-16334.htm'])
+ if(x.id==='az-2022-74')links.push(['市场监管总局 · 许可分级','https://www.samr.gov.cn/tzsbj/dtzb/gzdt/art/2021/art_ab36c6d55fde4d7daf8264578997607e.html'])
+ if(x.id==='az-2022-79')links.push(['GB 50242 室内排水','https://gf.cabr-fire.com/m/article-16296.htm'])
  if(x.id==='az-2022-49')links.push(['GB 50184 第 9.4.1 条','https://gf.cabr-fire.com/m/article-57098.htm'])
  if([50,51,52,58].some(k=>x.id==='az-2022-'+k))links.push(['GB/T 50856 新版','https://jncc.jinan.gov.cn/cms_files/jcms1/web19/site/attach/0/d4fe28664fb14746a3cac1c0b26709f6.pdf?fileName=d4fe28664fb14746a3cac1c0b26709f6.pdf#page='+({50:17,51:16,52:193,58:148}[x.n])])
  if(x.id==='az-2022-54')links.push(['GB 50310 第 4.10 节','https://gf.cabr-fire.com/article-9522.htm'],['第 4.11 节','https://gf.cabr-fire.com/article-9525.htm'])
