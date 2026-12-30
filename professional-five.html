@@ -162,6 +162,16 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='az-2022-6/solve')return frame('沿管径剖开，去掉两层壁厚才得到内径。式中的 102 mm 是两条壁厚中线的间距。',
+ line('M36 32H288M36 24V115M288 24V115M60 45V115M264 45V115M60 75H264M36 45H60M264 45H288M36 115H60M264 115H288')+line('M48 45V110M276 45V110M48 105H276','#b65820')+txt(162,23,'外径 108')+txt(162,67,'内径 96')+txt(162,98,'平均直径 102')+txt(162,132,'两侧各 6 mm · 壁厚放大'))
+ if(key==='az-2022-8/solve')return frame('沿密封环径向示意。两者都有侧向约束，比较橙色垫片宽度。',
+ line('M14 31H147V52H124V68H37V52H14zM14 107V62H29V85H132V62H147V107zM176 31H309V52H256V68H229V52H176zM176 107V62H222V85H263V62H309V107z')+line('M37 76H124M229 76H256','#b65820',14)+txt(81,19,'凹凸面')+txt(243,19,'榫槽面')+txt(81,130,'较宽')+txt(243,130,'较窄'))
+ if(key==='az-2022-13/solve')return frame('按教材图 2.1.1 只保留本题四个候选项及其上级。',
+ line('M46 72H67V26H87M67 72V103H87M121 26H143M195 26H221M121 103H143V65H164M143 103V127H164M143 96H164')+txt(27,77,'焊接')+txt(104,31,'熔焊')+txt(169,31,'电弧焊')+txt(262,31,'埋弧焊')+txt(104,108,'压焊')+txt(205,70,'电阻焊')+txt(205,101,'摩擦焊')+txt(205,132,'超声波焊'))
+ if(key==='az-2022-19/solve')return frame('按原卷给定总量逐步计算。橙色支路代表漏计索吊具，右侧均为吨。',
+ txt(53,21,'设备 100')+txt(159,21,'动载 ×1.10')+txt(267,21,'不均 ×1.15')+line('M53 27V50M91 68H128M187 68H224')+txt(91,44,'＋10')+txt(53,73,'Q＝110')+txt(159,73,'121')+txt(267,73,'139.15')+line('M10 21H6V114H20M85 114H126M186 114H224','#b65820')+txt(53,119,'漏加 10')+txt(159,119,'110')+txt(267,119,'126.50'))
+ if(key==='az-2022-20/solve')return frame('GB 50184—2011 表 9.6.1 · 等号归 200 目所在档。',
+ line('M25 72H299M160 63V81M246 63V81')+line('M160 72H299','#b65820',4)+dot(160,72)+txt(83,38,'低于 6000')+txt(238,38,'达到或超过 6000')+txt(82,60,'100 目')+txt(238,60,'200 目')+txt(160,100,'6000')+txt(246,100,'6300')+txt(162,127,'机械转速 r/min'))
  if(key==='jd_past_2022_31/1')return frame('先分设备定范围。三股蒸汽汇入一只缸，锅炉目录按单台判。',
  [30,70,110].map(y=>line('M15 '+(y-14)+'h75v28H15zM90 '+y+'H137')+txt(53,y+5,'27 L')).join('')+line('M137 30V110M137 70H169M169 47H235V93H169zM235 70H304l-8 -5M304 70l-8 5')+txt(202,75,'集汽缸')+txt(277,56,'送汽')+txt(202,120,'独立判断告知范围'))
  if(key==='jd_past_2022_32/1')return frame('按三条流路重画整改要点。箭头为水流方向，凝水坡度另按干、支管判断。',
@@ -524,6 +534,10 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'az-2022-6/0':['外径 108 mm，壁厚','mm',3,12,.5,6],
+ 'az-2022-8/0':['基准宽 4 mm，调整后宽度','mm',2,12,1,8],
+ 'az-2022-19/0':['设备 100 t，索吊具总重','t',0,20,1,10],
+ 'az-2022-20/0':['机械转速','r/min',5600,6600,1,6300],
  'jd_past_2022_31/1':['单台正常水位容积，额定表压 1.0 MPa','L',20,50,1,27],
  'jd_past_2022_31/3':['假设未触发材料限值，许用应力比','',1,2,.01,1.6],
  'jd_past_2022_32/1':['设计无另定坡度，水平投影长','m',1,10,.5,4],
@@ -730,6 +744,10 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='az-2022-6/0'){const m=.0246615*(108-v)*v;s='内径 '+(108-2*v)+' mm，平均直径 '+(108-v)+' mm。每米 '+m.toFixed(4)+' kg，12 m 为 '+(12*m).toFixed(2)+' kg。'}
+ if(key==='az-2022-8/0')s='宽度 '+v+' mm，在平均直径和所需压应力不变时，压紧力为基准的 '+v/4+' 倍。'
+ if(key==='az-2022-19/0')s='Q＝'+(100+v)+' t，计动载 '+((100+v)*1.1).toFixed(2)+' t，再乘 1.15 得 '+((100+v)*1.265).toFixed(3)+' t。'
+ if(key==='az-2022-20/0')s=v+' r/min，'+(v>=6000?'达到高档，选 200 目。':'低于界值，选 100 目。')
  if(key==='jd_past_2022_31/1')s='每台 '+v+' L，'+(v>=30?'两项均达到，按题办理。':'容积未达。即使三台合计 '+3*v+' L 也不能合并判。')
  if(key==='jd_past_2022_31/3'){const a=Math.round(1500*v);s='管道要求 '+(a/1000).toFixed(3)+' MPa。'+(a<=2200?'管道试压值未超过设备，按管道值。':a*77<220000?'设备 2.2 MPa 高于管道要求的 77%，无法隔离且获规定同意时才可按设备值。':'设备值未超过管道要求的 77%，不可套用例外。')}
  if(key==='jd_past_2022_32/1')s='干管按 8‰ 需 '+8*v+' mm，支管按 1% 需 '+10*v+' mm。原 5‰ 只形成 '+5*v+' mm。'
@@ -974,6 +992,8 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='az-2022-15')links.push(['NIST · 中子成像示例','https://www.nist.gov/ncnr/research-and-science/neutron-beam-instruments/bt2-nif'])
+ if(x.id==='az-2022-20')links.push(['GB 50184 表 9.6.1','https://www.sxsei.com/__local/5/8D/E1/F13935D5CEFED3594ED3EE9C506_A6C4E387_CC342.pdf?e=.pdf#page=51'])
  if(x.id==='jd_past_2022_31'&&n===1)links.push(['特种设备目录范围','https://scjgj.wuhan.gov.cn/zwgk_65/zcfgyjd/zcwd/202412/t20241206_2494914.shtml'],['特种设备安全法','https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html'])
  if(x.id==='jd_past_2022_33'&&n===3)links.push(['GB 50303 第 5.2.5 条','https://www.cdapm.com.cn/upload/%E5%BB%BA%E7%AD%91%E7%94%B5%E6%B0%94%E5%B7%A5%E7%A8%8B%E6%96%BD%E5%B7%A5%E8%B4%A8%E9%87%8F%E9%AA%8C%E6%94%B6%E8%A7%84%E8%8C%83GB%2050303-2015%20.pdf#page=43'])
  if(x.id==='jd_past_2022_35'&&(n===1||n===5))links.push(['民法典 · 代理与违约','https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html'])
