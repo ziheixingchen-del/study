@@ -577,6 +577,46 @@ function caseFigure(id){
   title='位移向下为正 · 先横读 6 mm，再找末段陡降起点'
   h=line(43,25,299,25)+line(43,25,43,172)+'<polyline points="43,25 115,35 163,46 187,57 211,73 235,96 259,121 265,169" stroke="#14665e" fill="none" stroke-width="2"/>'+line(43,73,211,73,blue,'4 3')+line(211,73,211,25,blue,'4 3')+line(43,121,259,121,rust,'4 3')+line(259,121,259,25,rust,'4 3')+mark(211,73)+mark(259,121)+label(211,17,'140',blue)+label(259,17,'180',rust)+label(84,17,'荷载 kN')+label(26,77,'6',blue)+label(26,125,'12',rust)+label(99,165,'位移 mm')
   break
+ case 'gt_case_2022b_pm_01':
+  title='按试验先后读数 · 单位 kPa'
+  h=[220,325,75].map((p,i)=>label(57,44+i*49,['起胀 0.05','扩张 1.10','回落 0.05'][i])+line(100,40+i*49,100+p*.5,40+i*49,i===2?rust:blue)+mark(100+p*.5,40+i*49)+label(122+p*.5,44+i*49,p)).join('')+label(162,177,'左列是位移 mm，右列是未经修正的读数')
+  break
+ case 'gt_case_2022b_pm_02':
+  title='左为基底平面 · 右为孔深起算位置'
+  h=poly('12,34 146,34 146,168 12,168')+line(79,34,79,168)+line(12,101,146,101)+mark(79,101)+label(79,24,'20 m')+label(46,73,'10×10')+line(163,20,311,20)+line(163,42,311,42,blue)+line(163,77,311,77,rust)+line(179,20,179,166)+mark(179,166)+label(244,35,'水位深 2 m',blue)+label(244,71,'基底深 6 m',rust)+label(244,116,'z = H − 6')+label(244,171,'孔深 H')
+  break
+ case 'gt_case_2022b_pm_03':
+  title='级配曲线关键点示意 · 横轴每格相差 10 倍'
+  h=[0,1,2,3].map(i=>line(43+86*i,14,43+86*i,151,blue,'2 4')+label(43+86*i,168,['0.01','0.1','1','10'][i])).join('')+line(43,151,301,151)+line(43,14,43,151)+[[103,138],[129,130],[155,125],[172,98],[184,86],[215,73],[241,60],[301,21]].map(([x,y],i,a)=>i?line(...a[i-1],x,y):line(90,151,x,y)).join('')+line(172,151,172,98,rust)+line(43,98,172,98,rust,'4 2')+label(21,103,'41%',rust)+label(169,186,'粒径 mm')+label(112,88,'0.316',rust)+label(22,24,'100%')
+  break
+ case 'gt_case_2022b_pm_04':
+  title='倾向差看平面 · 倾角差看剖面'
+  h=line(82,131,82,30,blue)+line(82,131,56,34,rust)+mark(82,131)+label(94,23,'北 0°',blue)+label(30,42,'345°',rust)+label(50,97,'15°')+line(161,43,305,43)+line(161,43,305,123,blue)+line(161,43,305,164,rust)+label(260,81,'节理 29°',blue)+label(241,145,'坡面 40°',rust)+label(81,173,'最小夹角')+label(247,183,'29° − 40°')
+  break
+ case 'gt_case_2022b_pm_05':
+  title='外挑筏板 · 从原板底继续向下加厚'
+  h=poly('75,18 249,18 249,118 75,118')+poly('46,118 278,118 278,135 46,135')+line(12,35,75,35)+line(249,35,312,35)+line(12,57,75,57,blue)+line(249,57,312,57,blue)+label(41,50,'1.5 m',blue)+label(163,48,'主体宽 9 m')+label(162,95,'板顶深 7 m')+label(162,131,'板厚 1 m')+line(46,153,278,153,rust,'4 3')+label(167,176,'两侧各挑出 1.5 m，板宽 12 m',rust)
+  break
+ case 'gt_case_2022b_pm_06':
+  title='再压缩比率 · 两段斜率不同'
+  h=line(46,15,46,150)+line(46,150,291,150)+line(46,150,115,80,rust)+line(115,80,276,30,rust)+mark(115,80)+mark(276,30)+line(46,80,115,80,blue,'4 3')+line(115,80,115,150,blue,'4 3')+label(24,85,'0.7')+label(115,167,'0.3')+label(276,167,'1.0')+label(247,21,'(1, 1.2)')+label(179,184,'再加荷比')
+  break
+ case 'gt_case_2022b_pm_07':
+  title='塑性指数的临界点 · 固定含水量 32%'
+  h=label(162,24,'按水位与含水量初判为弱冻胀')+line(162,32,162,55)+line(80,55,244,55)+line(80,55,80,70)+line(244,55,244,70)+label(80,90,'塑性指数 ≤ 22')+label(244,90,'塑性指数 ＞ 22',rust)+label(80,121,'保持弱冻胀')+label(244,121,'降为不冻胀',rust)+label(80,161,'查表 0.95 m')+label(244,161,'本项不限制',rust)
+  break
+ case 'gt_case_2022b_pm_08':
+  title='同一圆面沿直径的压力图 · 左端为计算点'
+  h=[0,1,2].map(i=>line(28,52+i*54,173,52+i*54)+mark(28,52+i*54)+label(247,42+i*54,['零压端 0.073','满压端 0.263','合计 0.336'][i])).join('')+line(28,52,173,18,blue)+line(173,18,173,52,blue)+line(28,72,173,106,rust)+line(28,72,28,106,rust)+line(28,160,28,126)+line(28,126,173,126)+line(173,126,173,160)+label(161,182,'两组荷载逐点相加，得均布压力')
+  break
+ case 'gt_case_2022b_pm_09':
+  title='桩端所在土层决定系数 · 分层积分另看层底'
+  h=poly('27,27 158,27 158,45 27,45')+line(13,76,310,76)+line(13,170,310,170)+poly('79,45 96,45 96,134 79,134')+label(226,44,'基底深 8 m')+label(223,69,'淤泥质土 4 m')+label(223,103,'粉土计入 20 m')+label(222,139,'桩端深 24.5 m',rust)+line(96,134,164,134,rust,'4 2')+label(162,186,'计算止于地面下 32 m')
+  break
+ case 'gt_case_2022b_pm_10':
+  title='沿桩身划段 · 深度从地面起算'
+  h=line(14,15,310,15)+poly('50,25 144,25 144,40 50,40')+poly('89,40 105,40 105,181 89,181')+line(13,75,310,75,blue)+line(13,128,310,128,rust,'5 3')+line(13,157,310,157)+label(223,39,'桩顶 2 m')+label(223,69,'降后水位 5 m',blue)+label(223,122,'中性点 9.5 m',rust)+label(223,151,'软土底 12 m')+label(44,61,'3 m')+label(44,105,'4.5 m')+label(222,178,'密实粉砂')
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -869,7 +909,7 @@ function deepProof(r){
  return '<section class="annot"><h3>命题思路推断</h3><h2>'+esc(d.title)+'</h2>'+rich(d.intro)+'</section>'+(r.id==='gt_case_2023_am_01'?'':caseFigure(r.id))+steps+
  '<h2 class="blocktitle">逐项核对</h2><p class="hint">错误路径由题中数据试算，不能据此确定命题人原意。</p>'+options+
  '<div class="lab"><h3>换个条件再做一次</h3>'+rich(d.ask)+'<details><summary>展开变式推导与结论</summary>'+rich(d.result)+'</details>'+lab+'</div>'+
- '<section class="annot"><h3>回到原卷和依据</h3>'+rich(d.ref)+(r.id==='gt_case_2022_am_08'?'<a href="https://www.qdkcs.com/Private/Files/20230530/6382103975107930182975621.pdf#page=43" target="_blank" rel="noopener noreferrer">青岛市施工图审查技术问答 · 第 3.30 问 ↗</a>':'')+'</section>'+
+ '<section class="annot"><h3>回到原卷和依据</h3>'+rich(d.ref)+(r.id==='gt_case_2022b_pm_05'?'<a href="https://xcoss.henan.gov.cn/typtfile/20260105/9eb4926cb8bb403f9873c9204158b678.pdf#page=11" target="_blank" rel="noopener noreferrer">河南省抗浮地方标准材料第 5.1.3 条 · 水下压重取值对照 ↗</a>':'')+(r.id==='gt_case_2022_am_08'?'<a href="https://www.qdkcs.com/Private/Files/20230530/6382103975107930182975621.pdf#page=43" target="_blank" rel="noopener noreferrer">青岛市施工图审查技术问答 · 第 3.30 问 ↗</a>':'')+'</section>'+
  (r.caution?'<p class="warn">'+esc(r.caution)+'</p>':r.hold?'<p class="warn">保留争议，不计分。<a href="pending.html#'+r.id+'">核对记录 ↗</a></p>':'')
 }
 function experimentValue(el){
@@ -886,6 +926,16 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2022b_pm_01:['初读数（kPa）',0,25,5,1,t=>'接触压力 '+(226.4-t).toFixed(1)+' kPa，不排水强度 '+(21.78*((156.4-t)/198)**1.25).toFixed(2)+' kPa。'],
+ gt_case_2022b_pm_02:['基底附加压力（kPa）',120,270,205,5,t=>[23,26,29,32].map((d,i)=>{let r=400*t*[.1045,.084,.0685,.057][i]/(10*d+19);return d+' m 处 '+r.toFixed(2)+'%'+(r<20?'，通过':'，未过')}).join('。')],
+ gt_case_2022b_pm_03:['孔隙比，级配不变',.4,1,.7,.01,t=>'临界坡降 '+(1.67/(1+t)).toFixed(4)+'，若安全系数取 2，允许坡降 '+(.835/(1+t)).toFixed(4)+'。'],
+ gt_case_2022b_pm_04:['节理贯通性系数 λ，固定水修正 0.10',.8,.9,.9,.01,t=>[.70,1.19].map((k,i)=>{let b=120+520*(38/45)**2-100*k*t;return (i?'36°':'29°')+' 时 '+b.toFixed(2)+'，'+(b>450?'Ⅱ':'Ⅲ')+'级'}).join('。')],
+ gt_case_2022b_pm_05:['向下增加厚度（m）',0,1.5,.95,.01,t=>[615,780].map((p,i)=>{let k=(p+276*t)/(p+120*t);return (i?'全底压力':'净浮力')+'口径 '+k.toFixed(4)+(k>=1.2?' 达标':' 未达标')}).join('。')],
+ gt_case_2022b_pm_06:['再加荷比',0,1,1,.01,t=>{let k=t<=.3?t*7/3:.7+(t-.3)*5/7;return '加载压力 '+(216*t).toFixed(2)+' kPa，比率 '+k.toFixed(3)+'，加载沉降 '+(216*48*.241*k/105).toFixed(2)+' mm。'}],
+ gt_case_2022b_pm_07:['液限（%），塑限固定 28%',47,56,52,1,t=>'塑性指数 '+(t-28)+(t>50?'，降低一级后不冻胀，此项不限。':'，仍为弱冻胀，厚度 0.95 m。')],
+ gt_case_2022b_pm_08:['准永久基底压力（kPa）',50,165,120,1,t=>'附加压力 '+(t-30)+' kPa，仍不超过 135 kPa，边缘沉降 '+(.504*(t-30)).toFixed(2)+' mm。'],
+ gt_case_2022b_pm_09:['总附加荷载（kN），桩分担保持不变',120000,200000,162500,500,t=>'承台底土分担 '+(t-89920)+' kN，此项沉降约 '+(130.91*(t-89920)/72580).toFixed(2)+' mm。'],
+ gt_case_2022b_pm_10:['假设中性点深度比',.4,1,.75,.01,t=>{let h=t*10-3,q=.2*(92.5+4.25*h);return '水下段 '+h.toFixed(2)+' m，算得 '+q.toFixed(2)+' kPa，受限取 17.5 kPa。共下拉 '+(.8*Math.PI*(14.245*3+h*17.5)).toFixed(2)+' kN。'}],
  gt_case_2022b_am_20:['四层含水率变化均按原值的百分之几计算',20,200,100,5,t=>{let v=.591416949*t;return '变形 '+v.toFixed(2)+' mm，'+(v<15?'Ⅴ级，可不处理':v<40?'Ⅳ级，宜至少 0.5 m':v<100?'Ⅲ级，宜至少 1.0 m':'Ⅱ级，宜至少 1.5 m')+'。'}],
  gt_case_2022b_am_21:['冻胀量（mm），3.4 m 从冻后地表量，仅按率判',80,410,200,10,t=>{let v=100*t/(3400-t);return '原冻层厚 '+(3400-t)+' mm，冻胀率 '+v.toFixed(2)+'%，按率 '+(v<=3.5?'Ⅱ':v<=6?'Ⅲ':v<=12?'Ⅳ':'Ⅴ')+'级。'}],
  gt_case_2022b_am_22:['A 点出口水压（kPa），后缘水深不变',0,90,30,1,t=>{let u=10.5*(90+t);return '扬力 '+u.toFixed(1)+' kN/m，系数 '+(((4145.25192-u)*Math.tan(Math.PI/9)+735)/1530.00376).toFixed(4)+'。'}],
@@ -1454,6 +1504,7 @@ async function boot(){
    r.caution='冻前基准未注明。冻结期地面读数扣除抬升量选 C，若深度已折算至原地表则可选 B。'
   }
   if(id==='gt_case_2022b_am_25')q.question=q.question.split('（注：曲线')[0].replace('| 185 |','| 陡降尾端 |').replace('关键坐标数字化还原','关键坐标估读')
+  if(id==='gt_case_2022b_pm_05'){r.hold=true;r.caution='外挑板按净排水体积配水下有效压重选 B，若按全底水压和全重作比会得到 D。'}
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
