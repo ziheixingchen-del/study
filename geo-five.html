@@ -294,6 +294,50 @@ function caseFigure(id){
  const rust='#ad4514',blue='#24659a'
  let h='',title=''
  switch(id){
+ case 'gt_case_2022_am_01':
+  title='从整串往回扣 · 孔外有两段'
+  h=line(20,70,304,70)+line(137,12,137,168)+line(39,38,161,38,blue)+line(128,70,128,177)+line(146,70,146,177)+poly('128,148 146,148 146,168 137,178 128,168')+label(208,26,'余尺 130 cm',rust)+label(208,56,'机高 110 cm',rust)+label(76,63,'地面')+label(222,114,'入孔 5063 cm')+label(221,166,'含岩心管与钻头')+label(80,32,'机台',blue)
+  break
+ case 'gt_case_2022_am_02':
+  title='水位分层与基础平面 · 剖面深 6 m，平面宽 20 m'
+  h=line(10,20,154,20)+line(10,46,154,46,blue)+poly('27,20 138,20 138,147 27,147')+line(20,46,149,46,blue,'4 3')+label(82,37,'1 m × 20')+label(82,99,'5 m × 12',blue)+label(82,170,'基底 q＝80 kPa')+poly('190,38 292,38 292,106 190,106')+label(241,30,'30 m')+label(241,78,'20 m')+label(241,144,'宽度项取 6 m',rust)+label(241,169,'形状比另核',rust)
+  break
+ case 'gt_case_2022_am_03':
+  title='同一固结曲线 · 只截取 300 到 600 kPa 的割线'
+  h=line(31,16,31,160)+line(31,160,308,160)+label(25,12,'e')+label(270,181,'p (kPa)')
+  ;[.877,.829,.807,.791,.778,.767,.758,.75,.743].forEach((v,i,a)=>{const x=40+32*i,y=23+900*(.877-v);if(i)h+=line(x-32,23+900*(.877-a[i-1]),x,y);if(i===3||i===6)h+=line(x,y,x,161,rust,'3 3')+mark(x,y)+label(x,180,100*i,rust)+label(x,y-14,v,rust)})
+  h+=line(136,100.4,232,130.1,rust)
+  break
+ case 'gt_case_2022_am_05':
+  title='相邻点读数相减 · 水平线为测点所在界面'
+  h=poly('100,10 185,10 185,27 100,27')+line(142,27,142,166)
+  ;[27,76,105,166].forEach((y,i)=>{h+=line(17,y,307,y)+mark(142,y)+label(61,y-6,'点 '+(i+1))+label(245,y-6,[130,70,40,10][i]+' mm',rust);if(i<3)h+=label(118,[55,95,146][i],[5,3,8][i]+' m')})
+  h+=label(162,187,'最底点下沉 10 mm 需扣除',blue)
+  break
+ case 'gt_case_2022_am_06':
+  title='压力三角形 · 合力偏向最大压力端'
+  h=poly('57,128 291,128 291,40')+line(31,128,291,128)+line(31,132,57,132,rust)+line(161,18,161,153,blue,'4 3')+label(133,26,'形心',blue)+arrow(213,14,125)+label(227,28,'P',rust)+label(188,53,'e',rust)+line(161,60,213,60,rust)+label(45,150,'脱开',rust)+label(252,151,'1.5 m')+line(213,135,291,135)+label(174,178,'受压宽度 4.5 m')+line(57,161,291,161)
+  break
+ case 'gt_case_2022_am_07':
+  title='平面读偏距，立面判同一轴上谁抵消谁'
+  h='<circle cx="76" cy="95" r="55" fill="#dbefe6" stroke="#157467"/>'+line(13,95,144,95)+line(76,29,76,158)+mark(76,95)+mark(99,64)+line(99,95,99,64,rust,'3 2')+line(76,64,99,64,rust,'3 2')+label(114,54,'P₂',rust)+label(113,85,'0.4')+label(91,112,'0.3')+label(78,178,'平面偏距 (m)')+poly('196,139 216,58 244,58 264,139')+line(183,140,277,140)+arrow(244,15,57)+label(259,28,'P₂',rust)+line(263,58,177,58,blue)+line(177,58,185,53,blue)+line(177,58,185,63,blue)+label(192,47,'P₃',blue)+label(284,102,'12 m')+label(232,178,'立面推力向左')
+  break
+ case 'gt_case_2022_am_08':
+  title='相邻锚点的重复单元 · 三角网格用平行四边形'
+  h=poly('16,42 118,42 118,144 16,144')+poly('160,144 260,144 310,57 210,57')+line(210,57,210,144,blue,'3 3')+line(210,57,260,144,rust,'3 3')
+  ;[[16,42],[118,42],[16,144],[118,144],[160,144],[260,144],[210,57],[310,57]].forEach(a=>h+=mark(...a))
+  h+=label(69,100,'s²')+label(234,20,'高＝s sin60°',blue)+label(66,171,'正方形')+label(232,171,'正三角形布点')
+  break
+ case 'gt_case_2022_am_09':
+  title='沿长边剖面 · 承台外缘与扩散起点分开'
+  h=poly('74,32 250,32 250,56 74,56')+label(162,24,'承台 11 m')+line(82,56,22,156,rust)+line(242,56,302,156,rust)+line(22,156,302,156)+line(82,56,82,156,blue,'4 3')+line(242,56,242,156,blue,'4 3')+mark(82,56)+mark(242,56)+label(162,79,'桩外边距 10 m')+label(162,115,'竖深 33 m')+label(162,179,'底宽约 17.52 m',rust)
+  break
+ case 'gt_case_2022_am_10':
+  title='桩长从筏底起算 · 最后一米同时有侧面和底面'
+  h=poly('97,45 125,45 125,159 97,159')+poly('56,35 166,35 166,45 56,45')
+  ;[11,45,67,112,146,159].forEach((y,i)=>{h+=line(13,y,310,y,i===5?rust:blue,'3 3')+label(32,y+13,[0,5,7,15,20,21][i]+' m')})
+  h+=label(229,34,'筏底深 5 m')+label(228,61,'粉土 2 m')+label(228,94,'粉细砂 8 m')+label(228,134,'中细砂 5 m')+label(228,180,'中粗砂 1 m',rust)
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -586,7 +630,7 @@ function deepProof(r){
  return '<section class="annot"><h3>命题思路推断</h3><h2>'+esc(d.title)+'</h2>'+rich(d.intro)+'</section>'+(r.id==='gt_case_2023_am_01'?'':caseFigure(r.id))+steps+
  '<h2 class="blocktitle">逐项核对</h2><p class="hint">错误路径由题中数据试算，不能据此确定命题人原意。</p>'+options+
  '<div class="lab"><h3>换个条件再做一次</h3>'+rich(d.ask)+'<details><summary>展开变式推导与结论</summary>'+rich(d.result)+'</details>'+lab+'</div>'+
- '<section class="annot"><h3>回到原卷和依据</h3>'+rich(d.ref)+'</section>'+
+ '<section class="annot"><h3>回到原卷和依据</h3>'+rich(d.ref)+(r.id==='gt_case_2022_am_08'?'<a href="https://www.qdkcs.com/Private/Files/20230530/6382103975107930182975621.pdf#page=43" target="_blank" rel="noopener noreferrer">青岛市施工图审查技术问答 · 第 3.30 问 ↗</a>':'')+'</section>'+
  (r.caution?'<p class="warn">'+esc(r.caution)+'</p>':r.hold?'<p class="warn">保留争议，不计分。<a href="pending.html#'+r.id+'">核对记录 ↗</a></p>':'')
 }
 function experimentValue(el){
@@ -603,6 +647,16 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2022_am_01:['机上钻杆余尺（cm）',90,160,130,1,t=>{let h=5193-t,d=5080-h;return '实深 '+h+' cm，班报'+(d>0?'多记 '+d:d<0?'少记 '+-d:'相差 0')+' cm，陆域'+(Math.abs(d)>5?'超差。':'在限值内。')}],
+ gt_case_2022_am_02:['箱基实宽（m），长 30 m',4,24,20,.5,b=>{let f=r=>((134.4*Math.min(b,6)*(1-.4*r)+1472*(1+r/Math.sqrt(3)))/3).toFixed(2);return '保留实际形状比 '+f(b/30)+' kPa，形状比同时限宽 '+f(Math.min(6,b)/30)+' kPa。'}],
+ gt_case_2022_am_03:['建筑附加应力（kPa）',100,500,300,100,t=>{let e=[0,.778,.767,.758,.750,.743][t/100];return '300 至 '+(300+t)+' kPa，终点孔隙比 '+e+'，模量 '+(1.877*t/1000/(.791-e)).toFixed(2)+' MPa。'}],
+ gt_case_2022_am_04:['岩体纵波波速（m/s），岩块仍为 1357',800,1200,848,1,t=>{let k=(t/1357)**2,b=132.52+250*k;return 'Kv＝'+k.toFixed(4)+'，BQ≈'+b.toFixed(2)+'。按指标取整判为 '+(Math.round(b)>250?'Ⅳ':'Ⅴ')+' 级，定性为软岩、'+(k>.75?'完整':k>.55?'较完整':'较破碎')+'，两者不一致时须综合分析。'}],
+ gt_case_2022_am_05:['点 1 下沉量（mm）',90,160,130,1,t=>{let e=867.328/(t-10+61.952);return '三层压缩 '+(t-10)+' mm，插值得 ψ＝'+(1.4-.1*e).toFixed(4)+'，E＝'+e.toFixed(3)+' MPa。'}],
+ gt_case_2022_am_06:['受压面积（m²）',12,25,22.5,.1,t=>t===25?'未脱开，只能限定偏心距在 0 至 0.8333… m 之间。':'受压宽 '+(t/5).toFixed(2)+' m，e＝'+(2.5-t/15).toFixed(3)+' m。'],
+ gt_case_2022_am_07:['向左水平力（kN）',0,90,50,1,t=>{let m=Math.hypot(12*t-300,400),b=2500/2.25/Math.PI,z=32*m/27/Math.PI;return '合矩 '+m.toFixed(2)+' kN·m，最大及最小边压分别为 '+(b+z).toFixed(2)+'、'+(b-z).toFixed(2)+' kPa。'}],
+ gt_case_2022_am_08:['每平方米所需抗浮力（kN/m²），两项简算',70,110,100,1,t=>{let a=[[7,.15,1.3**2*Math.sqrt(3)/2],[8,.2,2.25],[10.5,.2,2.56],[12,.15,2.56*Math.sqrt(3)/2]].map(([l,d,s],i)=>({k:'ABCD'[i],l,cap:Math.PI*d*(Math.min(l,8)*90+Math.max(0,l-8)*60)/2/s})).filter(x=>x.cap>=t),b=a.filter(x=>11*x.l>=t);return '单锚可行 '+(a.map(x=>x.k).join('、')||'无')+'。再按整柱筛查，'+(b.length?'造价最低为 '+(b.find(x=>x.k==='A')||b.find(x=>x.k==='B')||b.find(x=>x.k==='D')||b[0]).k+'。':'没有可行方案。')}],
+ gt_case_2022_am_09:['斜桩与竖向夹角（°）',0,12,6,.5,t=>{let b=Math.max(6.5,t),x=66*Math.tan(b*Math.PI/180),a=(10+x)*(7+x);return '控制角 '+b+'°，底面积 '+a.toFixed(2)+' m²，平均压力 '+(754.5+16492/a).toFixed(2)+' kPa。'}],
+ gt_case_2022_am_10:['桩端进入中粗砂的深度（m）',1,8,1,.25,t=>'有效桩长 '+(15+t)+' m，极限侧阻 '+(1416+188*t)+' kN，端阻 1050 kN，特征值 '+(1233+94*t)+' kN。'],
  gt_case_2023_pm_01:['取样深度（m），先期压力保持 350 kPa',24,31,30,.25,z=>{
   const p=284.4+(z-30)*8.4
   return '孔压 '+((z-3)*10).toFixed(1)+' kPa，有效应力 '+p.toFixed(2)+' kPa，OCR＝'+(350/p).toFixed(3)+'，仍为超固结。'
@@ -1079,6 +1133,10 @@ async function boot(){
   if(id==='gt_case_2023_am_16'||id==='gt_case_2023_am_17'){
    r.hold=true
    r.caution=id.endsWith('16')?'文字与图的角度冲突，按文字选 C。':'墙面连接形式缺失，按包裹端取下限才选 B。'
+  }
+  if(id==='gt_case_2022_am_08'){
+   r.hold=true
+   r.caution='条件参考，不计分。仅验单锚选 A，加上整体土柱筛查选 D。'
   }
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
