@@ -509,6 +509,50 @@ function caseFigure(id){
   title='从边缘量到 P，再换算到基底中心'
   h=poly('32,103 292,103 292,147 32,147')+line(162,23,162,156,blue,'3 3')+arrow(162,42,103)+arrow(238,42,103)+label(162,29,'F')+label(238,29,'P',rust)+line(238,75,292,75)+line(292,65,292,103)+label(266,63,'0.5 m')+label(198,129,'力臂',rust)+label(162,175,'原基宽由轴心压力反求')
   break
+ case 'gt_case_2022b_am_09':
+  title='九室只换土塞直径 · 桩侧仍沿外壁'
+  h='<circle cx="80" cy="87" r="60" fill="#dbefe6" stroke="#14665e" stroke-width="2"/>'+line(60,31,60,143)+line(100,31,100,143)+line(24,67,136,67)+line(24,107,136,107)+label(80,169,'外径 0.8 m')+poly('185,29 224,29 224,166 185,166')+line(165,29,310,29)+line(165,128,310,128,blue)+label(245,21,'承台底深 5 m')+label(267,80,'黏土 9 m')+label(273,122,'14 m',blue)+label(269,158,'砂 3 m')
+  break
+ case 'gt_case_2022b_am_10':
+  title='非整体破坏 · 单根桩抗拔的两项贡献'
+  h=poly('127,54 197,54 197,176 127,176')+arrow(162,54,9)+arrow(110,86,140)+arrow(214,86,140)+arrow(162,100,152)+label(228,23,'分摊上拔力',rust)+label(61,112,'侧阻折半')+label(264,112,'侧阻折半')+label(162,90,'桩浮重')
+  break
+ case 'gt_case_2022b_am_11':
+  title='埋深自地面起算 · 3 m 与 15 m 用途不同'
+  h=poly('61,18 110,18 110,160 61,160')+line(15,18,310,18,blue)+line(15,45,310,45,rust,'3 3')+line(15,119,310,119)+label(214,36,'水位在地面',blue)+label(212,66,'3 m 修正基准',rust)+label(210,112,'卵石顶深 15 m')+label(209,154,'桩端深度 h')+line(110,160,253,160)
+  break
+ case 'gt_case_2022b_am_12':
+  title='颗粒折算高度不变 · 只减少孔隙'
+  h=poly('42,90 137,90 137,164 42,164')+poly('188,90 283,90 283,164 188,164')+line(42,27,137,27)+line(42,27,42,90)+line(137,27,137,90)+line(188,41,283,41)+line(188,41,188,90)+line(283,41,283,90)+line(137,27,284,27,rust,'4 3')+label(91,19,'初始 10 m')+label(89,63,'e＝0.850')+label(236,70,'e＝0.667')+label(88,131,'同量颗粒')+label(236,131,'同量颗粒')
+  break
+ case 'gt_case_2022b_am_13':
+  title='最终有效增压 · 三角形接矩形'
+  h=line(10,23,309,23,blue)+line(10,110,309,110,blue)+line(10,171,309,171)+poly('168,23 275,110 275,171 168,171')+line(168,110,275,110,blue,'3 3')+label(79,16,'原水位',blue)+label(81,64,'砂 6 m')+label(88,102,'降后水位',blue)+label(81,146,'黏土 4 m')+label(221,146,'60 kPa')+label(253,54,'平均 30',rust)+label(157,186,'隔水底板')
+  break
+ case 'gt_case_2022b_am_14':
+  title='基底以下处理 9 m 时 · 从地面深 10 m 起算余量'
+  h=poly('88,24 160,24 160,99 88,99')+label(124,65,'已处理')+line(15,24,309,24)+line(15,99,309,99)+line(15,125,309,125,blue)+line(15,151,309,151)+line(15,177,309,177)+label(125,17,'基底深 1 m')+label(48,117,'10～11')+label(48,144,'11～12')+label(48,170,'12～13')+label(201,118,'69 × 1')+label(201,144,'55 × 0.9 × 0.9',blue)+label(201,170,'44 × 0.9 × 0.9',blue)+label(242,64,'余量单位 mm')
+  break
+ case 'gt_case_2022b_am_15':
+  title='只取黏土这一段 · 侧压力在层界重新计算'
+  h=line(13,15,306,15)+line(13,78,306,78,blue)+line(13,135,306,135)+line(13,172,306,172)+line(162,15,162,180)+poly('162,78 225,78 275,135 162,135')+label(85,46,'砂土 10 m')+label(86,67,'潜水位',blue)+label(86,112,'黏土 5 m')+label(88,160,'粉质黏土')+label(242,71,'75.29 kPa',rust)+label(248,152,'134.17 kPa',rust)
+  break
+ case 'gt_case_2022b_am_16':
+  title='锚固段截面示意 · 孔壁与六束黏结分别验算'
+  h='<circle cx="87" cy="92" r="68" fill="#dbefe6" stroke="#14665e" stroke-width="2"/>'+Array.from({length:6},(_,i)=>'<circle cx="'+(87+35*Math.cos(i*Math.PI/3))+'" cy="'+(92+35*Math.sin(i*Math.PI/3))+'" r="8" fill="#a64518"/>').join('')+line(126,36,188,36)+label(247,40,'孔壁 800 kPa')+line(122,92,191,92,rust)+label(251,97,'束周 2340 kPa',rust)+label(228,149,'孔径 150 mm')+label(228,173,'束径 15.2 mm')
+  break
+ case 'gt_case_2022b_am_17':
+  title='二组裂隙与坡面之间 · 三角形滑体'
+  h=poly('70,166 118,34 202,34')+line(18,166,309,166)+line(70,166,202,34,rust)+line(202,34,309,34)+[126,149,172,195].map(x=>arrow(x,8,34)).join('')+label(249,25,'30 kPa')+label(60,96,'坡角 70°')+label(215,108,'滑面 45°',rust)+label(179,183,'高 15 m')
+  break
+ case 'gt_case_2022b_am_18':
+  title='等压圆孔 · 洞壁自由，环向应力集中'
+  h='<circle cx="98" cy="93" r="55" stroke="#14665e" stroke-width="2" fill="white"/>'+arrow(98,4,31)+arrow(98,184,155)+line(98,93,153,93,blue)+label(117,85,'5 m',blue)+mark(153,93)+line(157,93,183,93)+label(246,68,'径向为零')+label(246,112,'环向为 2p',rust)+label(243,151,'远处 p＝10 MPa')
+  break
+ case 'gt_case_2022b_am_19':
+  title='坑底向下取 3 m · 测点在水位下 1 m'
+  h=poly('92,22 109,22 109,177 92,177')+line(109,22,310,22)+line(13,84,92,84)+line(13,116,310,116,blue,'4 3')+mark(92,134)+line(95,134,158,134,rust)+label(207,16,'原地面')+label(50,77,'坑底')+label(212,78,'坑底深 5 m')+label(236,109,'水位深 7 m',blue)+label(239,139,'测点深 8 m',rust)+label(202,174,'桩尖深 11 m')
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -818,6 +862,17 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2022b_am_09:['隔室方案（1 敞口，2 二室，3 四室，4 九室）',1,4,4,1,t=>{let n=[0,1,2,4,9][t],e=.8/Math.sqrt(n),l=Math.min(.8,.48/e);return '等效直径 '+e.toFixed(3)+' m，系数 '+l.toFixed(2)+'，特征值 '+(Math.PI*(516+640*l)/2).toFixed(2)+' kN。'}],
+ gt_case_2022b_am_10:['均摊的抗拔桩根数',120,180,147,1,t=>{let x=41000/t/((.7*36*.6/2+15*.09)*Math.PI);return '至少 '+x.toFixed(3)+' m，向上取整 '+Math.ceil(x)+' m。'}],
+ gt_case_2022b_am_11:['桩端埋深（m），修正系数保持 0.85',15.1,40,20,.1,t=>{let v=.85*(1200+120*(t-3));return '未封顶 '+v.toFixed(1)+' kPa，采用 '+Math.min(v,2750).toFixed(1)+' kPa。'}],
+ gt_case_2022b_am_12:['处理后相对密实度',.4,.85,.675,.005,t=>'孔隙比 '+(.91-.36*t).toFixed(4)+'，下降 '+(1000*(.36*t-.06)/1.85).toFixed(2)+' cm。'],
+ gt_case_2022b_am_13:['降水持续时间（天）',30,240,60,5,t=>{let u=1-8/Math.PI**2*Math.exp(-(Math.PI**2*.05/64+1.6/(6*11.3**2))*t);return '黏土固结 '+(u*100).toFixed(2)+'%，总沉降 '+(12+48*u).toFixed(2)+' mm。'}],
+ gt_case_2022b_am_14:['从基底下处理的整米数',6,12,9,1,t=>{let x=[52,58,62,69,55*.81,44*.81].slice(t-6).reduce((a,b)=>a+b,0);return '还剩 '+x.toFixed(2)+' mm，'+(t<8?'厚度不足。':x>150?'厚度达到，余量仍超限。':'两项均通过。')}],
+ gt_case_2022b_am_15:['满布超载（kPa）',0,50,0,1,t=>{let k=Math.tan(37.5*Math.PI/180);return '黏土段合力 '+(5*((230+t)*k*k-40*k)).toFixed(2)+' kN/m。'}],
+ gt_case_2022b_am_16:['孔壁黏结强度（kPa）',400,1900,800,25,t=>{let a=1234.44664/(Math.PI*.15*t),b=1234.44664/(Math.PI*6*.0152*2340);return '孔壁 '+a.toFixed(3)+' m，钢绞线 '+b.toFixed(3)+' m，两界面控制长度 '+Math.max(a,b).toFixed(3)+' m，另核构造。'}],
+ gt_case_2022b_am_17:['坡顶均布荷载（kPa）',0,60,30,1,t=>'单面滑动系数 '+(Math.tan(Math.PI/9)+1050/(9.54044649*(187.5+t))).toFixed(4)+'。'],
+ gt_case_2022b_am_18:['巷道埋深（m），侧压力系数为 1',150,500,400,1,t=>'洞壁环向应力 '+(t*.05).toFixed(2)+' MPa，'+(t===204?'极限平衡。':t>204?'超出单轴强度。':'低于单轴强度。')],
+ gt_case_2022b_am_19:['8 m 深处的受压位移（mm）',0,2.95,2.5,.05,t=>'增量 '+(45*t).toFixed(2)+' kPa，分布反力 '+(45*t+80/3).toFixed(2)+' kPa。'],
  gt_case_2022b_am_01:['试样②的孔压增量（kPa），其余不变',28,30,29.7,.1,t=>'②比值 '+(t/30).toFixed(4)+'，通过数量 '+(t>29.4?2:1)+'。'],
  gt_case_2022b_am_02:['孔一黏土模量（MPa），单独看比值判据',6,14,8,.1,t=>{let x=15.95571096/t,k=1.5+((t+30.95571096)/3-7.5)*.04;return '极值比 '+x.toFixed(4)+'，界限 '+k.toFixed(4)+'，'+(x>k?'超过界限。':'未超过界限。')}],
  gt_case_2022b_am_03:['末格沿流线长度（m）',.8,1.4,1,.01,t=>{let i=6.5/11/t,f=.859375/i;return '梯度 '+i.toFixed(4)+'，安全系数 '+f.toFixed(4)+'，'+(f>=1.5?'满足':'未达到')+' 1.5。'}],
