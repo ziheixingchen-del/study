@@ -162,6 +162,20 @@ function caseAid(id,step){
  const line=(d,color='#187a68',w=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
  const dot=(x,y,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#187a68"/>'
  const key=id+'/'+step
+ if(key==='jd_past_2022_2/solve')return frame('变式从支承面中心量位置，向右为正。冷态向左预偏，热态向右移动',
+ line('M22 89H302 M162 58V117','#7c9d91')+line('M82 89V63H112V89 M212 89V63H242V89')+line('M97 49H227L219 44 M227 49L219 54','#b65820')+txt(162,37,'运行位移 36 mm')+txt(72,108,'冷态 −18')+txt(162,134,'支承中心 0')+txt(251,108,'热态 ＋18'))
+ if(key==='jd_past_2022_4/solve')return frame('变式中第二次比较的起点是梯级实测速度。横轴单位 m/s',
+ line('M21 32H304 M21 89H304','#8aa99f')+line('M34 32H289 M34 25V39 M289 25V39 M212.5 89H264.52 M212.5 82V96 M264.52 82V96','#187a68',4)+dot(212.5,32)+line('M274 79V99','#c15826',3)+txt(115,18,'梯级允许区间')+txt(41,53,'0.475')+txt(212,53,'0.510')+txt(289,53,'0.525')+txt(95,81,'扶手带允许区间')+txt(211,112,'0.510')+txt(267,112,'0.5202')+txt(190,132,'橙线为实测 0.522，超限'))
+ if(key==='jd_past_2022_6/solve')return frame('塑料给水管分两次检查 · 变式工作压力 0.30 MPa，不按比例绘制',
+ line('M18 17V113H307 M18 38H111V79H300','#147768')+txt(71,26,'0.60 MPa')+txt(205,67,'0.345 MPa')+txt(68,63,'降≤0.05')+txt(209,101,'降≤0.03 且不漏')+txt(66,132,'第 1 小时')+txt(209,132,'后 2 小时'))
+ if(key==='jd_past_2022_15/solve')return frame('示意各模块分别接到公共干线上，干线成环。非施工接线图',
+ line('M42 79V104H281V79 M42 79H281 M70 79V42 M162 79V42 M254 79V42 M87 104V128 M231 104V128')+line('M44 41H96V20H44Z M136 41H188V20H136Z M228 41H280V20H228Z','#aa5428')+txt(70,35,'模块 1')+txt(162,35,'模块 2')+txt(254,35,'模块 3')+txt(162,97,'公共干线')+txt(159,132,'两处引出'))
+ if(key==='jd_past_2022_22/solve')return frame('直驱省去中间变速环节，发电环节仍然存在',
+ txt(48,20,'直驱式')+txt(48,94,'双馈式')+txt(53,55,'叶轮')+txt(53,125,'叶轮')+txt(260,55,'发电机')+txt(260,125,'发电机')+txt(161,125,'变速箱')+line('M80 50H224L215 45 M224 50L215 55 M80 120H128L119 115 M128 120L119 125 M193 120H224L215 115 M224 120L215 125')+line('M14 71H310','#a5bcb8'))
+ if(key==='jd_past_2022_23/solve')return frame('天顶距从竖直方向量，高度角从水平线量。视线的竖向分量先加仪器高再减视标高',
+ line('M17 119H71 M44 119V10 M44 97H270 M245 63H298 M270 63V27')+line('M44 97L270 27 M81 97A37 37 0 0 0 79.4 86 M44 45A52 52 0 0 1 93.68 81.6','#b65820')+dot(44,97)+dot(270,27)+txt(97,41,'天顶距')+txt(158,89,'高度角')+txt(21,112,'i')+txt(292,49,'v')+txt(158,119,'水平距离 S'))
+ if(key==='jd_past_2022_27/solve')return frame('工业安装单位工程 · 同一张表的三类分工，最后按对应身份签字',
+ txt(64,24,'资料名称与份数')+txt(64,70,'意见与检查人')+txt(64,116,'检查结论')+line('M123 20H156L149 15 M156 20L149 25 M123 66H156L149 61 M156 66L149 71 M123 112H156L149 107 M156 112L149 117')+txt(237,24,'施工单位填')+txt(237,70,'建设或监理单位填')+txt(237,108,'参加双方商定')+txt(237,128,'建设单位填'))
  if(key==='case-231/1')return frame('建设投入、运营负荷和还款期共用一条时间轴。横轴标运营年。',
  line('M15 76H309 M54 70V82M88 70V82M174 70V82M307 70V82')+txt(36,59,'建设')+txt(71,59,'1')+txt(102,59,'2')+txt(134,59,'3')+txt(162,59,'4')+txt(238,59,'5～8')+line('M56 37V27H174V37','#b76a24')+txt(116,19,'四次年末还款')+txt(65,110,'80%')+line('M88 93H307','#b76a24')+txt(209,113,'第 2 年起满产')+txt(162,135,'投产首年另有自有流资 300'))
  if(key==='case-231/4')return frame('横轴是价格变化，纵轴是净现值。橙线为向下外推部分，找它与横轴的交点。',
@@ -496,6 +510,18 @@ function caseAid(id,step){
 function rehearsal(id,number){
  const key=id+'/'+number
  const exp={
+ 'jd_past_2022_1/0':['330 kV 变压器已静置','h',0,60,1,42],
+ 'jd_past_2022_2/0':['运行位移，正为向右','mm',-60,60,2,36],
+ 'jd_past_2022_4/0':['梯级速度 0.510 m/s，扶手带实测','m/s',.5,.53,.001,.522],
+ 'jd_past_2022_6/0':['室内给水工作压力','MPa',.2,1.2,.05,.3],
+ 'jd_past_2022_8/0':['一侧完成 1.6 m，同期另一侧完成','m',.6,2.4,.1,1],
+ 'jd_past_2022_9/0':['12 m/min 牵引，直线全长','m',200,5000,100,2400],
+ 'jd_past_2022_14/0':['筹资 100 万元，筹资费率','%',0,10,.5,2],
+ 'jd_past_2022_15/0':['模块长 0.8 m，设计间距倍数','倍',3,5,.25,4],
+ 'jd_past_2022_23/0':['水平距离 80 m，天顶距','°',84,96,.5,87],
+ 'jd_past_2022_24/0':['计加固件与绳重，设备本身质量','t',30,55,.5,42],
+ 'jd_past_2022_26/0':['变式临时用电期限','天',1,30,1,12],
+ 'jd_past_2022_28/0':['普通工艺管道设计压力 6 MPa，设计温度','℃',380,420,1,399],
  'case-231/1':['可抵扣的建设进项','万元',0,310,5,150],
  'case-231/2':['年金偿还年数','年',2,8,1,4],
  'case-231/4':['不含税单价降幅','%',0,12,.01,9.76],
@@ -680,6 +706,18 @@ function recalc(input){
  parent.querySelector('b').textContent=v+' '+input.dataset.u
  const key=input.dataset.experiment
  let s=''
+ if(key==='jd_past_2022_1/0')s='已静置 '+v+' h，'+(v<48?'还需 '+(48-v)+' h。':'时间达标，仍须核对气泡消除等条件。')
+ if(key==='jd_past_2022_2/0')s=v===0?'无热位移，无需预偏。':'冷态向'+(v>0?'左':'右')+'预偏 '+Math.abs(v/2)+' mm，运行后在中心'+(v>0?'右':'左')+'侧 '+Math.abs(v/2)+' mm。'
+ if(key==='jd_past_2022_4/0')s='相对梯级偏差 '+((v/.51-1)*100).toFixed(3)+'%，'+(v<.51?'比梯级慢，低于下限。':v>.5202?'快出 2% 以上，超限。':'在允许范围内。')
+ if(key==='jd_past_2022_6/0')s='强度试压 '+Math.max(.6,v*1.5).toFixed(3)+' MPa，后段稳压 '+(1.15*v).toFixed(3)+' MPa。'
+ if(key==='jd_past_2022_8/0'){let a=Math.abs(1600-Math.round(1000*v));s='两侧分别完成 1.6 和 '+v+' m，差 '+a+' mm，'+(a>500?'超过':'未超过')+' 500 mm。'}
+ if(key==='jd_past_2022_9/0')s='按每段不超 1 km 至少分 '+Math.ceil(v/1000)+' 段，净牵引 '+(v/12).toFixed(1)+' min。'
+ if(key==='jd_past_2022_14/0')s='净额 '+(100-v)+' 万元，占用费 4.9 万元，成本率 '+(490/(100-v)).toFixed(3)+'%。'
+ if(key==='jd_past_2022_15/0')s='设计下限 '+(.8*v).toFixed(2)+' m，实测 3 m '+(v>3.75?'不满足。':'满足。')
+ if(key==='jd_past_2022_23/0')s='高度角 '+(90-v)+'°，高差 '+(80*Math.tan((90-v)*Math.PI/180)-.3).toFixed(3)+' m。'
+ if(key==='jd_past_2022_24/0')s='随行加固、吊钩、索具、绳重合计 2.8 t，吊装载荷 '+(v+2.8).toFixed(1)+' t。'
+ if(key==='jd_past_2022_26/0')s='合计 '+(6*v)+' h，约定电量 '+(180*v)+' kWh，应预收 '+(144*v)+' 元。'
+ if(key==='jd_past_2022_28/0')s='设计温度 '+v+' ℃，'+(v>=400?'同时满足压力及温度条件，GC1。':'按变式未触发其他条件，GC2。')
  if(key==='case-231/1'){const b=Math.max(0,v-123.2);s='首年缴 '+Math.max(0,123.2-v).toFixed(2)+'，留抵 '+b.toFixed(2)+'。次年缴 '+Math.max(0,154-b).toFixed(2)+'，余留抵 '+Math.max(0,b-154).toFixed(2)+' 万元。'}
  if(key==='case-231/2'){const a=Math.round(1537.5*.05/(1-Math.pow(1.05,-v))*100);s='年额 '+(a/100).toFixed(2)+' 万元，其中首年利息 76.88，首年归还本金 '+((a-7688)/100).toFixed(2)+' 万元。'}
  if(key==='case-231/4'){const z=61000-6250*v;s='按未取整单价 '+(360-3.6*v).toFixed(4)+' 元/件，估计净现值 '+(z/100).toFixed(3)+' 万元，'+(Math.abs(z)<1e-6?'恰为临界点。':z>0?'仍可行。':'已低于零。')}
@@ -902,6 +940,9 @@ document.addEventListener('input',e=>{if(e.target.matches('input[data-experiment
 function verifyLink(x,n,source){
  if(packed)return ''
  const links=[]
+ if(x.id==='jd_past_2022_26')links.push(['供电营业规则 · 第八十九条','https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20347'])
+ if(x.id==='jd_past_2022_28')links.push(['市场监管总局 2021 年第 41 号公告 · 附件 1 注一','https://www.samr.gov.cn/tzsbj/dtzb/gzdt/art/2021/art_ab36c6d55fde4d7daf8264578997607e.html'])
+ if(x.id==='jd_past_2022_30')links.push(['天津市民用建筑节能工程施工质量验收规程 · 对照用','https://zfcxjs.tj.gov.cn/ztzl_70/bzgf/xxbz/xxbzgf/202503/W020250331520702503204.pdf#page=83'])
  if(x.id==='case-232'&&n<=3)links.push(['招标投标法实施条例','https://scjgj.beijing.gov.cn/cxfw/flfgcxfw/swl/202006/t20200619_1929151.html'])
  if(x.id==='case-232'&&n<=2)links.push(['招标投标法','https://sjj.beijing.gov.cn/zwxx/zcwj/xflfg/202611/t20261103_4930572.html'])
  if(x.id==='case-232'&&n===3)links.push(['施工招标投标办法第 29 条','https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=18473'])
