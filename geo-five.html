@@ -163,7 +163,7 @@ function inline(s){
  const tok=[]
  const keep=html=>'\uE012'+(tok.push(html)-1)+'\uE013'
  let text=String(s??'').replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g,(_,d,i)=>keep(equation(d||i,!!d)))
- return esc(text).replace(/\*\*([\s\S]+?)\*\*/g,'<strong>$1</strong>').replace(/【([^【】]+)】/g,'<mark class="sf-key">$1</mark>').replace(/([A-Za-z0-9α-ω])\^(-?\d+)/g,'$1<sup>$2</sup>').replace(/([a-zA-Zα-ω])_([a-zA-Z0-9]{1,4})/g,'$1<sub>$2</sub>').replace(/\uE012(\d+)\uE013/g,(_,i)=>tok[i])
+ return esc(text).replace(/\*\*([\s\S]+?)\*\*/g,'<strong>$1</strong>').replace(/【([^【】]+)】/g,'<mark class="sf-key">$1</mark>').replace(/([A-Za-z0-9α-ωπ)）⁰¹²³⁴⁵⁶⁷⁸⁹])\^([−-]?\d+(?:\.\d+)?|\([0-9.−+*/×÷-]+\))/g,'$1<sup>$2</sup>').replace(/([a-zA-Zα-ω])_([a-zA-Z0-9]{1,4})/g,'$1<sub>$2</sub>').replace(/\uE012(\d+)\uE013/g,(_,i)=>tok[i])
 }
 function rich(s){
  let a=String(s??'').replaceAll('\r','').replace(/\$\$([^$]+?)\$\$/g,(_,v)=>'$$'+v.replace(/\n/g,' ').trim()+'$$').split('\n').map(t=>t.trim()).filter(Boolean),html=''
@@ -737,6 +737,46 @@ function caseFigure(id){
   title='推力从右往左传 · 墙底另做抗滑验算'
   h=poly('13,166 42,45 74,45 74,166')+poly('74,45 303,16 303,98 177,139 74,157')+line(177,32,177,139)+label(126,80,'② 820')+label(233,63,'① 1045')+label(132,125,'10°')+label(250,95,'18°')+label(127,169,'9.3 m')+label(250,141,'11.6 m')+line(163,89,74,105,rust)+line(74,105,82,96,rust)+line(74,105,85,109,rust)+label(52,138,'墙')
   break
+ case 'gt_case_2025_am_16':
+  title='锚索穿过滑面 · 两条线分居水平线两侧'
+  h=line(25,167,114,16)+line(114,16,290,16)+line(25,167,241,16,blue)+line(91,54,282,124,rust)+line(91,54,268,54,blue,'4 3')+line(25,167,197,167)+label(105,152,'35°',blue)+label(241,78,'20°',rust)+label(223,131,'锚索',rust)+label(112,88,'55°')+label(242,181,'滑面摩擦角 20°')
+  break
+ case 'gt_case_2025_am_17':
+  title='压力随深度变化 · 第三层仍在线性段'
+  h=line(60,16,60,170)+line(60,16,185,68,blue)+line(185,68,185,170,blue)+line(60,170,185,170)+line(60,66,180,66,rust,'4 3')+mark(180,66)+label(32,26,'墙顶')+label(122,92,'3.2 m',rust)+label(255,54,'第三层',rust)+label(254,79,'折点 3.33 m',blue)+label(253,136,'压力不再增大')+label(34,169,'10 m')
+  break
+ case 'gt_case_2025_am_18':
+  title='用地下 2 m 的测压水位与坑底相比较'
+  h=poly('76,58 306,58 306,122 76,122')+line(76,174,306,174)+line(17,15,55,15)+line(55,15,55,162)+line(16,39,55,39,blue)+line(55,39,306,39,blue,'3 3')+label(175,32,'测压水位深 2 m',blue)+label(175,54,'粉质黏土顶深 3.5 m')+line(76,78,306,78,rust)+label(191,74,'坑底深 h',rust)+label(190,107,'尚余 8.5 − h')+label(189,150,'砂层 4 m')+label(31,179,'测压管')
+  break
+ case 'gt_case_2025_am_19':
+  title='等值点在坑底以下 · 滑面从该点出发'
+  h=poly('74,16 84,16 84,176 74,176')+line(84,16,306,16)+line(10,143,74,143)+line(84,159,167,16,blue,'4 3')+mark(84,159)+line(74,41,294,100,rust)+label(34,38,'深 2 m')+label(200,37,'滑面',blue)+label(255,81,'锚固段',rust)+label(39,137,'10 m')+label(191,167,'等值点在坑底下 1.25 m')+label(178,120,'锚头到坑底 8 m')
+  break
+ case 'gt_case_2025_am_20':
+  title='水位下降引起的有效应力增量 · 单位 kPa'
+  h=poly('76,21 197,80 232,99 232,173 76,173')+line(76,80,294,80,blue,'4 3')+line(76,99,294,99,rust,'4 3')+label(40,25,'1 m')+label(40,84,'8 m')+label(40,105,'10 m')+label(40,177,'18 m')+label(114,19,'0')+label(256,73,'70')+label(263,116,'90')+label(263,176,'90')+label(131,68,'黏土')+label(156,142,'中细砂')
+  break
+ case 'gt_case_2025_am_21':
+  title='六个代表层 · 逐层得到有效贡献'
+  h=[0,25,45,35,10,0].map((v,i)=>label(53,24+27*i,(i+.5)+' m 样')+line(99,20+27*i,99+v*3,20+27*i,blue)+label(270,24+27*i,['挖去','25 mm','45 mm','35 mm','10 mm','未达门槛'][i])).join('')+line(99,9,99,170)+label(155,184,'1.5 m 样只计半层',rust)
+  break
+ case 'gt_case_2025_am_22':
+  title='桩端深度从地面累计 · 单位 m'
+  h=line(45,16,45,174)+[16,69,94,174].map((y,i)=>line(30,y,289,y,i===2?rust:blue,'3 3')).join('')+label(160,40,'人为上限 1.2 × 2.6')+label(145,61,'深 3.12 m')+label(157,87,'温差增加 0.456 m',rust)+label(159,132,'桩基础安全值 4.0 m')+label(157,168,'桩端 7.576 m')
+  break
+ case 'gt_case_2025_am_23':
+  title='折点后的局部示意 · 横轴为周期 s'
+  h=line(26,17,26,157)+line(26,157,308,157)+line(33,22,73,59,blue)+line(73,59,132,95,blue)+line(132,95,296,121,rust)+line(132,95,132,157,blue,'4 3')+line(181,103,181,157,rust,'4 3')+mark(181,103)+label(132,177,'1.75')+label(182,177,'1.90')+label(166,62,'5 倍特征周期',blue)+label(249,96,'直线段',rust)
+  break
+ case 'gt_case_2025_am_24':
+  title='最大单向偏心 · 合力仍是三角形面积'
+  h=poly('22,45 302,45 302,63 22,63')+poly('64,63 302,63 302,167')+line(64,45,64,86,rust,'4 3')+label(43,35,'15%',rust)+label(180,35,'受压面积 85%')+label(156,139,'最大边压')+label(157,161,'941.18 kPa')+label(77,104,'零压力区',rust)
+  break
+ case 'gt_case_2025_am_25':
+  title='最后一次循环 · 从峰值里扣除残余'
+  h=line(35,28,35,165)+line(35,165,308,165)+line(217,165,274,45,blue)+line(35,45,274,45,blue,'4 3')+mark(274,45)+mark(217,165)+label(108,37,'240 kPa')+label(258,26,'26.52 mm')+label(200,183,'23.78 mm')+label(123,109,'弹性恢复 2.74 mm',rust)+line(217,132,274,132,rust)+line(274,45,274,165,rust,'3 4')
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -1046,6 +1086,16 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2025_am_16:['法向增阻折减系数',0,1,1,.01,t=>{let p=450/(.57357643635+.29814696146*t),n=1.5*p/184.8;return '单孔拉力 '+p.toFixed(2)+' kN，需 '+n.toFixed(4)+' 束，向上取 '+Math.ceil(n)+' 束。'}],
+ gt_case_2025_am_17:['土钉孔口竖向深度（m）',1,6,3.2,.1,t=>{let k=Math.min(t,10/3)/3.2;return '压力 '+(60.817*k).toFixed(2)+' kPa，浆土段 '+(5.207287*k).toFixed(3)+' m，钢浆段 '+(1.084851*k).toFixed(3)+' m。'}],
+ gt_case_2025_am_18:['开挖深度（m），原题渗透系数',3.5,6,5,.001,t=>{let i=(t-2)/(8.5001-t);return '粉质黏土梯度 '+i.toFixed(5)+'，砂层梯度 '+(i/40000).toFixed(7)+'。'+(i>=.86?'已达物理临界值。':'尚未达到物理临界值。')}],
+ gt_case_2025_am_19:['锚头距地面深度（m）',1,7,2,.1,t=>{let f=Math.max(5,6.82609762+(2-t)*.5/Math.cos(Math.PI/12));return '非锚固段 '+f.toFixed(3)+' m，锚固段 7.781 m，合计 '+(f+7.78090833).toFixed(3)+' m。'}],
+ gt_case_2025_am_20:['假定砂层计算模量（MPa）',8,15,10,.1,t=>'黏土贡献 64.47 mm，砂土贡献 '+(880/t).toFixed(2)+' mm，估算合计 '+(245/3.8+880/t).toFixed(2)+' mm。'],
+ gt_case_2025_am_21:['基底埋深（m），按取样点中点划层',0,2.3,1.5,.1,t=>{let s=[40,50,45,35,10].reduce((a,v,i)=>a+v*Math.min(1,Math.max(0,i+1-t)),0);return '累计 '+s.toFixed(1)+' mm，'+(s>150?'Ⅱ级中溶陷':'Ⅰ级弱溶陷')+'。'}],
+ gt_case_2025_am_22:['人为上限系数，比较破坏较小与较大两端',1.2,1.4,1.2,.2,t=>'人为上限深 '+(t*2.6).toFixed(2)+' m，桩端最小埋深 '+(t*2.6+4.456).toFixed(3)+' m。'],
+ gt_case_2025_am_23:['偏心支撑分担的倾覆力矩（%）',10,80,30,1,t=>'阻尼比 '+(t>50?'0.035，影响系数 0.019627。':'0.030，影响系数 0.020033。')+'超过 50% 才调整。'],
+ gt_case_2025_am_24:['假定零压力区面积比例（%），0 为刚出现零压',0,15,15,1,t=>{let p=800/(1-t/100);return '最大边压 '+p.toFixed(2)+' kPa，按边压反算埋深 '+(.5+(p/1.56-414)/57).toFixed(3)+' m。'}],
+ gt_case_2025_am_25:['卸荷后塑性残余（mm）',22,25,23.78,.01,t=>{let r=26.52-t;return '回弹 '+r.toFixed(2)+' mm，模量 '+(109.2/Math.sqrt(2/Math.PI)/r).toFixed(2)+' MPa，刚度 '+(240/r).toFixed(2)+' MN/m³。'}],
  gt_case_2025_am_09:['碎石土极限端阻（kPa），液化条件保持原题',2500,4500,3500,50,t=>{let a=Math.PI*(364.4+.08*t);return '特征值 '+a.toFixed(2)+' kN。偏心最大桩力分别为 '+(1.2*a).toFixed(1)+' 和 '+(1.5*a).toFixed(1)+' kN。'}],
  gt_case_2025_am_10:['目标单桩水平力（kN）',80,150,120,1,t=>'加固后 m 至少为 '+(2.5*(t/80)**(5/3)).toFixed(3)+' MN/m⁴，换算深度 '+(7.6214*(t/80)**(1/3)).toFixed(2)+'，仍按 4 查表。'],
  gt_case_2025_am_11:['地下水位深（m），给定侧阻不变',0,12,5,.5,t=>{let g=217.94799+2.5*Math.PI*(t-5);return '有效重 '+g.toFixed(2)+' kN，桩顶上拔限值 '+(966.03974+g).toFixed(2)+' kN。'}],
@@ -1657,6 +1707,8 @@ async function boot(){
   if(id==='gt_case_2022b_pm_05'){r.hold=true;r.caution='外挑板按净排水体积配水下有效压重选 B，若按全底水压和全重作比会得到 D。'}
   if(id==='gt_case_2022b_pm_25'){r.hold=true;r.caution='四根未报破坏，以 900 kN 暂计得到 C。原表不足以确定四根的真实极限。'}
   if(id==='gt_case_2025_am_15')q.question=q.question.split('- 第 2 滑块传递给挡墙')[0]
+  if(id==='gt_case_2025_am_16')q.question=q.question.split('，故锚索轴线')[0]+'。'
+  if(id==='gt_case_2025_am_20'){r.hold=true;r.caution='条件参考，不计分。按对照讲义以 10 MPa 代用选 C，若两层均按侧限压缩模量则选 A。'}
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
