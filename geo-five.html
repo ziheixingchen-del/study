@@ -477,6 +477,38 @@ function caseFigure(id){
   title='抗拔试验示意 · 只看各级曲线尾部'
   h=line(35,12,35,162)+line(35,162,304,162)+label(19,25,'δ')+label(283,179,'lg t')+[0,1,2,3,4].map(i=>line(45,145-14*i,205,139-14*i)+label(244,143-14*i,(1000+500*i)+'')).join('')+line(45,65,171,59,rust)+line(171,59,186,20,rust)+label(248,25,'3500 kN',rust)
   break
+ case 'gt_case_2022b_am_01':
+  title='同一级差 30 kPa · 红线是严格门槛'
+  h=line(68,25,68,168)+[28.5,29.7,27.6,29.8].map((v,i)=>label(40,51+34*i,'①②③④'[i])+line(68,46+34*i,68+60*(v-27),46+34*i,blue)+label(95+60*(v-27),51+34*i,v)).join('')+line(212,22,212,170,rust,'3 3')+label(200,16,'29.4 kPa',rust)+label(68,181,'27 kPa')
+  break
+ case 'gt_case_2022b_am_02':
+  title='同一条基底线 · 必须先删去开挖部分'
+  h=[22,126,230].map((x,i)=>poly(x+',22 '+(x+72)+',22 '+(x+72)+','+[146,143,146][i]+' '+x+','+[146,143,146][i])+label(x+36,16,'孔'+(i+1))+label(x+36,92,i===0?'黏土 8':'细砂 15')+label(x+36,166,'卵石 85')).join('')+line(126,45,198,45)+line(230,115,302,115)+label(266,135,'砾砂 25')+line(8,53,316,53,rust,'5 2')+label(165,185,'红线深 2 m　各层数字为模量 MPa',rust)
+  break
+ case 'gt_case_2022b_am_03':
+  title='把一条流线拉直 · 起终点也各占一个位置'
+  h=line(19,62,305,62,blue)+Array.from({length:12},(_,i)=>line(19+i*26,45,19+i*26,80,i>9?rust:blue)+label(19+i*26,100,i+1)).join('')+label(54,28,'坑外水面')+label(279,28,'b　　 a',rust)+line(279,70,305,70,rust)+label(217,133,'最后一格长 1 m',rust)+label(152,169,'两端总水头差 6.5 m')
+  break
+ case 'gt_case_2022b_am_04':
+  title='过走向法线作剖面 · 向东地表升高'
+  h=poly('56,180 148,21 204,21 112,180')+line(32,152,291,22,blue)+line(89,123,168,123,blue,'4 3')+line(168,123,168,84,blue,'4 3')+mark(89,123)+mark(168,84)+label(60,115,'A 500')+label(225,31,'B 550')+label(273,164,'东 →')+label(177,169,'倾角 60°')
+  break
+ case 'gt_case_2022b_am_05':
+  title='同一基床系数 · 沉降越大处反力越大'
+  h=poly('18,69 306,69 306,135 258,135 186,113 138,113 66,135 18,135')+arrow(54,22,69)+arrow(270,22,69)+label(54,16,'柱一')+label(270,16,'柱二')+label(162,50,'间距 9 m')+label(40,154,'15')+label(162,132,'10')+label(282,154,'15')+label(162,180,'沉降 mm　全长 12 m')
+  break
+ case 'gt_case_2022b_am_06':
+  title='以左趾为矩心 · 取垂直于力的距离'
+  h=poly('45,134 97,16 214,16 214,168')+arrow(150,27,93)+line(296,49,214,49,rust)+line(214,49,223,44,rust)+line(214,49,223,54,rust)+line(45,134,214,134,blue,'4 3')+mark(45,134)+label(22,126,'趾')+label(110,113,'1.794 m')+label(261,40,'140 kN/m',rust)+label(263,97,'1.755 m')+label(173,182,'水平宽 2.890 m')
+  break
+ case 'gt_case_2022b_am_07':
+  title='两条深度基准 · 7 m 算自重，4 m 查扩散'
+  h=line(12,26,310,26)+poly('108,6 137,6 137,63 191,63 191,80 54,80 54,63 108,63')+line(12,152,310,152,blue)+label(229,57,'埋深 3 m')+label(130,110,'① 19.8 kN/m³')+label(235,135,'z＝4 m')+label(155,174,'水位和②层顶面重合',blue)
+  break
+ case 'gt_case_2022b_am_08':
+  title='从边缘量到 P，再换算到基底中心'
+  h=poly('32,103 292,103 292,147 32,147')+line(162,23,162,156,blue,'3 3')+arrow(162,42,103)+arrow(238,42,103)+label(162,29,'F')+label(238,29,'P',rust)+line(238,75,292,75)+line(292,65,292,103)+label(266,63,'0.5 m')+label(198,129,'力臂',rust)+label(162,175,'原基宽由轴心压力反求')
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -786,6 +818,14 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2022b_am_01:['试样②的孔压增量（kPa），其余不变',28,30,29.7,.1,t=>'②比值 '+(t/30).toFixed(4)+'，通过数量 '+(t>29.4?2:1)+'。'],
+ gt_case_2022b_am_02:['孔一黏土模量（MPa），单独看比值判据',6,14,8,.1,t=>{let x=15.95571096/t,k=1.5+((t+30.95571096)/3-7.5)*.04;return '极值比 '+x.toFixed(4)+'，界限 '+k.toFixed(4)+'，'+(x>k?'超过界限。':'未超过界限。')}],
+ gt_case_2022b_am_03:['末格沿流线长度（m）',.8,1.4,1,.01,t=>{let i=6.5/11/t,f=.859375/i;return '梯度 '+i.toFixed(4)+'，安全系数 '+f.toFixed(4)+'，'+(f>=1.5?'满足':'未达到')+' 1.5。'}],
+ gt_case_2022b_am_04:['B 比 A 高出（m），仍按层面往东升高',0,100,50,5,t=>'法向厚度 '+(50*Math.sqrt(3)-t/2).toFixed(2)+' m。'],
+ gt_case_2022b_am_05:['中央水平段沉降（mm），两侧线性连接',6,18,10,1,t=>'沉降图面积 '+((155+5*(t-10))/1000).toFixed(3)+' m²，柱一 '+(4650+150*(t-10))+' kN。'],
+ gt_case_2022b_am_06:['主动土压力（kN/m），力臂固定',80,200,140,1,t=>{let r=11.3*Math.PI/180,b=2.89/Math.cos(r),n=360*Math.cos(r)+t*Math.sin(r),a=(360*1.794-t*1.755)/n;return (a<b/3?'部分接触':'全底接触')+'，最大压力 '+(a<b/3?2*n/3/a:n/b*(4-6*a/b)).toFixed(2)+' kPa。'}],
+ gt_case_2022b_am_07:['基础顶面竖向力（kN）',1120,2320,1520,40,t=>'基底平均压力 '+(t/8+60).toFixed(2)+' kPa，软层顶压力 '+(138.6+.189*(t/8+.6)).toFixed(2)+' kPa。'],
+ gt_case_2022b_am_08:['新增力距右边缘距离（m）',0,1.2,.5,.05,t=>'力臂 '+(1.2-t).toFixed(2)+' m，偏心距 '+(150*(1.2-t)/678).toFixed(5)+' m。'],
  gt_case_2022_pm_17:['锁定后轴向位移增量（mm）',0,10,6,.5,t=>'轴力 '+(300+15*t)+' kN，坑底弯矩大小 '+Math.abs((300+15*t)*3*Math.cos(Math.PI/12)-678.24).toFixed(2)+' kN·m。'],
  gt_case_2022_pm_18:['上段重心距墙趾的水平距离（m），土压力图不变',1.6,2.6,2.6,.1,t=>'自重矩 '+(1005.48+304*t).toFixed(2)+' kN·m/m，抗倾覆系数 '+((2505.48+304*t)/2205).toFixed(4)+'。'],
  gt_case_2022_pm_19:['新近堆积黄土上基础的埋深（m）',1.5,7,5.5,.1,t=>'深度修正量 '+(16.5*(t-1.5)).toFixed(2)+' kPa，修正后 '+(110+16.5*(t-1.5)).toFixed(2)+' kPa。'],
@@ -1322,6 +1362,8 @@ async function boot(){
   if(id==='gt_case_2022_pm_13')q.question=q.question.split('- 由此构成重复周期单元')[0]
   if(id==='gt_case_2022_pm_14')q.question=q.question.replace(/，倾角为[^丨|]+/g,'').replace('侧反翘段','侧')
   if(id==='gt_case_2022_pm_24')r.caution='原题未明列排数。按规则满布且计入打入挤密选 D，仅按原状土查表选 C。'
+  if(id==='gt_case_2022b_am_03')q.question=q.question.replace(/2[.] 从坑外地下水位面[^。]+。/,'2. 从坑外水面沿流线到坑内水面，途中穿过 10 条内部等势线。a 在坑内水面，b 在相邻等势线上，沿流线相距 1 m。')
+  if(id==='gt_case_2022b_am_04')q.question=q.question.replace(/2[.] 阴影岩层露头[^。]+。?/,'2. 原图阴影带在剖面附近向东凸出，地形等高线向西凸出。西侧 A 高程 500 m，东侧 B 高程 550 m。').replace(/3[.] 沿东西向[^。]+。/,'')
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
