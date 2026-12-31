@@ -841,6 +841,42 @@ function caseFigure(id){
   title='只取层界以下的两块面积'
   h=line(18,28,302,28,blue,'5 4')+label(157,20,'水位深 2 m',blue)+poly('32,62 76,62 107,148 32,148')+poly('181,62 209,62 293,148 181,148')+line(16,62,302,62,rust,'4 3')+label(144,54,'砂顶 3 m',rust)+label(81,174,'有效土压力')+label(235,174,'静水压力',blue)
   break
+ case 'gt_case_2025_pm_17':
+  title='同一桩底，两张被动压力图'
+  h=line(125,16,125,167)+poly('124,16 124,160 203,160')+poly('125,76 80,160 125,160')+line(125,88,87,160,rust)+line(16,88,125,88,rust,'4 3')+label(66,68,'原坑深 5 m')+label(55,108,'现深 6 m',rust)+label(238,67,'坑外不变')+label(143,181,'绕桩底取矩')
+  break
+ case 'gt_case_2025_pm_18':
+  title='从开挖半宽扩到塌落拱脚'
+  h=poly('104,86 208,86 208,165 104,165')+line(104,165,67,86,rust)+line(208,165,245,86,rust)+line(67,86,245,86,blue,'4 3')+'<path d="M67 86 Q156 -57 245 86" fill="none" stroke="#157467" stroke-width="2"/>'+label(156,63,'拱高')+label(156,129,'宽 6 m')+label(271,131,'高 8 m')
+  break
+ case 'gt_case_2025_pm_19':
+  title='两个下标，两个可能的层底'
+  h=line(35,25,295,25)+poly('59,62 109,62 109,169 59,169')+line(20,129,300,129,rust,'5 4')+line(20,149,300,149,blue,'5 4')+label(209,61,'承台底深 2 m')+label(205,121,'5.5 m',rust)+label(205,168,'6.5 m',blue)+arrow(43,64,127)
+  break
+ case 'gt_case_2025_pm_20':
+  title='两条换算路径要落在同一份试样上'
+  h=label(83,25,'70 mL 残渣')+label(235,25,'100 g 风干土')+arrow(83,34,70)+arrow(235,34,70)+label(83,91,'整瓶 500 mL',blue)+label(235,91,'扣去水分',blue)+arrow(235,104,139)+arrow(83,104,139)+label(83,165,'全样盐质量',rust)+label(235,165,'再扣全样盐',rust)
+  break
+ case 'gt_case_2025_pm_21':
+  title='统一底面，再比较地面高差'
+  h=poly('24,24 137,24 137,159 24,159')+poly('179,54 292,54 292,159 179,159')+line(24,54,182,54,blue,'5 4')+label(81,18,'100.50 m')+label(234,45,'100.20 m')+label(81,109,'冻结时')+label(236,109,'融沉后')+label(159,180,'同一冻结底面')
+  break
+ case 'gt_case_2025_pm_22':
+  title='向上胀拔与向下抗力分别落在哪里'
+  h=line(25,43,295,43)+poly('87,43 123,43 123,171 87,171')+arrow(105,7,42)+label(196,26,'桩顶压力')+line(24,102,300,102,blue,'4 3')+arrow(65,95,50)+arrow(146,95,50)+label(230,78,'急剧层胀拔',rust)+arrow(65,111,163)+arrow(146,111,163)+label(230,143,'下段抗拔')
+  break
+ case 'gt_case_2025_pm_23':
+  title='覆盖层底不一定是走时终点'
+  h=poly('30,17 121,17 121,173 30,173')+line(30,67,121,67)+line(30,94,121,94)+line(30,137,301,137,rust,'5 3')+line(30,155,301,155,blue)+label(75,48,'粗砂')+label(75,86,'孤石')+label(75,118,'残积土')+label(215,86,'16～17.5 m')+label(215,130,'走时截点 20 m',rust)+label(215,175,'基岩顶 21 m',blue)
+  break
+ case 'gt_case_2025_pm_24':
+  title='正方形桩网的一个单元'
+  h=poly('28,25 166,25 166,163 28,163')+'<circle cx="97" cy="94" r="18" fill="#ae4c1a"/>'+line(80,94,114,94,'white')+label(97,181,'边长 s')+label(240,78,'一格一根桩')+label(240,116,'直径 0.4 m',rust)
+  break
+ case 'gt_case_2025_pm_25':
+  title='沿仪器截开，只看下半段'
+  h=poly('68,10 121,10 121,169 68,169')+line(26,74,153,74,rust,'4 3')+line(26,90,153,90,blue)+arrow(95,31,73)+arrow(95,185,156)+label(229,68,'测点深 8 m',rust)+label(229,95,'层界深 10 m',blue)+label(229,140,'下层侧阻 80 kPa')+label(229,174,'桩端深 20 m')
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -1150,6 +1186,15 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2025_pm_17:['开挖深度（m）',4,7,6,.01,h=>'剩余嵌固 '+(12-h).toFixed(2)+' m，稳定系数 '+(1.8*((12-h)/7)**3).toFixed(3)+'。'],
+ gt_case_2025_pm_18:['开挖全宽（m）',4,12,6,.5,x=>{let a=Math.tan(25*Math.PI/180),h=(x/2+8*a)/Math.tan(40*Math.PI/180);return '拱高 '+h.toFixed(3)+' m，单侧合力 '+(184*(h+4)*a*a).toFixed(2)+' kN/m。'}],
+ gt_case_2025_pm_19:['两向桩距与桩径之比，仅比较群桩公式',2,4,3,.05,x=>{let k=Math.min(1,(.8*x)**2/(.8*Math.PI*(20/(15/1.15+9/1.9)+.2)));return '群桩系数 '+k.toFixed(3)+'，下拉力 '+(56*Math.PI*k).toFixed(2)+' kN。'}],
+ gt_case_2025_pm_20:['从同瓶移取（mL）',50,100,70,5,x=>'残渣 '+(.0022*x).toFixed(3)+' g，连皿 '+(109.864+.0022*x).toFixed(3)+' g，整瓶含盐量仍为 1.100 g。'],
+ gt_case_2025_pm_21:['冻结地面高于融后地面（m）',.1,.5,.3,.01,x=>{let z=x*(1.9/1.4)/(1.95/1.24-1.9/1.4);return '场地冻结深度 '+z.toFixed(3)+' m，冻土厚 '+(z+x).toFixed(3)+' m，底标高 '+(100.2-z).toFixed(3)+' m。'}],
+ gt_case_2025_pm_22:['桩顶竖向压力（kN），仅验膨胀受力',40,120,100,1,x=>{let a=(.5*Math.PI*52*2.25-x)/(.25*Math.PI*35);return '急剧层以下需 '+a.toFixed(3)+' m，总长至少 '+(2.25+a).toFixed(3)+' m。'}],
+ gt_case_2025_pm_23:['孤石实测速度（m/s），周围土按 230',410,610,470,5,x=>{let v=x>500?230:x;return '走时按 '+v+' m/s 计，等效波速 '+(20/(.10762047673-1.5/470+1.5/v)).toFixed(2)+' m/s。'}],
+ gt_case_2025_pm_24:['桩距（m），限 2.5～4 倍直径',1,1.6,1.5,.01,x=>{let n=15+4*Math.PI*(1-Math.exp(-4.5))/x**2;return '估计 '+n.toFixed(3)+' 击，'+(n>20.34789443?'高于':'未超过')+'临界 20.348 击。'}],
+ gt_case_2025_pm_25:['同一荷载下测点深度（m）',0,20,8,.5,x=>{let n=393.6+.8*(Math.max(0,10-x)*50+Math.min(10,20-x)*80);return '测点轴力 '+(n*Math.PI).toFixed(2)+' kN，应变 '+(n/4.8).toFixed(2)+' 微应变。'}],
  gt_case_2025_pm_10:['弯矩（kN·m）',0,3600,2500,50,m=>{let a=(1215.2+m/7.2)/1.2,r=Math.max(a,1215.2);return (a>1215.2?'边桩':'平均桩力')+'控制，至少 '+r.toFixed(2)+' kN，桩长下限 '+(20+(2*r/Math.PI-690)/48).toFixed(3)+' m。'}],
  gt_case_2025_pm_11:['试块强度（MPa）',20,35,25,.1,x=>{let r=Math.min(648,x*22.5)*Math.PI;return (x<28.8?'材料控制':x>28.8?'地层控制':'两者相等')+'，长桩 '+r.toFixed(2)+' kN，复合承载力 '+((r+300)/9+68*(1-.34*Math.PI/9)).toFixed(2)+' kPa。'}],
  gt_case_2025_pm_12:['布桩根数',6,12,9,1,n=>{let f=18.75+731.25*n*Math.PI/144;return '承载力 '+f.toFixed(2)+' kPa，沉降 '+(20.11/3+267.36*25/f).toFixed(2)+' mm。'}],
