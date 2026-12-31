@@ -1041,6 +1041,42 @@ function caseFigure(id){
   title='常数地基系数 · 深度方向取值相同'
   h=poly('33,19 76,19 76,168 33,168')+line(12,54,304,54,blue)+[74,100,126,152].map(y=>line(76,y,146,y,rust)).join('')+label(229,44,'滑面',blue)+label(224,100,'辉绿岩')+label(223,136,'锚固 10 m')
   break
+ case 'gt_case_2026_pm_17':
+  title='双洞净距按相邻开挖轮廓量'
+  h=[16,184].map(x=>'<path d="M'+x+' 135 v-46 a60 54 0 0 1 120 0 v46 z" fill="#dbefe6" stroke="#157467" stroke-width="2"/>'+label(x+60,106,'两车道')+label(x+60,158,'12 m')).join('')+line(136,115,184,115,rust)+label(160,99,'8 m',rust)
+  break
+ case 'gt_case_2026_pm_18':
+  title='两个合力位置不变，矩心下移'
+  h=poly('147,14 147,167 43,167')+poly('157,112 157,167 239,167')+mark(152,39)+mark(152,52)+line(20,112,299,112,blue,'5 4')+label(235,34,'原支点 2 m')+label(235,61,'新支点 3 m',rust)+label(241,105,'坑底 8 m',blue)+label(98,183,'主动')+label(204,183,'被动')
+  break
+ case 'gt_case_2026_pm_19':
+  title='同一份固体，两种分母'
+  h=poly('26,33 293,33 293,85 26,85')+'<rect x="26" y="33" width="53.4" height="52" fill="#f6d8b0"/>'+label(53,65,'20',rust)+label(184,65,'水 80',blue)+label(161,122,'修正流速用固体体积与水体积之比')+label(161,159,'冲出量用固体体积占总体积的比例')
+  break
+ case 'gt_case_2026_pm_20':
+  title='基底截断后辨认各层厚度'
+  h=[18,62,114,147,169].map((y,i)=>line(34,y,240,y,i===1?rust:blue)+label(275,y+4,[0,1.5,3.2,4.3,5][i]+' m')).join('')+label(125,43,'① 已开挖',rust)+label(125,91,'② 1.7 m')+label(125,135,'③ 1.1 m')+label(125,163,'④ 0.7 m')
+  break
+ case 'gt_case_2026_pm_21':
+  title='裂缝水推向下坡侧'
+  h=poly('77,27 232,27 277,172 77,107')+line(77,107,277,172,rust)+line(63,27,63,107)+line(63,107,77,107)+line(69,61,69,106,blue)+line(69,91,116,91,blue)+label(146,95,'水推力',blue)+label(153,56,'岩块')+label(151,166,'软弱层倾角 18°',rust)+label(32,53,'裂缝')
+  break
+ case 'gt_case_2026_pm_22':
+  title='把失去的水和留下的盐分开记'
+  h=label(156,21,'原样 183 g')+arrow(156,32,63)+label(155,82,'风干 158 g')+arrow(156,92,123)+label(154,146,'烘干 146 g')+label(242,53,'先失 25 g',rust)+label(243,112,'再失 12 g',rust)+label(155,175,'干样中有 4.07 g 盐',blue)
+  break
+ case 'gt_case_2026_pm_23':
+  title='三个测点，用同样的取数规则'
+  h=[52,95,138].map((y,i)=>label(37,y,[6.3,7.3,8.3][i]+' m')+[[5,4,5,4],[6,4,5,5],[3,3,3,2]][i].map((n,j)=>label(102+j*57,y,n+' 击',j?blue:rust)).join('')).join('')+label(102,21,'预打',rust)+label(216,21,'三个 10 cm 段',blue)+line(130,8,130,155)+label(157,178,'不要把预打段加进 N')
+  break
+ case 'gt_case_2026_pm_24':
+  title='一条地面深度线穿过液化粉土'
+  h=poly('55,37 93,37 93,172 55,172')+[15,37,68,113,132,172].map((y,i)=>line(23,y,297,y,i===3?rust:blue,'4 3')+label(188,y-4,['地面','桩顶 2 m','黏土底 5 m','折减分界 10 m','粉土底 11 m','桩端 22 m'][i],i===3?rust:blue)).join('')
+  break
+ case 'gt_case_2026_pm_25':
+  title='四角与格心分别属于哪类桩'
+  h=poly('23,33 283,33 283,163 23,163')+line(153,33,153,163)+[23,153,283].map(x=>[33,163].map(y=>'<circle cx="'+x+'" cy="'+y+'" r="10" stroke="#24659a" fill="white"/>').join('')).join('')+mark(88,98)+mark(218,98)+label(153,15,'同类桩间距 1.5 m')+label(158,185,'空圈为碎石桩，实点为 CFG 桩')
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -1350,6 +1386,15 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2026_pm_17:['双洞净距（m），Ⅳ级围岩',4,21,8,.5,x=>'净距比 '+(x/12).toFixed(3)+'，'+(x<6?'严重影响。':x<12?'中等影响，系统锚杆加长 0.5 m。':'轻微影响，系统锚杆不调整。')],
+ gt_case_2026_pm_18:['新支点在地面以下（m）',1.5,4,3,.1,x=>'按原压力图，嵌固稳定系数 '+(450*(8+30/11-x)/(480*(16/3+30/11-x))).toFixed(4)+'。'],
+ gt_case_2026_pm_19:['一次过程历时（分钟）',10,45,20,1,x=>'固体冲出体积约 '+(6479.37786*x/20).toFixed(0)+' m³。'],
+ gt_case_2026_pm_20:['假设第④层盐胀系数，按给值演算',.03,.055,.043,.001,x=>{let y=38.5+700*x;return '总量 '+y.toFixed(1)+' mm，'+(y>70?'中盐胀。':'弱盐胀。')}],
+ gt_case_2026_pm_21:['汇水进入裂缝的比例（%）',20,100,50,1,x=>'达到临界水深需雨量约 '+(Math.sqrt(54000*Math.tan(Math.PI/120))*.2*100000/(300*x)).toFixed(2)+' mm。'],
+ gt_case_2026_pm_22:['溶液密度（g/cm³），允许体积改变',1.05,1.16,1.11,.001,x=>'液体体积 '+(41.07/x).toFixed(2)+' cm³，饱和度 '+(41.07/x/(183/1.84-141.93/2.65)).toFixed(4)+'。'],
+ gt_case_2026_pm_23:['第三点最后 10 cm 的击数',1,6,2,1,x=>'第三点共 '+(6+x)+' 击，三点合计 '+(6+x<=8.24089?1:0)+' 处液化。'],
+ gt_case_2026_pm_24:['粉土标贯实测击数，临界 9 击',4,10,7,1,x=>{let l=x<=5?1/3:x<=7?7/3:x<=9?13/3:6,a=(.8/1.5)**.2,b=(.8/1.5)**(1/3);return '折算粉土长 '+l.toFixed(3)+' m，抗震特征值 '+(.625*Math.PI*(1.5*(a*(165+l*35)+495*b)+562.5*b)).toFixed(1)+' kN。'}],
+ gt_case_2026_pm_25:['碎石桩桩土应力比',1,3,2,.1,x=>'四桩加载总力下限 '+(9*(144+100*(1-.04*Math.PI/2.25+.16*Math.PI/2.25*(x-1)))).toFixed(2)+' kN。'],
  gt_case_2026_pm_09:['中砂内侧阻增强长度（m）',0,15,10,.5,x=>'端阻仍增强，合计 '+(Math.PI*(2175+28*x)).toFixed(2)+' kN。'],
  gt_case_2026_pm_10:['桩顶水平位移（mm），刚度不变',2,10,6,.5,x=>'对应荷载 '+(54.555166*x/6).toFixed(2)+' kN，按允许位移折减后 '+(54.555166*x/8).toFixed(2)+' kN。'],
  gt_case_2026_pm_11:['灰浆泵流量（L/min）',20,45,30,.1,x=>'按天然湿土重计算，掺入比 '+(x*.00225*17.5/(1.55*18.1*Math.PI*.09)*100).toFixed(2)+'%。'],
@@ -2000,7 +2045,7 @@ document.addEventListener('click',e=>{
  }
 });
 async function get(file){
- const r=await fetch('data/geotech_pro/'+file+'.json?v=geo-deep1',{cache:'no-cache'});
+ const r=await fetch('data/geotech_pro/'+file+'.json?v=review990r1',{cache:'no-cache'});
  if(!r.ok)throw Error(file);return r.json();
 }
 async function boot(){

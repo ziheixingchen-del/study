@@ -1372,7 +1372,7 @@ document.addEventListener('click',e=>{
 for(let id of ['yr','typ','topic','kind','flag','query'])$(id).addEventListener(id==='query'?'input':'change',()=>filter())
 function route(){let x=index[location.hash.slice(1)];enter(x?.course||(new URLSearchParams(location.search).get('course')==='az'?'az':'jd'),x?.id)}
 async function start(){
- rows=packed||await (await fetch('data/professional-five.json?v=690deep3')).json()
+ rows=packed||await (await fetch('data/professional-five.json?v=review990r1')).json()
  if(rows.length!==690||new Set(rows.map(x=>x.id)).size!==690)throw Error('题量不完整')
  for(let x of rows){index[x.id]=x;x.search=(label(x)+' '+JSON.stringify(x)).toLowerCase()}
  $('status').textContent='';route();window.addEventListener('hashchange',route)
