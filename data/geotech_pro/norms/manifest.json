@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.27.c",
+  "version": "2026.12.29.e",
   "norms": {
     "1": {
       "file": "norm_01.json",
@@ -25,6 +25,14 @@
       "mandatory": 0,
       "updated": "2026-12-27"
     },
+    "7": {
+      "file": "norm_07.json",
+      "chapters": 7,
+      "tables": 69,
+      "formulas": 44,
+      "mandatory": 0,
+      "updated": "2026-12-29"
+    },
     "14": {
       "file": "norm_14.json",
       "chapters": 11,
@@ -40,6 +48,14 @@
       "formulas": 224,
       "mandatory": 0,
       "updated": "2026-12-27"
+    },
+    "17": {
+      "file": "norm_17.json",
+      "chapters": 9,
+      "tables": 107,
+      "formulas": 155,
+      "mandatory": 0,
+      "updated": "2026-12-29"
     },
     "18": {
       "file": "norm_18.json",
@@ -57,6 +73,22 @@
       "mandatory": 13,
       "updated": "2026-12-24"
     },
+    "21": {
+      "file": "norm_21.json",
+      "chapters": 10,
+      "tables": 136,
+      "formulas": 109,
+      "mandatory": 0,
+      "updated": "2026-12-29"
+    },
+    "25": {
+      "file": "norm_25.json",
+      "chapters": 12,
+      "tables": 86,
+      "formulas": 165,
+      "mandatory": 0,
+      "updated": "2026-12-29"
+    },
     "26": {
       "file": "norm_26.json",
       "chapters": 9,
@@ -72,6 +104,22 @@
       "formulas": 117,
       "mandatory": 5,
       "updated": "2026-12-25"
+    },
+    "28": {
+      "file": "norm_28.json",
+      "chapters": 10,
+      "tables": 159,
+      "formulas": 116,
+      "mandatory": 0,
+      "updated": "2026-12-29"
+    },
+    "29": {
+      "file": "norm_29.json",
+      "chapters": 10,
+      "tables": 89,
+      "formulas": 235,
+      "mandatory": 0,
+      "updated": "2026-12-29"
     },
     "30": {
       "file": "norm_30.json",
@@ -97,6 +145,14 @@
       "mandatory": 27,
       "updated": "2026-12-25"
     },
+    "40": {
+      "file": "norm_40.json",
+      "chapters": 6,
+      "tables": 42,
+      "formulas": 63,
+      "mandatory": 1,
+      "updated": "2026-12-29"
+    },
     "41": {
       "file": "norm_41.json",
       "chapters": 8,
@@ -105,5 +161,6 @@
       "mandatory": 4,
       "updated": "2026-12-27"
     }
-  }
+  },
+  "updated": "2026-12-29"
 }
