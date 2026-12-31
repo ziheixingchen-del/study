@@ -909,6 +909,38 @@ function caseFigure(id){
   title='标高向下读，两种长度分开量'
   h=line(24,21,295,21)+poly('30,44 98,44 98,68 30,68')+line(24,68,295,68,blue)+line(24,89,295,89,rust,'5 4')+line(24,164,295,164)+arrow(65,68,162)+label(187,16,'室内 35.0 m')+label(191,58,'基底与水位 34.0 m',blue)+label(188,111,'层界 33.7 m',rust)+label(190,156,'取值底 30.0 m')
   break
+ case 'gt_case_2026_am_09':
+  title='桩端看土塞，承台底看投影'
+  h='<circle cx="82" cy="83" r="59" stroke="#157467" fill="#dbefe6"/><circle cx="82" cy="83" r="33" stroke="#24659a" fill="white"/>'+label(82,87,'内孔',blue)+poly('174,32 296,32 296,136 174,136')+[193,277].map(x=>mark(x,51)+mark(x,117)).join('')+label(82,170,'壁厚 130 mm')+label(235,170,'承台下四根')
+  break
+ case 'gt_case_2026_am_10':
+  title='露出与入土两段合计始终 28 m'
+  h=line(19,42,298,42)+poly('56,8 93,8 93,172 56,172')+line(18,98,301,98,blue,'5 4')+label(211,28,'地面上 5 m')+label(210,76,'淤泥 9 m',rust)+label(216,145,'入砂 14 m')
+  break
+ case 'gt_case_2026_am_11':
+  title='把两根桩的高程对齐'
+  h=poly('37,12 77,12 77,163 37,163')+poly('220,54 250,54 250,163 220,163')+line(18,23,292,23)+[54,94,163].map((y,i)=>line(19,y,290,y,blue,'4 3')+mark(57,y)+label(148,y-6,['地下 5 m','12 m','25 m'][i])).join('')+label(57,182,'试桩')+label(235,182,'工程桩')
+  break
+ case 'gt_case_2026_am_12':
+  title='两个等边三角形拼成一个单元'
+  h=poly('24,133 150,133 213,24 87,24')+line(87,24,150,133,blue,'4 3')+mark(24,133)+mark(150,133)+mark(213,24)+mark(87,24)+label(85,157,'桩距 s')+label(245,97,'高 s sin60°',blue)
+  break
+ case 'gt_case_2026_am_13':
+  title='单位深度内，土被挤到绿色区域'
+  h=poly('23,19 173,19 173,169 23,169')+'<rect x="73" y="69" width="50" height="50" fill="white" stroke="#b15720"/>'+label(98,98,'桩',rust)+label(245,57,'桩边 0.4 m',rust)+label(245,122,'格边 1.2 m')
+  break
+ case 'gt_case_2026_am_14':
+  title='到第 130 天，各份荷载经历多久'
+  h=line(28,24,28,147)+line(28,147,304,147)+line(28,147,89,95,rust)+line(89,95,291,95,rust)+line(28,26,291,26)+line(89,64,291,64,blue)+label(152,19,'最早一份 130 天')+label(191,57,'最后一份 100 天',blue)+[28,89,291].map((x,i)=>line(x,95,x,151,blue,'3 3')+label(x,173,['0','30','130 d'][i])).join('')
+  break
+ case 'gt_case_2026_am_15':
+  title='力臂为墙趾到锚头的斜距'
+  h=poly('38,160 75,22 142,22 142,160')+line(56.5,91,285,152,rust)+line(38,160,56.5,91,blue)+mark(56.5,91)+mark(38,160)+label(54,180,'墙趾')+label(93,82,'锚头')+label(224,100,'下倾 15°',rust)+label(219,43,'墙面倾角 75°',blue)
+  break
+ case 'gt_case_2026_am_16':
+  title='分开看一块截面和两条周界'
+  h='<circle cx="90" cy="92" r="72" stroke="#157467" stroke-width="3" fill="#dbefe6"/><circle cx="90" cy="92" r="15" stroke="#24659a" stroke-width="3" fill="#b15720"/>'+label(239,48,'孔径 150 mm')+label(239,97,'钢筋直径 32 mm',blue)+label(239,144,'钢筋截面受拉',rust)
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -1218,6 +1250,14 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2026_am_09:['桩端进入黏土长度（m）',1,8,4,.1,x=>{let k=Math.min(.8,.16*x/.6);return '土塞系数 '+k.toFixed(3)+'，考虑承台后 '+(Math.PI*(.6*(410+60*x)+1050*(.09-.0289*(1-k)))/2+15*(3.78-.09*Math.PI)).toFixed(2)+' kN。'}],
+ gt_case_2026_am_10:['转入自由段的长度（m），比较两种代法',0,9,6,.1,x=>{let r=1.4*(5+x+4/.467),k=r<24?.7-.025*(r-22):r<26?.65-.025*(r-24):.6-.02*(r-26);return '长细比 '+r.toFixed(2)+'，系数 '+k.toFixed(4)+'，抗压 '+(2922.5*k).toFixed(1)+' kN。'}],
+ gt_case_2026_am_11:['工程桩桩径（mm），单位阻力不变',500,800,600,10,x=>'侧阻按直径、端阻按面积换算，特征值 '+((4626.82359*x/800+1005.30965*(x/800)**2)/2).toFixed(2)+' kN。'],
+ gt_case_2026_am_12:['三角形桩距（m）',.7,1.1,.85,.01,x=>'每桩分担 '+(.8660254*x*x).toFixed(3)+' m²，承载力 '+(120+128/(.8660254*x*x)).toFixed(2)+' kPa。'],
+ gt_case_2026_am_13:['方格桩距（m）',1,1.8,1.2,.05,x=>'余土体积 '+(x*x-.16).toFixed(3)+' m³，平均干密度 '+(1.49/1.15*x*x/(x*x-.16)).toFixed(3)+' g/cm³。'],
+ gt_case_2026_am_14:['满载保持天数',50,180,100,1,x=>{let b=.0134186991;return '总历时 '+(30+x)+' 天，平均固结度 '+(1-8/Math.PI**2*Math.exp(-b*x)*(1-Math.exp(-30*b))/(30*b)).toFixed(4)+'。'}],
+ gt_case_2026_am_15:['锚杆间距（m）',2,4,3,.1,x=>'单根需补 '+(216*x).toFixed(1)+' kN·m，拉力 '+(216*x*Math.sin(75*Math.PI/180)/2.7).toFixed(2)+' kN。'],
+ gt_case_2026_am_16:['锚孔直径（mm）',120,280,150,1,x=>{let a=Math.PI*x*.95/2.2,b=Math.PI*256*.77/2;return (a<b?'外界面':'钢筋抗拉')+'控制，设计锚固力 '+Math.min(a,b).toFixed(2)+' kN。'}],
  gt_case_2026_am_01:['每 20 分钟内环平均水量（mL）',30,55,40,1,x=>'近似渗透系数 '+(1e5*x/(1200*Math.PI*12.5**2)).toFixed(2)+'×10⁻⁵ cm/s。'],
  gt_case_2026_am_02:['空洞跨度（m），假设无其他可用条件',1.5,4,2,.1,x=>x<=3?'Ⅱ级顶板厚度满足厚跨条件。':'顶板比洞跨薄，转入稳定性分析。'],
  gt_case_2026_am_03:['出口格流线长度（m）',.7,1.6,1.2,.01,x=>{let k=1.68*1.95/(2.68*1.28)*2*x;return '坡降 '+(.5/x).toFixed(3)+'，安全系数 '+k.toFixed(3)+(k>=2?'，满足。':'，不足。')}],
@@ -1877,6 +1917,9 @@ async function boot(){
   if(id==='gt_case_2025_pm_02'){r.hold=true;r.caution='四项均未完整对应混凝土本身的判级。B 为对照讲义结果，钢筋应另列，暂不判分。'}
   if(id==='gt_case_2025_pm_07')q.question=q.question.split('- 叠合后总截面高度')[0]
   if(id==='gt_case_2025_pm_11')q.question=q.question.split('，即每个')[0]+'。'
+  if(id==='gt_case_2026_am_10'){r.hold=true;r.caution='讲义换算与手头规范表注不同，最近选项相同。两条路径均列出，暂不计分。'}
+  if(id==='gt_case_2026_am_09')q.question=q.question.replace(/（桩端进入该层深度[^）]+）/,'')
+  if(id==='gt_case_2026_am_15')q.question=q.question.split('（恰与')[0]+'。'
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
