@@ -977,6 +977,38 @@ function caseFigure(id){
   title='Z7 波形示意 · 只表达峰位'
   h=line(15,96,305,96)+'<path d="M18 118 Q30 -46 43 96 Q47 119 63 101 L168 96 Q183 124 193 96 Q199 83 206 96 L253 96 Q272 56 283 96 L306 96" stroke="#157467" stroke-width="2" fill="none"/>'+label(43,147,'0 ms')+label(188,147,'8～9 ms')+label(269,147,'14 ms')+label(172,41,'示意振幅无量纲')
   break
+ case 'gt_case_2026_pm_01':
+  title='相同压力增量下，沉降在哪里突增'
+  h=line(19,20,298,20)+line(19,20,19,165)+[0,.75,1.35,2.1,2.9,3.75,4.7,5.75,16].map((v,i,a)=>{let x=i?48+i*26:19;return mark(x,20+v*8)+(i?line(i===1?19:x-26,20+a[i-1]*8,x,20+v*8):'')}).join('')+label(208,44,'320')+label(262,172,'360 kPa')+label(89,136,'沉降向下增大')
+  break
+ case 'gt_case_2026_pm_02':
+  title='沿正常固结线看孔隙比变化'
+  h=line(34,19,34,155)+line(34,155,287,155)+line(52,26,270,136)+mark(89,45)+mark(234,118)+line(89,45,89,154,blue,'3 4')+line(234,118,234,154,blue,'3 4')+label(89,175,'200')+label(234,175,'400 kPa')+label(184,30,'孔隙比降低')
+  break
+ case 'gt_case_2026_pm_03':
+  title='平面取方位，立面取倾角'
+  h=line(26,30,26,134)+line(26,134,146,134)+line(26,134,131,73,rust)+label(26,20,'北')+label(137,152,'东')+label(78,74,'60°',rust)+line(178,51,304,51)+line(178,51,298,120,rust)+line(298,120,298,154,blue)+label(252,78,'30°')+label(248,166,'钻至底板下',blue)
+  break
+ case 'gt_case_2026_pm_04':
+  title='水面至洞顶、洞中和洞底的不同水头'
+  h=line(18,18,304,18,blue)+line(18,40,304,40)+'<circle cx="84" cy="137" r="30" stroke="#157467" fill="#dbefe6"/>'+mark(84,137)+label(212,35,'水深 5 m',blue)+label(205,82,'岩层 20 m')+label(218,132,'洞高 10 m')+line(84,137,163,137,rust,'4 3')
+  break
+ case 'gt_case_2026_pm_05':
+  title='浸水范围在板底以下'
+  h=line(15,20,309,20)+poly('51,109 99,109 135,164 15,164')+poly('218,47 266,47 302,102 182,102')+line(51,20,51,109)+line(99,20,99,109)+line(218,20,218,47)+line(266,20,266,47)+label(75,72,'2.5 m')+label(242,39,'0.5 m')+label(75,151,'浸水',blue)+label(242,90,'浸水',blue)+label(236,140,'井周天然')
+  break
+ case 'gt_case_2026_pm_06':
+  title='隧道顶线与方形基础的平面关系'
+  h=poly('30,16 180,16 180,166 30,166')+line(30,166,180,16)+line(73,173,230,16,rust,'4 3')+line(30,116,180,116,blue)+line(130,16,130,166,blue)+mark(130,116)+label(251,67,'隧顶线',rust)+label(253,120,'公共角点',blue)+label(253,155,'基础边 3 m')
+  break
+ case 'gt_case_2026_pm_07':
+  title='两道光滑墙限制下传宽度'
+  h=poly('102,32 222,32 222,136 102,136')+line(141,32,183,32,rust)+line(141,32,100,136,rust,'4 3')+line(183,32,224,136,rust,'4 3')+line(18,136,303,136)+arrow(50,77,135)+arrow(270,77,135)+label(50,65,'50 kPa')+label(272,65,'50 kPa')+label(162,19,'条基 1.5 m')+label(162,165,'净宽 4 m')
+  break
+ case 'gt_case_2026_pm_08':
+  title='最后两米未必各分一半'
+  h=[32,91,150].map((y,i)=>line(14,y,304,y)+label(53,y-6,(22+i)+' m')).join('')+label(153,66,'上半段 1 m')+label(153,124,'判别段 1 m',rust)+label(164,176,'两段共 6.2 mm')
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -1286,6 +1318,14 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2026_pm_01:['基础长边（m），短边 2 m',2,6,3,.1,x=>'基床系数 '+(160/.0021*.15*(2*x+2)/(3*x)).toFixed(1)+' kN/m³。'],
+ gt_case_2026_pm_02:['大面积压力增量（kPa）',0,400,200,5,x=>{let w=(1.15-.65*Math.log10(1+x/200))/2.72,i=(w-.22)/.23;return '含水量 '+(100*w).toFixed(2)+'%，液性指数 '+i.toFixed(3)+(i>.75?'，软塑。':'，可塑。')}],
+ gt_case_2026_pm_03:['自北向东的角度（°）',0,90,60,1,x=>'终点约为（'+Math.round(400300+60*Math.sqrt(3)*Math.cos(x*Math.PI/180))+'，'+Math.round(500100+60*Math.sqrt(3)*Math.sin(x*Math.PI/180))+'），孔深下限 143 m。'],
+ gt_case_2026_pm_04:['代表点在洞顶以下（m）',0,10,5,.5,x=>'水头 '+(25+x)+' m，折减后压力 '+((25+x)*9.8*17/90).toFixed(2)+' kPa。'],
+ gt_case_2026_pm_05:['试验深度（m）',.5,2.5,1.5,.1,x=>'由两次结果内插，承载力 '+(120+20*(x-.5)).toFixed(1)+' kPa。'],
+ gt_case_2026_pm_06:['隧顶埋深（m）',7,15,10,.5,x=>{let z=x-2,f=(a,b)=>{let r=Math.hypot(a,b,z);return(Math.atan(a*b/z/r)+a*b*z/r*(1/(a*a+z*z)+1/(b*b+z*z)))/(2*Math.PI)};return '基底下 '+z+' m，解析积分得 '+(150*(f(1,1)+2*f(1,2)+f(2,2))).toFixed(2)+' kPa。'}],
+ gt_case_2026_pm_07:['两侧较小的超载（kPa）',30,70,50,1,x=>'修正后 '+(160+2*x-18.5).toFixed(1)+' kPa，合力上限 '+(4*(160+2*x-18.5-99.9)).toFixed(1)+' kN/m。'],
+ gt_case_2026_pm_08:['验算深度（m）',18,24,24,1,x=>{let a=[.20735,.2034,.1996,.1958,.19205,.1883,.18475,.1812],i=x-17,t=1-(x-1)*a[i-1]/(x*a[i]);return '末米变形比 '+(100*t).toFixed(4)+'%'+(t>.025?'，仍超限。':'，满足。')}],
  gt_case_2026_am_17:['顺坡板长（m）',.5,3,1,.1,x=>'板厚下限 '+(.39327798/Math.cbrt(x)).toFixed(4)+' m。'],
  gt_case_2026_am_18:['两侧摩擦角相对计算角的倍数',.5,.8,.8,.01,x=>{let t=Math.tan(Math.PI*x/4),f=z=>{let u=1+Math.sqrt(2*(1+z)/(1-t));return (u-1)/(u+z)/(1+u*(1-t)+t)};return '竖向压力 '+(2875-11.5*t*(225*f(-.5)+100*f(.5))).toFixed(1)+' kN/m。'}],
  gt_case_2026_am_19:['支撑桩嵌深（m）',4,7,4.6,.01,d=>{let a=d*(4.5+d/2),r=Math.tan(50.6*Math.PI/180),k=.95-Math.sin(25*Math.PI/180),s=(27*r*a+8.6*r*r*d*d*(4.5+2*d/3))/(k*(909+118.2*a));return '稳定系数 '+s.toFixed(5)+(s>=1.25?'，达到':'，未达')+'一级下限。'}],
@@ -1968,6 +2008,8 @@ async function boot(){
   if(id==='gt_case_2026_am_22')q.question=q.question.replace(/（峰值[^）]+）/g,'')
   if(id==='gt_case_2026_am_25')q.question=q.question.replace(/（局部轻微扩径[^）]+）/,'').replace('正向桩底反射波峰','正向回波峰')
   if(id==='gt_case_2026_am_17'||id==='gt_case_2026_am_20')q.question=q.question.replaceAll(String.fromCharCode(96),'')
+  if(id==='gt_case_2026_pm_04'){r.hold=true;r.caution='未指定衬砌环上取压位置。讲义取洞中为 B，若问洞顶则为 A，暂不判分。'}
+  if(id==='gt_case_2026_pm_05')r.caution='原稿印刷栏 B 与手写推算不符，按图示井周天然土和两次载荷试验复算选 A。'
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
