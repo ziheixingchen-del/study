@@ -1009,6 +1009,38 @@ function caseFigure(id){
   title='最后两米未必各分一半'
   h=[32,91,150].map((y,i)=>line(14,y,304,y)+label(53,y-6,(22+i)+' m')).join('')+label(153,66,'上半段 1 m')+label(153,124,'判别段 1 m',rust)+label(164,176,'两段共 6.2 mm')
   break
+ case 'gt_case_2026_pm_09':
+  title='沿桩底往上量增强范围'
+  h=poly('46,9 82,9 82,156 46,156')+[28,108,172].map(y=>line(21,y,294,y)).join('')+line(64,123,64,155,rust)+label(178,22,'粉土 5 m')+label(178,69,'粉砂 25 m')+label(183,125,'中砂共厚 20 m')+label(190,153,'桩底以上 10 m 增强',rust)
+  break
+ case 'gt_case_2026_pm_10':
+  title='铰接桩头在水平力下产生侧移'
+  h=line(45,28,45,168,blue,'5 3')+'<path d="M95 28 Q45 72 45 168" stroke="#157467" stroke-width="3" fill="none"/>'+line(95,28,173,28,rust)+label(197,33,'→ H',rust)+label(77,20,'位移')+label(201,97,'上层 20 m')+line(24,140,294,140)+label(201,167,'砂层内 5 m')
+  break
+ case 'gt_case_2026_pm_11':
+  title='施工次序 · 分开计时'
+  h=[50,124,200,271].map((x,i)=>arrow(x,i%2?132:42,i%2?42:132)+label(x,27,i<2?'喷浆':'复搅',i<2?rust:blue)+label(x,160,i%2?'上升':'下沉')).join('')
+  break
+ case 'gt_case_2026_pm_12':
+  title='同一节点只计一种桩'
+  h=poly('26,23 164,23 164,161 26,161')+line(26,92,164,92)+line(95,23,95,161)+[26,95,164].map(x=>[23,92,161].map(y=>x===95||y===92?'<circle cx="'+x+'" cy="'+y+'" r="6" stroke="#24659a" fill="white"/>':mark(x,y)).join('')).join('')+label(242,65,'实点 CFG 桩',rust)+label(242,105,'空圈搅拌桩',blue)+label(242,144,'方格边长 2s')
+  break
+ case 'gt_case_2026_pm_13':
+  title='砂垫层和真空分别改变哪个压力'
+  h=poly('18,41 299,41 299,67 18,67')+label(164,59,'砂垫层 1 m')+line(18,67,300,67,blue)+line(18,167,300,167)+[41,68,95].map(x=>line(x,67,x,167)).join('')+label(192,24,'膜下真空 80 kPa',rust)+label(201,105,'饱和软土 12 m')+label(204,138,'原地表为水位',blue)
+  break
+ case 'gt_case_2026_pm_14':
+  title='坡角增大，滑体顶宽增大'
+  h=poly('36,158 113,25 169,25')+line(36,158,92,25,rust,'4 3')+line(36,158,291,158)+[120,142,162].map(x=>arrow(x,3,25)).join('')+label(249,46,'坡顶均布荷载')+label(223,103,'滑面 45°')+label(151,180,'虚线为更陡坡面',rust)
+  break
+ case 'gt_case_2026_pm_15':
+  title='水流从墙背绕过墙底到墙前'
+  h=poly('48,154 176,154 176,25 112,25')+line(176,68,302,68,blue)+line(15,89,81,89,blue)+arrow(186,69,154)+line(186,161,48,161,rust)+label(36,170,'C')+label(190,180,'B')+label(194,58,'A')+label(246,109,'墙背 4 m')+label(47,79,'3 m',blue)
+  break
+ case 'gt_case_2026_pm_16':
+  title='常数地基系数 · 深度方向取值相同'
+  h=poly('33,19 76,19 76,168 33,168')+line(12,54,304,54,blue)+[74,100,126,152].map(y=>line(76,y,146,y,rust)).join('')+label(229,44,'滑面',blue)+label(224,100,'辉绿岩')+label(223,136,'锚固 10 m')
+  break
  case 'gt_case_2023_pm_01':
   title='取样面与水头 · 孔压只量水柱，积分只到样点'
   h=line(15,19,311,19)+line(15,43,311,43,blue)+line(15,150,311,150,rust)+line(15,171,311,171)+mark(157,150)+arrow(266,46,148)+label(76,14,'地面')+label(83,37,'水头深 3 m',blue)+label(157,138,'取样深 30 m',rust)+label(218,101,'27 m',blue)+label(158,187,'层底深 31 m')+label(71,90,'饱和土层')
@@ -1318,6 +1350,14 @@ document.addEventListener('click',e=>{
  }
 })
 const experiments={
+ gt_case_2026_pm_09:['中砂内侧阻增强长度（m）',0,15,10,.5,x=>'端阻仍增强，合计 '+(Math.PI*(2175+28*x)).toFixed(2)+' kN。'],
+ gt_case_2026_pm_10:['桩顶水平位移（mm），刚度不变',2,10,6,.5,x=>'对应荷载 '+(54.555166*x/6).toFixed(2)+' kN，按允许位移折减后 '+(54.555166*x/8).toFixed(2)+' kN。'],
+ gt_case_2026_pm_11:['灰浆泵流量（L/min）',20,45,30,.1,x=>'按天然湿土重计算，掺入比 '+(x*.00225*17.5/(1.55*18.1*Math.PI*.09)*100).toFixed(2)+'%。'],
+ gt_case_2026_pm_12:['搅拌桩间距（m）',1,1.4,1.1,.001,x=>{let f=45+(315-4.05*Math.PI)/x**2;return '承载力 '+f.toFixed(2)+' kPa，沉降 '+(15000/f).toFixed(2)+' mm，'+(f>=300?'达标。':'超限。')}],
+ gt_case_2026_pm_13:['膜下真空度（kPa）',40,95,80,1,x=>'按整层中点法，沉降 '+(12*.62/2.36*Math.log10((63.2+x)/43.2)).toFixed(3)+' m。'],
+ gt_case_2026_pm_14:['开挖坡角（°），按全重计地震力',55,70,60,.1,x=>{let t=Math.tan(Math.PI/10),r=1200/(2775*(1-1/Math.tan(x*Math.PI/180)));return '一般工况 '+(t+r).toFixed(3)+'，地震工况 '+((.962*t+r)/1.038).toFixed(3)+'。'}],
+ gt_case_2026_pm_15:['墙前水深（m）',0,4,3,.1,x=>{let u=20+5*x;return '墙踵孔压 '+u.toFixed(1)+' kPa，墙背合力 '+(12+(152-u)*2/3+2*u).toFixed(2)+' kN/m。'}],
+ gt_case_2026_pm_16:['实际锚固长度（m）',6,14,10,.5,x=>'换算值 '+(x*(2.5e6*2.25/(4*.8*3.15e7*Math.PI*1.5**4/64))**.25).toFixed(3)+'。'],
  gt_case_2026_pm_01:['基础长边（m），短边 2 m',2,6,3,.1,x=>'基床系数 '+(160/.0021*.15*(2*x+2)/(3*x)).toFixed(1)+' kN/m³。'],
  gt_case_2026_pm_02:['大面积压力增量（kPa）',0,400,200,5,x=>{let w=(1.15-.65*Math.log10(1+x/200))/2.72,i=(w-.22)/.23;return '含水量 '+(100*w).toFixed(2)+'%，液性指数 '+i.toFixed(3)+(i>.75?'，软塑。':'，可塑。')}],
  gt_case_2026_pm_03:['自北向东的角度（°）',0,90,60,1,x=>'终点约为（'+Math.round(400300+60*Math.sqrt(3)*Math.cos(x*Math.PI/180))+'，'+Math.round(500100+60*Math.sqrt(3)*Math.sin(x*Math.PI/180))+'），孔深下限 143 m。'],
@@ -2010,6 +2050,9 @@ async function boot(){
   if(id==='gt_case_2026_am_17'||id==='gt_case_2026_am_20')q.question=q.question.replaceAll(String.fromCharCode(96),'')
   if(id==='gt_case_2026_pm_04'){r.hold=true;r.caution='未指定衬砌环上取压位置。讲义取洞中为 B，若问洞顶则为 A，暂不判分。'}
   if(id==='gt_case_2026_pm_05')r.caution='原稿印刷栏 B 与手写推算不符，按图示井周天然土和两次载荷试验复算选 A。'
+  if(id==='gt_case_2026_pm_10')r.caution='题问 6 mm 对应荷载，复算取 B。原页印刷栏为 C。'
+  if(id==='gt_case_2026_pm_11')q.question=q.question.replace(/（注：仅②、③[^）]+）/,'')
+  if(id==='gt_case_2026_pm_12')q.question=q.question.split('。即每')[0]+'。'
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
