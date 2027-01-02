@@ -1023,8 +1023,8 @@ function caseFigure(id){
   h=[50,124,200,271].map((x,i)=>arrow(x,i%2?132:42,i%2?42:132)+label(x,27,i<2?'喷浆':'复搅',i<2?rust:blue)+label(x,160,i%2?'上升':'下沉')).join('')
   break
  case 'gt_case_2026_pm_12':
-  title='同一节点只计一种桩'
-  h=poly('26,23 164,23 164,161 26,161')+line(26,92,164,92)+line(95,23,95,161)+[26,95,164].map(x=>[23,92,161].map(y=>x===95||y===92?'<circle cx="'+x+'" cy="'+y+'" r="6" stroke="#24659a" fill="white"/>':mark(x,y)).join('')).join('')+label(242,65,'实点 CFG 桩',rust)+label(242,105,'空圈搅拌桩',blue)+label(242,144,'方格边长 2s')
+  title='四角分摊，框内四根单独计入'
+  h=poly('42,37 154,37 154,149 42,149')+[14,70,126,182].map(x=>[9,65,121,177].map(y=>'<circle cx="'+x+'" cy="'+y+'" r="5" stroke="#24659a" stroke-width="1.6" fill="white"/>').join('')).join('')+[42,154].map(x=>[37,149].map(y=>mark(x,y)).join('')).join('')+label(248,54,'实点 CFG 桩',rust)+label(248,86,'空圈搅拌桩',blue)+label(248,118,'绿框边长 2s')
   break
  case 'gt_case_2026_pm_13':
   title='砂垫层和真空分别改变哪个压力'
@@ -1399,7 +1399,7 @@ const experiments={
  gt_case_2026_pm_09:['中砂内侧阻增强长度（m）',0,15,10,.5,x=>'端阻仍增强，合计 '+(Math.PI*(2175+28*x)).toFixed(2)+' kN。'],
  gt_case_2026_pm_10:['桩顶水平位移（mm），刚度不变',2,10,6,.5,x=>'对应荷载 '+(54.555166*x/6).toFixed(2)+' kN，按允许位移折减后 '+(54.555166*x/8).toFixed(2)+' kN。'],
  gt_case_2026_pm_11:['灰浆泵流量（L/min）',20,45,30,.1,x=>'按天然湿土重计算，掺入比 '+(x*.00225*17.5/(1.55*18.1*Math.PI*.09)*100).toFixed(2)+'%。'],
- gt_case_2026_pm_12:['搅拌桩间距（m）',1,1.4,1.1,.001,x=>{let f=45+(315-4.05*Math.PI)/x**2;return '承载力 '+f.toFixed(2)+' kPa，沉降 '+(15000/f).toFixed(2)+' mm，'+(f>=300?'达标。':'超限。')}],
+ gt_case_2026_pm_12:['搅拌桩间距（m）',1,1.4,1.1,.001,x=>{let f=45+(345-45*1.25*.09*Math.PI)/x**2;return '承载力 '+f.toFixed(2)+' kPa，沉降 '+(15000/f).toFixed(2)+' mm，'+(f>=300?'达标。':'超限。')}],
  gt_case_2026_pm_13:['膜下真空度（kPa）',40,95,80,1,x=>'按整层中点法，沉降 '+(12*.62/2.36*Math.log10((63.2+x)/43.2)).toFixed(3)+' m。'],
  gt_case_2026_pm_14:['开挖坡角（°），按全重计地震力',55,70,60,.1,x=>{let t=Math.tan(Math.PI/10),r=1200/(2775*(1-1/Math.tan(x*Math.PI/180)));return '一般工况 '+(t+r).toFixed(3)+'，地震工况 '+((.962*t+r)/1.038).toFixed(3)+'。'}],
  gt_case_2026_pm_15:['墙前水深（m）',0,4,3,.1,x=>{let u=20+5*x;return '墙踵孔压 '+u.toFixed(1)+' kPa，墙背合力 '+(12+(152-u)*2/3+2*u).toFixed(2)+' kN/m。'}],
@@ -2046,7 +2046,7 @@ document.addEventListener('click',e=>{
  }
 });
 async function get(file){
- const r=await fetch('data/geotech_pro/'+file+'.json?v=review990r2',{cache:'no-cache'});
+ const r=await fetch('data/geotech_pro/'+file+'.json?v=review990r3',{cache:'no-cache'});
  if(!r.ok)throw Error(file);return r.json();
 }
 async function boot(){
@@ -2098,7 +2098,6 @@ async function boot(){
   if(id==='gt_case_2026_pm_05')r.caution='原稿印刷栏 B 与手写推算不符，按图示井周天然土和两次载荷试验复算选 A。'
   if(id==='gt_case_2026_pm_10')r.caution='题问 6 mm 对应荷载，复算取 B。原页印刷栏为 C。'
   if(id==='gt_case_2026_pm_11')q.question=q.question.replace(/（注：仅②、③[^）]+）/,'')
-  if(id==='gt_case_2026_pm_12')q.question=q.question.split('。即每')[0]+'。'
   if(id===cylinderId)r.topic='浅基础 · 偏心距与力矩';
   r.search=[itemTitle(r),q.question,q.title,q.std_chain,r.topic,r.focus,r.deep?.title,...(r.deep?[r.deep.intro,...r.deep.steps,r.deep.ask,r.deep.ref]:[]),r.extra?.try,q.ai_analysis,r.themes.join(' ')].join(' ').toLowerCase();all.push(r);
  }
