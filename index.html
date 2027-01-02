@@ -4961,7 +4961,8 @@ progress{width:100%;height:7px;accent-color:#16745b}
     const ans=(answer||'').toUpperCase().replace(/[^A-E]/g,'');
     if(!ans)return '';
     const isMulti=typeof multi==='boolean'?multi:ans.length>1;
-    const letters=(optCount===5||isMulti||ans.includes('E'))?['A','B','C','D','E']:['A','B','C','D'];
+    const points=cfg.points??(isMulti?2:1),mixed=!!cfg.mixed;
+    const letters=(optCount===5||optCount!==4&&(isMulti||ans.includes('E')))?['A','B','C','D','E']:['A','B','C','D'];
     const p=(pick||'').toUpperCase().replace(/[^A-E]/g,'');
     const btns=letters.map(c=>{
       let cls='opt-btn';
@@ -4974,7 +4975,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
     }).join('');
     let res='';
     if(revealed){
-      const score=p===ans?(isMulti?2:1):([ ...p ].every(c=>ans.includes(c))&&p.length?p.length*0.5:0);
+      const score=p===ans?points:([ ...p ].every(c=>ans.includes(c))&&p.length?p.length*0.5:0);
       if(hold)res=`<div class="opt-res hold">待核 · 条件参考 ${esc(ans)}（不计分）｜你的选择：${p?esc(p):'未作答'}，请对照下方复核辨析。</div>`;
       else if(!p)res=`<div class="opt-res hold">未选择作答 ｜ 标准答案：${esc(ans)}</div>`;
       else if(p===ans)res=`<div class="opt-res ok">✅ 回答正确！你的选择：${esc(p)} ｜ 标准答案：${esc(ans)}（得 ${score} 分）</div>`;
@@ -4985,7 +4986,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       ?`<button type="button" class="chip-btn" data-opt-act="redo" data-opt-id="${esc(id)}">重做本题</button><button type="button" class="chip-btn primary-chip" data-opt-act="next" data-opt-id="${esc(id)}">下一题 →</button>`
       :`<button type="button" class="chip-btn primary-chip" data-opt-act="submit" data-opt-id="${esc(id)}">${p?'核对答案（已选 '+esc(p)+'）':'直接看答案'}</button>`;
     return `<div class="opt-pad" data-pad="${esc(id)}" data-multi="${isMulti?1:0}">
-      <div class="opt-pad-head"><span>${hold?(isMulti?'多选 · 待核不计分':'单选 · 待核不计分'):isMulti?'多选题（2 分 · 少选每个 0.5 分，错选 0 分）':'单选题（1 分）'}</span><span>${hold?'仅供对照':revealed?'绿=选对 · 红=选错 · 黄框=漏选':'点击下方字母作答'}</span></div>
+      <div class="opt-pad-head"><span>${(mixed?'选做题 · 单选或多选':isMulti?'多选题':'单选题')+(hold?' · 待核不计分':'（'+points+' 分'+(isMulti?' · 少选每个 0.5 分，错选 0 分':'')+'）')}</span><span>${hold?'仅供对照':revealed?'绿=选对 · 红=选错 · 黄框=漏选':'点击下方字母作答'}</span></div>
       <div class="opt-pad-btns">${btns}<div class="opt-act">${acts}</div></div>${res}</div>`;
   }
 
@@ -5160,6 +5161,9 @@ function azRender(){
  const n=r.n,b=r.book,key='az-practice-'+r.id,flag=k=>localStorage.getItem('az-flag-'+k.id)||''
  const book=az.page?az.other:b,page=az.page||(answer?r.a:r.p)
  const rv=azData.review?.[r.id]||{}
+ const legacy=g===0&&year>=2021&&year<=2024
+ const mixed=legacy&&n>60
+ const noScore=!!rv.hold||!!(r.text&&rv.solve?.[0]&&r.text.a!==rv.solve[0])
  const linked=answer?[r.key,...(r.extra||rv.extra||[])].filter(Boolean).map(k=>examNotes().find(x=>x.note_key===k)).filter(Boolean):[]
  const focus=g===0&&!az.page
  try{localStorage.setItem('az-nav1',JSON.stringify(az))}catch{}
@@ -5194,9 +5198,13 @@ function azRender(){
  if(!mockState.active){
   const caseId=g===5?{"set0":"251","set1":"252","set2":"253","set3":"254","set5":"241","set6":"242","set7":"243","set8":"244","set10":"231","set11":"232","set12":"233","set13":"234","set15":"221","set16":"222","set17":"223","set18":"224"}[r.id]:''
   const splitId=caseId?'case-'+caseId:g===0&&/^202[2-6]-/.test(r.id)?'az-'+r.id:''
+  const checkedId=caseId?'case-'+caseId:g===0?'az-'+r.id:''
+  if(checkedId)html+=row('<a class="chip-btn" href="four-courses.html#'+encodeURIComponent(checkedId)+'" target="_blank" rel="noopener">本题复核与变式 ↗</a>')
+  if(mixed)html+='<small>第 61～100 题任选 20 题，按作答顺序取前 20 题。这里逐题练习，不累计整卷分数。</small>'
   if(splitId)html+=row('<a class="chip-btn" target="_blank" rel="noopener" href="professional-five.html?course=az#'+encodeURIComponent(splitId)+'">本题命题拆解 ↗</a>')
  }
- if(rv.hold&&g===0)html+=row(pendingBadge(r.id))
+ if(g===0&&noScore&&!rv.hold)html+='<p>导入资料与复核选项不一致，请对照两版题面，本题不计分。</p>'
+ if(rv.hold&&g===0&&!['2021-56','2023-59','2026-33','2026-71'].includes(r.id))html+=row(pendingBadge(r.id))
  if(answer&&r.hint&&!az.page){
   const links=linked.map(note=>'<button type="button" class="chip-btn" data-open-linked-note="'+esc(note.id)+'">'+
     esc((note.note_key.startsWith('s56_')?'对照标准':'对照教材')+' · '+note.title.slice(0,20))+'</button>').join('')
@@ -5217,7 +5225,7 @@ function azRender(){
     '<b>'+esc(refs.join(' · '))+'</b>'+(more.length?'<p><small>同考点候选页 · 按原文相似度检索，PDF 页码</small></p>'+row(more.map(([j,label,p])=>azIndex&&j?btn('ref'+j+'-'+p,label+' P'+p):'<span class="sn-badge">'+label+' P'+p+'</span>').join('')):'')+'</article>'
   }
   }
- if(!r.text&&g===0&&year===2026&&answer&&n===33)html+='<b>原卷答案不全，请核对题干，暂不判分。</b>'
+ if(!r.text&&g===0&&year===2026&&answer&&n===33)html+='<b>原扫描缺原卷解析，请对照上方复核说明。本题不计分。</b>'
  if(azMsg)html+='<p>'+esc(azMsg)+'</p>'
  if(r.text&&!az.page){
  const clean=v=>n===47?v.replace('产重','严重').replace('配电交压器型弓','配电变压器型号'):n===48?v.replace('面电保护器','漏电保护器'):n===78?v.replace('配管配载','配管配线').replace('敷设驰度','敷设弛度'):v
@@ -5225,7 +5233,7 @@ function azRender(){
  html+='<article class="xf-lesson"><strong>'+n+'. '+esc(t.q)+'</strong>'+t.o.map((v,i)=>{const c='ABCDE'[i];return `<label style="display:block;padding:8px;cursor:pointer"><input name="az26-choice" type="${n<=60?'radio':'checkbox'}" value="${c}" ${pick.includes(c)?'checked':''} ${answer?'disabled':''}> ${c}. ${esc(v)}</label>`}).join('')+'</article>'
  if(answer){
  const score=pick===t.a?(n<=60?1:2):[...pick].every(c=>t.a.includes(c))?pick.length*.5:0
- if(rv.hold)html+='<article class="xf-lesson"><strong>原资料答案 '+esc(t.a)+' · 暂不判分</strong><p>请对照上方复核说明。'+(pick?'已选 '+esc(pick):'未作答')+'</p>'
+ if(noScore)html+='<article class="xf-lesson"><strong>原资料答案 '+esc(t.a)+' · 暂不判分</strong><p>请对照上方复核说明。'+(pick?'已选 '+esc(pick):'未作答')+'</p>'
  else html+='<article class="xf-lesson"><strong>参考答案 '+esc(t.a)+'　'+(pick?'已选 '+esc(pick)+' · '+score+' 分':'未作答')+'</strong><p>'+esc(rv.fix?t.e.replace('3%','3‰'):t.e)+'</p>'
  if(t.table){const [top,end,src]=t.table;html+=`<div data-az-crop="${top},${end}" data-src="data:image/webp;base64,${src}" aria-label="原卷解析表"></div>`}
  html+='</article>'
@@ -5280,7 +5288,7 @@ function azRender(){
   if(qNext&&qNext[0]===r.p+1&&qNext[1]>(year===2026?145:190))html+=img(r.p+1,103,qNext[1]-9)
   html+='</div>'
   if(rv?.solve?.[0]){
-   html+=renderChoicePad({id:'az:'+r.id,answer:rv.solve[0],optCount:rv.solve[1]?.length,pick:localStorage.getItem(key+'-pick')||'',revealed:answer,hold:!!rv.hold})
+   html+=renderChoicePad({id:'az:'+r.id,answer:rv.solve[0],optCount:rv.solve[1]?.length,mixed,multi:legacy?n>40:n>60,points:legacy?(n<=40?1:1.5):(n<=60?1:2),pick:localStorage.getItem(key+'-pick')||'',revealed:answer,hold:noScore})
   }
   if(answer){
    if(year===2026&&n===33)html+='<p>下页为其他题目的解析残段，未收录本题答案。</p>'
@@ -5310,7 +5318,7 @@ function azRender(){
  }
  }else html+=img(page)
  }
- if(!az.page&&!r.text)html+=`<textarea id="az-draft" rows="2" placeholder="写选项、计算式或错因 · 仅存本机">${esc(localStorage.getItem(key)||'')}</textarea><small>本页按原书自评。草稿和标记仅存在当前浏览器。</small>`
+ if(!az.page&&!r.text)html+=`<textarea id="az-draft" rows="2" placeholder="写选项、计算式或错因 · 仅存本机">${esc(localStorage.getItem(key)||'')}</textarea><small>原卷解析保留原标，订正见本题复核。草稿和标记仅存在当前浏览器。</small>`
  if(r.text&&!az.page)html+='<textarea id="az-draft" rows="2" placeholder="草稿 · 仅存本机">'+esc(localStorage.getItem(key)||'')+'</textarea>'
  el.innerHTML=html
  azCrop(el);for(const img of el.querySelectorAll("[data-pro-page]"))proShow(img,azIndex[img.dataset.proPage],"zjp")
@@ -5360,7 +5368,7 @@ function azRender(){
   }
   if(act==='submit'){
    const cur=(localStorage.getItem(key+'-pick')||'').toUpperCase(),ansL=(rv?.solve?.[0]||'').toUpperCase()
-   if(cur&&ansL&&!rv?.hold&&cur!==ansL&&flag(r)!=='2')try{localStorage.setItem('az-flag-'+r.id,'1')}catch{}
+   if(cur&&ansL&&!noScore&&cur!==ansL&&flag(r)!=='2')try{localStorage.setItem('az-flag-'+r.id,'1')}catch{}
    az.page=0;az.answer=true;azRender();return
   }
   if(act==='redo'){try{localStorage.removeItem(key+'-pick')}catch{};az.page=0;az.answer=false;azRender();return}
