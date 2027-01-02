@@ -1414,7 +1414,7 @@ const experiments={
  gt_case_2026_pm_08:['验算深度（m）',18,24,24,1,x=>{let a=[.20735,.2034,.1996,.1958,.19205,.1883,.18475,.1812],i=x-17,t=1-(x-1)*a[i-1]/(x*a[i]);return '末米变形比 '+(100*t).toFixed(4)+'%'+(t>.025?'，仍超限。':'，满足。')}],
  gt_case_2026_am_17:['顺坡板长（m）',.5,3,1,.1,x=>'板厚下限 '+(.39327798/Math.cbrt(x)).toFixed(4)+' m。'],
  gt_case_2026_am_18:['两侧摩擦角相对计算角的倍数',.5,.8,.8,.01,x=>{let t=Math.tan(Math.PI*x/4),f=z=>{let u=1+Math.sqrt(2*(1+z)/(1-t));return (u-1)/(u+z)/(1+u*(1-t)+t)};return '竖向压力 '+(2875-11.5*t*(225*f(-.5)+100*f(.5))).toFixed(1)+' kN/m。'}],
- gt_case_2026_am_19:['支撑桩嵌深（m）',4,7,4.6,.01,d=>{let a=d*(4.5+d/2),r=Math.tan(50.6*Math.PI/180),k=.95-Math.sin(25*Math.PI/180),s=(27*r*a+8.6*r*r*d*d*(4.5+2*d/3))/(k*(909+118.2*a));return '稳定系数 '+s.toFixed(5)+(s>=1.25?'，达到':'，未达')+'一级下限。'}],
+ gt_case_2026_am_19:['支撑桩嵌深（m）',4,7,4.6,.01,d=>{let a=d*(4.5+d/2),r=Math.tan(50.6*Math.PI/180),k=.95-Math.sin(25*Math.PI/180),s=(27*r*a+8.6*r*r*d*d*(4.5+2*d/3))/(k*(909+118.2*a));return '稳定系数 '+s.toFixed(6)+(s>=1.25?'，达到':'，未达')+'一级下限。'}],
  gt_case_2026_am_20:['11 m 取样自重湿陷系数',.015,.03,.018,.001,x=>{let s=.9*(201+1000*x),k=s>=200?15:10;return '自重湿陷量 '+s.toFixed(1)+' mm，负摩阻 '+k+' kPa，可用 '+(1700-7.2*Math.PI*k).toFixed(2)+' kN。'}],
  gt_case_2026_am_21:['液限（%），其余指标固定',43,45,43.8,.1,x=>{let a=x>43.6;return '塑性指数 '+(x-21.6).toFixed(1)+(a?'，弱冻胀':'，冻胀')+'，埋深 '+(2.5*.95*.9*1.1*(a?.95:.9)-(a?.95:.7)).toFixed(3)+' m。'}],
  gt_case_2026_am_22:['3 号桩读数（kN）',85,115,115,1,x=>'按 2.05 m 接触长度折算 '+(x/(.4*Math.PI*2.05)).toFixed(2)+' kPa。'],
@@ -1970,7 +1970,7 @@ function analysis(r){
  for(const a of peers)if(!links.includes(a))links.push(a)
  const button=a=>'<button data-jump="'+a.id+'"><small>'+itemTitle(a)+' · '+a.method+(a.hold?' · 待核':'')+'</small>'+esc(a.focus)+'</button>'
  return '<div class="accent"><b>'+(r.hold||r.id==='gt_case_2022_am_08'?'条件参考 ':'参考选项 ')+esc(r.id==='gt_case_2024_pm_22'?'B / D':q.answer)+'</b>　'+(pick?'我的选择 '+pick:'未选答案')+'　·　'+esc(r.method)+'</div>'+
- (r.id===cylinderId?cylinder(r):proof(r))+
+ (r.id===cylinderId?cylinder(r):proof(r))+'<p><a href="four-courses.html#'+esc(r.id)+'">转到本题知识导图与讲义串练 ↗</a></p>'+
  '<div class="line"></div><h3>同类题对照 · '+esc(theme)+'</h3><p class="meta">'+esc(db.themes[theme])+'</p>'+
  '<div id="peers">'+links.slice(0,5).map(button).join('')+'</div>'+
  '<div class="actions"><button data-family="'+esc(theme)+'">查看本专题 '+(peers.length+1)+' 题</button>'+r.themes.filter(s=>s!==theme).map(s=>'<button data-family="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div>'
@@ -2046,7 +2046,7 @@ document.addEventListener('click',e=>{
  }
 });
 async function get(file){
- const r=await fetch('data/geotech_pro/'+file+'.json?v=review990r1',{cache:'no-cache'});
+ const r=await fetch('data/geotech_pro/'+file+'.json?v=review990r2',{cache:'no-cache'});
  if(!r.ok)throw Error(file);return r.json();
 }
 async function boot(){
