@@ -4204,7 +4204,7 @@ progress{width:100%;height:7px;accent-color:#16745b}
       data.active_exam_id='exam_cost_install';activeStdTab='drive';
       resetSearch();renderAll();switchView('standards');
     }
-    if(startRoute==='#az-past'||/^#az-case-(3|5)-\d+$/.test(startRoute)){azStart();await initCloud();if(location.hash===startRoute)azStart()}else if(['#jd-tiger','#jd-tiger-study'].includes(startRoute)){xfFocus=startRoute==='#jd-tiger-study';xfOpen=true;
+    if(startRoute==='#az-past'||/^#az-case-(3|4|5|6)-\d+$/.test(startRoute)){azStart();await initCloud();if(location.hash===startRoute)azStart()}else if(['#jd-tiger','#jd-tiger-study'].includes(startRoute)){xfFocus=startRoute==='#jd-tiger-study';xfOpen=true;
       function openReviewNumber(){
         const id=new URLSearchParams(location.search).get('check');
         if(!id||!/^\d{2}-\d{3}$/.test(id)||xfFocus)return;
@@ -5138,7 +5138,7 @@ function azCrop(panel,only){
 function azStart(){
  if(mockState.active||!data.exams.some(x=>x.id==='exam_cost_install'))return
  data.active_exam_id='exam_cost_install';selectedCourse='全部';selectedPoint=selectedTopic='';resetSearch()
- const m=location.hash.match(/^#az-case-(3|5)-(\d+)$/);if(m){az.group=+m[1];az.idx=+m[2];az.full=false}
+ const m=location.hash.match(/^#az-case-(3|4|5|6)-(\d+)$/);if(m){az.group=+m[1];az.idx=+m[2];az.full=false}
  az.answer=false;az.page=0;azOpen=true;renderAll();switchView('quiz');azLoad()
 }
 function azRender(){
@@ -5151,7 +5151,7 @@ function azRender(){
  const btn=(k,t,v=false)=>`<button type="button" class="chip-btn ${v?'primary-chip':''}" data-az="${k}">${esc(t)}</button>`
  const sel=(id,name,opts,i)=>`<select id="az-${id}" aria-label="${name}">${opts.map((x,j)=>`<option value="${j}" ${j===i?'selected':''}>${esc(x)}</option>`).join('')}</select>`
  const row=t=>`<div class="sn-tags">${t}</div>`
- let html=row('<b>一造安装 · 真题与案例</b>'+btn('toggle',azOpen?'返回常规题库':'进入专项练习',true)+'<a class="chip-btn primary-chip" target="_blank" rel="noopener" href="professional-five.html?course=az">近五年 · 480 题拆解 ↗</a> <a class="chip-btn" target="_blank" rel="noopener" href="az-deconstruct.html">一造真题深度解构 · 母题与560题 ↗</a><a class="chip-btn" target="_blank" rel="noopener" href="cross-fusion.html">一建↔一造交叉融合 · 48 项 ↗</a>')
+ let html=row('<b>一造安装 · 真题与案例</b>'+btn('toggle',azOpen?'返回常规题库':'进入专项练习',true)+'<a class="chip-btn primary-chip" target="_blank" rel="noopener" href="professional-five.html?course=az">近五年 · 480 题拆解 ↗</a> <a class="chip-btn" target="_blank" rel="noopener" href="four-courses.html#azsupp">识图算量 · 33 题逐问复算 ↗</a> <a class="chip-btn" target="_blank" rel="noopener" href="az-deconstruct.html">一造真题深度解构 · 母题与560题 ↗</a><a class="chip-btn" target="_blank" rel="noopener" href="cross-fusion.html">一建↔一造交叉融合 · 48 项 ↗</a>')
  if(!azOpen){el.innerHTML=html+'2021–2026 年计量卷 · 章节训练 · 安装识图与通用案例';return}
  if(azFull&&az.group===0&&az.year===2026&&!az.full){
   az.idx=(azData.papers[2026][az.idx]?.[0]||1)-1;az.full=true;az.answer=false;az.page=0
@@ -5198,7 +5198,8 @@ function azRender(){
  if(!mockState.active){
   const caseId=g===5?{"set0":"251","set1":"252","set2":"253","set3":"254","set5":"241","set6":"242","set7":"243","set8":"244","set10":"231","set11":"232","set12":"233","set13":"234","set15":"221","set16":"222","set17":"223","set18":"224"}[r.id]:''
   const splitId=caseId?'case-'+caseId:g===0&&/^202[2-6]-/.test(r.id)?'az-'+r.id:''
-  const checkedId=caseId?'case-'+caseId:g===0?'az-'+r.id:''
+  const bonus=g===4&&b===6||g===6&&(b===1||b===6)
+  const checkedId=caseId?'case-'+caseId:g===0?'az-'+r.id:bonus?'azs-'+setIdx:''
   if(checkedId)html+=row('<a class="chip-btn" href="four-courses.html#'+encodeURIComponent(checkedId)+'" target="_blank" rel="noopener">本题复核与变式 ↗</a>')
   if(mixed)html+='<small>第 61～100 题任选 20 题，按作答顺序取前 20 题。这里逐题练习，不累计整卷分数。</small>'
   if(splitId)html+=row('<a class="chip-btn" target="_blank" rel="noopener" href="professional-five.html?course=az#'+encodeURIComponent(splitId)+'">本题命题拆解 ↗</a>')
@@ -5407,7 +5408,7 @@ function azRender(){
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-az="toggle"]')){azOpen=!azOpen;az.answer=false;az.page=0;azRender();if(azOpen)azLoad()}
 })
-window.addEventListener('hashchange',()=>{if(location.hash==='#az-past'||/^#az-case-(3|5)-\d+$/.test(location.hash))azStart()})
+window.addEventListener('hashchange',()=>{if(location.hash==='#az-past'||/^#az-case-(3|4|5|6)-\d+$/.test(location.hash))azStart()})
 
 
 let xfFocus=false,xfFilter=''
@@ -9224,7 +9225,7 @@ window.addEventListener('hashchange',()=>{if(['#jd-tiger','#jd-tiger-study'].inc
   $("#examSelect").onchange = e => {
     drawer(false);
     if(phoneScreen())window.scrollTo(0,0);
-    if(location.hash==="#az-past" || /^#az-case-(3|5)-\d+$/.test(location.hash) || location.hash==="#installation" || ["#jd-papers","#jd-gaps","#jd-audit"].includes(location.hash) || location.hash==="#jd-tiger" || location.hash==="#jd-tiger-study" || soilRoutes.includes(location.hash)){
+    if(location.hash==="#az-past" || /^#az-case-(3|4|5|6)-\d+$/.test(location.hash) || location.hash==="#installation" || ["#jd-papers","#jd-gaps","#jd-audit"].includes(location.hash) || location.hash==="#jd-tiger" || location.hash==="#jd-tiger-study" || soilRoutes.includes(location.hash)){
       try{history.replaceState(null,"",location.href.split("#")[0])}catch{}
     }
     resetSearch();data.active_exam_id = e.target.value;
